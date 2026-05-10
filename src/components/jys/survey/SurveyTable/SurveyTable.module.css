@@ -1,0 +1,64 @@
+.surveyTable {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+}
+
+.surveyTable th {
+    background-color: #f3f4f6;
+    padding: 16px;
+    border-top: 2px solid #333;
+    border-bottom: 1px solid #ddd;
+    font-size: 15px;
+}
+
+.surveyTable td {
+    padding: 18px 16px;
+    border-bottom: 1px solid #eee;
+    text-align: center;
+}
+
+.title {
+    text-align: left;
+    cursor: pointer;
+}
+
+.title:hover {
+    text-decoration: underline;
+}
+
+.titleLink {
+    color: #222;
+    text-decoration: none;
+}
+
+.titleLink:hover {
+    text-decoration: underline;
+}
+
+.status {
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.progress {
+    background-color: #dbeafe;
+    color: #2563eb;
+}
+
+.wait {
+    background-color: #fef3c7;
+    color: #d97706;
+}
+
+.complete {
+    background-color: #dcfce7;
+    color: #15803d;
+}
+
+.expired {
+    background-color: #e5e7eb;
+    color: #6b7280;
+}
