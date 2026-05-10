@@ -1,0 +1,25 @@
+import { createSlice } from "@reduxjs/toolkit";
+
+const userSlice = createSlice({
+  name: "user",
+  initialState: {
+    isAuthenticated: !!localStorage.getItem("accessToken"), // 로그인 여부
+    userInfo: null, // 유저 상세 정보 (이름, 이메일 등)
+    status: "idle", // 'loading' | 'succeeded' | 'failed'
+  },
+  reducers: {
+    // 로그인 성공 시 호출
+    loginSuccess: (state, action) => {
+      state.isAuthenticated = true;
+      state.userInfo = action.payload;
+    },
+    // 로그아웃 시 호출
+    logout: (state) => {
+      state.isAuthenticated = false;
+      state.userInfo = null;
+    },
+  },
+});
+
+export const { loginSuccess, logout } = userSlice.actions;
+export default userSlice.reducer;
