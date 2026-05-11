@@ -1,4 +1,4 @@
-import styles from "./SurveyCard.module.css";
+import styles from "./Card.module.css";
 
 // 설문 카드 컴포넌트
 const SurveyCard = ({ title, startDate, endDate, status }) => {
