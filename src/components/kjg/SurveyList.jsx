@@ -1,0 +1,99 @@
+import { Link } from "react-router-dom";
+import surveyListData from "./surveys.json";
+import { useState } from "react";
+
+const SurveyList = () => {
+  const [surveys, setSurveys] = useState(surveyListData.surveys);
+  return (
+    <>
+      <table>
+        <thead>
+          <tr>
+            <th rowSpan={2}>수요 설문 번호</th>
+            <th rowSpan={2}>수요 설문 명</th>
+            <th rowSpan={2}>설문 문항 수</th>
+            <th rowSpan={2}>예상 완료 시간</th>
+            <th rowSpan={2}>진행 여부</th>
+            <th colSpan={2}>참여율(%)</th>
+            <th colSpan={2}>설문 기간</th>
+            <th rowSpan={2}>상태 변경</th>
+            <th rowSpan={2}>설문 복사</th>
+            <th rowSpan={2}>보고서 미리보기</th>
+            <th rowSpan={2}>답변보기</th>
+            <th colSpan={2}>등록</th>
+            <th colSpan={2}>수정</th>
+          </tr>
+          <tr>
+            <th>전체 대상자 수</th>
+            <th>참여자 수</th>
+            <th>설문 시작일</th>
+            <th>설문 종료일</th>
+            <th>등록일</th>
+            <th>등록자</th>
+            <th>수정일</th>
+            <th>수정자</th>
+          </tr>
+        </thead>
+        <tbody>
+          {surveys?.map(
+            ({
+              rownum,
+              surveyTitle,
+              surveyItemCount,
+              expectedTime,
+              surveyState,
+              totalTargetCount,
+              participantCount,
+              participationRate,
+              startDate,
+              endDate,
+              periodDays,
+              registDate,
+              register,
+              updateDate,
+              updater,
+            }) => {
+              return (
+                <>
+                  <tr>
+                    <td rowSpan={2}>{rownum}</td>
+                    <td rowSpan={2}>{surveyTitle}</td>
+                    <td rowSpan={2}>{surveyItemCount}</td>
+                    <td rowSpan={2}>{expectedTime}</td>
+                    <td rowSpan={2}>{surveyState}</td>
+                    <td colSpan={2}>{participationRate}</td>
+                    <td colSpan={2}>{periodDays}</td>
+                    <td rowSpan={2}>{surveyState}</td>
+                    <td rowSpan={2}>설문 복사</td>
+                    <td rowSpan={2}>
+                      <Link to="/admin/survey/reportpreview">미리보기</Link>
+                    </td>
+                    <td rowSpan={2}>답변보기</td>
+                    <td rowSpan={2}>{registDate}</td>
+                    <td rowSpan={2}>{register}</td>
+                    <td rowSpan={2}>{updateDate}</td>
+                    <td rowSpan={2}>{updater}</td>
+                  </tr>
+                  <tr>
+                    <td>{totalTargetCount}</td>
+                    <td>{participantCount}</td>
+                    <td>{startDate}</td>
+                    <td>{endDate}</td>
+                  </tr>
+                </>
+              );
+            },
+          ) ?? (
+            <tr>
+              <td colSpan={17}>등록된 설문이 없습니다.</td>
+            </tr>
+          )}
+        </tbody>
+      </table>
+      {/* <Link>새 설문 등록</Link> */}
+      <button>목록 엑셀 다운로드</button>
+    </>
+  );
+};
+
+export default SurveyList;
