@@ -23,8 +23,8 @@ import { UserInquiryMainPage } from "../components/psj/member/pages/UserInquiryM
 import { UserInquiryWritePage } from "../components/psj/member/pages/UserInquiryWritePage";
 import { UserInquiryListPage } from "../components/psj/member/pages/UserInquiryListPage";
 import { UserInquiryContentPage } from "../components/psj/member/pages/UserInquiryContentPage";
-import SurveyMainPage from "../components/jys/pages/SurveyMainPage/SurveyMainPage";
-import SurveyDetailPage from "../components/jys/pages/SurveyDetailPage/SurveyDetailPage";
+import SurveyMainPage from "../components/jys/pages/surveyMainPage/SurveyMainPage";
+import SurveyDetailPage from "../components/jys/pages/surveyDetailPage/SurveyDetailPage";
 import AdminLoginPage from "../components/swc/AdminLoginPage";
 
 const MainRouter = () => {
@@ -42,13 +42,13 @@ const MainRouter = () => {
           children: [
             { path: "mypage", element: <MyPage /> }, // 마이페이지
             { path: "member-information", element: <MemberInformation /> }, // 회원 정보 페이지
-            {
-              path: "survey",
-              children: [
-                { index: true, element: <SurveyMainPage /> }, // 설문 조회 페이지
-                { path: ":surveyId", element: <SurveyDetailPage /> }, // 설문 디테일 페이지
-              ],
-            },
+          ],
+        },
+        {
+          path: "survey",
+          children: [
+            { index: true, element: <SurveyMainPage /> }, // 설문 조회 페이지
+            { path: ":surveyId", element: <SurveyDetailPage /> }, // 설문 디테일 페이지
           ],
         },
         { path: "find-id", element: <FindId /> }, // 아이디 찾기 페이지
