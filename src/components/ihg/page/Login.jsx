@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { loginSuccess } from "../store/slices/userSlice";
 import { useDispatch } from "react-redux";
+import Message from "../../common/Message";
 
 const Login = () => {
   const [email, setEmail] = useState("");
@@ -94,9 +95,8 @@ const Login = () => {
           />
         </label>
 
-        {error && (
-          <div style={{ color: "#d32f2f", marginBottom: 16 }}>{error}</div>
-        )}
+        {/* {error && */}
+        <Message message="{error}" color="red" backgroundColor="#f22" />
 
         <button
           type="submit"
