@@ -65,7 +65,9 @@ const SurveyList = () => {
                     <td colSpan={2}>{periodDays}</td>
                     <td rowSpan={2}>{surveyState}</td>
                     <td rowSpan={2}>설문 복사</td>
-                    <td rowSpan={2}>미리보기</td>
+                    <td rowSpan={2}>
+                      <Link to="/admin/survey/reportpreview">미리보기</Link>
+                    </td>
                     <td rowSpan={2}>답변보기</td>
                     <td rowSpan={2}>{registDate}</td>
                     <td rowSpan={2}>{register}</td>
