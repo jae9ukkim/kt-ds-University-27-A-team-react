@@ -1,5 +1,5 @@
 import { datas } from "./data/PageData";
-import "./css/list.css";
+import "./css/List.css";
 import { Link } from "react-router-dom";
 const AccountList = ({ name }) => {
   const onExcelButtonClickHandler = () => {
