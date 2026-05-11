@@ -1,0 +1,21 @@
+.survey-field {
+  border: 1px solid #ccc;
+  padding: 10px;
+  margin-bottom: 10px;
+}
+
+.field-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.add-survey-button {
+  background-color: #cce5ff;
+  border: 1px solid #000;
+  padding: 8px;
+  cursor: pointer;
+  width: 100%;
+  text-align: center;
+  margin-top: 16px;
+}

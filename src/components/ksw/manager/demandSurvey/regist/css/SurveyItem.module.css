@@ -1,0 +1,35 @@
+.surveyItem {
+  margin-bottom: 16px;
+}
+
+.scaleType {
+  margin-top: 8px;
+}
+
+.scaleHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.scaleOptions {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.selectType {
+  margin-top: 8px;
+}
+
+.selectOption {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.label {
+  font-weight: bold;
+  margin-right: 4px;
+}

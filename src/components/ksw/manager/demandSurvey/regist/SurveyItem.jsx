@@ -12,6 +12,13 @@ import {
   updateSurveyRequired,
 } from "../../store/slices/surveySlice";
 
+/**
+ * SurveyItem.jsx
+ * 설문 항목 단위 컴포넌트
+ * 질문 입력, 항목 삭제, 유형 선택(척도형/입력형/선택형), 필수 여부 선택,
+ * 척도형 옵션 관리, 선택형 옵션 관리 기능을 제공한다.
+ */
+
 const SurveyItem = ({ survey, surveyIndex, fieldIndex }) => {
   const dispatch = useDispatch();
 
