@@ -13,6 +13,7 @@ import AddSuperManager from "../components/yjt/AddSuperManager";
 import AccountList from "../components/yjt/AccountList";
 import Detail from "../components/yjt/Detail";
 import LoginHistory from "../components/yjt/LoginHistory";
+import AdminLoginPage from "../components/swc/AdminLoginPage";
 
 const MainRouter = () => {
   const router = createBrowserRouter([
@@ -60,6 +61,9 @@ const MainRouter = () => {
         {
           path: "loginHistory",
           element: <LoginHistory name="loginHistory" />,
+        },
+        {
+          path: "admin-login", element: <AdminLoginPage /> // 관리자 로그인 페이지
         },
       ],
     },
