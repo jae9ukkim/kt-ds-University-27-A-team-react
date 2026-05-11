@@ -1,0 +1,47 @@
+.lframe {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 1rem;
+
+  margin: 0 5rem;
+}
+.log-frame {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  margin: 0.625rem 0.625rem;
+}
+.log-top-frame {
+  display: flex;
+  flex-direction: row;
+  gap: 0.625rem;
+}
+.log-input {
+  width: 20rem;
+}
+.log-selectBox {
+  width: 20%;
+  margin: 0.625rem;
+}
+.llistTable {
+  border: 1px solid black;
+}
+.lbuttonGroup > button {
+  width: 10%;
+  height: 2rem;
+  margin: 0.625rem;
+}
+.marginLeft {
+  margin-left: 13%;
+}
+.log-selectBox {
+  width: 20%;
+  height: 2rem;
+  margin: 0.625rem;
+}
+.log-searchBox {
+  width: 10%;
+  height: 2rem;
+  margin: 0.625rem;
+}
