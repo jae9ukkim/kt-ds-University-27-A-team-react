@@ -15,6 +15,7 @@ import Detail from "../components/yjt/Detail";
 import LoginHistory from "../components/yjt/LoginHistory";
 import SurveyMainPage from "../components/jys/pages/SurveyMainPage/SurveyMainPage";
 import SurveyDetailPage from "../components/jys/pages/SurveyDetailPage/SurveyDetailPage";
+import AdminLoginPage from "../components/swc/AdminLoginPage";
 
 const MainRouter = () => {
   const router = createBrowserRouter([
@@ -69,6 +70,10 @@ const MainRouter = () => {
         {
           path: "loginHistory",
           element: <LoginHistory name="loginHistory" />,
+        },
+        {
+          path: "admin-login",
+          element: <AdminLoginPage />, // 관리자 로그인 페이지
         },
       ],
     },
