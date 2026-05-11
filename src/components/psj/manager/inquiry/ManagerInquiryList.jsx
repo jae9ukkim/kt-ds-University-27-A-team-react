@@ -1,5 +1,5 @@
-import { AdminLayout } from "../layout/AdminLayout";
 import { useNavigate } from "react-router-dom";
+import { ManagerLayout } from "../layout/ManagerLayout";
 
 const inquiries = [
   {
@@ -30,7 +30,7 @@ const getWaitDay = (date) => {
   return Math.floor((today - writeDate) / (1000 * 60 * 60 * 24));
 };
 
-export const InquiryList = () => {
+export const ManagerInquiryList = () => {
   const navigate = useNavigate();
 
   const gotoDetailHandler = (id) => {
@@ -39,7 +39,7 @@ export const InquiryList = () => {
   };
 
   return (
-    <AdminLayout>
+    <ManagerLayout>
       <table>
         <thead>
           <tr>
@@ -83,6 +83,6 @@ export const InquiryList = () => {
           ))}
         </tbody>
       </table>
-    </AdminLayout>
+    </ManagerLayout>
   );
 };

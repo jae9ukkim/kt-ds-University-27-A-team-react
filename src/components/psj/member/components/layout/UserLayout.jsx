@@ -1,4 +1,4 @@
-export const MemberLayout = ({ children }) => {
+export const UserLayout = ({ children }) => {
   return (
     <div>
       <header>

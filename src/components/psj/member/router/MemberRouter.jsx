@@ -3,10 +3,10 @@ import {
   RouterProvider,
   Navigate,
 } from "react-router-dom";
-import { MainPage } from "../pages/MainPage";
-import { InquiryWritePage } from "../pages/InquiryWritePage";
-import { InquiryListPage } from "../pages/InquiryListPage";
-import { InquiryDetailPage } from "../pages/InquiryDetailPage";
+import { MainPage } from "../pages/UserMainPage";
+import { InquiryWritePage } from "../pages/UserInquiryWritePage";
+import { InquiryListPage } from "../pages/UserInquiryListPage";
+import { InquiryDetailPage } from "../pages/UserInquiryContentPage";
 
 const MemberRouter = () => {
   const router = createBrowserRouter([
