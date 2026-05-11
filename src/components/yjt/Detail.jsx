@@ -1,5 +1,5 @@
 import { datas } from "./data/PageData";
-import "./css/detail.css";
+import "./css/Detail.css";
 
 const Detail = ({ name }) => {
   const data = datas[name];
