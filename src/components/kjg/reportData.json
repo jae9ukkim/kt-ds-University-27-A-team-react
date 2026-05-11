@@ -1,0 +1,19 @@
+{
+  "report": [
+    {
+      "title": "협력사 교육 수요 조사 보고서",
+      "subTitle": "2026년 국가인적자원개발컨소시엄 주요 협력사 기술 향상을 위한",
+      "register": "주식회사 케이티디에스",
+      "startDate": "2026-06-01",
+      "endDate": "2026-07-15",
+      "overview": "주식회사 케이티디에스에서는 '2026년 국가인적자원개발컨소시엄 주요 협력사 기술 향상을 위한 협력사 교육 수요 조사 보고서'를 실시하여 협력사의 기술 증진을 위한 교육을 진행하고자 본 수요조사를 진행했습니다.",
+      "surveyState": "작성 중",
+      "totalTargetCount": 1500,
+      "participantCount": 1400,
+      "participationRate": 93.3,
+      "surveyResults": {
+        {},{},{}
+      },      
+    }
+  ]
+}
