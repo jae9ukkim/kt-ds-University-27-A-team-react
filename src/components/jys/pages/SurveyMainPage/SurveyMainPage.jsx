@@ -18,6 +18,14 @@ const SurveyMainPage = () => {
 
       <Table headers={surveyHeaders} surveys={surveyListData} />
 
+      <h1 className={styles.title}>진행 중인 설문 (카드 버전)</h1>
+      {/* 카드들을 정렬해주기 위한 컨테이너 */}
+      <div className={styles.cardGrid}>
+        {surveyListData.map((item) => (
+          <Card key={item.id} survey={item} />
+        ))}
+      </div>
+
       {/* 공통 페이지네이션 호출 */}
       <Pagination
         totalItems={surveyListData.length} // 데이터 총 개수
@@ -25,7 +33,6 @@ const SurveyMainPage = () => {
         currentPage={currentPage} // 현재 페이지
         onPageChange={setCurrentPage} // 페이지 클릭 시 실행할 함수
       />
-      <Card surveys={surveyListData} />
     </div>
   );
 };

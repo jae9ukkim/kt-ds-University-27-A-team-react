@@ -42,13 +42,13 @@ const MainRouter = () => {
           children: [
             { path: "mypage", element: <MyPage /> }, // 마이페이지
             { path: "member-information", element: <MemberInformation /> }, // 회원 정보 페이지
-            {
-              path: "survey",
-              children: [
-                { index: true, element: <SurveyMainPage /> }, // 설문 조회 페이지
-                { path: ":surveyId", element: <SurveyDetailPage /> }, // 설문 디테일 페이지
-              ],
-            },
+          ],
+        },
+        {
+          path: "survey",
+          children: [
+            { index: true, element: <SurveyMainPage /> }, // 설문 조회 페이지
+            { path: ":surveyId", element: <SurveyDetailPage /> }, // 설문 디테일 페이지
           ],
         },
         { path: "find-id", element: <FindId /> }, // 아이디 찾기 페이지
