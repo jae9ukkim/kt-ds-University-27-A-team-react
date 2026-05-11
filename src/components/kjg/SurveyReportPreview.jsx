@@ -1,5 +1,5 @@
 import { useState } from "react";
-import "./SurveyPreview.css";
+import "./Survey.css";
 import reportData from "./reportData.json";
 
 const SurveyReportPreview = () => {
