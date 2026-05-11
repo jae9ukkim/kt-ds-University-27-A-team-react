@@ -1,7 +1,11 @@
-import SurveyMainLink from "./components/jys/SurveyMainLink";
+import "./App.css";
+import { ToolkitProvider } from "./components/ihg/store/Provider";
+import MainRouter from "./components/ihg/page/MainRouter";
 
-function App() {
-  return <SurveyMainLink />;
+export default function App() {
+  return (
+    <ToolkitProvider>
+      <MainRouter />
+    </ToolkitProvider>
+  );
 }
-
-export default App;
