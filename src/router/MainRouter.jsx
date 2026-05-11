@@ -9,6 +9,10 @@ import Login from "../components/ihg/page/Login";
 import Main from "../components/ihg/page/Main";
 import { NotFoundPage } from "../components/ihg/common/NotFoundPage";
 import MainLayout from "../components/ihg/common/MainLayout";
+import AddSuperManager from "../components/yjt/AddSuperManager";
+import AccountList from "../components/yjt/AccountList";
+import Detail from "../components/yjt/Detail";
+import LoginHistory from "../components/yjt/LoginHistory";
 
 const MainRouter = () => {
   const router = createBrowserRouter([
@@ -29,6 +33,34 @@ const MainRouter = () => {
         },
         { path: "find-id", element: <FindId /> }, // 아이디 찾기 페이지
         { path: "find-password", element: <FindPassword /> }, // 비밀번호 찾기 페이지
+        {
+          path: "addAdmin",
+          element: <AddSuperManager name="addAdmin" />,
+        },
+        {
+          path: "addUser",
+          element: <AddSuperManager name="addUser" />,
+        },
+        {
+          path: "adminList",
+          element: <AccountList name="adminList" />,
+        },
+        {
+          path: "userList",
+          element: <AccountList name="userList" />,
+        },
+        {
+          path: "adminDetail",
+          element: <Detail name="adminDetail" />,
+        },
+        {
+          path: "userDetail",
+          element: <Detail name="userDetail" />,
+        },
+        {
+          path: "loginHistory",
+          element: <LoginHistory name="loginHistory" />,
+        },
       ],
     },
   ]);
