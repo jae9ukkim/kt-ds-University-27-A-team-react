@@ -26,7 +26,7 @@ import { UserInquiryContentPage } from "../components/psj/member/pages/UserInqui
 import SurveyMainPage from "../components/jys/pages/SurveyMainPage/SurveyMainPage";
 import SurveyDetailPage from "../components/jys/pages/SurveyDetailPage/SurveyDetailPage";
 import AdminLoginPage from "../components/swc/AdminLoginPage";
-import DemondSurveyMain from "../components/ksw/manager/demondSurvey/DemondSurveyMain";
+import DemandSurveyMain from "../components/ksw/manager/demandSurvey/DemandSurveyMain.jsx";
 
 const MainRouter = () => {
   const router = createBrowserRouter([
@@ -129,8 +129,8 @@ const MainRouter = () => {
           element: <AdminLoginPage />, // 관리자 로그인 페이지
         },
         {
-          path: "demondsurvey",
-          element: <DemondSurveyMain />,
+          path: "demandsurvey",
+          element: <DemandSurveyMain />,
         },
       ],
     },

@@ -1,0 +1,168 @@
+import styles from "./css/SurveyItem.module.css";
+import { useDispatch } from "react-redux";
+import {
+  addSelectOption,
+  deleteSelectOption,
+  deleteSurvey,
+  setScaleCount,
+  updateScaleOption,
+  updateSelectOption,
+  updateSurvey,
+  updateSurveyCategory,
+  updateSurveyRequired,
+} from "../../store/slices/surveySlice";
+
+const SurveyItem = ({ survey, surveyIndex, fieldIndex }) => {
+  const dispatch = useDispatch();
+
+  return (
+    <div
+      className={
+        survey.category === "select"
+          ? styles["select-type"]
+          : survey.category === "input"
+            ? styles["input-type"]
+            : styles["scale-type"]
+      }
+    >
+      <div className="survey-item">
+        <input
+          placeholder="설문을 입력하세요."
+          value={survey.question}
+          onChange={(e) =>
+            dispatch(
+              updateSurvey({ fieldIndex, surveyIndex, value: e.target.value }),
+            )
+          }
+        />
+        <button
+          onClick={() => dispatch(deleteSurvey({ fieldIndex, surveyIndex }))}
+        >
+          삭제
+        </button>
+
+        <select
+          value={survey.category}
+          onChange={(e) =>
+            dispatch(
+              updateSurveyCategory({
+                fieldIndex,
+                surveyIndex,
+                value: e.target.value,
+              }),
+            )
+          }
+        >
+          <option value="">유형 선택</option>
+          <option value="scale">척도형</option>
+          <option value="input">입력형</option>
+          <option value="select">선택형</option>
+        </select>
+
+        <select
+          value={survey.required}
+          onChange={(e) =>
+            dispatch(
+              updateSurveyRequired({
+                fieldIndex,
+                surveyIndex,
+                value: e.target.value,
+              }),
+            )
+          }
+        >
+          <option value="required">필수</option>
+          <option value="optional">선택</option>
+        </select>
+
+        {survey.category === "scale" && (
+          <div className={styles.scaleType}>
+            <div className={styles.scaleHeader}>
+              <div className={styles.label}>척도수</div>
+              <input
+                type="number"
+                min="1"
+                value={survey.scaleCount.length}
+                onChange={(e) =>
+                  dispatch(
+                    setScaleCount({
+                      fieldIndex,
+                      surveyIndex,
+                      count: Number(e.target.value),
+                    }),
+                  )
+                }
+              />
+            </div>
+
+            <div className={styles.scaleOptions}>
+              <div className={styles.label}>척도 선택안</div>
+              {survey.scaleCount.map((count, optionIndex) => (
+                <input
+                  key={optionIndex}
+                  type="text"
+                  value={count}
+                  onChange={(e) =>
+                    dispatch(
+                      updateScaleOption({
+                        fieldIndex,
+                        surveyIndex,
+                        optionIndex,
+                        value: e.target.value,
+                      }),
+                    )
+                  }
+                />
+              ))}
+            </div>
+          </div>
+        )}
+
+        {survey.category === "select" && (
+          <div className={styles.selectType}>
+            <button
+              onClick={() =>
+                dispatch(addSelectOption({ fieldIndex, surveyIndex }))
+              }
+            >
+              선택 값 추가
+            </button>
+            {survey.selectCount.map((selectValue, optionIndex) => (
+              <div key={optionIndex} className={styles.selectOption}>
+                <input
+                  type="text"
+                  value={selectValue}
+                  onChange={(e) =>
+                    dispatch(
+                      updateSelectOption({
+                        fieldIndex,
+                        surveyIndex,
+                        optionIndex,
+                        value: e.target.value,
+                      }),
+                    )
+                  }
+                />
+                <button
+                  onClick={() =>
+                    dispatch(
+                      deleteSelectOption({
+                        fieldIndex,
+                        surveyIndex,
+                        optionIndex,
+                      }),
+                    )
+                  }
+                >
+                  X
+                </button>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};
+
+export default SurveyItem;
