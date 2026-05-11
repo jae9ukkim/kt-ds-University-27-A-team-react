@@ -1,14 +1,14 @@
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
-import MainLayout from "../common/MainLayout";
-import { NotFoundPage } from "../common/NotFoundPage";
-import Main from "./Main";
-import MyPage from "./MyPage";
-import Login from "./Login";
-import ProtectedRoute from "../auth/ProtectedRoute";
-import Signup from "./Signup";
-import FindId from "./FindId";
-import FindPassword from "./FindPassword";
-import MemberInformation from "./MemberInformation";
+import MyPage from "../components/ihg/page/MyPage";
+import MemberInformation from "../components/ihg/page/MemberInformation";
+import FindId from "../components/ihg/page/FindId";
+import FindPassword from "../components/ihg/page/FindPassword";
+import ProtectedRoute from "../components/ihg/auth/ProtectedRoute";
+import Signup from "../components/ihg/page/Signup";
+import Login from "../components/ihg/page/Login";
+import Main from "../components/ihg/page/Main";
+import { NotFoundPage } from "../components/ihg/common/NotFoundPage";
+import MainLayout from "../components/ihg/common/MainLayout";
 
 const MainRouter = () => {
   const router = createBrowserRouter([
