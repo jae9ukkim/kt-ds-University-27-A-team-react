@@ -13,6 +13,8 @@ import AddSuperManager from "../components/yjt/AddSuperManager";
 import AccountList from "../components/yjt/AccountList";
 import Detail from "../components/yjt/Detail";
 import LoginHistory from "../components/yjt/LoginHistory";
+import SurveyMainPage from "../components/jys/pages/SurveyMainPage/SurveyMainPage";
+import SurveyDetailPage from "../components/jys/pages/SurveyDetailPage/SurveyDetailPage";
 
 const MainRouter = () => {
   const router = createBrowserRouter([
@@ -29,6 +31,13 @@ const MainRouter = () => {
           children: [
             { path: "mypage", element: <MyPage /> }, // 마이페이지
             { path: "member-information", element: <MemberInformation /> }, // 회원 정보 페이지
+            {
+              path: "survey",
+              children: [
+                { index: true, element: <SurveyMainPage /> }, // 설문 조회 페이지
+                { path: ":surveyId", element: <SurveyDetailPage /> }, // 설문 디테일 페이지
+              ],
+            },
           ],
         },
         { path: "find-id", element: <FindId /> }, // 아이디 찾기 페이지
