@@ -1,0 +1,38 @@
+import { createBrowserRouter, RouterProvider } from "react-router-dom";
+import MyPage from "../components/ihg/page/MyPage";
+import MemberInformation from "../components/ihg/page/MemberInformation";
+import FindId from "../components/ihg/page/FindId";
+import FindPassword from "../components/ihg/page/FindPassword";
+import ProtectedRoute from "../components/ihg/auth/ProtectedRoute";
+import Signup from "../components/ihg/page/Signup";
+import Login from "../components/ihg/page/Login";
+import Main from "../components/ihg/page/Main";
+import { NotFoundPage } from "../components/ihg/common/NotFoundPage";
+import MainLayout from "../components/ihg/common/MainLayout";
+
+const MainRouter = () => {
+  const router = createBrowserRouter([
+    {
+      path: "/",
+      element: <MainLayout />,
+      errorElement: <NotFoundPage />,
+      children: [
+        { index: true, element: <Main /> }, // 메인 페이지
+        { path: "login", element: <Login /> }, // 로그인 페이지
+        { path: "signup", element: <Signup /> }, // 회원가입 페이지
+        {
+          element: <ProtectedRoute />, // 인증이 필요한 페이지들을 감싸는 보호막
+          children: [
+            { path: "mypage", element: <MyPage /> }, // 마이페이지
+            { path: "member-information", element: <MemberInformation /> }, // 회원 정보 페이지
+          ],
+        },
+        { path: "find-id", element: <FindId /> }, // 아이디 찾기 페이지
+        { path: "find-password", element: <FindPassword /> }, // 비밀번호 찾기 페이지
+      ],
+    },
+  ]);
+  return <RouterProvider router={router} />;
+};
+
+export default MainRouter;
