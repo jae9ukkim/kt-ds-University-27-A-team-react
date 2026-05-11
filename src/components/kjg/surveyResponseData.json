@@ -7,55 +7,71 @@
         {
           "question_number": 1,
           "question_text": "1. 설문 제목",
+          "question_type": "scale",
           "responses": {
             "매우 그렇다": 15,
             "그렇다": 25,
             "보통이다": 33,
             "그렇지 않다": 23,
-            "매우 그렇지 않다": 9
-          },
-          "total_responses": 105
+            "매우 그렇지 않다": 9,
+            "합계": 105
+          }
         },
         {
           "question_number": 2,
           "question_text": "2. 설문 제목",
+          "question_type": "select",
           "responses": {
             "매우 그렇다": 55,
             "그렇다": 30,
             "보통이다": 3,
             "그렇지 않다": 15,
-            "매우 그렇지 않다": 2
-          },
-          "total_responses": 105
+            "매우 그렇지 않다": 2,
+            "합계": 105
+          }
+        },
+        {
+          "question_number": 3,
+          "question_text": "3. 설문 제목",
+          "question_type": "input",
+          "responses": ["답변 1", "답변 2", "답변 3", "답변 4", "답변 5"]
         }
       ]
     },
     {
-      "category": "1. 설문분야 명",
+      "category": "2. 설문분야 명",
       "questions": [
         {
           "question_number": 1,
           "question_text": "1. 설문 제목",
+          "question_type": "scale",
           "responses": {
             "매우 그렇다": 15,
             "그렇다": 25,
             "보통이다": 33,
             "그렇지 않다": 23,
-            "매우 그렇지 않다": 9
-          },
-          "total_responses": 105
+            "매우 그렇지 않다": 9,
+            "합계": 105
+          }
         },
         {
           "question_number": 2,
           "question_text": "2. 설문 제목",
+          "question_type": "select",
           "responses": {
             "매우 그렇다": 55,
             "그렇다": 30,
             "보통이다": 3,
             "그렇지 않다": 15,
-            "매우 그렇지 않다": 2
-          },
-          "total_responses": 105
+            "매우 그렇지 않다": 2,
+            "합계": 105
+          }
+        },
+        {
+          "question_number": 3,
+          "question_text": "3. 설문 제목",
+          "question_type": "input",
+          "responses": ["답변 1", "답변 2", "답변 3", "답변 4", "답변 5"]
         }
       ]
     }
