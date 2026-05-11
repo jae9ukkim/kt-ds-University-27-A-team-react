@@ -1,18 +1,34 @@
-import { useParams } from "react-router-dom";
-import surveyDetailData from "../../data/surveyDetailData";
-import SurveyLayout from "../../survey/SurveyLayout/SurveyLayout";
-import SurveyQuestion from "../../survey/SurveyQuestion/SurveyQuestion";
+import { useNavigate, useParams } from "react-router-dom";
+import Textarea from "../../common/textarea/Textarea";
 import SurveyOptionGroup from "../../survey/SurveyOptionGroup/SurveyOptionGroup";
-import SurveyTextarea from "../../survey/SurveyTextarea/SurveyTextarea";
-import SurveyButtonGroup from "../../survey/SurveyButtonGroup/SurveyButtonGroup";
+import SurveyQuestion from "../../survey/SurveyQuestion/SurveyQuestion";
+import SurveyLayout from "../../survey/SurveyLayout/SurveyLayout";
+import surveyDetailData from "../../data/surveyDetailData";
+import Button from "../../../common/button/Button";
 
 // 설문 상세 페이지
 const SurveyDetailPage = () => {
   // URL 파라미터 가져오기
   const { surveyId } = useParams();
 
+  // 페이지 이동
+  const navigate = useNavigate();
+
   // 현재 설문 찾기
   const survey = surveyDetailData.find((item) => item.id === Number(surveyId));
+
+  // 취소 버튼
+  const cancelOnClickHandler = () => {
+    navigate("/");
+  };
+
+  // 제출 버튼
+  const postButtonSubmitHandler = () => {
+    console.log("제출");
+
+    // 제출 후 메인 이동
+    navigate("/survey");
+  };
 
   // 설문이 없는 경우
   if (!survey) {
@@ -40,12 +56,16 @@ const SurveyDetailPage = () => {
 
           {/* 주관식 */}
           {question.type === "TEXT" && (
-            <SurveyTextarea placeholder="내용을 입력해주세요." />
+            <Textarea placeholder="내용을 입력해주세요." />
           )}
         </SurveyQuestion>
       ))}
 
-      <SurveyButtonGroup />
+      <div style={{ display: "flex", gap: "12px" }}>
+        <Button text="제출" onClick={postButtonSubmitHandler} />
+
+        <Button text="취소" variant="cancel" onClick={cancelOnClickHandler} />
+      </div>
     </SurveyLayout>
   );
 };

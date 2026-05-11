@@ -1,26 +1,7 @@
 import styles from "./Card.module.css";
 
-// 설문 카드 컴포넌트
-const SurveyCard = ({ title, startDate, endDate, status }) => {
-  // 상태 텍스트 반환 함수
-  const getStatusText = () => {
-    if (status === "IN_PROGRESS") {
-      return "응답 중";
-    }
-
-    if (status === "NOT_STARTED") {
-      return "미응답";
-    }
-
-    if (status === "SUBMITTED") {
-      return "제출 완료";
-    }
-
-    if (status === "EXPIRED") {
-      return "기간 종료";
-    }
-  };
-
+// 카드 컴포넌트
+const Card = ({ surveys }) => {
   // 버튼 텍스트 반환 함수
   const getButtonText = () => {
     if (status === "IN_PROGRESS") {
@@ -43,13 +24,13 @@ const SurveyCard = ({ title, startDate, endDate, status }) => {
   return (
     <div className={styles.surveyCard}>
       <div className={styles.cardTop}>
-        <span className={styles.status}>{getStatusText()}</span>
+        <span className={styles.status}>{surveys.status}</span>
 
-        <h3>{title}</h3>
+        <h3>{surveys.title}</h3>
       </div>
 
       <div className={styles.date}>
-        {startDate} ~ {endDate}
+        {surveys.startDate} ~ {surveys.endDate}
       </div>
 
       <button
@@ -62,4 +43,4 @@ const SurveyCard = ({ title, startDate, endDate, status }) => {
   );
 };
 
-export default SurveyCard;
+export default Card;

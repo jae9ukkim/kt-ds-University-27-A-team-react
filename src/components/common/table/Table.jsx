@@ -1,18 +1,18 @@
 import { Link } from "react-router-dom";
+import styles from "./Table.module.css";
 
-import styles from "./SurveyTable.module.css";
-
-// 설문 목록 테이블 컴포넌트
-const SurveyTable = ({ surveys }) => {
+// 목록 테이블 컴포넌트
+// 사용하는 방법 - SurveyMainPage 확인하기
+const Table = ({ headers, surveys }) => {
   return (
     <table className={styles.surveyTable}>
       {/* 테이블 헤더 */}
       <thead>
         <tr>
-          <th>번호</th>
-          <th>설문 제목</th>
-          <th>상태</th>
-          <th>설문 기간</th>
+          {/* 부모가 보내준 제목 배열을 여기서 하나씩 뿌려줌 */}
+          {headers.map((title, index) => (
+            <th key={index}>{title}</th>
+          ))}
         </tr>
       </thead>
 
@@ -60,4 +60,4 @@ const SurveyTable = ({ surveys }) => {
   );
 };
 
-export default SurveyTable;
+export default Table;
