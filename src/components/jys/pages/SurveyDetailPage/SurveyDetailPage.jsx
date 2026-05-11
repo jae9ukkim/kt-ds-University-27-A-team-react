@@ -1,13 +1,15 @@
 import { useNavigate, useParams } from "react-router-dom";
-import Textarea from "../../common/textarea/Textarea";
-import SurveyOptionGroup from "../../survey/SurveyOptionGroup/SurveyOptionGroup";
-import SurveyQuestion from "../../survey/SurveyQuestion/SurveyQuestion";
-import SurveyLayout from "../../survey/SurveyLayout/SurveyLayout";
+import SurveyQuestion from "../../survey/surveyQuestion/SurveyQuestion";
+import SurveyLayout from "../../survey/surveyLayout/SurveyLayout";
 import surveyDetailData from "../../data/surveyDetailData";
 import Button from "../../../common/button/Button";
+import InputGroup from "../../../common/inputGroup/InputGroup";
+import { useState } from "react";
 
 // 설문 상세 페이지
 const SurveyDetailPage = () => {
+  const [answers, setAnswers] = useState({});
+
   // URL 파라미터 가져오기
   const { surveyId } = useParams();
 
@@ -30,6 +32,14 @@ const SurveyDetailPage = () => {
     navigate("/survey");
   };
 
+  // checked 값 변경 함수
+  const handleChange = (questionId, value) => {
+    setAnswers((prev) => ({
+      ...prev,
+      [questionId]: value,
+    }));
+  };
+
   // 설문이 없는 경우
   if (!survey) {
     return <div>설문이 존재하지 않습니다.</div>;
@@ -45,19 +55,16 @@ const SurveyDetailPage = () => {
           question={question.question}
           required={question.required}
         >
-          {/* 객관식 */}
-          {question.type === "RADIO" && (
-            <SurveyOptionGroup
-              type="radio"
-              name={question.id}
-              options={question.options}
-            />
-          )}
-
-          {/* 주관식 */}
-          {question.type === "TEXT" && (
-            <Textarea placeholder="내용을 입력해주세요." />
-          )}
+          {/* 객관식 혹은 주관식 */}
+          <InputGroup
+            key={question.id}
+            label={question.question}
+            type={question.type === "RADIO" ? "radio" : "text"}
+            name={`question-${question.id}`}
+            value={answers[question.id] || ""}
+            onChange={(e) => handleChange(question.id, e.target.value)}
+            options={question.options || []}
+          />
         </SurveyQuestion>
       ))}
 
