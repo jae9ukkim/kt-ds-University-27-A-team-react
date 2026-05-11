@@ -1,6 +1,5 @@
 import { ToolkitProvider } from "./components/ihg/store/Provider";
-import MainRouter from "./components/ihg/page/MainRouter";
-
+import MainRouter from "./router/MainRouter";
 export default function App() {
   return (
     <ToolkitProvider>
