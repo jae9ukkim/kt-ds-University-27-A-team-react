@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router-dom";
-import { MemberLayout } from "../components/layout/MemberLayout";
+import { UserLayout } from "../components/layout/UserLayout";
 
 const faqs = [
   {
@@ -22,19 +22,23 @@ const faqs = [
   },
 ];
 
-export const MainPage = () => {
+export const UserInquiryMainPage = () => {
   const navigate = useNavigate();
 
-  const gotoFaqHandler = () => {
-    navigate("/faq");
+  const gotoAllUserQnaListHandler = () => {
+    navigate();
+  };
+
+  const gotoInquiryListHandler = () => {
+    navigate("/user/inquiry/list");
   };
 
   const gotoInquiryHandler = () => {
-    navigate("/inquiry/write");
+    navigate("/user/inquiry/write");
   };
 
   return (
-    <MemberLayout>
+    <UserLayout>
       <section>
         <table>
           <thead>
@@ -54,9 +58,10 @@ export const MainPage = () => {
             ))}
           </tbody>
         </table>
-        <button onClick={gotoFaqHandler}>Q&A 전체보기</button>
+        <button onClick={gotoAllUserQnaListHandler}>Q&A 전체보기</button>
+        <button onClick={gotoInquiryListHandler}>문의 내역</button>
         <button onClick={gotoInquiryHandler}>1대1 문의하기</button>
       </section>
-    </MemberLayout>
+    </UserLayout>
   );
 };

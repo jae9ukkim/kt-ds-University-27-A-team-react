@@ -3,11 +3,11 @@ import {
   RouterProvider,
   Navigate,
 } from "react-router-dom";
-import { InquiryList } from "../inquiry/InquiryList";
-import { InquiryDetailPage } from "../page/InquiryDetailPage";
-import { FAQList } from "../faq/FAQList";
-import { FAQForm } from "../faq/FAQForm";
-import { FAQmodifyForm } from "../faq/FAQmodifyForm";
+import { InquiryList } from "../inquiry/ManagerInquiryList";
+import { InquiryDetailPage } from "../page/ManagerInquiryDetailPage";
+import { FAQList } from "../faq/ManagerFAQList";
+import { FAQForm } from "../faq/ManagerAQForm";
+import { FAQmodifyForm } from "../faq/ManagerFAQmodifyForm";
 const ManagerRouter = () => {
   const router = createBrowserRouter([
     {

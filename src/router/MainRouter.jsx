@@ -13,6 +13,19 @@ import AddSuperManager from "../components/yjt/AddSuperManager";
 import AccountList from "../components/yjt/AccountList";
 import Detail from "../components/yjt/Detail";
 import LoginHistory from "../components/yjt/LoginHistory";
+import { ManagerLayout } from "../components/psj/manager/layout/ManagerLayout";
+import { ManagerInquiryList } from "../components/psj/manager/inquiry/ManagerInquiryList";
+import { ManagerInquiryDetailPage } from "../components/psj/manager/page/ManagerInquiryDetailPage";
+import { ManagerFAQList } from "../components/psj/manager/faq/ManagerFAQList";
+import { ManagerFAQForm } from "../components/psj/manager/faq/ManagerAQForm";
+import { ManagerFAQmodifyForm } from "../components/psj/manager/faq/ManagerFAQmodifyForm";
+import { UserInquiryMainPage } from "../components/psj/member/pages/UserInquiryMainPage";
+import { UserInquiryWritePage } from "../components/psj/member/pages/UserInquiryWritePage";
+import { UserInquiryListPage } from "../components/psj/member/pages/UserInquiryListPage";
+import { UserInquiryContentPage } from "../components/psj/member/pages/UserInquiryContentPage";
+import SurveyMainPage from "../components/jys/pages/SurveyMainPage/SurveyMainPage";
+import SurveyDetailPage from "../components/jys/pages/SurveyDetailPage/SurveyDetailPage";
+import AdminLoginPage from "../components/swc/AdminLoginPage";
 
 const MainRouter = () => {
   const router = createBrowserRouter([
@@ -29,6 +42,13 @@ const MainRouter = () => {
           children: [
             { path: "mypage", element: <MyPage /> }, // 마이페이지
             { path: "member-information", element: <MemberInformation /> }, // 회원 정보 페이지
+            {
+              path: "survey",
+              children: [
+                { index: true, element: <SurveyMainPage /> }, // 설문 조회 페이지
+                { path: ":surveyId", element: <SurveyDetailPage /> }, // 설문 디테일 페이지
+              ],
+            },
           ],
         },
         { path: "find-id", element: <FindId /> }, // 아이디 찾기 페이지
@@ -60,6 +80,52 @@ const MainRouter = () => {
         {
           path: "loginHistory",
           element: <LoginHistory name="loginHistory" />,
+        },
+        // 관리자 페이지
+        {
+          path: "/manager/inquiry/page",
+          element: <ManagerLayout />,
+        },
+        {
+          path: "/manager/inquiry/listpage",
+          element: <ManagerInquiryList />,
+        },
+        {
+          path: "/manager/inquiry/:id",
+          element: <ManagerInquiryDetailPage />,
+        },
+        {
+          path: "/manager/faq/list",
+          element: <ManagerFAQList />,
+        },
+        {
+          path: "/manager/faq/write",
+          element: <ManagerFAQForm />,
+        },
+        {
+          path: "/manager/faq/Modify/:id",
+          element: <ManagerFAQmodifyForm />,
+        },
+        // 사용자 페이지
+        {
+          path: "/user/inquiry/mainpage",
+          element: <UserInquiryMainPage />,
+        },
+        {
+          path: "/user/inquiry/write",
+          element: <UserInquiryWritePage />,
+        },
+        {
+          path: "user/inquiry/list",
+          element: <UserInquiryListPage />,
+        },
+        {
+          path: "/user/inquiry/:id",
+          element: <UserInquiryContentPage />,
+        },
+        {
+          path: "admin-login",
+          element: <AdminLoginPage />, // 관리자 로그인 페이지
         },
       ],
     },

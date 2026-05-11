@@ -1,10 +1,10 @@
 import { useParams } from "react-router-dom";
-import { AdminLayout } from "../layout/AdminLayout";
+import { ManagerLayout } from "../layout/ManagerLayout";
 
-export const InquiryDetailPage = () => {
+export const ManagerInquiryDetailPage = () => {
   const { id } = useParams();
   return (
-    <AdminLayout>
+    <ManagerLayout>
       <section>
         <h2>{id}번의 문의 제목</h2>
         <p>문의자: 김땡땡</p>
@@ -14,6 +14,6 @@ export const InquiryDetailPage = () => {
         <textarea></textarea>
         <button>답변하기</button>
       </section>
-    </AdminLayout>
+    </ManagerLayout>
   );
 };
