@@ -122,6 +122,7 @@ const MainRouter = () => {
         {
           path: "/user/inquiry/:id",
           element: <UserInquiryContentPage />,
+        },
         {
           path: "admin-login",
           element: <AdminLoginPage />, // 관리자 로그인 페이지
