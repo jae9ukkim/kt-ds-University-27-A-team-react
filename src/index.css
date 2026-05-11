@@ -1,5 +1,6 @@
 :root {
   /* ===== Colors - 브랜드 및 상태 색상 ===== */
+
   --color-primary: #1d4ed8;
   --color-primary-hover: #1e40af;
   --color-primary-light: #dbeafe;
@@ -24,7 +25,6 @@
   --color-border: #dcdfe6;
   --color-background: #f5f7fa;
 
-  /* ===== Typography - 폰트 및 텍스트 스타일 ===== */
   --font-family-base: "Pretendard", "Noto Sans KR", sans-serif;
 
   --font-size-xs: 12px;
