@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router-dom";
-import { AdminLayout } from "../layout/AdminLayout";
+import { ManagerLayout } from "../layout/ManagerLayout";
 
 const faqs = [
   {
@@ -22,7 +22,7 @@ const faqs = [
   },
 ];
 
-export const FAQList = () => {
+export const ManagerFAQList = () => {
   const navigate = useNavigate();
 
   const gotoWriteHandler = () => {
@@ -33,7 +33,7 @@ export const FAQList = () => {
     navigate(`/manager/faq/Modify/${id}`);
   };
   return (
-    <AdminLayout>
+    <ManagerLayout>
       <button onClick={gotoWriteHandler}>등록하기</button>
       <table>
         <thead>
@@ -63,6 +63,6 @@ export const FAQList = () => {
           ))}
         </tbody>
       </table>
-    </AdminLayout>
+    </ManagerLayout>
   );
 };

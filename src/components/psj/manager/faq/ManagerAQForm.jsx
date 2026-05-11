@@ -1,8 +1,8 @@
-import { AdminLayout } from "../layout/AdminLayout";
+import { ManagerLayout } from "../layout/ManagerLayout";
 
-export const FAQmodifyForm = () => {
+export const ManagerFAQForm = () => {
   return (
-    <AdminLayout>
+    <ManagerLayout>
       <section>
         <select>
           <option value="">분야 선택</option>
@@ -12,8 +12,8 @@ export const FAQmodifyForm = () => {
         </select>
         <input type="text" placeholder="질문을 입력하세요" />
         <textarea placeholder="답변을 입력하세요"></textarea>
-        <button>수정하기</button>
+        <button>등록하기</button>
       </section>
-    </AdminLayout>
+    </ManagerLayout>
   );
 };

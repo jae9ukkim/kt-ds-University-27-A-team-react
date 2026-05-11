@@ -1,18 +1,14 @@
 import { useNavigate } from "react-router-dom";
 
-export const AdminLayout = ({ children }) => {
+export const ManagerLayout = ({ children }) => {
   const navigate = useNavigate();
 
   const gotoFaqHandler = () => {
     navigate("/manager/faq/list");
   };
 
-  const gotohomeHandler = () => {
-    navigate("/");
-  };
-
   const gotoInquiryList = () => {
-    navigate("/manager/inquiry");
+    navigate("/manager/inquiry/listpage");
   };
   return (
     <div style={{ display: "flex" }}>
@@ -27,7 +23,7 @@ export const AdminLayout = ({ children }) => {
         </nav>
         <nav>
           <ul>
-            <li onClick={gotohomeHandler}>로그 아웃</li>
+            <li>로그 아웃</li>
           </ul>
         </nav>
       </aside>
