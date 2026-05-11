@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router-dom";
-import { MemberLayout } from "../components/layout/MemberLayout";
+import { UserLayout } from "../components/layout/UserLayout";
 
 const inquiries = [
   { id: 1, title: "로그인이 안돼요", status: "답변대기" },
@@ -7,15 +7,15 @@ const inquiries = [
   { id: 3, title: "결제 오류 문의", status: "답변대기" },
 ];
 
-export const InquiryListPage = () => {
+export const UserInquiryListPage = () => {
   const navigate = useNavigate();
 
   const gotoDetailHandler = (id) => {
-    navigate(`/inquiry/${id}`);
+    navigate(`/user/inquiry/${id}`);
   };
 
   return (
-    <MemberLayout>
+    <UserLayout>
       <table>
         <thead>
           <tr>
@@ -41,6 +41,6 @@ export const InquiryListPage = () => {
           ))}
         </tbody>
       </table>
-    </MemberLayout>
+    </UserLayout>
   );
 };

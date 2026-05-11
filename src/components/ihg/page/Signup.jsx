@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import Message from "../../common/Message";
 
 const registeredUsers = {
   ids: ["admin123", "testuser", "member01"],
@@ -193,9 +194,10 @@ const Signup = () => {
             placeholder="아이디를 입력하세요"
             style={{ width: "100%", padding: 8, marginTop: 4 }}
           />
-          <div style={{ marginTop: 4, color: canUseId ? "green" : "red" }}>
+          {/* <div style={{ marginTop: 4, color: canUseId ? "green" : "red" }}>
             {idInfo.msg}
-          </div>
+          </div> */}
+          <Message message={idInfo.msg} color={canUseId ? "green" : "red"} />
         </div>
 
         <div style={{ marginBottom: 16 }}>
