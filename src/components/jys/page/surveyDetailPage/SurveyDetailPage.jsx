@@ -1,10 +1,10 @@
 import { useNavigate, useParams } from "react-router-dom";
-import SurveyQuestion from "../../survey/surveyQuestion/SurveyQuestion";
-import SurveyLayout from "../../survey/surveyLayout/SurveyLayout";
+import SurveyLayout from "../../../layout/memberSurveyLayout/surveyLayout/SurveyLayout";
 import surveyDetailData from "../../data/surveyDetailData";
 import Button from "../../../common/button/Button";
 import InputGroup from "../../../common/inputGroup/InputGroup";
 import { useState } from "react";
+import SurveyQuestionLayout from "../../../layout/memberSurveyLayout/surveyQuestionLayout/SurveyQuestionLayout";
 
 // 설문 상세 페이지
 const SurveyDetailPage = () => {
@@ -26,18 +26,32 @@ const SurveyDetailPage = () => {
 
   // 제출 버튼
   const postButtonSubmitHandler = () => {
-    console.log("제출");
+    console.log("제출", answers);
 
     // 제출 후 메인 이동
     navigate("/survey");
   };
 
-  // checked 값 변경 함수
+  // checked 값 변경 함수 (text / radio)
   const handleChange = (questionId, value) => {
     setAnswers((prev) => ({
       ...prev,
       [questionId]: value,
     }));
+  };
+
+  // checkbox 값 변경 함수
+  const handleCheckboxChange = (questionId, value, checked) => {
+    setAnswers((prev) => {
+      const prevArray = prev[questionId] || [];
+
+      return {
+        ...prev,
+        [questionId]: checked
+          ? [...prevArray, value]
+          : prevArray.filter((v) => v !== value),
+      };
+    });
   };
 
   // 설문이 없는 경우
@@ -49,7 +63,7 @@ const SurveyDetailPage = () => {
     <SurveyLayout title={survey.title}>
       {/* 질문 목록 출력 */}
       {survey.questions.map((question, index) => (
-        <SurveyQuestion
+        <SurveyQuestionLayout
           key={question.id}
           number={index + 1}
           question={question.question}
@@ -58,17 +72,26 @@ const SurveyDetailPage = () => {
           {/* 객관식 혹은 주관식 */}
           <InputGroup
             key={question.id}
-            label={question.question}
-            type={question.type === "RADIO" ? "radio" : "text"}
+            type={question.type}
             name={`question-${question.id}`}
-            value={answers[question.id] || ""}
-            onChange={(e) => handleChange(question.id, e.target.value)}
+            value={
+              answers[question.id] || (question.type === "checkbox" ? [] : "")
+            }
+            onChange={(e) => {
+              const { value, checked } = e.target;
+
+              if (question.type === "checkbox") {
+                handleCheckboxChange(question.id, value, checked);
+              } else {
+                handleChange(question.id, value);
+              }
+            }}
             options={question.options || []}
           />
-        </SurveyQuestion>
+        </SurveyQuestionLayout>
       ))}
 
-      <div style={{ display: "flex", gap: "12px" }}>
+      <div style={{ display: "flex", gap: "12px", justifyContent: "center" }}>
         <Button text="제출" onClick={postButtonSubmitHandler} />
 
         <Button text="취소" variant="cancel" onClick={cancelOnClickHandler} />

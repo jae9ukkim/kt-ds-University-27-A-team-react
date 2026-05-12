@@ -1,7 +1,7 @@
-import styles from "./SurveyQuestion.module.css";
+import styles from "./SurveyQuestionLayout.module.css";
 
 // 설문 질문 컴포넌트
-const SurveyQuestion = ({
+const SurveyQuestionLayout = ({
   number, // 질문 번호
   question, // 질문 내용
   required, // 필수 여부
@@ -27,4 +27,4 @@ const SurveyQuestion = ({
   );
 };
 
-export default SurveyQuestion;
+export default SurveyQuestionLayout;
