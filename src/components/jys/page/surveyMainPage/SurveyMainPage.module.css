@@ -1,3 +1,16 @@
+.mainLayout {
+  display: flex;
+  gap: 32px;
+
+  width: 100%;
+}
+
+/* 우측 컨텐츠 영역 */
+.content {
+  flex: 1;
+  min-width: 0;
+}
+
 .mainPage {
   display: flex;
   flex-direction: column;
@@ -30,6 +43,8 @@
   align-items: end;
   gap: var(--spacing-md);
   justify-content: flex-end;
+
+  margin-bottom: var(--spacing-sm);
 }
 
 /* 검색 그룹 */
@@ -59,6 +74,4 @@
 .pagination {
   display: flex;
   justify-content: center;
-
-  margin-top: var(--spacing-lg);
 }

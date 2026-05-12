@@ -1,0 +1,86 @@
+.sidebar {
+  width: 240px;
+  flex-shrink: 0;
+
+  overflow: hidden;
+
+  border: 1px solid var(--color-gray-200);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-white);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+/* 사이드바 제목 */
+.sidebarTitle {
+  padding: 22px 24px;
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  background: linear-gradient(
+    135deg,
+    var(--color-primary),
+    var(--color-primary-hover)
+  );
+
+  color: var(--color-white);
+}
+
+/* 메뉴 영역 */
+.menu {
+  display: flex;
+  flex-direction: column;
+}
+
+/* 메뉴 아이템 */
+.menuItem {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 16px 18px;
+
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-gray-700);
+  text-decoration: none;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+/* 왼쪽 포인트 바 */
+.menuItem::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 4px;
+  height: 0;
+
+  border-radius: 999px;
+  background-color: var(--color-primary);
+  transform: translateY(-50%);
+  transition: height 0.2s ease;
+}
+
+/* hover */
+.menuItem:hover {
+  background-color: var(--color-gray-100);
+  color: var(--color-gray-900);
+  transform: translateX(2px);
+}
+
+.menuItem:hover::before {
+  height: 60%;
+}
+
+/* 활성 메뉴 */
+.active {
+  background-color: rgba(37, 99, 235, 0.08);
+  color: var(--color-primary);
+  font-weight: var(--font-weight-bold);
+}
+
+/* 활성 메뉴 포인트 */
+.active::before {
+  height: 70%;
+}

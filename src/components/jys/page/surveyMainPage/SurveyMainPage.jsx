@@ -4,6 +4,7 @@ import Table from "../../../common/table/Table";
 import surveyListData from "../../data/surveyListData";
 import { Link } from "react-router-dom";
 import styles from "./SurveyMainPage.module.css";
+import SurveySidebar from "../../../../layout/memberSurveyLayout/surveyNavLayout/SurveySidebar";
 
 // 상태 스타일 함수
 const getStatusClass = (status) => {
@@ -77,46 +78,50 @@ const SurveyMainPage = () => {
   const itemPerPage = 10; // 한 페이지에 10개씩 보여줌
 
   return (
-    <div className={styles.mainPage}>
-      {/* 상단 영역 */}
-      <div className={styles.pageHeader}>
-        <h1 className={styles.title}>진행 중인 설문</h1>
+    <div className={styles.mainLayout}>
+      {/* 왼쪽 사이드바 */}
+      <SurveySidebar />
 
-        <p className={styles.description}>현재 참여 가능한 설문 목록입니다.</p>
-      </div>
+      {/* 오른쪽 컨텐츠 */}
+      <div className={styles.content}>
+        {/* 상단 영역 */}
+        <div className={styles.pageHeader}>
+          <h1 className={styles.title}>진행 중인 설문</h1>
 
-      {/* 검색 영역 */}
-      <div className={styles.searchBox}>
-        <div className={styles.searchGroup}>
-          <select className="input">
-            <option>전체</option>
-            <option>응답 중</option>
-            <option>제출 완료</option>
-          </select>
+          <p className={styles.description}>
+            현재 참여 가능한 설문 목록입니다.
+          </p>
         </div>
 
-        <div className={styles.searchGroup}>
-          <input
-            type="text"
-            placeholder="설문명을 입력하세요."
-            className="input"
+        {/* 검색 영역 */}
+        <div className={styles.searchBox}>
+          <div className={styles.searchGroup}>
+            <select className="input">
+              <option>전체</option> <option>응답 중</option>
+              <option>제출 완료</option>
+            </select>
+          </div>
+          <div className={styles.searchGroup}>
+            <input
+              type="text"
+              placeholder="설문명을 입력하세요."
+              className="input"
+            />
+          </div>
+          <button className="btn btn-primary">검색</button>
+        </div>
+
+        {/* 테이블 */}
+        <Table columns={columns} data={surveyListData} />
+        {/* 페이지네이션 */}
+        <div className={styles.pagination}>
+          <Pagination
+            totalItems={surveyListData.length}
+            itemPerPage={itemPerPage}
+            currentPage={currentPage}
+            onPageChange={setCurrentPage}
           />
         </div>
-
-        <button className="btn btn-primary">검색</button>
-      </div>
-
-      {/* 테이블 */}
-      <Table columns={columns} data={surveyListData} />
-
-      {/* 페이지네이션 */}
-      <div className={styles.pagination}>
-        <Pagination
-          totalItems={surveyListData.length}
-          itemPerPage={itemPerPage}
-          currentPage={currentPage}
-          onPageChange={setCurrentPage}
-        />
       </div>
     </div>
   );
