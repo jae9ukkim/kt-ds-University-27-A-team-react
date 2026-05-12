@@ -1,7 +1,7 @@
 import { useState } from "react";
 import Pagination from "../../../common/pagination/Pagination";
 import Table from "../../../common/table/Table";
-import surveyListData from "../../data/surveyListData";
+import surveyListData from "../../../jys/data/surveyListData";
 import styles from "./SurveyMainPage.module.css";
 import Card from "../../../common/card/Card";
 

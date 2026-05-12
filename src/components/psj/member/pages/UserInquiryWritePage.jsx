@@ -1,8 +1,9 @@
 import { useState } from "react";
-import Modal from "../../../common/Modal/Modal";
-import { UserLayout } from "../components/layout/UserLayout";
 
-export const InquiryWritePage = () => {
+import { UserLayout } from "../components/layout/UserLayout";
+import Modal from "../../../common/Modal/Modal";
+
+export const UserInquiryWritePage = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isSecret, setIsSecret] = useState(false);
 

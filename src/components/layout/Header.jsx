@@ -1,6 +1,6 @@
 import { useDispatch, useSelector } from "react-redux";
 import { Link, NavLink, useNavigate } from "react-router-dom";
-import { logout } from "../store/slices/userSlice";
+import { logout } from "../ihg/store/slices/userSlice";
 
 const Header = () => {
   // Redux에서 인증 상태와 사용자 정보를 가져옵니다
@@ -46,6 +46,16 @@ const Header = () => {
           </>
         ) : (
           <>
+            <NavLink
+              style={() => ({
+                textDecoration: "none",
+                color: "black",
+                paddingRight: "10px",
+              })}
+              to="/survey"
+            >
+              사용자-설문조회
+            </NavLink>
             <NavLink
               style={() => ({
                 textDecoration: "none",

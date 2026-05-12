@@ -7,8 +7,8 @@ import ProtectedRoute from "../components/ihg/auth/ProtectedRoute";
 import Signup from "../components/ihg/page/Signup";
 import Login from "../components/ihg/page/Login";
 import Main from "../components/ihg/page/Main";
-import { NotFoundPage } from "../components/ihg/common/NotFoundPage";
-import MainLayout from "../components/ihg/common/MainLayout";
+import { NotFoundPage } from "../components/common/error/NotFoundPage";
+import MainLayout from "../components/layout/MainLayout";
 import AddSuperManager from "../components/yjt/AddSuperManager";
 import AccountList from "../components/yjt/AccountList";
 import Detail from "../components/yjt/Detail";
@@ -20,13 +20,13 @@ import { ManagerFAQList } from "../components/psj/manager/faq/ManagerFAQList";
 import { ManagerFAQForm } from "../components/psj/manager/faq/ManagerAQForm";
 import { ManagerFAQmodifyForm } from "../components/psj/manager/faq/ManagerFAQmodifyForm";
 import { UserInquiryMainPage } from "../components/psj/member/pages/UserInquiryMainPage";
-import { UserInquiryWritePage } from "../components/psj/member/pages/UserInquiryWritePage";
 import { UserInquiryListPage } from "../components/psj/member/pages/UserInquiryListPage";
 import { UserInquiryContentPage } from "../components/psj/member/pages/UserInquiryContentPage";
-import SurveyMainPage from "../components/jys/pages/surveyMainPage/SurveyMainPage";
-import SurveyDetailPage from "../components/jys/pages/surveyDetailPage/SurveyDetailPage";
+import SurveyMainPage from "../components/layout/memberSurvey/surveyMainPage/SurveyMainPage";
+import SurveyDetailPage from "../components/layout/memberSurvey/surveyDetailPage/SurveyDetailPage";
 import AdminLoginPage from "../components/swc/AdminLoginPage";
 import CheckPassword from "../components/ihg/page/CheckPassword";
+import { UserInquiryWritePage } from "../components/psj/member/pages/UserInquiryWritePage";
 
 const MainRouter = () => {
   const router = createBrowserRouter([

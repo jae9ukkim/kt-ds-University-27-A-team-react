@@ -1,7 +1,7 @@
 import { useNavigate, useParams } from "react-router-dom";
-import SurveyQuestion from "../../survey/surveyQuestion/SurveyQuestion";
-import SurveyLayout from "../../survey/surveyLayout/SurveyLayout";
-import surveyDetailData from "../../data/surveyDetailData";
+import SurveyQuestion from "../surveyLayout/surveyQuestion/SurveyQuestion";
+import SurveyLayout from "../surveyLayout/surveyLayout/SurveyLayout";
+import surveyDetailData from "../../../jys/data/surveyDetailData";
 import Button from "../../../common/button/Button";
 import InputGroup from "../../../common/inputGroup/InputGroup";
 import { useState } from "react";
