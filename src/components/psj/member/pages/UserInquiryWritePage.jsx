@@ -1,7 +1,6 @@
 import { useState } from "react";
-import { MemberLayout } from "../components/layout/MemberLayout";
-import Modal from "../../common/Modal";
-import "../../common/Modal.css";
+import Modal from "../../../common/Modal/Modal";
+import { UserLayout } from "../components/layout/UserLayout";
 
 export const InquiryWritePage = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -26,7 +25,7 @@ export const InquiryWritePage = () => {
   };
 
   return (
-    <MemberLayout>
+    <UserLayout>
       <section>
         <label>비밀글</label>
         <input
@@ -48,6 +47,6 @@ export const InquiryWritePage = () => {
       >
         <p>안녕하세요 모달을 테스트 하는 중입니다.</p>
       </Modal>
-    </MemberLayout>
+    </UserLayout>
   );
 };
