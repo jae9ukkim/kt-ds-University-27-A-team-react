@@ -1,8 +1,42 @@
 import { datas } from "./data/PageData";
 import { SelectData } from "../common/Select/SelectData";
+import TableData from "./data/TableData";
 import "./css/LoginHistory.css";
 import Select from "../common/Select/Select";
+import Table from "../common/table/Table";
+import Button from "../common/button/Button";
 const LoginHistory = ({ name }) => {
+  const adminAndUserSelectData = [
+    {
+      value: "관리자",
+    },
+    {
+      value: "사용자",
+    },
+  ];
+  const stateData = [
+    {
+      value: "성공",
+    },
+    {
+      value: "실패",
+    },
+    {
+      value: "잠금",
+    },
+  ];
+  const tableHeaders = [
+    "번호",
+    "사용자 유형",
+    "아이디",
+    "사용자 이름",
+    "회사명",
+    "로그인결과",
+    "로그인시간",
+    "누적실패횟수",
+    "실패사유",
+  ];
+
   const data = datas[name];
   if (!data) {
     return <h1>데이터 없음</h1>;
@@ -12,10 +46,11 @@ const LoginHistory = ({ name }) => {
       <h1>{data.title}</h1>
 
       <div className="lframe">
-        <select className="log-searchBox" name="" id="">
+        {/* <select className="log-searchBox" name="" id="">
           <option value="관리자">관리자</option>
           <option value="사용자">사용자</option>
-        </select>
+        </select> */}
+        <Select options={adminAndUserSelectData} variant="cancel" />
         <div className="log-frame">
           <div className="log-top-frame">
             <label>아이디</label>
@@ -29,7 +64,7 @@ const LoginHistory = ({ name }) => {
               id="company"
               name="company"
             />
-            <Select options={SelectData} />
+            <Select options={SelectData} variant="cancel" />
             <datalist id="companyOptions">
               <option value="KT" />
               <option value="KTDS" />
@@ -42,14 +77,11 @@ const LoginHistory = ({ name }) => {
         <label>로그인날짜</label>
         <input type="date" />
         <label>결과</label>
-        <select className="log-selectBox" name="" id="">
-          <option value="성공">성공</option>
-          <option value="실패">실패</option>
-          <option value="잠금">잠금</option>
-        </select>
-        <button className="log-searchBox">검색</button>
+        <Select options={stateData} variant="cancel" />
+        <Button text="검색" variant="primary" />
       </div>
-      <table className="llistTable">
+      <Table headers={tableHeaders} surveys={TableData} />
+      {/* <table className="llistTable">
         <thead>
           <tr>
             <th>사용자 유형</th>
@@ -74,7 +106,7 @@ const LoginHistory = ({ name }) => {
             <td>data</td>
           </tr>
         </tbody>
-      </table>
+      </table> */}
       <div className="lbuttonGroup">
         <button>Excel</button>
       </div>
