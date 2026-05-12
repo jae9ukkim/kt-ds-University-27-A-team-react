@@ -42,7 +42,7 @@ const Table = ({
             data.map((item, index) => (
               <tr key={item[rowKey] || index}>
                 {/* 
-                 rowKey 기준으로 고유 key 설정 
+                  rowKey 기준으로 고유 key 설정 
                   ex) item.id 
                   ex) item.boardId
                   */}

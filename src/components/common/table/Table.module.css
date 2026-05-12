@@ -119,10 +119,8 @@
 
 /* 빈 데이터 */
 .empty {
-  padding: 40px 0 !important;
-
+  padding: 60px 0 !important;
   color: var(--color-gray-500);
-
   text-align: center;
 }
 
