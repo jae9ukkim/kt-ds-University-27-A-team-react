@@ -1,5 +1,4 @@
 import { useNavigate } from "react-router-dom";
-import { ManagerLayout } from "../layout/ManagerLayout";
 
 const faqs = [
   {
@@ -33,7 +32,7 @@ export const ManagerFAQList = () => {
     navigate(`/manager/faq/Modify/${id}`);
   };
   return (
-    <ManagerLayout>
+    <>
       <button onClick={gotoWriteHandler}>등록하기</button>
       <table>
         <thead>
@@ -63,6 +62,6 @@ export const ManagerFAQList = () => {
           ))}
         </tbody>
       </table>
-    </ManagerLayout>
+    </>
   );
 };

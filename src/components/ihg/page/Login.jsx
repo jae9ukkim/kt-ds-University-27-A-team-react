@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { loginSuccess } from "../store/slices/userSlice";
+import { loginSuccess } from "../../../store/slices/userSlice";
 import { useDispatch } from "react-redux";
 import Message from "../../common/message/Message";
 

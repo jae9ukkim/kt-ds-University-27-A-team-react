@@ -3,7 +3,7 @@ import MyPage from "../components/ihg/page/MyPage";
 import MemberInformation from "../components/ihg/page/MemberInformation";
 import FindId from "../components/ihg/page/FindId";
 import FindPassword from "../components/ihg/page/FindPassword";
-import ProtectedRoute from "../components/ihg/auth/ProtectedRoute";
+import ProtectedRoute from "./ProtectedRoute";
 import Signup from "../components/ihg/page/Signup";
 import Login from "../components/ihg/page/Login";
 import Main from "../components/ihg/page/Main";
@@ -13,24 +13,27 @@ import AddSuperManager from "../components/yjt/AddSuperManager";
 import AccountList from "../components/yjt/AccountList";
 import Detail from "../components/yjt/Detail";
 import LoginHistory from "../components/yjt/LoginHistory";
-import { ManagerLayout } from "../components/psj/manager/layout/ManagerLayout";
 import { ManagerInquiryList } from "../components/psj/manager/inquiry/ManagerInquiryList";
 import { ManagerInquiryDetailPage } from "../components/psj/manager/page/ManagerInquiryDetailPage";
 import { ManagerFAQList } from "../components/psj/manager/faq/ManagerFAQList";
 import { ManagerFAQForm } from "../components/psj/manager/faq/ManagerAQForm";
 import { ManagerFAQmodifyForm } from "../components/psj/manager/faq/ManagerFAQmodifyForm";
 import { UserInquiryMainPage } from "../components/psj/member/pages/UserInquiryMainPage";
-import { UserInquiryListPage } from "../components/psj/member/pages/UserInquiryListPage";
 import { UserInquiryContentPage } from "../components/psj/member/pages/UserInquiryContentPage";
 import AdminLoginPage from "../components/swc/AdminLoginPage";
 import DemandSurveyRegist from "../components/layout/DemandSurveyRegist.jsx";
 import CheckPassword from "../components/ihg/page/CheckPassword";
+import { UserAllInquiryListPage } from "../components/psj/member/pages/UserAllInquiryListPage";
+import { ManagerLayout } from "../components/layout/InquiryLayout/ManagerLayout";
+import { UserLayout } from "../components/layout/InquiryLayout/UserLayout";
+import { UserInquiryListPage } from "../components/psj/member/pages/UserInquiryListPage";
 import { UserInquiryWritePage } from "../components/psj/member/pages/UserInquiryWritePage";
 import SurveyMainPage from "../components/jys/page/surveyMainPage/SurveyMainPage";
 import SurveyDetailPage from "../components/jys/page/surveyDetailPage/SurveyDetailPage";
 import SurveyResponse from "../components/kjg/SurveyResponse";
 import SurveyReportPreview from "../components/kjg/SurveyReportPreview";
 import SurveyList from "../components/kjg/SurveyList";
+import ChangePassword from "../components/ihg/page/ChangePassword";
 
 const MainRouter = () => {
   const router = createBrowserRouter([
@@ -48,6 +51,8 @@ const MainRouter = () => {
             { path: "mypage", element: <MyPage /> }, // 마이페이지
             { path: "check-password", element: <CheckPassword /> }, // 비밀번호 확인 페이지
             { path: "member-information", element: <MemberInformation /> }, // 회원 정보 페이지
+            { path: "change-password", element: <ChangePassword /> }, // 비밀번호 변경 페이지
+            { path: "change-password/:token", element: <ChangePassword /> }, // 비밀번호 변경 페이지
           ],
         },
         {
@@ -89,45 +94,58 @@ const MainRouter = () => {
         },
         // 관리자 페이지
         {
-          path: "/manager/inquiry/page",
+          path: "manager",
           element: <ManagerLayout />,
+          children: [
+            {
+              path: "inquiry/listpage",
+              element: <ManagerInquiryList />,
+            },
+            {
+              path: "inquiry/:id",
+              element: <ManagerInquiryDetailPage />,
+            },
+            {
+              path: "faq/list",
+              element: <ManagerFAQList />,
+            },
+            {
+              path: "faq/write",
+              element: <ManagerFAQForm />,
+            },
+            {
+              path: "faq/Modify/:id",
+              element: <ManagerFAQmodifyForm />,
+            },
+          ],
         },
-        {
-          path: "/manager/inquiry/listpage",
-          element: <ManagerInquiryList />,
-        },
-        {
-          path: "/manager/inquiry/:id",
-          element: <ManagerInquiryDetailPage />,
-        },
-        {
-          path: "/manager/faq/list",
-          element: <ManagerFAQList />,
-        },
-        {
-          path: "/manager/faq/write",
-          element: <ManagerFAQForm />,
-        },
-        {
-          path: "/manager/faq/Modify/:id",
-          element: <ManagerFAQmodifyForm />,
-        },
+
         // 사용자 페이지
         {
-          path: "/user/inquiry/mainpage",
-          element: <UserInquiryMainPage />,
-        },
-        {
-          path: "/user/inquiry/write",
-          element: <UserInquiryWritePage />,
-        },
-        {
-          path: "user/inquiry/list",
-          element: <UserInquiryListPage />,
-        },
-        {
-          path: "/user/inquiry/:id",
-          element: <UserInquiryContentPage />,
+          path: "user/",
+          element: <UserLayout />,
+          children: [
+            {
+              path: "inquiry/mainpage",
+              element: <UserInquiryMainPage />,
+            },
+            {
+              path: "inquiry/write",
+              element: <UserInquiryWritePage />,
+            },
+            {
+              path: "inquiry/list",
+              element: <UserInquiryListPage />,
+            },
+            {
+              path: "inquiry/:id",
+              element: <UserInquiryContentPage />,
+            },
+            {
+              path: "allinquiry/List",
+              element: <UserAllInquiryListPage />,
+            },
+          ],
         },
         {
           path: "admin/login",

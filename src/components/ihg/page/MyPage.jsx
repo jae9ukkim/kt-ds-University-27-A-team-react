@@ -25,7 +25,7 @@ const MyPage = () => {
               cursor: "pointer",
             }}
           >
-            정보 수정
+            회원 정보 조회/수정
           </Link>
         </div>
       </div>
