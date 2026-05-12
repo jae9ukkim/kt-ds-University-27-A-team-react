@@ -27,6 +27,9 @@ import CheckPassword from "../components/ihg/page/CheckPassword";
 import { UserInquiryWritePage } from "../components/psj/member/pages/UserInquiryWritePage";
 import SurveyMainPage from "../components/jys/page/surveyMainPage/SurveyMainPage";
 import SurveyDetailPage from "../components/jys/page/surveyDetailPage/SurveyDetailPage";
+import SurveyResponse from "../components/kjg/SurveyResponse";
+import SurveyReportPreview from "../components/kjg/SurveyReportPreview";
+import SurveyList from "../components/kjg/SurveyList";
 
 const MainRouter = () => {
   const router = createBrowserRouter([
@@ -128,6 +131,30 @@ const MainRouter = () => {
         {
           path: "admin/login",
           element: <AdminLoginPage />, // 관리자 로그인 페이지
+        },
+        { path: "/admin/survey/demand/list", element: <SurveyList /> }, // 수요조사 목록
+        { path: "/admin/survey/satisfaction/list", element: <SurveyList /> }, // 만족도조사 목록
+        { path: "/admin/survey/pre-post/list", element: <SurveyList /> }, // 사전/사후조사 목록
+        {
+          path: "/admin/survey/demand/reportPreview", // 수요조사 결과 미리보기
+          element: <SurveyReportPreview />,
+        },
+        {
+          path: "/admin/survey/satisfaction/reportPreview", // 만족도조사 결과 미리보기
+          element: <SurveyReportPreview />,
+        },
+        {
+          path: "/admin/survey/pre-post/reportPreview", // 사전/사후조사 결과 미리보기
+          element: <SurveyReportPreview />,
+        },
+        { path: "/admin/survey/demand/response", element: <SurveyResponse /> }, // 수요 설문 답변보기
+        {
+          path: "/admin/survey/satisfaction/response", // 만족도 설문 답변보기
+          element: <SurveyResponse />,
+        },
+        {
+          path: "/admin/survey/pre-post/response", // 사전/사후 설문 답변보기
+          element: <SurveyResponse />,
         },
       ],
     },
