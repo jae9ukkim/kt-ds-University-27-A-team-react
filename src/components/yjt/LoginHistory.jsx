@@ -80,7 +80,7 @@ const LoginHistory = ({ name }) => {
         <Select options={stateData} variant="cancel" />
         <Button text="검색" variant="primary" />
       </div>
-      <Table headers={tableHeaders} surveys={TableData} />
+      <Table columns={tableHeaders} data={TableData} />
       {/* <table className="llistTable">
         <thead>
           <tr>
