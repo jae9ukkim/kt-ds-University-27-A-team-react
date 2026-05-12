@@ -1,6 +1,8 @@
 import { useState } from "react";
-import "./SurveyPreview.css";
+import "./Survey.css";
 import reportData from "./reportData.json";
+import { category, questions } from "./chartData.json";
+import BarChart from "../common/chart/BarChart";
 
 const SurveyReportPreview = () => {
   const [
@@ -67,7 +69,25 @@ const SurveyReportPreview = () => {
       </div>
       <div className="flex-row preview">
         <div className="preview-headers">수요 설문 분야 및 결과</div>
-        <div className="preview-content"></div>
+        <div className="preview-content">
+          <div>{category}</div>
+          <div>
+            {questions.map(
+              ({ surveyTitle, labels, datasets: [{ label, data }] }) => {
+                return (
+                  <>
+                    <div>{surveyTitle}</div>
+                    <BarChart
+                      labels={labels}
+                      label={label}
+                      chartData={data}
+                    ></BarChart>
+                  </>
+                );
+              },
+            )}
+          </div>
+        </div>
       </div>
     </>
   );

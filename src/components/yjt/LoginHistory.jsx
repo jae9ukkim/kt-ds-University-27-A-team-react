@@ -1,5 +1,7 @@
 import { datas } from "./data/PageData";
-import "./css/loginHistory.css";
+import { SelectData } from "../common/Select/SelectData";
+import "./css/LoginHistory.css";
+import Select from "../common/Select/Select";
 const LoginHistory = ({ name }) => {
   const data = datas[name];
   if (!data) {
@@ -27,6 +29,7 @@ const LoginHistory = ({ name }) => {
               id="company"
               name="company"
             />
+            <Select options={SelectData} />
             <datalist id="companyOptions">
               <option value="KT" />
               <option value="KTDS" />
