@@ -1,6 +1,9 @@
 import styles from "./css/FirstPage.module.css";
 import { useDispatch } from "react-redux";
 import { setViewMode } from "../../store/slices/surveySlice.js";
+import Textarea from "../../../../common/textarea/Textarea.jsx";
+import InputGroup from "../../../../common/inputGroup/InputGroup.jsx";
+import Button from "../../../../common/button/Button.jsx";
 
 /**
  * FirstPage.jsx
@@ -22,22 +25,28 @@ const FirstPage = () => {
       <h2 className={styles.title}>새 설문 등록</h2>
 
       <div className={styles.inputGroup}>
-        <input placeholder="설문 제목을 입력하세요." />
-        <input placeholder="설문 부 제목을 입력하세요." />
-        <input placeholder="설문자를 입력하세요. Ex) 주식회사 케이티디에스" />
+        <InputGroup placeholder="설문 제목을 입력하세요." />
+        <InputGroup placeholder="설문 부 제목을 입력하세요." />
+        <InputGroup placeholder="설문자를 입력하세요. Ex) 주식회사 케이티디에스" />
       </div>
 
       <div className={styles.dateGroup}>
-        <input type="date" placeholder="설문 시작 일자" />
-        <input type="date" placeholder="설문 종료 일자" />
+        <div>
+          설문 시작 일자
+          <InputGroup type="date" />
+        </div>
+        <div>
+          설문 종료 일자
+          <InputGroup type="date" />
+        </div>
       </div>
 
       <div className={styles.inputGroup}>
-        <textarea placeholder="설문 개요를 입력하세요." rows={4} />
+        <Textarea placeholder="설문 개요를 입력하세요." rows={4} />
       </div>
 
       <div className={styles.buttonGroup}>
-        <button onClick={handleNext}>다음</button>
+        <Button text="다음" onClick={handleNext} />
       </div>
     </div>
   );

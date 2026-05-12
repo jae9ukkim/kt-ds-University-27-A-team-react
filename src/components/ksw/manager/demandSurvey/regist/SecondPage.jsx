@@ -2,6 +2,7 @@ import styles from "./css/SecondPage.module.css";
 import { useDispatch, useSelector } from "react-redux";
 import SurveyField from "./SurveyField";
 import { addSurveyField, setViewMode } from "../../store/slices/surveySlice";
+import Button from "../../../../common/button/Button";
 
 /**
  * SecondPage.jsx
@@ -43,14 +44,12 @@ const SecondPage = () => {
       </div>
 
       <div className={styles.bottomButtons}>
-        <button
-          className={styles.prevButton}
+        <Button
+          text="이전"
           onClick={() => dispatch(setViewMode("firstPage"))}
-        >
-          이전
-        </button>
+        />
         {/* TODO : 구현해야함. */}
-        <button className={styles.saveButton}>저장</button>
+        <Button text="저장" />
       </div>
     </div>
   );

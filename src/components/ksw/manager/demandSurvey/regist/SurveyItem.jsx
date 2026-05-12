@@ -11,6 +11,9 @@ import {
   updateSurveyCategory,
   updateSurveyRequired,
 } from "../../store/slices/surveySlice";
+import InputGroup from "../../../../common/inputGroup/InputGroup.jsx";
+import Button from "../../../../common/button/Button.jsx";
+import Select from "../../../../common/Select/Select.jsx";
 
 /**
  * SurveyItem.jsx
@@ -18,6 +21,24 @@ import {
  * 질문 입력, 항목 삭제, 유형 선택(척도형/입력형/선택형), 필수 여부 선택,
  * 척도형 옵션 관리, 선택형 옵션 관리 기능을 제공한다.
  */
+
+const category = [
+  {
+    value: "",
+  },
+  {
+    name: "척도형",
+    value: "scale",
+  },
+  {
+    name: "입력형",
+    value: "input",
+  },
+  {
+    name: "선택형",
+    value: "select",
+  },
+];
 
 const SurveyItem = ({ survey, surveyIndex, fieldIndex }) => {
   const dispatch = useDispatch();
@@ -33,7 +54,7 @@ const SurveyItem = ({ survey, surveyIndex, fieldIndex }) => {
       }
     >
       <div className="survey-item">
-        <input
+        <InputGroup
           placeholder="설문을 입력하세요."
           value={survey.question}
           onChange={(e) =>
@@ -42,13 +63,26 @@ const SurveyItem = ({ survey, surveyIndex, fieldIndex }) => {
             )
           }
         />
-        <button
+        <Button
+          text="삭제"
           onClick={() => dispatch(deleteSurvey({ fieldIndex, surveyIndex }))}
-        >
-          삭제
-        </button>
+        />
 
-        <select
+        <Select
+          value={survey.category}
+          onChange={(e) =>
+            dispatch(
+              updateSurveyCategory({
+                fieldIndex,
+                surveyIndex,
+                value: e.target.value,
+              }),
+            )
+          }
+          options={category}
+          variant="cancel"
+        />
+        {/* <select
           value={survey.category}
           onChange={(e) =>
             dispatch(
@@ -64,7 +98,7 @@ const SurveyItem = ({ survey, surveyIndex, fieldIndex }) => {
           <option value="scale">척도형</option>
           <option value="input">입력형</option>
           <option value="select">선택형</option>
-        </select>
+        </select> */}
 
         <select
           value={survey.required}
@@ -86,7 +120,7 @@ const SurveyItem = ({ survey, surveyIndex, fieldIndex }) => {
           <div className={styles.scaleType}>
             <div className={styles.scaleHeader}>
               <div className={styles.label}>척도수</div>
-              <input
+              <InputGroup
                 type="number"
                 min="1"
                 value={survey.scaleCount.length}
@@ -105,7 +139,7 @@ const SurveyItem = ({ survey, surveyIndex, fieldIndex }) => {
             <div className={styles.scaleOptions}>
               <div className={styles.label}>척도 선택안</div>
               {survey.scaleCount.map((count, optionIndex) => (
-                <input
+                <InputGroup
                   key={optionIndex}
                   type="text"
                   value={count}
@@ -127,16 +161,15 @@ const SurveyItem = ({ survey, surveyIndex, fieldIndex }) => {
 
         {survey.category === "select" && (
           <div className={styles.selectType}>
-            <button
+            <Button
+              text="선택 값 추가"
               onClick={() =>
                 dispatch(addSelectOption({ fieldIndex, surveyIndex }))
               }
-            >
-              선택 값 추가
-            </button>
+            />
             {survey.selectCount.map((selectValue, optionIndex) => (
               <div key={optionIndex} className={styles.selectOption}>
-                <input
+                <InputGroup
                   type="text"
                   value={selectValue}
                   onChange={(e) =>
@@ -150,7 +183,8 @@ const SurveyItem = ({ survey, surveyIndex, fieldIndex }) => {
                     )
                   }
                 />
-                <button
+                <Button
+                  text="X"
                   onClick={() =>
                     dispatch(
                       deleteSelectOption({
@@ -160,9 +194,7 @@ const SurveyItem = ({ survey, surveyIndex, fieldIndex }) => {
                       }),
                     )
                   }
-                >
-                  X
-                </button>
+                />
               </div>
             ))}
           </div>

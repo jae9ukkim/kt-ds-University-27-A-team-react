@@ -6,6 +6,8 @@ import {
   deleteSurveyField,
   updateSurveyField,
 } from "../../store/slices/surveySlice.js";
+import InputGroup from "../../../../common/inputGroup/InputGroup.jsx";
+import Button from "../../../../common/button/Button.jsx";
 
 /**
  * SurveyField.jsx
@@ -20,16 +22,17 @@ const SurveyField = ({ field, fieldIndex }) => {
   return (
     <div className={styles["survey-field"]}>
       <div className={styles["field-header"]}>
-        <input
+        <InputGroup
           placeholder={`${fieldIndex + 1}. 설문 분야를 입력하세요.`}
           value={field.fieldName}
           onChange={(e) =>
             dispatch(updateSurveyField({ fieldIndex, value: e.target.value }))
           }
         />
-        <button onClick={() => dispatch(deleteSurveyField({ fieldIndex }))}>
-          삭제
-        </button>
+        <Button
+          text="삭제"
+          onClick={() => dispatch(deleteSurveyField({ fieldIndex }))}
+        />
       </div>
 
       {/* 분야 안의 설문 항목들 렌더링 */}
