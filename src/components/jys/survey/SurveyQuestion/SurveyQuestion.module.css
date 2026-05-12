@@ -1,24 +1,24 @@
 .surveyQuestion {
-    background-color: white;
-    border-radius: 12px;
-    border: 1px solid #ddd;
-    padding: 24px;
+  background-color: white;
+  border-radius: 12px;
+  border: 1px solid #ddd;
+  padding: 24px;
 }
 
 .questionTitle {
-    display: flex;
-    gap: 8px;
-    font-size: 18px;
-    font-weight: 600;
-    margin-bottom: 20px;
+  display: flex;
+  gap: 8px;
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 20px;
 }
 
 .required {
-    color: red;
+  color: red;
 }
 
 .questionBody {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }

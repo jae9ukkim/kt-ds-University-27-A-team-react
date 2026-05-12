@@ -1,17 +1,17 @@
 .surveyLayout {
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 40px 20px;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 40px 20px;
 }
 
 .surveyTitle {
-    font-size: 32px;
-    font-weight: 700;
-    margin-bottom: 32px;
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 32px;
 }
 
 .surveyContent {
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
 }
