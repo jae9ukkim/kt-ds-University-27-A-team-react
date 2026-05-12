@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import Message from "../../common/Message";
+import Message from "../../common/message/Message";
 
 const registeredUsers = {
   ids: ["admin123", "testuser", "member01"],
@@ -252,9 +252,13 @@ const Signup = () => {
             placeholder="이메일을 입력하세요"
             style={{ width: "100%", padding: 8, marginTop: 4 }}
           />
-          <div style={{ marginTop: 4, color: canUseEmail ? "green" : "red" }}>
+          {/* <div style={{ marginTop: 4, color: canUseEmail ? "green" : "red" }}>
             {emailInfo.msg}
-          </div>
+          </div> */}
+          <Message
+            message={emailInfo.msg}
+            color={canUseEmail ? "green" : "red"}
+          />
           {canRequestAuth && (
             <button
               type="button"
@@ -305,11 +309,15 @@ const Signup = () => {
                 인증
               </button>
             </div>
-            <div
+            {/* <div
               style={{ marginTop: 4, color: emailVerified ? "green" : "red" }}
             >
               {codeMessage}
-            </div>
+            </div> */}
+            <Message
+              message={codeMessage}
+              color={emailVerified ? "green" : "red"}
+            />
           </div>
         )}
 
@@ -323,14 +331,18 @@ const Signup = () => {
             placeholder="비밀번호를 입력하세요"
             style={{ width: "100%", padding: 8, marginTop: 4 }}
           />
-          <div
+          {/* <div
             style={{
               marginTop: 4,
               color: validatePassword(password) ? "green" : "red",
             }}
           >
             {passwordInfo.msg}
-          </div>
+          </div> */}
+          <Message
+            message={passwordInfo.msg}
+            color={validatePassword(password) ? "green" : "red"}
+          />
         </div>
 
         <button

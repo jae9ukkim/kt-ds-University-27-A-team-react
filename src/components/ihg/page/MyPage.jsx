@@ -15,7 +15,7 @@ const MyPage = () => {
         <div style={{ display: "flex", gap: "12px", flexWrap: "wrap" }}>
           {/* 비밀번호 체크 페이지로 이동 CheckPassword.jsx */}
           <Link
-            to="/member-information"
+            to="/check-password"
             style={{
               padding: "10px 16px",
               borderRadius: "8px",

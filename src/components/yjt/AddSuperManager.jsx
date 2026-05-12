@@ -1,4 +1,4 @@
-import "./css/admin.css";
+import "./css/Admin.css";
 import { datas } from "./data/PageData";
 
 const AddSuperManager = ({ name }) => {
