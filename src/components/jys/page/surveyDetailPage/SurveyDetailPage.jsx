@@ -1,10 +1,10 @@
 import { useNavigate, useParams } from "react-router-dom";
-import SurveyQuestion from "../../../layout/memberSurveyLayout/surveyQuestion/SurveyQuestion";
 import SurveyLayout from "../../../layout/memberSurveyLayout/surveyLayout/SurveyLayout";
 import surveyDetailData from "../../data/surveyDetailData";
 import Button from "../../../common/button/Button";
 import InputGroup from "../../../common/inputGroup/InputGroup";
 import { useState } from "react";
+import SurveyQuestionLayout from "../../../layout/memberSurveyLayout/surveyQuestionLayout/SurveyQuestionLayout";
 
 // 설문 상세 페이지
 const SurveyDetailPage = () => {
@@ -63,7 +63,7 @@ const SurveyDetailPage = () => {
     <SurveyLayout title={survey.title}>
       {/* 질문 목록 출력 */}
       {survey.questions.map((question, index) => (
-        <SurveyQuestion
+        <SurveyQuestionLayout
           key={question.id}
           number={index + 1}
           question={question.question}
@@ -89,7 +89,7 @@ const SurveyDetailPage = () => {
             }}
             options={question.options || []}
           />
-        </SurveyQuestion>
+        </SurveyQuestionLayout>
       ))}
 
       <div style={{ display: "flex", gap: "12px" }}>
