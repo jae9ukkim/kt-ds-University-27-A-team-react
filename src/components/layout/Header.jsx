@@ -52,6 +52,16 @@ const Header = () => {
                 color: "black",
                 paddingRight: "10px",
               })}
+              to="/survey"
+            >
+              사용자-설문조회
+            </NavLink>
+            <NavLink
+              style={() => ({
+                textDecoration: "none",
+                color: "black",
+                paddingRight: "10px",
+              })}
               to="/manager/inquiry/page"
             >
               고객센터-관리자
