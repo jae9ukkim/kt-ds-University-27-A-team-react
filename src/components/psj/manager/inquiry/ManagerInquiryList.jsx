@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router-dom";
-import { ManagerLayout } from "../layout/ManagerLayout";
+import styles from "./ManagerInquiryList.module.css";
 
 const inquiries = [
   {
@@ -39,50 +39,56 @@ export const ManagerInquiryList = () => {
   };
 
   return (
-    <ManagerLayout>
-      <table>
-        <thead>
-          <tr>
-            <th>번호</th>
-            <th>문의유형</th>
-            <th>답변상태</th>
-            <th>대기일</th>
-            <th>회사</th>
-            <th>문의자</th>
-            <th>문의 등록 일시</th>
-            <th>답변 등록자</th>
-            <th>제목</th>
-          </tr>
-        </thead>
-        <tbody>
-          {inquiries.map((item) => (
-            <tr
-              key={item.id}
-              style={{
-                color:
-                  getWaitDay(item.date) > 5 && item.status === "답변대기"
-                    ? "red"
-                    : "black",
-              }}
-            >
-              <td>{item.id}</td>
-              <td>{item.type}</td>
-              <td>{item.status}</td>
-              <td>{getWaitDay(item.date)}일</td>
-              <td>{item.company}</td>
-              <td>{item.user}</td>
-              <td>{item.date}</td>
-              <td>{item.answerer}</td>
-              <td
-                onClick={() => gotoDetailHandler(item.id)}
-                style={{ cursor: "pointer" }}
-              >
-                {item.title}
-              </td>
+    <>
+      <div className={styles.container}>
+        <table className={styles.table}>
+          <thead>
+            <tr>
+              <th>번호</th>
+              <th>문의유형</th>
+              <th>답변상태</th>
+              <th>대기일</th>
+              <th>회사</th>
+              <th>문의자</th>
+              <th>등록 일시</th>
+              <th>답변자</th>
+              <th>제목</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
-    </ManagerLayout>
+          </thead>
+          <tbody>
+            {inquiries.map((item) => {
+              const waitDays = getWaitDay(item.date);
+              const isUrgent = waitDays > 5 && item.status === "답변대기";
+
+              return (
+                <tr key={item.id} className={isUrgent ? styles.urgent : ""}>
+                  <td>{item.id}</td>
+                  <td>{item.type}</td>
+                  <td>
+                    <span
+                      className={`${styles.statusBadge} ${item.status === "답변대기" ? styles.waiting : styles.completed}`}
+                    >
+                      {item.status}
+                    </span>
+                  </td>
+                  <td>{waitDays}일</td>
+                  <td>{item.company}</td>
+                  <td>{item.user}</td>
+                  <td>{item.date}</td>
+                  <td>{item.answerer}</td>
+                  <td
+                    className={styles.titleCell}
+                    onClick={() => gotoDetailHandler(item.id)}
+                    style={{ cursor: "pointer" }}
+                  >
+                    {item.title}
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </>
   );
 };

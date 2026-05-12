@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { UserLayout } from "../components/layout/UserLayout";
 import Modal from "../../../common/Modal/Modal";
+import Button from "../../../common/button/Button";
+import InputGroup from "../../../common/inputGroup/InputGroup";
 
 export const UserInquiryWritePage = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -24,19 +25,26 @@ export const UserInquiryWritePage = () => {
     setIsModalOpen(false);
   };
 
+  const onSubmitHandler = () => {
+    console.log("제출");
+  };
+
   return (
-    <UserLayout>
+    <>
       <section>
-        <label>비밀글</label>
-        <input
-          type="checkbox"
-          checked={isSecret}
-          onChange={handleSecretChange}
-        />
-        <input type="text" placeholder="제목을 입력하세요" />
+        <InputGroup label="제목" type="text" placeholder="제목을 입력하세요" />
         <textarea placeholder="내용을 입력하세요"></textarea>
         <p> 문의 내용은 수정할 수 없으며 재 문의하기로 문의 완수 있습니다.</p>
-        <button>등록하기</button>
+        <InputGroup
+          label="공개 여부"
+          type="checkbox"
+          name="secretOption"
+          value={isSecret ? "Y" : ""}
+          onChange={handleSecretChange}
+          options={[{ label: "", value: "Y" }]}
+        />
+
+        <Button text="등록하기" onClick={onSubmitHandler} variant="primary" />
       </section>
 
       <Modal
@@ -45,8 +53,8 @@ export const UserInquiryWritePage = () => {
         title="비밀글 설정"
         onConfirm={handleConfirm}
       >
-        <p>안녕하세요 모달을 테스트 하는 중입니다.</p>
+        <p>비밀글로 설저</p>
       </Modal>
-    </UserLayout>
+    </>
   );
 };

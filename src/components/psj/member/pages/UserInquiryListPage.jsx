@@ -1,5 +1,4 @@
 import { useNavigate } from "react-router-dom";
-import { UserLayout } from "../components/layout/UserLayout";
 
 const inquiries = [
   { id: 1, title: "로그인이 안돼요", status: "답변대기" },
@@ -11,11 +10,11 @@ export const UserInquiryListPage = () => {
   const navigate = useNavigate();
 
   const gotoDetailHandler = (id) => {
-    navigate(`/user/inquiry/${id}`);
+    navigate(`inquiry/${id}`);
   };
 
   return (
-    <UserLayout>
+    <>
       <table>
         <thead>
           <tr>
@@ -41,6 +40,6 @@ export const UserInquiryListPage = () => {
           ))}
         </tbody>
       </table>
-    </UserLayout>
+    </>
   );
 };

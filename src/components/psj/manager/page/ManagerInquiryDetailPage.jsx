@@ -1,5 +1,4 @@
 import { useParams } from "react-router-dom";
-import { ManagerLayout } from "../layout/ManagerLayout";
 import { useState } from "react";
 
 export const ManagerInquiryDetailPage = () => {
@@ -11,7 +10,7 @@ export const ManagerInquiryDetailPage = () => {
   };
 
   return (
-    <ManagerLayout>
+    <>
       <section>
         <h2>{id}번의 문의 제목</h2>
         <p>
@@ -24,6 +23,6 @@ export const ManagerInquiryDetailPage = () => {
         <textarea></textarea>
         <button onClick={onAnswerHandler}>답변하기</button>
       </section>
-    </ManagerLayout>
+    </>
   );
 };

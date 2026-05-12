@@ -1,6 +1,3 @@
-import { useNavigate } from "react-router-dom";
-import { UserLayout } from "../components/layout/UserLayout";
-
 const faqs = [
   {
     id: 1,
@@ -23,22 +20,8 @@ const faqs = [
 ];
 
 export const UserInquiryMainPage = () => {
-  const navigate = useNavigate();
-
-  const gotoAllUserQnaListHandler = () => {
-    navigate();
-  };
-
-  const gotoInquiryListHandler = () => {
-    navigate("/user/inquiry/list");
-  };
-
-  const gotoInquiryHandler = () => {
-    navigate("/user/inquiry/write");
-  };
-
   return (
-    <UserLayout>
+    <>
       <section>
         <table>
           <thead>
@@ -58,10 +41,7 @@ export const UserInquiryMainPage = () => {
             ))}
           </tbody>
         </table>
-        <button onClick={gotoAllUserQnaListHandler}>Q&A 전체보기</button>
-        <button onClick={gotoInquiryListHandler}>문의 내역</button>
-        <button onClick={gotoInquiryHandler}>1대1 문의하기</button>
       </section>
-    </UserLayout>
+    </>
   );
 };
