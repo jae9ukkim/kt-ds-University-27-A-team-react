@@ -2,24 +2,23 @@ import { useState } from "react";
 import Pagination from "../../../common/pagination/Pagination";
 import Table from "../../../common/table/Table";
 import surveyListData from "../../data/surveyListData";
-import styles from "./SurveyMainPage.module.css";
-import Card from "../../../common/card/Card";
 import { Link } from "react-router-dom";
+import styles from "./SurveyMainPage.module.css";
 
 // 상태 스타일 함수
 const getStatusClass = (status) => {
   switch (status) {
     case "응답 중":
-      return styles.progress;
+      return "progress";
 
     case "미응답":
-      return styles.wait;
+      return "wait";
 
     case "제출 완료":
-      return styles.complete;
+      return "complete";
 
     default:
-      return styles.expired;
+      return "expired";
   }
 };
 
@@ -34,8 +33,8 @@ const columns = [
     header: "설문 제목",
     key: "title",
 
-    render: (item) => (
-      <Link to={`/survey/${item.id}`} className={styles.titleLink}>
+    render: (item, tableStyles) => (
+      <Link to={`/survey/${item.id}`} className={tableStyles.titleLink}>
         {item.title}
       </Link>
     ),
@@ -45,8 +44,10 @@ const columns = [
     header: "상태",
     key: "status",
 
-    render: (item) => (
-      <span className={`${styles.status} ${getStatusClass(item.status)}`}>
+    render: (item, tableStyles) => (
+      <span
+        className={`${tableStyles.status} ${tableStyles[getStatusClass(item.status)]}`}
+      >
         {item.status}
       </span>
     ),
@@ -67,25 +68,46 @@ const SurveyMainPage = () => {
 
   return (
     <div className={styles.mainPage}>
-      <h1 className={styles.title}>진행 중인 설문</h1>
+      {/* 상단 영역 */}
+      <div className={styles.pageHeader}>
+        <h1 className={styles.title}>진행 중인 설문</h1>
 
-      <Table columns={columns} data={surveyListData} />
-
-      <h1 className={styles.title}>진행 중인 설문 (카드 버전)</h1>
-      {/* 카드들을 정렬해주기 위한 컨테이너 */}
-      <div className={styles.cardGrid}>
-        {surveyListData.map((item) => (
-          <Card key={item.id} survey={item} />
-        ))}
+        <p className={styles.description}>현재 참여 가능한 설문 목록입니다.</p>
       </div>
 
-      {/* 공통 페이지네이션 호출 */}
-      <Pagination
-        totalItems={surveyListData.length} // 데이터 총 개수
-        itemPerPage={itemPerPage} // 한 페이지당 개수
-        currentPage={currentPage} // 현재 페이지
-        onPageChange={setCurrentPage} // 페이지 클릭 시 실행할 함수
-      />
+      {/* 검색 영역 */}
+      <div className={styles.searchBox}>
+        <div className={styles.searchGroup}>
+          <select className="input">
+            <option>전체</option>
+            <option>응답 중</option>
+            <option>제출 완료</option>
+          </select>
+        </div>
+
+        <div className={styles.searchGroup}>
+          <input
+            type="text"
+            placeholder="설문명을 입력하세요."
+            className="input"
+          />
+        </div>
+
+        <button className="btn btn-primary">검색</button>
+      </div>
+
+      {/* 테이블 */}
+      <Table columns={columns} data={surveyListData} />
+
+      {/* 페이지네이션 */}
+      <div className={styles.pagination}>
+        <Pagination
+          totalItems={surveyListData.length}
+          itemPerPage={itemPerPage}
+          currentPage={currentPage}
+          onPageChange={setCurrentPage}
+        />
+      </div>
     </div>
   );
 };
