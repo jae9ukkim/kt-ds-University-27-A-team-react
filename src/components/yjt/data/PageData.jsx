@@ -7,7 +7,7 @@ export const datas = {
   },
   addUser: {
     title: "user",
-    input1: "userEmail address",
+    input1: "userEmail ",
     input2: "userID",
     input3: "userPassword",
   },
