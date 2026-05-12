@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import Message from "../../common/message/Message";
 
 const mockMembers = [
   {
@@ -86,7 +87,10 @@ export default function FindId() {
           찾기
         </button>
       </form>
-      {result && <div style={{ marginTop: 20, fontWeight: 600 }}>{result}</div>}
+      {result && (
+        //  <div style={{ marginTop: 20, fontWeight: 600 }}>{result}</div>
+        <Message message={result} />
+      )}
       <Link to="/login">로그인 하러 가기</Link>
     </div>
   );
