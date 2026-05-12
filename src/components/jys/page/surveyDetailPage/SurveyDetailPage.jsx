@@ -26,18 +26,32 @@ const SurveyDetailPage = () => {
 
   // 제출 버튼
   const postButtonSubmitHandler = () => {
-    console.log("제출");
+    console.log("제출", answers);
 
     // 제출 후 메인 이동
     navigate("/survey");
   };
 
-  // checked 값 변경 함수
+  // checked 값 변경 함수 (text / radio)
   const handleChange = (questionId, value) => {
     setAnswers((prev) => ({
       ...prev,
       [questionId]: value,
     }));
+  };
+
+  // checkbox 값 변경 함수
+  const handleCheckboxChange = (questionId, value, checked) => {
+    setAnswers((prev) => {
+      const prevArray = prev[questionId] || [];
+
+      return {
+        ...prev,
+        [questionId]: checked
+          ? [...prevArray, value]
+          : prevArray.filter((v) => v !== value),
+      };
+    });
   };
 
   // 설문이 없는 경우
@@ -59,10 +73,20 @@ const SurveyDetailPage = () => {
           <InputGroup
             key={question.id}
             label={question.question}
-            type={question.type === "RADIO" ? "radio" : "text"}
+            type={question.type}
             name={`question-${question.id}`}
-            value={answers[question.id] || ""}
-            onChange={(e) => handleChange(question.id, e.target.value)}
+            value={
+              answers[question.id] || (question.type === "checkbox" ? [] : "")
+            }
+            onChange={(e) => {
+              const { value, checked } = e.target;
+
+              if (question.type === "checkbox") {
+                handleCheckboxChange(question.id, value, checked);
+              } else {
+                handleChange(question.id, value);
+              }
+            }}
             options={question.options || []}
           />
         </SurveyQuestion>
