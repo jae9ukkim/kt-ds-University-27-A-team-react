@@ -6,41 +6,57 @@ import styles from "./Table.module.css";
 // 모를 시 - SurveyMainPage 확인
 const Table = ({ columns, data }) => {
   return (
-    <table className={styles.table}>
-      {/* 테이블 헤더 영역 */}
-      <thead>
-        <tr>
-          {/* columns 배열을 기반으로 헤더 생성 */}
-          {columns.map((column) => (
-            <th key={column.key}>
-              {/* 각 컬럼의 header 값 출력 */}
-              {column.header}
-            </th>
-          ))}
-        </tr>
-      </thead>
-
-      {/* 테이블 본문 영역 */}
-      <tbody>
-        {/* data 배열을 기준으로 row 생성 */}
-        {data.map((item, index) => (
-          <tr key={item.id || index}>
-            {/* 각 row에서 columns 기준으로 cell 생성 */}
+    <div className={styles.tableWrapper}>
+      <table className={styles.table}>
+        {/* 테이블 헤더 영역 */}
+        <thead>
+          <tr>
+            {/* columns 배열을 기반으로 헤더 생성 */}
             {columns.map((column) => (
-              <td key={column.key}>
-                {/* 
-                  column.render가 있으면
-                  해당 함수로 커스텀 렌더링 실행
-
-                  없으면 item[column.key] 값을 그대로 출력
-                */}
-                {column.render ? column.render(item) : item[column.key]}
-              </td>
+              <th key={column.key}>
+                {/* 각 컬럼의 header 값 출력 */}
+                {column.header}
+              </th>
             ))}
           </tr>
-        ))}
-      </tbody>
-    </table>
+        </thead>
+
+        {/* 테이블 본문 영역 */}
+        <tbody>
+          {/* data 배열을 기준으로 row 생성 */}
+          {data.length > 0 ? (
+            data.map((item, index) => (
+              <tr key={item.id || index}>
+                {/* 각 row에서 columns 기준으로 cell 생성 */}
+                {columns.map((column) => (
+                  <td
+                    key={column.key}
+                    className={column.className ? styles[column.className] : ""}
+                  >
+                    {/* 
+                      column.render가 있으면
+                      해당 함수로 커스텀 렌더링 실행
+
+                      없으면 item[column.key] 값을 그대로 출력
+                    */}
+                    {column.render
+                      ? column.render(item, styles)
+                      : item[column.key]}
+                  </td>
+                ))}
+              </tr>
+            ))
+          ) : (
+            <tr>
+              {/* 해당 데이터가 없을 경우 */}
+              <td colSpan={columns.length} className={styles.empty}>
+                데이터가 없습니다.
+              </td>
+            </tr>
+          )}
+        </tbody>
+      </table>
+    </div>
   );
 };
 
