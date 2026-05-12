@@ -26,6 +26,7 @@ import { UserInquiryContentPage } from "../components/psj/member/pages/UserInqui
 import SurveyMainPage from "../components/jys/pages/surveyMainPage/SurveyMainPage";
 import SurveyDetailPage from "../components/jys/pages/surveyDetailPage/SurveyDetailPage";
 import AdminLoginPage from "../components/swc/AdminLoginPage";
+import CheckPassword from "../components/ihg/page/CheckPassword";
 
 const MainRouter = () => {
   const router = createBrowserRouter([
@@ -41,6 +42,7 @@ const MainRouter = () => {
           element: <ProtectedRoute />, // 인증이 필요한 페이지들을 감싸는 보호막
           children: [
             { path: "mypage", element: <MyPage /> }, // 마이페이지
+            { path: "check-password", element: <CheckPassword /> }, // 비밀번호 확인 페이지
             { path: "member-information", element: <MemberInformation /> }, // 회원 정보 페이지
           ],
         },

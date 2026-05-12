@@ -35,7 +35,7 @@ const Header = () => {
         padding: "10px 20px",
       }}
     >
-      <Link style={{ textDecoration: "none", color: "white" }} to="/">
+      <Link style={{ textDecoration: "none", color: "black" }} to="/">
         로고(메인)
       </Link>
       <nav>
@@ -49,7 +49,7 @@ const Header = () => {
             <NavLink
               style={() => ({
                 textDecoration: "none",
-                color: "white",
+                color: "black",
                 paddingRight: "10px",
               })}
               to="/login"
@@ -59,7 +59,7 @@ const Header = () => {
             <NavLink
               style={() => ({
                 textDecoration: "none",
-                color: "white",
+                color: "black",
                 paddingRight: "10px",
               })}
               to="/signup"
@@ -73,7 +73,7 @@ const Header = () => {
           <NavLink
             style={() => ({
               textDecoration: "none",
-              color: "white",
+              color: "black",
               paddingRight: "10px",
             })}
             to="/mypage"
