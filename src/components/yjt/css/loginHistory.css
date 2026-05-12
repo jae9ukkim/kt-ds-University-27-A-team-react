@@ -20,10 +20,7 @@
 .log-input {
   width: 20rem;
 }
-.log-selectBox {
-  width: 20%;
-  margin: 0.625rem;
-}
+
 .llistTable {
   border: 1px solid black;
 }
@@ -35,11 +32,7 @@
 .marginLeft {
   margin-left: 13%;
 }
-.log-selectBox {
-  width: 20%;
-  height: 2rem;
-  margin: 0.625rem;
-}
+
 .log-searchBox {
   width: 10%;
   height: 2rem;

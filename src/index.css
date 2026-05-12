@@ -25,10 +25,7 @@
   --color-background: #f5f7fa;
 
   /* ===== Typography - 폰트 및 텍스트 스타일 ===== */
-  --font-family-base:
-    "Pretendard",
-    "Noto Sans KR",
-    sans-serif;
+  --font-family-base: "Pretendard", "Noto Sans KR", sans-serif;
 
   --font-size-xs: 12px;
   --font-size-sm: 14px;

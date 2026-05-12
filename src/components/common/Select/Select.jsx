@@ -1,9 +1,9 @@
 import styles from "./Select.module.css";
 
-const Select = ({ options, ...props }) => {
+const Select = ({ options, variant = "primary", ...props }) => {
   return (
     <>
-      <select className={styles.select} name="" id="">
+      <select className={styles[variant]} name="" id="">
         {options.length > 0 ? (
           options.map((option) => (
             <option
