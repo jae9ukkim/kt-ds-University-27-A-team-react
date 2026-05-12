@@ -1,4 +1,14 @@
-* {
+.wrapper {
+  border: 1px solid rgb(192, 190, 190);
+  border-radius: 1rem;
+  background-color: rgb(255, 255, 255);
+  padding: 3rem;
+}
+.submitButton {
+  display: flex;
+  width: 80%;
+  flex-direction: row-reverse;
+  margin-top: 1rem;
 }
 .frame {
   display: flex;
@@ -14,11 +24,16 @@
 .frame > label {
   text-align: left;
 }
+/* .width100 {
+  width: 500px;
+} */
 .ipFrame {
-  margin-top: 3rem;
+  /* margin-top: 3rem; */
   display: flex;
   flex-direction: row;
   gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
 }
 .ipInput {
   height: 1.5rem;
