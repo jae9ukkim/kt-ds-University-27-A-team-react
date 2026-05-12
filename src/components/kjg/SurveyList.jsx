@@ -120,12 +120,20 @@ const SurveyList = ({ surveyType }) => {
           )}
         </tbody>
       </table>
-      {/* <Link to={}>새 설문 등록</Link> */}
-      <Button
-        text={"목록 엑셀 다운로드"}
-        onClick={surveyListExcelDownloadHandler}
-      />
-      ;
+      <div className="flex-row list-buttons">
+        <div>
+          <Link>
+            <Button text={"새 설문 등록"}></Button>
+          </Link>
+        </div>
+        <div>
+          <Button
+            text={"목록 엑셀 다운로드"}
+            onClick={surveyListExcelDownloadHandler}
+          />
+        </div>
+      </div>
+
       <Modal
         isOpen={isModalOpen}
         onClose={handleClose}

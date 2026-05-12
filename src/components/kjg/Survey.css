@@ -10,6 +10,18 @@
   flex-direction: row;
 }
 
+/* 목록 시작 */
+.list-buttons {
+  justify-content: flex-end;
+}
+
+.list-buttons > div {
+  padding: var(--spacing-xs);
+  margin: var(--spacing-xs);
+}
+
+/* 목록 끝 */
+
 /* 결과 미리보기 시작 */
 .preview {
   font-size: var(--font-size-md);
