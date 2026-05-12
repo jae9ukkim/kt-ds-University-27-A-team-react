@@ -1,9 +1,10 @@
 import { Link } from "react-router-dom";
 import surveyListData from "./surveys.json";
 import { useState } from "react";
-import "./Survey.css";
+import surveyStyles from "./Survey.module.css";
 import Button from "../common/button/Button";
 import Modal from "../common/Modal/Modal";
+import tableStyles from "../common/table/Table.module.css";
 
 const SurveyList = ({ surveyType }) => {
   const [surveys, setSurveys] = useState(surveyListData.surveys);
@@ -27,8 +28,8 @@ const SurveyList = ({ surveyType }) => {
   };
 
   return (
-    <>
-      <table className="surveyListTable">
+    <div className={tableStyles.tableWrapper}>
+      <table className={tableStyles.table}>
         <thead>
           <tr>
             <th rowSpan={2}>수요 설문 번호</th>
@@ -120,7 +121,7 @@ const SurveyList = ({ surveyType }) => {
           )}
         </tbody>
       </table>
-      <div className="flex-row list-buttons">
+      <div className={`flex ${surveyStyles.listButtons}`}>
         <div>
           <Link>
             <Button text={"새 설문 등록"}></Button>
@@ -129,6 +130,7 @@ const SurveyList = ({ surveyType }) => {
         <div>
           <Button
             text={"목록 엑셀 다운로드"}
+            variant="success"
             onClick={surveyListExcelDownloadHandler}
           />
         </div>
@@ -145,7 +147,7 @@ const SurveyList = ({ surveyType }) => {
           수정/삭제/추가 할 수 없습니다. 계속 진행하시겠습니까?
         </p>
       </Modal>
-    </>
+    </div>
   );
 };
 

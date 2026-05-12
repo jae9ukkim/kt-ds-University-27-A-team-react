@@ -5,17 +5,12 @@
   margin: 0;
 }
 
-.flex-row {
-  display: flex;
-  flex-direction: row;
-}
-
 /* 목록 시작 */
-.list-buttons {
+.listButtons {
   justify-content: flex-end;
 }
 
-.list-buttons > div {
+.listButtons > div {
   padding: var(--spacing-xs);
   margin: var(--spacing-xs);
 }
@@ -30,11 +25,11 @@
   justify-content: space-evenly;
 }
 
-.preview-headers {
+.previewHeaders {
   flex-basis: 150px;
 }
 
-.preview-content {
+.previewContent {
   flex-basis: 900px;
 }
 /* 결과 미리보기 끝 */
