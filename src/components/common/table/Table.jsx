@@ -1,58 +1,42 @@
-import { Link } from "react-router-dom";
 import styles from "./Table.module.css";
 
-// 목록 테이블 컴포넌트
-// 사용하는 방법 - SurveyMainPage 확인하기
-const Table = ({ headers, surveys }) => {
+// 공통 테이블 컴포넌트
+// columns: 테이블 구조(헤더, 키, 렌더 방식 정의)
+// data: 실제 테이블에 표시할 데이터 목록
+// 모를 시 - SurveyMainPage 확인
+const Table = ({ columns, data }) => {
   return (
-    <table className={styles.surveyTable}>
-      {/* 테이블 헤더 */}
+    <table className={styles.table}>
+      {/* 테이블 헤더 영역 */}
       <thead>
         <tr>
-          {/* 부모가 보내준 제목 배열을 여기서 하나씩 뿌려줌 */}
-          {headers.map((title, index) => (
-            <th key={index}>{title}</th>
+          {/* columns 배열을 기반으로 헤더 생성 */}
+          {columns.map((column) => (
+            <th key={column.key}>
+              {/* 각 컬럼의 header 값 출력 */}
+              {column.header}
+            </th>
           ))}
         </tr>
       </thead>
 
-      {/* 테이블 본문 */}
+      {/* 테이블 본문 영역 */}
       <tbody>
-        {surveys.map((survey) => (
-          // 설문 한 행
-          <tr key={survey.id}>
-            {/* 설문 번호 */}
-            <td>{survey.id}</td>
+        {/* data 배열을 기준으로 row 생성 */}
+        {data.map((item, index) => (
+          <tr key={item.id || index}>
+            {/* 각 row에서 columns 기준으로 cell 생성 */}
+            {columns.map((column) => (
+              <td key={column.key}>
+                {/* 
+                  column.render가 있으면
+                  해당 함수로 커스텀 렌더링 실행
 
-            {/* 설문 제목 */}
-            <td className={styles.title}>
-              {/* 상세 페이지 이동 */}
-              <Link to={`/survey/${survey.id}`} className={styles.titleLink}>
-                {survey.title}
-              </Link>
-            </td>
-
-            {/* 설문 상태 */}
-            <td>
-              <span
-                className={`${styles.status} ${
-                  survey.status === "응답 중"
-                    ? styles.progress
-                    : survey.status === "미응답"
-                      ? styles.wait
-                      : survey.status === "제출 완료"
-                        ? styles.complete
-                        : styles.expired
-                }`}
-              >
-                {survey.status}
-              </span>
-            </td>
-
-            {/* 설문 기간 */}
-            <td>
-              {survey.startDate} ~{survey.endDate}
-            </td>
+                  없으면 item[column.key] 값을 그대로 출력
+                */}
+                {column.render ? column.render(item) : item[column.key]}
+              </td>
+            ))}
           </tr>
         ))}
       </tbody>
