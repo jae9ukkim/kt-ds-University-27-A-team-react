@@ -1,5 +1,5 @@
-import FirstPage from "./FirstPage.jsx";
-import SecondPage from "./SecondPage.jsx";
+import FirstPage from "../ksw/manager/demandSurvey/regist/FirstPage.jsx";
+import SecondPage from "../ksw/manager/demandSurvey/regist/SecondPage.jsx";
 import { useSelector } from "react-redux";
 
 /**

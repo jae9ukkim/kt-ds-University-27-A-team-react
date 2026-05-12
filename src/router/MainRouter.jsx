@@ -25,7 +25,7 @@ import { UserInquiryContentPage } from "../components/psj/member/pages/UserInqui
 import SurveyMainPage from "../components/jys/pages/surveyMainPage/SurveyMainPage";
 import SurveyDetailPage from "../components/jys/pages/surveyDetailPage/SurveyDetailPage";
 import AdminLoginPage from "../components/swc/AdminLoginPage";
-import DemandSurveyMain from "../components/ksw/manager/demandSurvey/DemandSurveyMain.jsx";
+import DemandSurveyRegist from "../components/layout/DemandSurveyRegist.jsx";
 import CheckPassword from "../components/ihg/page/CheckPassword";
 import { UserInquiryWritePage } from "../components/psj/member/pages/UserInquiryWritePage";
 import SurveyResponse from "../components/kjg/SurveyResponse";
@@ -135,7 +135,7 @@ const MainRouter = () => {
         },
         {
           path: "demandsurvey",
-          element: <DemandSurveyMain />,
+          element: <DemandSurveyRegist />,
         },
         { path: "/admin/survey/demand/list", element: <SurveyList /> }, // 수요조사 목록
         { path: "/admin/survey/satisfaction/list", element: <SurveyList /> }, // 만족도조사 목록
