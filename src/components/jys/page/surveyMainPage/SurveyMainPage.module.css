@@ -1,19 +1,67 @@
 .mainPage {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 40px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+/* 상단 */
+.pageHeader {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
 }
 
 .title {
-  font-size: 32px;
-  font-weight: 700;
-  margin-bottom: 24px;
+  font-size: 28px;
+  font-weight: var(--font-weight-bold);
+
+  color: var(--color-gray-900);
 }
 
-/* 카드가 한 줄에 3개씩 나오게 하는 설정 */
-.cardGrid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 20px;
-  margin-top: 20px;
+.description {
+  font-size: var(--font-size-sm);
+
+  color: var(--color-gray-500);
+}
+
+/* 검색 영역 */
+.searchBox {
+  display: flex;
+  align-items: end;
+  gap: var(--spacing-md);
+  justify-content: flex-end;
+}
+
+/* 검색 그룹 */
+.searchGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+
+  min-width: 220px;
+}
+
+/* 라벨 */
+.searchLabel {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+
+  color: var(--color-gray-700);
+}
+
+/* 검색 버튼 */
+.searchBox button {
+  height: 44px;
+
+  padding: 0 20px;
+
+  white-space: nowrap;
+}
+
+/* 페이지네이션  */
+.pagination {
+  display: flex;
+  justify-content: center;
+
+  margin-top: var(--spacing-lg);
 }

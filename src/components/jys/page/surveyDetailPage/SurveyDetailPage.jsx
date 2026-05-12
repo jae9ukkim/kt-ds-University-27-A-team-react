@@ -72,7 +72,6 @@ const SurveyDetailPage = () => {
           {/* 객관식 혹은 주관식 */}
           <InputGroup
             key={question.id}
-            label={question.question}
             type={question.type}
             name={`question-${question.id}`}
             value={
@@ -92,7 +91,7 @@ const SurveyDetailPage = () => {
         </SurveyQuestionLayout>
       ))}
 
-      <div style={{ display: "flex", gap: "12px" }}>
+      <div style={{ display: "flex", gap: "12px", justifyContent: "center" }}>
         <Button text="제출" onClick={postButtonSubmitHandler} />
 
         <Button text="취소" variant="cancel" onClick={cancelOnClickHandler} />
