@@ -183,7 +183,7 @@ const Signup = () => {
       }}
     >
       <h1 style={{ marginBottom: 20 }}>회원가입</h1>
-      <form onSubmit={handleRegister}>
+      <div onSubmit={handleRegister}>
         <div style={{ marginBottom: 16 }}>
           <label htmlFor="userId">아이디</label>
           <input
@@ -360,7 +360,7 @@ const Signup = () => {
         >
           등록하기
         </button>
-      </form>
+      </div>
     </div>
   );
 };

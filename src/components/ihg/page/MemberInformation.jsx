@@ -1,6 +1,7 @@
 import { useSelector } from "react-redux";
 import { Link } from "react-router-dom";
 import Button from "../../common/button/Button";
+import InputGroup from "../../common/inputGroup/InputGroup";
 
 const MemberInformation = () => {
   const { userInfo } = useSelector((state) => state.user);
@@ -17,29 +18,24 @@ const MemberInformation = () => {
         }}
       >
         <div style={{ marginBottom: "20px" }}>
-          <strong
+          <div
             style={{ display: "block", marginBottom: "8px", fontSize: "18px" }}
           >
             내 정보
-          </strong>
+          </div>
           <div style={{ lineHeight: "1.75" }}>
             <div>아이디: {userInfo.userId}</div>
+            <InputGroup label="이름" type="text" value={userInfo.userName} />
+            <InputGroup label="이메일" type="email" value={userInfo.email} />
             <div>
-              이름:
-              <input type="text" defaultValue={userInfo.userName} />
+              이메일 변경시 이메일 인증하는 코드 추가 - Signup.jsx에 있음 해당
+              기능 컴포넌트로 분리 후 재사용하는 방향으로 수정 필요
             </div>
-            <div>
-              이메일:
-              <input type="email" defaultValue={userInfo.email} />
-              <div>
-                이메일 변경시 이메일 인증하는 코드 추가 - Signup.jsx에 있음 해당
-                기능 컴포넌트로 분리 후 재사용하는 방향으로 수정 필요
-              </div>
-            </div>
-            <div>
-              회사명:
-              <input type="text" defaultValue={userInfo.companyName} />
-            </div>
+            <InputGroup
+              label="회사명"
+              type="text"
+              value={userInfo.companyName}
+            />
             <div>가입일: {userInfo.joinedDate}</div>
           </div>
         </div>
