@@ -13,7 +13,6 @@ import {
 } from "../../store/slices/surveySlice";
 import InputGroup from "../../../../common/inputGroup/InputGroup.jsx";
 import Button from "../../../../common/button/Button.jsx";
-import Select from "../../../../common/Select/Select.jsx";
 
 /**
  * SurveyItem.jsx
@@ -21,24 +20,6 @@ import Select from "../../../../common/Select/Select.jsx";
  * 질문 입력, 항목 삭제, 유형 선택(척도형/입력형/선택형), 필수 여부 선택,
  * 척도형 옵션 관리, 선택형 옵션 관리 기능을 제공한다.
  */
-
-const category = [
-  {
-    value: "",
-  },
-  {
-    name: "척도형",
-    value: "scale",
-  },
-  {
-    name: "입력형",
-    value: "input",
-  },
-  {
-    name: "선택형",
-    value: "select",
-  },
-];
 
 const SurveyItem = ({ survey, surveyIndex, fieldIndex }) => {
   const dispatch = useDispatch();
@@ -67,22 +48,8 @@ const SurveyItem = ({ survey, surveyIndex, fieldIndex }) => {
           text="삭제"
           onClick={() => dispatch(deleteSurvey({ fieldIndex, surveyIndex }))}
         />
-
-        <Select
-          value={survey.category}
-          onChange={(e) =>
-            dispatch(
-              updateSurveyCategory({
-                fieldIndex,
-                surveyIndex,
-                value: e.target.value,
-              }),
-            )
-          }
-          options={category}
-          variant="cancel"
-        />
-        {/* <select
+        {/* TODO : Select Component와 styles 맞추기. */}
+        <select
           value={survey.category}
           onChange={(e) =>
             dispatch(
@@ -98,7 +65,7 @@ const SurveyItem = ({ survey, surveyIndex, fieldIndex }) => {
           <option value="scale">척도형</option>
           <option value="input">입력형</option>
           <option value="select">선택형</option>
-        </select> */}
+        </select>
 
         <select
           value={survey.required}
