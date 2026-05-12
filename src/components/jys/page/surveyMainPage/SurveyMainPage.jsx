@@ -27,11 +27,14 @@ const columns = [
   {
     header: "번호",
     key: "id",
+    width: "80px",
+    align: "center",
   },
 
   {
     header: "설문 제목",
     key: "title",
+    align: "left",
 
     render: (item, tableStyles) => (
       <Link to={`/survey/${item.id}`} className={tableStyles.titleLink}>
@@ -43,10 +46,15 @@ const columns = [
   {
     header: "상태",
     key: "status",
+    width: "120px",
+    align: "center",
 
     render: (item, tableStyles) => (
       <span
-        className={`${tableStyles.status} ${tableStyles[getStatusClass(item.status)]}`}
+        className={`
+          ${tableStyles.status}
+          ${tableStyles[getStatusClass(item.status)]}
+        `}
       >
         {item.status}
       </span>
@@ -56,6 +64,8 @@ const columns = [
   {
     header: "설문 기간",
     key: "period",
+    width: "240px",
+    align: "center",
 
     render: (item) => `${item.startDate} ~ ${item.endDate}`,
   },

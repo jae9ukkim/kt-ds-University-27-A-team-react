@@ -35,7 +35,6 @@
 /* 검색 그룹 */
 .searchGroup {
   display: flex;
-  flex-direction: column;
   gap: var(--spacing-xs);
 
   min-width: 220px;
@@ -51,10 +50,8 @@
 
 /* 검색 버튼 */
 .searchBox button {
-  height: 44px;
-
+  height: 40px;
   padding: 0 20px;
-
   white-space: nowrap;
 }
 
