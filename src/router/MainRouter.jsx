@@ -177,9 +177,18 @@ const MainRouter = () => {
           path: "demandsurvey",
           element: <DemandSurveyRegist />,
         },
-        { path: "/admin/survey/demand/list", element: <SurveyList /> }, // 수요조사 목록
-        { path: "/admin/survey/satisfaction/list", element: <SurveyList /> }, // 만족도조사 목록
-        { path: "/admin/survey/pre-post/list", element: <SurveyList /> }, // 사전/사후조사 목록
+        {
+          path: "/admin/survey/demand/list",
+          element: <SurveyList surveyType={"demand"} />,
+        }, // 수요조사 목록
+        {
+          path: "/admin/survey/satisfaction/list",
+          element: <SurveyList surveyType={"satisfaction"} />,
+        }, // 만족도조사 목록
+        {
+          path: "/admin/survey/pre-post/list",
+          element: <SurveyList surveyType={"pre-post"} />,
+        }, // 사전/사후조사 목록
         {
           path: "/admin/survey/demand/reportPreview", // 수요조사 결과 미리보기
           element: <SurveyReportPreview />,
