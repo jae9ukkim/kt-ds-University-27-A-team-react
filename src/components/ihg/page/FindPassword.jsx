@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import Message from "../../common/message/Message";
 
 const FindPassword = () => {
   const [id, setId] = useState("");
@@ -119,7 +120,8 @@ const FindPassword = () => {
       )}
 
       {searchResult === false && (
-        <div style={{ marginTop: 20, color: "#d32f2f" }}>{message}</div>
+        // <div style={{ marginTop: 20, color: "#d32f2f" }}>{message}</div>
+        <Message message={message} color="r##d32f2f" />
       )}
 
       {searchResult === true && step === "search" && (
@@ -131,7 +133,8 @@ const FindPassword = () => {
             borderRadius: 4,
           }}
         >
-          <p>{message}</p>
+          {/* <p>{message}</p> */}
+          <Message message={message} />
           <button onClick={handleConfirmLink} style={{ padding: "10px 16px" }}>
             확인
           </button>
@@ -182,7 +185,8 @@ const FindPassword = () => {
             비밀번호 변경
           </button>
           {message && (
-            <div style={{ marginTop: 16, color: "#d32f2f" }}>{message}</div>
+            // <div style={{ marginTop: 16, color: "#d32f2f" }}>{message}</div>
+            <Message message={message} color="r##d32f2f" />
           )}
         </form>
       )}

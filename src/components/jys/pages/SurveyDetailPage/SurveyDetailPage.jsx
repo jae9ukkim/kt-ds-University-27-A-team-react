@@ -1,18 +1,44 @@
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
+import SurveyQuestion from "../../survey/surveyQuestion/SurveyQuestion";
+import SurveyLayout from "../../survey/surveyLayout/SurveyLayout";
 import surveyDetailData from "../../data/surveyDetailData";
-import SurveyLayout from "../../survey/SurveyLayout/SurveyLayout";
-import SurveyQuestion from "../../survey/SurveyQuestion/SurveyQuestion";
-import SurveyOptionGroup from "../../survey/SurveyOptionGroup/SurveyOptionGroup";
-import SurveyTextarea from "../../survey/SurveyTextarea/SurveyTextarea";
-import SurveyButtonGroup from "../../survey/SurveyButtonGroup/SurveyButtonGroup";
+import Button from "../../../common/button/Button";
+import InputGroup from "../../../common/inputGroup/InputGroup";
+import { useState } from "react";
 
 // 설문 상세 페이지
 const SurveyDetailPage = () => {
+  const [answers, setAnswers] = useState({});
+
   // URL 파라미터 가져오기
   const { surveyId } = useParams();
 
+  // 페이지 이동
+  const navigate = useNavigate();
+
   // 현재 설문 찾기
   const survey = surveyDetailData.find((item) => item.id === Number(surveyId));
+
+  // 취소 버튼
+  const cancelOnClickHandler = () => {
+    navigate("/");
+  };
+
+  // 제출 버튼
+  const postButtonSubmitHandler = () => {
+    console.log("제출");
+
+    // 제출 후 메인 이동
+    navigate("/survey");
+  };
+
+  // checked 값 변경 함수
+  const handleChange = (questionId, value) => {
+    setAnswers((prev) => ({
+      ...prev,
+      [questionId]: value,
+    }));
+  };
 
   // 설문이 없는 경우
   if (!survey) {
@@ -29,23 +55,24 @@ const SurveyDetailPage = () => {
           question={question.question}
           required={question.required}
         >
-          {/* 객관식 */}
-          {question.type === "RADIO" && (
-            <SurveyOptionGroup
-              type="radio"
-              name={question.id}
-              options={question.options}
-            />
-          )}
-
-          {/* 주관식 */}
-          {question.type === "TEXT" && (
-            <SurveyTextarea placeholder="내용을 입력해주세요." />
-          )}
+          {/* 객관식 혹은 주관식 */}
+          <InputGroup
+            key={question.id}
+            label={question.question}
+            type={question.type === "RADIO" ? "radio" : "text"}
+            name={`question-${question.id}`}
+            value={answers[question.id] || ""}
+            onChange={(e) => handleChange(question.id, e.target.value)}
+            options={question.options || []}
+          />
         </SurveyQuestion>
       ))}
 
-      <SurveyButtonGroup />
+      <div style={{ display: "flex", gap: "12px" }}>
+        <Button text="제출" onClick={postButtonSubmitHandler} />
+
+        <Button text="취소" variant="cancel" onClick={cancelOnClickHandler} />
+      </div>
     </SurveyLayout>
   );
 };

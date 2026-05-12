@@ -1,0 +1,17 @@
+* {
+  /* -moz-appearance: none;
+  -webkit-appearance: none;
+  appearance: none; */
+  /* 기본스타일제거  */
+  /* 출처: https://daleseo.com/css-selects/ */
+}
+.select {
+  background-color: var(--color-gray-200);
+  border-radius: var(--radius-sm);
+  padding: var(--spacing-md);
+}
+.select > option {
+  text-align: justify;
+  background-color: var(--color-white);
+  padding: var(--spacing-md);
+}

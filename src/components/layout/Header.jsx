@@ -1,6 +1,6 @@
 import { useDispatch, useSelector } from "react-redux";
 import { Link, NavLink, useNavigate } from "react-router-dom";
-import { logout } from "../store/slices/userSlice";
+import { logout } from "../ihg/store/slices/userSlice";
 
 const Header = () => {
   // Redux에서 인증 상태와 사용자 정보를 가져옵니다
@@ -35,7 +35,7 @@ const Header = () => {
         padding: "10px 20px",
       }}
     >
-      <Link style={{ textDecoration: "none", color: "white" }} to="/">
+      <Link style={{ textDecoration: "none", color: "black" }} to="/">
         로고(메인)
       </Link>
       <nav>
@@ -49,6 +49,26 @@ const Header = () => {
             <NavLink
               style={() => ({
                 textDecoration: "none",
+                color: "black",
+                paddingRight: "10px",
+              })}
+              to="/manager/inquiry/page"
+            >
+              고객센터-관리자
+            </NavLink>
+            <NavLink
+              style={() => ({
+                textDecoration: "none",
+                color: "white",
+                paddingRight: "10px",
+              })}
+              to="/user/inquiry/mainpage"
+            >
+              고객센터-사용자
+            </NavLink>
+            <NavLink
+              style={() => ({
+                textDecoration: "none",
                 color: "white",
                 paddingRight: "10px",
               })}
@@ -59,7 +79,7 @@ const Header = () => {
             <NavLink
               style={() => ({
                 textDecoration: "none",
-                color: "white",
+                color: "black",
                 paddingRight: "10px",
               })}
               to="/signup"
@@ -73,7 +93,7 @@ const Header = () => {
           <NavLink
             style={() => ({
               textDecoration: "none",
-              color: "white",
+              color: "black",
               paddingRight: "10px",
             })}
             to="/mypage"

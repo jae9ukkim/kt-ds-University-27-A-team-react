@@ -1,4 +1,4 @@
-import Header from "./Header";
+import Header from "../../layout/Header";
 
 export const NotFoundPage = () => {
   return (

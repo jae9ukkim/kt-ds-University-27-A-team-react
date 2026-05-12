@@ -7,8 +7,8 @@ import ProtectedRoute from "../components/ihg/auth/ProtectedRoute";
 import Signup from "../components/ihg/page/Signup";
 import Login from "../components/ihg/page/Login";
 import Main from "../components/ihg/page/Main";
-import { NotFoundPage } from "../components/ihg/common/NotFoundPage";
-import MainLayout from "../components/ihg/common/MainLayout";
+import { NotFoundPage } from "../components/common/error/NotFoundPage";
+import MainLayout from "../components/layout/MainLayout";
 import AddSuperManager from "../components/yjt/AddSuperManager";
 import AccountList from "../components/yjt/AccountList";
 import Detail from "../components/yjt/Detail";
@@ -20,13 +20,17 @@ import { ManagerFAQList } from "../components/psj/manager/faq/ManagerFAQList";
 import { ManagerFAQForm } from "../components/psj/manager/faq/ManagerAQForm";
 import { ManagerFAQmodifyForm } from "../components/psj/manager/faq/ManagerFAQmodifyForm";
 import { UserInquiryMainPage } from "../components/psj/member/pages/UserInquiryMainPage";
-import { UserInquiryWritePage } from "../components/psj/member/pages/UserInquiryWritePage";
 import { UserInquiryListPage } from "../components/psj/member/pages/UserInquiryListPage";
 import { UserInquiryContentPage } from "../components/psj/member/pages/UserInquiryContentPage";
-import SurveyMainPage from "../components/jys/pages/SurveyMainPage/SurveyMainPage";
-import SurveyDetailPage from "../components/jys/pages/SurveyDetailPage/SurveyDetailPage";
+import SurveyMainPage from "../components/jys/pages/surveyMainPage/SurveyMainPage";
+import SurveyDetailPage from "../components/jys/pages/surveyDetailPage/SurveyDetailPage";
 import AdminLoginPage from "../components/swc/AdminLoginPage";
 import DemandSurveyMain from "../components/ksw/manager/demandSurvey/DemandSurveyMain.jsx";
+import CheckPassword from "../components/ihg/page/CheckPassword";
+import { UserInquiryWritePage } from "../components/psj/member/pages/UserInquiryWritePage";
+import SurveyResponse from "../components/kjg/SurveyResponse";
+import SurveyReportPreview from "../components/kjg/SurveyReportPreview";
+import SurveyList from "../components/kjg/SurveyList";
 
 const MainRouter = () => {
   const router = createBrowserRouter([
@@ -42,14 +46,15 @@ const MainRouter = () => {
           element: <ProtectedRoute />, // 인증이 필요한 페이지들을 감싸는 보호막
           children: [
             { path: "mypage", element: <MyPage /> }, // 마이페이지
+            { path: "check-password", element: <CheckPassword /> }, // 비밀번호 확인 페이지
             { path: "member-information", element: <MemberInformation /> }, // 회원 정보 페이지
-            {
-              path: "survey",
-              children: [
-                { index: true, element: <SurveyMainPage /> }, // 설문 조회 페이지
-                { path: ":surveyId", element: <SurveyDetailPage /> }, // 설문 디테일 페이지
-              ],
-            },
+          ],
+        },
+        {
+          path: "survey",
+          children: [
+            { index: true, element: <SurveyMainPage /> }, // 설문 조회 페이지
+            { path: ":surveyId", element: <SurveyDetailPage /> }, // 설문 디테일 페이지
           ],
         },
         { path: "find-id", element: <FindId /> }, // 아이디 찾기 페이지
@@ -125,12 +130,36 @@ const MainRouter = () => {
           element: <UserInquiryContentPage />,
         },
         {
-          path: "admin-login",
+          path: "admin/login",
           element: <AdminLoginPage />, // 관리자 로그인 페이지
         },
         {
           path: "demandsurvey",
           element: <DemandSurveyMain />,
+        },
+        { path: "/admin/survey/demand/list", element: <SurveyList /> }, // 수요조사 목록
+        { path: "/admin/survey/satisfaction/list", element: <SurveyList /> }, // 만족도조사 목록
+        { path: "/admin/survey/pre-post/list", element: <SurveyList /> }, // 사전/사후조사 목록
+        {
+          path: "/admin/survey/demand/reportPreview", // 수요조사 결과 미리보기
+          element: <SurveyReportPreview />,
+        },
+        {
+          path: "/admin/survey/satisfaction/reportPreview", // 만족도조사 결과 미리보기
+          element: <SurveyReportPreview />,
+        },
+        {
+          path: "/admin/survey/pre-post/reportPreview", // 사전/사후조사 결과 미리보기
+          element: <SurveyReportPreview />,
+        },
+        { path: "/admin/survey/demand/response", element: <SurveyResponse /> }, // 수요 설문 답변보기
+        {
+          path: "/admin/survey/satisfaction/response", // 만족도 설문 답변보기
+          element: <SurveyResponse />,
+        },
+        {
+          path: "/admin/survey/pre-post/response", // 사전/사후 설문 답변보기
+          element: <SurveyResponse />,
         },
       ],
     },
