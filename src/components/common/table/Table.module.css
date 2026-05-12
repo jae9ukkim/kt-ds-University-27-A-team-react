@@ -13,6 +13,12 @@
   border-bottom: 1px solid var(--color-gray-300);
 }
 
+/* 헤더 / 셀 공통 */
+.table th,
+.table td {
+  vertical-align: middle;
+}
+
 /* 헤더 */
 .table th {
   padding: 14px 12px;
@@ -36,6 +42,11 @@
   color: var(--color-gray-700);
 
   text-align: center;
+}
+
+/* row hover transition */
+.table tbody tr {
+  transition: background-color 0.2s ease;
 }
 
 /* 마지막 row border 제거 */
@@ -113,4 +124,17 @@
   color: var(--color-gray-500);
 
   text-align: center;
+}
+
+/* 정렬 */
+.left {
+  text-align: left !important;
+}
+
+.center {
+  text-align: center !important;
+}
+
+.right {
+  text-align: right !important;
 }
