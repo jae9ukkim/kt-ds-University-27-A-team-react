@@ -22,12 +22,12 @@ import { ManagerFAQmodifyForm } from "../components/psj/manager/faq/ManagerFAQmo
 import { UserInquiryMainPage } from "../components/psj/member/pages/UserInquiryMainPage";
 import { UserInquiryListPage } from "../components/psj/member/pages/UserInquiryListPage";
 import { UserInquiryContentPage } from "../components/psj/member/pages/UserInquiryContentPage";
-import SurveyMainPage from "../components/jys/pages/surveyMainPage/SurveyMainPage";
-import SurveyDetailPage from "../components/jys/pages/surveyDetailPage/SurveyDetailPage";
 import AdminLoginPage from "../components/swc/AdminLoginPage";
 import DemandSurveyRegist from "../components/layout/DemandSurveyRegist.jsx";
 import CheckPassword from "../components/ihg/page/CheckPassword";
 import { UserInquiryWritePage } from "../components/psj/member/pages/UserInquiryWritePage";
+import SurveyMainPage from "../components/jys/page/surveyMainPage/SurveyMainPage";
+import SurveyDetailPage from "../components/jys/page/surveyDetailPage/SurveyDetailPage";
 import SurveyResponse from "../components/kjg/SurveyResponse";
 import SurveyReportPreview from "../components/kjg/SurveyReportPreview";
 import SurveyList from "../components/kjg/SurveyList";

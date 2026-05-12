@@ -5,13 +5,79 @@
   /* 기본스타일제거  */
   /* 출처: https://daleseo.com/css-selects/ */
 }
-.select {
-  background-color: var(--color-gray-200);
-  border-radius: var(--radius-sm);
-  padding: var(--spacing-md);
+.danger {
+  background-color: var(--color-danger);
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
 }
-.select > option {
+
+.danger .option {
+  color: black;
   text-align: justify;
   background-color: var(--color-white);
   padding: var(--spacing-md);
 }
+.warning {
+  background-color: var(--color-warning);
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+}
+
+.warning .option {
+  color: black;
+  text-align: justify;
+  background-color: var(--color-white);
+  padding: var(--spacing-md);
+}
+.success {
+  background-color: var(--color-success);
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+}
+
+.success .option {
+  color: black;
+  text-align: justify;
+  background-color: var(--color-white);
+  padding: var(--spacing-md);
+}
+.primary {
+  background-color: var(--color-primary);
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+}
+
+.primary .option {
+  color: black;
+  text-align: justify;
+  background-color: var(--color-white);
+  padding: var(--spacing-md);
+}
+
+.cancel {
+  background-color: #d1d5db;
+  color: #111827;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+}
+
+.cancel .option {
+  text-align: justify;
+  background-color: var(--color-white);
+  padding: var(--spacing-md);
+}
+
+/* select {
+  background-color: var(--color-gray-200);
+  border-radius: var(--radius-sm);
+  padding: var(--spacing-md);
+} */
