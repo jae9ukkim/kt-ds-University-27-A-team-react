@@ -1,6 +1,6 @@
 import { useState } from "react";
 import reponseResult from "./surveyResponseData.json";
-// import styles from "../jys/survey/SurveyTable/SurveyTable.module.css";
+import styles from "../jys/survey/SurveyTable/SurveyTable.module.css";
 import "./Survey.css";
 
 const SurveyResponse = () => {
