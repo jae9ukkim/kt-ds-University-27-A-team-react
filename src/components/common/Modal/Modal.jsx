@@ -1,13 +1,17 @@
 import { useEffect } from "react";
+import styles from "./Modal.module.css";
 
 export default function Modal({ isOpen, onClose, title, children, onConfirm }) {
   useEffect(() => {
     if (!isOpen) return;
+
     const handleKey = (e) => {
       if (e.key === "Escape") onClose();
     };
+
     document.addEventListener("keydown", handleKey);
     document.body.style.overflow = "hidden";
+
     return () => {
       document.removeEventListener("keydown", handleKey);
       document.body.style.overflow = "";
@@ -17,21 +21,19 @@ export default function Modal({ isOpen, onClose, title, children, onConfirm }) {
   if (!isOpen) return null;
 
   return (
-    <div className="modal-overlay" onClick={onClose}>
-      {" "}
-      <div className="modal" onClick={(e) => e.stopPropagation()}>
-        {" "}
-        <div className="modal_header">
-          <h2 className="modal_title">{title}</h2>
+    <div className={styles["modal-overlay"]} onClick={onClose}>
+      <div className={styles.modal} onClick={(e) => e.stopPropagation()}>
+        <div className={styles.modal_header}>
+          <h2 className={styles.modal_title}>{title}</h2>
         </div>
-        {/* tag로 사용해서 내용 넣기 ex 
-        <p>안녕하세요 모달을 테스트 하는 중입니다.</p>*/}
-        <div className="modal_body">{children}</div>
-        <div className="modal_footer">
-          <button className="submit" onClick={onConfirm}>
+
+        <div className={styles.modal_body}>{children}</div>
+
+        <div className={styles.modal_footer}>
+          <button className={styles.submit} onClick={onConfirm}>
             확인
           </button>
-          <button className="cancel" onClick={onClose}>
+          <button className={styles.cancel} onClick={onClose}>
             취소
           </button>
         </div>
