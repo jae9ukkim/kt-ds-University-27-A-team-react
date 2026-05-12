@@ -7,12 +7,12 @@ const SurveyResponse = () => {
   const [{ surveyTitle, results }, setResponseResult] = useState(reponseResult);
 
   return (
-    <div className="response-wrapper">
+    <div className="container">
       <h1>[{surveyTitle}] 답변</h1>
       {results.map(({ category, questions }) => {
         return (
           <>
-            <div className="flex-row">
+            <div className="flex-row category">
               <div>설문 영역</div>
               <div>{category}</div>
             </div>

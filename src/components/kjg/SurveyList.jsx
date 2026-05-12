@@ -1,12 +1,34 @@
 import { Link } from "react-router-dom";
 import surveyListData from "./surveys.json";
 import { useState } from "react";
+import "./Survey.css";
+import Button from "../common/button/Button";
+import Modal from "../common/Modal/Modal";
 
-const SurveyList = () => {
+const SurveyList = ({ surveyType }) => {
   const [surveys, setSurveys] = useState(surveyListData.surveys);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  const handleConfirm = () => {
+    setIsModalOpen(false);
+  };
+
+  const handleClose = () => {
+    setIsModalOpen(false);
+  };
+
+  const surveyListExcelDownloadHandler = (surveyType) => {
+    console.log("엑셀다운로드");
+  };
+
+  const changeStateHandler = () => {
+    setIsModalOpen(true);
+    console.log("상태변경");
+  };
+
   return (
     <>
-      <table>
+      <table className="surveyListTable">
         <thead>
           <tr>
             <th rowSpan={2}>수요 설문 번호</th>
@@ -63,12 +85,20 @@ const SurveyList = () => {
                     <td rowSpan={2}>{surveyState}</td>
                     <td colSpan={2}>{participationRate}</td>
                     <td colSpan={2}>{periodDays}</td>
-                    <td rowSpan={2}>{surveyState}</td>
+                    <td rowSpan={2} onClick={changeStateHandler}>
+                      {surveyState}
+                    </td>
                     <td rowSpan={2}>설문 복사</td>
                     <td rowSpan={2}>
-                      <Link to="/admin/survey/reportpreview">미리보기</Link>
+                      <Link to={`/admin/survey/${surveyType}/reportpreview`}>
+                        미리보기
+                      </Link>
                     </td>
-                    <td rowSpan={2}>답변보기</td>
+                    <td rowSpan={2}>
+                      <Link to={`/admin/survey/${surveyType}/response`}>
+                        답변보기
+                      </Link>
+                    </td>
                     <td rowSpan={2}>{registDate}</td>
                     <td rowSpan={2}>{register}</td>
                     <td rowSpan={2}>{updateDate}</td>
@@ -90,8 +120,31 @@ const SurveyList = () => {
           )}
         </tbody>
       </table>
-      {/* <Link>새 설문 등록</Link> */}
-      <button>목록 엑셀 다운로드</button>
+      <div className="flex-row list-buttons">
+        <div>
+          <Link>
+            <Button text={"새 설문 등록"}></Button>
+          </Link>
+        </div>
+        <div>
+          <Button
+            text={"목록 엑셀 다운로드"}
+            onClick={surveyListExcelDownloadHandler}
+          />
+        </div>
+      </div>
+
+      <Modal
+        isOpen={isModalOpen}
+        onClose={handleClose}
+        title="상태변경"
+        onConfirm={handleConfirm}
+      >
+        <p>
+          작성 중 상태를 진행 중 상태로 변경 시 더 이상 설문 내용을
+          수정/삭제/추가 할 수 없습니다. 계속 진행하시겠습니까?
+        </p>
+      </Modal>
     </>
   );
 };
