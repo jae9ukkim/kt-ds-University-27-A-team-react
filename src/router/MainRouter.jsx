@@ -3,7 +3,7 @@ import MyPage from "../components/ihg/page/MyPage";
 import MemberInformation from "../components/ihg/page/MemberInformation";
 import FindId from "../components/ihg/page/FindId";
 import FindPassword from "../components/ihg/page/FindPassword";
-import ProtectedRoute from "../components/ihg/auth/ProtectedRoute";
+import ProtectedRoute from "./ProtectedRoute";
 import Signup from "../components/ihg/page/Signup";
 import Login from "../components/ihg/page/Login";
 import Main from "../components/ihg/page/Main";
@@ -32,6 +32,7 @@ import SurveyDetailPage from "../components/jys/page/surveyDetailPage/SurveyDeta
 import SurveyResponse from "../components/kjg/SurveyResponse";
 import SurveyReportPreview from "../components/kjg/SurveyReportPreview";
 import SurveyList from "../components/kjg/SurveyList";
+import ChangePassword from "../components/ihg/page/ChangePassword";
 
 const MainRouter = () => {
   const router = createBrowserRouter([
@@ -49,6 +50,8 @@ const MainRouter = () => {
             { path: "mypage", element: <MyPage /> }, // 마이페이지
             { path: "check-password", element: <CheckPassword /> }, // 비밀번호 확인 페이지
             { path: "member-information", element: <MemberInformation /> }, // 회원 정보 페이지
+            { path: "change-password", element: <ChangePassword /> }, // 비밀번호 변경 페이지
+            { path: "change-password/:token", element: <ChangePassword /> }, // 비밀번호 변경 페이지
           ],
         },
         {
