@@ -1,10 +1,10 @@
 import { useNavigate, useParams } from "react-router-dom";
-import SurveyLayout from "../../../layout/memberSurveyLayout/surveyLayout/SurveyLayout";
 import surveyDetailData from "../../data/surveyDetailData";
 import Button from "../../../common/button/Button";
 import InputGroup from "../../../common/inputGroup/InputGroup";
 import { useState } from "react";
-import SurveyQuestionLayout from "../../../layout/memberSurveyLayout/surveyQuestionLayout/SurveyQuestionLayout";
+import SurveyLayout from "../../../../layout/memberSurveyLayout/surveyLayout/SurveyLayout";
+import SurveyQuestionLayout from "../../../../layout/memberSurveyLayout/surveyQuestionLayout/SurveyQuestionLayout";
 
 // 설문 상세 페이지
 const SurveyDetailPage = () => {

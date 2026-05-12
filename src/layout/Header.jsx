@@ -1,6 +1,6 @@
 import { useDispatch, useSelector } from "react-redux";
 import { Link, NavLink, useNavigate } from "react-router-dom";
-import { logout } from "../../store/slices/userSlice";
+import { logout } from "../store/slices/userSlice";
 
 const Header = () => {
   // Redux에서 인증 상태와 사용자 정보를 가져옵니다
