@@ -52,6 +52,26 @@ const Header = () => {
                 color: "white",
                 paddingRight: "10px",
               })}
+              to="/manager/inquiry/page"
+            >
+              고객센터-관리자
+            </NavLink>
+            <NavLink
+              style={() => ({
+                textDecoration: "none",
+                color: "white",
+                paddingRight: "10px",
+              })}
+              to="/user/inquiry/mainpage"
+            >
+              고객센터-사용자
+            </NavLink>
+            <NavLink
+              style={() => ({
+                textDecoration: "none",
+                color: "white",
+                paddingRight: "10px",
+              })}
               to="/login"
             >
               로그인
