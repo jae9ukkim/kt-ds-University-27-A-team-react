@@ -34,6 +34,7 @@ import SurveyResponse from "../components/kjg/SurveyResponse";
 import SurveyReportPreview from "../components/kjg/SurveyReportPreview";
 import SurveyList from "../components/kjg/SurveyList";
 import ChangePassword from "../components/ihg/page/ChangePassword";
+import SurveyParticipantsListLayout from "../layout/adminSurveyLayout/participantsMember/SurveyParticipantsListLayout.jsx";
 
 const MainRouter = () => {
   const router = createBrowserRouter([
@@ -152,8 +153,8 @@ const MainRouter = () => {
           element: <AdminLoginPage />, // 관리자 로그인 페이지
         },
         {
-          path: "demandsurvey",
-          element: <SurveyRegistLayout />,
+          path: "survey/regist",
+          element: <SurveyRegistLayout />, // 새 설문 등록 페이지
         },
         { path: "/admin/survey/demand/list", element: <SurveyList /> }, // 수요조사 목록
         { path: "/admin/survey/satisfaction/list", element: <SurveyList /> }, // 만족도조사 목록
@@ -178,6 +179,10 @@ const MainRouter = () => {
         {
           path: "/admin/survey/pre-post/response", // 사전/사후 설문 답변보기
           element: <SurveyResponse />,
+        },
+        {
+          path: "survey/participant",
+          element: <SurveyParticipantsListLayout />, // 설문 참여자 목록 보기
         },
       ],
     },

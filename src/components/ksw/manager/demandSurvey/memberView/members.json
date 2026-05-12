@@ -23,7 +23,7 @@
   {
     "id": 4,
     "company": "D",
-    "member": "최오민",
+    "member": "남궁민우",
     "participation": true,
     "date": "2026-05-11"
   },
@@ -414,8 +414,8 @@
   },
   {
     "id": 60,
-    "company_name": "BH",
-    "member_name": "윤정호",
+    "company": "BH",
+    "member": "윤정호",
     "participation": true,
     "date": "2026-05-11"
   }
