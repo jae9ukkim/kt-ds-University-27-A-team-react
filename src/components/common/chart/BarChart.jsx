@@ -19,6 +19,9 @@ ChartJS.register(
   Legend,
 );
 
+// 차트 색상 팔레트
+const CHART_COLORS = ["#4dabf7", "#74c0fc", "#ced4da", "#ff8787", "#fa5252"];
+
 const BarChart = ({ labels, label, chartData }) => {
   // 공통 옵션 설정 (테마, 폰트 등)
   const options = {
@@ -68,7 +71,7 @@ const BarChart = ({ labels, label, chartData }) => {
       {
         label: label,
         data: chartData,
-        backgroundColor: "rgba(54, 162, 235, 0.5)",
+        backgroundColor: CHART_COLORS,
         borderColor: "rgb(54, 162, 235)",
         borderWidth: 1,
       },
