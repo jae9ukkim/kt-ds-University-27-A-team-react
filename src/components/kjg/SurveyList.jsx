@@ -1,12 +1,14 @@
 import { Link } from "react-router-dom";
 import surveyListData from "./surveys.json";
 import { useState } from "react";
+import "./Survey.css";
+import Button from "../common/button/Button";
 
 const SurveyList = () => {
   const [surveys, setSurveys] = useState(surveyListData.surveys);
   return (
     <>
-      <table>
+      <table className="surveyListTable">
         <thead>
           <tr>
             <th rowSpan={2}>수요 설문 번호</th>
@@ -91,7 +93,7 @@ const SurveyList = () => {
         </tbody>
       </table>
       {/* <Link>새 설문 등록</Link> */}
-      <button>목록 엑셀 다운로드</button>
+      <Button text={"목록 엑셀 다운로드"} />
     </>
   );
 };

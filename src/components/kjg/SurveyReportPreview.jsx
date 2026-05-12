@@ -3,6 +3,7 @@ import "./Survey.css";
 import reportData from "./reportData.json";
 import { category, questions } from "./chartData.json";
 import BarChart from "../common/chart/BarChart";
+import styles from "../common/table/Table.module.css";
 
 const SurveyReportPreview = () => {
   const [
@@ -21,7 +22,7 @@ const SurveyReportPreview = () => {
   ] = useState(reportData.report);
   console.log(reportData.report);
   return (
-    <>
+    <div className="container">
       <div className="flex-row preview">
         <div className="preview-headers">설문 제목</div>
         <div className="preview-content">{title}</div>
@@ -47,7 +48,7 @@ const SurveyReportPreview = () => {
       <div className="flex-row preview">
         <div className="preview-headers">전체 모집단 참여율</div>
         <div className="preview-content">
-          <table>
+          <table className={styles.surveyTable}>
             <thead>
               <tr>
                 <th>구분</th>
@@ -89,7 +90,7 @@ const SurveyReportPreview = () => {
           </div>
         </div>
       </div>
-    </>
+    </div>
   );
 };
 
