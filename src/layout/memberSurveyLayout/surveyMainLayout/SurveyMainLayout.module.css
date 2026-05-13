@@ -6,7 +6,11 @@
 }
 
 /* 우측 컨텐츠 영역 */
-.content {
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+
   flex: 1;
   min-width: 0;
 }

@@ -1,10 +1,6 @@
-import { useState } from "react";
-import Pagination from "../../../common/pagination/Pagination";
-import Table from "../../../common/table/Table";
-import styles from "./Survey.module.css";
 import { Link } from "react-router-dom";
+import SurveyListTemplate from "./SurveyListTemplate";
 import surveyListData from "../../data/surveyListData";
-import SearchBox from "../searchBox/SearchBox ";
 
 // 상태 스타일 함수
 const getStatusClass = (status) => {
@@ -72,65 +68,16 @@ const columns = [
   },
 ];
 
+// 설문 조회
 const SurveyPage = () => {
-  const [currentPage, setCurrentPage] = useState(1);
-  const itemPerPage = 10; // 한 페이지에 10개씩 보여줌
-
   return (
-    <div className={styles.content}>
-      {/* 상단 영역 */}
-      <div className={styles.pageHeader}>
-        <h1 className={styles.title}>진행 중인 설문</h1>
-
-        <p className={styles.description}>현재 참여 가능한 설문 목록입니다.</p>
-      </div>
-      색{/* 검색 */}
-      <SearchBox />
-      {/* 테이블 */}
-      <Table columns={columns} data={surveyListData} />
-      {/* 페이지네이션 */}
-      <div className={styles.pagination}>
-        <Pagination
-          totalItems={surveyListData.length}
-          itemPerPage={itemPerPage}
-          currentPage={currentPage}
-          onPageChange={setCurrentPage}
-        />
-      </div>
-    </div>
+    <SurveyListTemplate
+      title="진행 중인 설문"
+      description="현재 참여 가능한 설문 목록입니다."
+      columns={columns}
+      data={surveyListData}
+    />
   );
 };
 
 export default SurveyPage;
-
-{
-  /*
-{
-  header: "관리",
-  key: "action",
-
-  render: (item) => (
-    <button onClick={() => console.log(item.id)}>
-      삭제
-    </button>
-  ),
-}  
-=> 이런 식으로 값 가져오면 되고 
-=> 나중에 다른 페이지에서 수정하더라도 값 전달이름도 컴포넌트 페이지도 달라서 적용하는데 문제없음
-
-{
-  id: 1,
-  title: "사전 설문조사",
-  status: "응답 중",
-  startDate: "2026-05-01",
-  endDate: "2026-05-20",
-  creator: "홍길동"   // 추가됨
-} => 이렇게 이름 추가 될 경우
-
-{
-  header: "작성자",
-  key: "creator",
-}
-=> 키값으로 이름 가져오면 가능
-*/
-}

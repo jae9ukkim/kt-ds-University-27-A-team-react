@@ -10,7 +10,7 @@ const SurveyMainLayout = () => {
       <Sidebar />
 
       {/* 오른쪽 컨텐츠 */}
-      <div className={styles.content}>
+      <div className={styles.container}>
         <Outlet />
       </div>
     </div>
