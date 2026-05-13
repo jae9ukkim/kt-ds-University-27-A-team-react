@@ -114,6 +114,9 @@ const Detail = ({ name }) => {
         <Table columns={tableHeaders} data={TableDataDetail} />
         <div className={styles.buttonGroup}>
           <Button variant="primary" text="초기화" />
+          {name === "adminDetail" && (
+            <Button variant="outline" text="비활성화" />
+          )}
           <Button variant="danger" text="삭제" />
         </div>
       </div>

@@ -1,3 +1,5 @@
+import Table from "../../../common/table/Table";
+
 const faqs = [
   {
     id: 1,
@@ -19,27 +21,18 @@ const faqs = [
   },
 ];
 
+const columns = [
+  { header: "번호", key: "id" },
+  { header: "문의 유형", key: "category" },
+  { header: "질문", key: "question" },
+  { header: "답변", key: "answer" },
+];
+
 export const UserInquiryMainPage = () => {
   return (
     <>
-      <table>
-        <thead>
-          <tr>
-            <th>분야</th>
-            <th>질문</th>
-            <th>답변</th>
-          </tr>
-        </thead>
-        <tbody>
-          {faqs.map((item) => (
-            <tr key={item.id}>
-              <td>{item.category}</td>
-              <td>{item.question}</td>
-              <td>{item.answer}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      <h2>자주 받는 질문</h2>
+      <Table columns={columns} data={faqs} />
     </>
   );
 };

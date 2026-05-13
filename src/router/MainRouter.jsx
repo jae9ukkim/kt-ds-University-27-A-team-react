@@ -7,7 +7,7 @@ import ProtectedRoute from "./ProtectedRoute";
 import Signup from "../components/ihg/page/Signup";
 import Login from "../components/ihg/page/Login";
 import Main from "../components/ihg/page/Main";
-import { NotFoundPage } from "../components/common/error/NotFoundPage";
+import NotFoundPage from "../components/common/error/NotFoundPage";
 import MainLayout from "../layout/MainLayout";
 import AddSuperManager from "../components/yjt/AddSuperManager";
 import AccountList from "../components/yjt/AccountList";
@@ -38,6 +38,7 @@ import SurveyPage from "../components/jys/page/survey/SurveyPage.jsx";
 import PrePostPage from "../components/jys/page/survey/PrePostPage.jsx";
 import SatisfactionPage from "../components/jys/page/survey/SatisfactionPage.jsx";
 import SurveyParticipantsListLayout from "../layout/adminSurveyLayout/participantsMember/SurveyParticipantsListLayout.jsx";
+import { ManagerDashboard } from "../components/psj/manager/page/ManagerDashboard.jsx";
 import SurveyView from "../components/kjg/SurveyView.jsx";
 import EnvironmentVariableLayout from "../layout/environmentVariable/environmentVariableLayout.jsx";
 
@@ -63,22 +64,14 @@ const MainRouter = () => {
         },
         {
           path: "survey",
-          element: <SurveyMainLayout />, // 사이드바 고정 레이아웃
-
           children: [
             {
-              index: true,
-              element: <SurveyPage />, // 설문 조회
-            },
-
-            {
-              path: "satisfaction",
-              element: <SatisfactionPage />, // 만족도 조사
-            },
-
-            {
-              path: "pre-post",
-              element: <PrePostPage />, // 사전/사후 설문
+              element: <SurveyMainLayout />, // 사이드바 있는 영역
+              children: [
+                { index: true, element: <SurveyPage /> }, // 설문 조회
+                { path: "satisfaction", element: <SatisfactionPage /> }, // 만족도 조회
+                { path: "pre-post", element: <PrePostPage /> }, // 사후 / 사전 조회
+              ],
             },
 
             {
@@ -142,12 +135,16 @@ const MainRouter = () => {
               path: "faq/Modify/:id",
               element: <ManagerFAQmodifyForm />,
             },
+            {
+              path: "dashboard",
+              element: <ManagerDashboard />,
+            },
           ],
         },
 
         // 사용자 페이지
         {
-          path: "user/",
+          path: "user",
           element: <UserLayout />,
           children: [
             {

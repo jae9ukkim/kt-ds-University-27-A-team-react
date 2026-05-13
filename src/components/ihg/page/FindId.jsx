@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import Message from "../../common/message/Message";
 import InputGroup from "../../common/inputGroup/InputGroup";
 import Button from "../../common/button/Button";
@@ -25,11 +25,12 @@ const maskId = (id) => {
   return id.slice(0, -2) + "**";
 };
 
-export default function FindId() {
+const FindId = () => {
   const [company, setCompany] = useState("");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [result, setResult] = useState("");
+  const navigate = useNavigate();
 
   const handleSubmit = (event) => {
     console.log("아이디 찾기 시도:", { company, name, email });
@@ -76,10 +77,23 @@ export default function FindId() {
             onChange={(e) => setEmail(e.target.value)}
           />
         </div>
-        <Button text="찾기" onClick={handleSubmit} />
+        <div
+          style={{
+            marginTop: 16,
+            display: "flex",
+            justifyContent: "center",
+            flexDirection: "column",
+          }}
+        >
+          <Button text="찾기" onClick={handleSubmit} />
+        </div>
       </div>
-      {result && <Message message={result} />}
-      <Link to="/login">로그인 하러 가기</Link>
+      {result && <Message message={result} color="red" />}
+      <div style={{ marginTop: 16, display: "flex", justifyContent: "center" }}>
+        <Button text="로그인 하러 가기" onClick={() => navigate("/login")} />
+      </div>
     </div>
   );
-}
+};
+
+export default FindId;

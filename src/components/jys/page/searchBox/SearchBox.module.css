@@ -12,8 +12,6 @@
 .searchGroup {
   display: flex;
   gap: var(--spacing-xs);
-
-  min-width: 220px;
 }
 
 /* 라벨 */

@@ -13,15 +13,16 @@ export const datas = {
   },
   adminList: {
     title: "adminList",
-    input1: "userEmail address",
-    input2: "userID",
-    input3: "userPassword",
+    adminName: "adminName",
+    adminEmail: "adminEmail",
   },
   userList: {
     title: "userList",
-    input1: "userEmail address",
-    input2: "userID",
-    input3: "userPassword",
+    companyId: "companyId",
+    crtDt: "DATE~DATE",
+    companyName: "companyName",
+    userName: "userName",
+    userEmail: "userEmail",
   },
   adminDetail: {
     title: "adminDetail",

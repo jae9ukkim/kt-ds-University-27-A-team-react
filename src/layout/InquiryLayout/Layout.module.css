@@ -1,76 +1,16 @@
-.wrapper {
+.mainLayout {
   display: flex;
-  min-height: 100vh;
-  background-color: #f8f9fa; /* 연한 회색 배경 */
-  font-family: "Inter", sans-serif;
+  gap: 32px;
+
+  width: 100%;
 }
 
-.leftSide {
-  width: 260px;
-  background-color: #fff;
-  color: #ffffff;
+/* 우측 컨텐츠 영역 */
+.container {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  padding: 2rem 0;
-}
+  gap: var(--spacing-lg);
 
-.leftSide ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.leftSide li {
-  padding: 1rem 2rem;
-  transition: all 0.2s ease;
-  color: #334155;
-  font-size: 0.95rem;
-  cursor: pointer;
-}
-
-.leftSide li:hover {
-  background-color: #334155;
-  color: #fff;
-}
-
-.mainsection {
   flex: 1;
-  display: flex;
-  flex-direction: column;
-  background-color: #f1f5f9;
-  min-height: 100vh;
-}
-
-.mainsection header {
-  height: 70px;
-  background-color: #ffffff;
-  padding: 0 40px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid #e2e8f0;
-}
-
-.mainsection header h2 {
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: #1e293b;
-  margin: 0;
-}
-
-.mainsection header span {
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: #64748b;
-  background-color: #f8fafc;
-  padding: 6px 16px;
-  border-radius: 99px;
-  border: 1px solid #e2e8f0;
-}
-
-.mainsection main {
-  padding: 30px 40px;
-  flex: 1;
-  overflow-y: auto;
+  min-width: 0;
 }

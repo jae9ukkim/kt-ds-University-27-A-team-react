@@ -1,14 +1,19 @@
+import Select from "../../../common/Select/Select";
 import styles from "./SearchBox.module.css";
 
 // 검색
 const SearchBox = () => {
+  // Select 옵션 데이터
+  const surveyStatusOptions = [
+    { value: "all", name: "전체" },
+    { value: "waiting", name: "응답 중" },
+    { value: "complete", name: "제출 완료" },
+  ];
+
   return (
     <div className={styles.searchBox}>
       <div className={styles.searchGroup}>
-        <select className="input">
-          <option>전체</option> <option>응답 중</option>
-          <option>제출 완료</option>
-        </select>
+        <Select options={surveyStatusOptions} variant="primary" />
       </div>
       <div className={styles.searchGroup}>
         <input

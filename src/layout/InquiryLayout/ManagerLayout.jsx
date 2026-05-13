@@ -1,9 +1,9 @@
-import { Outlet, useNavigate } from "react-router-dom";
+import { Outlet, useLocation } from "react-router-dom";
 import styles from "./Layout.module.css";
+import Sidebar from "../../components/common/sidebar/Sidebar";
 
 export const ManagerLayout = () => {
-  const navigate = useNavigate();
-
+  const location = useLocation();
   const titleMap = {
     "/manager/faq/list": "자주 묻는 질문 관리",
     "/manager/inquiry/listpage": "1:1 문의 관리",
@@ -12,42 +12,26 @@ export const ManagerLayout = () => {
 
   const currentTitle = titleMap[location.pathname] || "관리자 시스템";
 
-  const gotoFaqHandler = () => {
-    navigate("faq/list");
-  };
-
-  const gotoInquiryList = () => {
-    navigate("inquiry/listpage");
-  };
+  const menuList = [
+    {
+      title: "대시보드",
+      path: "dashboard",
+    },
+    {
+      title: "1:1 문의",
+      path: "inquiry/listpage",
+    },
+    {
+      title: "자주 묻는 질문",
+      path: "faq/list",
+    },
+  ];
   return (
-    <div className={styles.wrapper}>
-      <aside className={styles.leftSide}>
-        <div>
-          <ul>
-            <li>대시보드</li>
-            {/* 전체 문의수, 미답변 문의 수, faq 등록 수 */}
-            <li onClick={gotoInquiryList} style={{ cursor: "pointer" }}>
-              1:1 문의
-            </li>
-            <li onClick={gotoFaqHandler} style={{ cursor: "pointer" }}>
-              자주 묻는 질문
-            </li>
-          </ul>
-        </div>
-        <nav>
-          <ul>
-            <li>로그 아웃</li>
-          </ul>
-        </nav>
-      </aside>
-      <div className={styles.mainsection}>
-        <header>
-          <h2>{currentTitle}</h2>
-          <span>관리자</span>
-        </header>
-        <main>
-          <Outlet />
-        </main>
+    <div className={styles.mainLayout}>
+      <Sidebar menuList={menuList} maintitle="관리자" />
+      <div className={styles.container}>
+        <h2 className={styles.pageTitle}>{currentTitle}</h2>
+        <Outlet />
       </div>
     </div>
   );
