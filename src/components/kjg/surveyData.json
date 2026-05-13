@@ -13,6 +13,7 @@
   "register": "권철우",
   "updateDate": "-",
   "updater": "-",
+  "state": "작성중",
   "results": [
     {
       "category": "1. 설문분야 명",
@@ -48,20 +49,53 @@
           "question_number": 2,
           "question_text": "2. 설문 제목",
           "question_type": "checkbox",
-          "responses": {
-            "매우 그렇다": 55,
-            "그렇다": 30,
-            "보통이다": 3,
-            "그렇지 않다": 15,
-            "매우 그렇지 않다": 2,
-            "합계": 105
-          }
+          "options": [
+            {
+              "value": "Java Programming",
+              "label": "Java Programming"
+            },
+            {
+              "value": "Functional Java Programming",
+              "label": "Functional Java Programming"
+            },
+            {
+              "value": "Python Programming",
+              "label": "Python Programming"
+            },
+            {
+              "value": "Spring Boot",
+              "label": "Spring Boot"
+            },
+            {
+              "value": "Spring AI",
+              "label": "Spring AI"
+            },
+            {
+              "value": "Spring Cloud",
+              "label": "Spring Cloud"
+            },
+            {
+              "value": "MSA",
+              "label": "MSA"
+            },
+            {
+              "value": "Database ",
+              "label": "Database "
+            },
+            {
+              "value": "NoSQL ",
+              "label": "NoSQL "
+            },
+            {
+              "value": "Infrastructure ",
+              "label": "Infrastructure "
+            }
+          ]
         },
         {
           "question_number": 3,
           "question_text": "3. 설문 제목",
-          "question_type": "input",
-          "responses": ["답변 1", "답변 2", "답변 3", "답변 4", "답변 5"]
+          "question_type": "input"
         }
       ]
     },
@@ -71,34 +105,81 @@
         {
           "question_number": 4,
           "question_text": "1. 설문 제목",
-          "question_type": "scale",
-          "responses": {
-            "매우 그렇다": 15,
-            "그렇다": 25,
-            "보통이다": 33,
-            "그렇지 않다": 23,
-            "매우 그렇지 않다": 9,
-            "합계": 105
-          }
+          "question_type": "radio",
+          "options": [
+            {
+              "value": "5",
+              "label": "매우 그렇다"
+            },
+            {
+              "value": "4",
+              "label": "그렇다"
+            },
+            {
+              "value": "3",
+              "label": "보통이다"
+            },
+            {
+              "value": "2",
+              "label": "그렇지 않다"
+            },
+            {
+              "value": "1",
+              "label": "매우 그렇지 않다"
+            }
+          ]
         },
         {
           "question_number": 5,
           "question_text": "2. 설문 제목",
-          "question_type": "select",
-          "responses": {
-            "매우 그렇다": 55,
-            "그렇다": 30,
-            "보통이다": 3,
-            "그렇지 않다": 15,
-            "매우 그렇지 않다": 2,
-            "합계": 105
-          }
+          "question_type": "checkbox",
+          "options": [
+            {
+              "value": "Java Programming",
+              "label": "Java Programming"
+            },
+            {
+              "value": "Functional Java Programming",
+              "label": "Functional Java Programming"
+            },
+            {
+              "value": "Python Programming",
+              "label": "Python Programming"
+            },
+            {
+              "value": "Spring Boot",
+              "label": "Spring Boot"
+            },
+            {
+              "value": "Spring AI",
+              "label": "Spring AI"
+            },
+            {
+              "value": "Spring Cloud",
+              "label": "Spring Cloud"
+            },
+            {
+              "value": "MSA",
+              "label": "MSA"
+            },
+            {
+              "value": "Database ",
+              "label": "Database "
+            },
+            {
+              "value": "NoSQL ",
+              "label": "NoSQL "
+            },
+            {
+              "value": "Infrastructure ",
+              "label": "Infrastructure "
+            }
+          ]
         },
         {
           "question_number": 6,
           "question_text": "3. 설문 제목",
-          "question_type": "input",
-          "responses": ["답변 1", "답변 2", "답변 3", "답변 4", "답변 5"]
+          "question_type": "input"
         }
       ]
     }

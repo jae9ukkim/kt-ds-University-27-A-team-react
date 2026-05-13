@@ -125,7 +125,7 @@ const SurveyList = ({ surveyType }) => {
           )}
         </tbody>
       </table>
-      <div className={`flex ${surveyStyles.listButtons}`}>
+      <div className={`flex ${surveyStyles.surveyButtons}`}>
         <div>
           <Link>
             <Button text={"새 설문 등록"}></Button>

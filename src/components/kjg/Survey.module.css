@@ -1,11 +1,13 @@
 @import "../common/table/Table.module.css";
 
 /* 목록 시작 */
-.listButtons {
+.surveyButtons {
   justify-content: flex-end;
+  padding: var(--spacing-xs);
+  margin: var(--spacing-xs);
 }
 
-.listButtons > div {
+.surveyButtons > div {
   padding: var(--spacing-xs);
   margin: var(--spacing-xs);
 }
@@ -17,7 +19,12 @@
   font-size: var(--font-size-md);
   padding: var(--spacing-xs);
   margin: var(--spacing-xs);
-  justify-content: space-evenly;
+  /* justify-content: space-evenly; */
+}
+
+.surveyViewTitle {
+  justify-content: center;
+  align-items: center;
 }
 
 /* .surveyView {
@@ -35,11 +42,6 @@
   flex-basis: 900px;
 }
 
-.viewHeaders {
-}
-
-.viewContent {
-}
 /* 설문 내용 끝 */
 
 /* 결과 미리보기 시작 */

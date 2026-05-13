@@ -20,14 +20,25 @@ const SurveyView = () => {
     register,
     updateDate,
     updater,
+    state,
     results,
   } = surveyData;
 
+  const surveyDeleteHandler = () => {
+    console.log("설문삭제");
+  };
+
+  const onClickChangeStateHandler = () => {
+    console.log("설문 상태 변경");
+  };
+
   return (
     <div className={surveyStyles.container}>
-      <div className="flex">
-        <div>{surveyTitle}</div>
-        <div>설문 상태(작성중/진행중/완료)</div>
+      <div className={`flex ${surveyStyles.surveyViewTitle}`}>
+        <div>
+          <h1>{surveyTitle}</h1>
+        </div>
+        <div onClick={onClickChangeStateHandler}>{state}</div>
       </div>
       <div className={`flex ${surveyStyles.surveyView}`}>
         <div>설문 문항 수</div>
@@ -91,19 +102,6 @@ const SurveyView = () => {
                       key={question_number}
                       type={question_type}
                       name={`question-${question_number}`}
-                      value={
-                        question_text[question_number] ||
-                        (question_type === "checkbox" ? [] : "")
-                      }
-                      //   onChange={(e) => {
-                      //     const { value, checked } = e.target;
-
-                      //     if (question_type === "checkbox") {
-                      //       handleCheckboxChange(question.id, value, checked);
-                      //     } else {
-                      //       handleChange(question.id, value);
-                      //     }
-                      //   }}
                       options={options || []}
                     />
                   </SurveyQuestionLayout>
@@ -113,12 +111,16 @@ const SurveyView = () => {
           ))}
         </div>
       </div>
-      <div className="flex">
-        <Link to={"/survey/regist"}>
-          <Button text={"수정"} />
-        </Link>
+      <div className={`flex ${surveyStyles.surveyButtons}`}>
+        <div>
+          <Link to={"/survey/regist"}>
+            <Button text={"수정"} />
+          </Link>
+        </div>
 
-        <Button text={"삭제"} />
+        <div>
+          <Button text={"삭제"} onClick={surveyDeleteHandler} />
+        </div>
       </div>
     </div>
   );
