@@ -63,22 +63,14 @@ const MainRouter = () => {
         },
         {
           path: "survey",
-          element: <SurveyMainLayout />, // 사이드바 고정 레이아웃
-
           children: [
             {
-              index: true,
-              element: <SurveyPage />, // 설문 조회
-            },
-
-            {
-              path: "satisfaction",
-              element: <SatisfactionPage />, // 만족도 조사
-            },
-
-            {
-              path: "pre-post",
-              element: <PrePostPage />, // 사전/사후 설문
+              element: <SurveyMainLayout />, // 사이드바 있는 영역
+              children: [
+                { index: true, element: <SurveyPage /> }, // 설문 조회
+                { path: "satisfaction", element: <SatisfactionPage /> }, // 만족도 조회
+                { path: "pre-post", element: <PrePostPage /> }, // 사후 / 사전 조회
+              ],
             },
 
             {
