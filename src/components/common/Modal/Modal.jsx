@@ -2,7 +2,7 @@ import { useImperativeHandle, useRef } from "react";
 import styles from "./Modal.module.css";
 import Button from "../button/Button";
 
-export const Modal = ({ dialogRef, title, onConfirm, onClose, children }) => {
+const Modal = ({ dialogRef, title, onConfirm, onClose, children }) => {
   const modalRef = useRef();
 
   useImperativeHandle(dialogRef, () => ({
