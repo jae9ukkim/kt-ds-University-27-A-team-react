@@ -1,4 +1,6 @@
 import { useNavigate } from "react-router-dom";
+import Table from "../../../common/table/Table";
+import Button from "../../../common/button/Button";
 
 const faqs = [
   {
@@ -31,37 +33,30 @@ export const ManagerFAQList = () => {
   const gotoModifyFormHandler = (id) => {
     navigate(`/manager/faq/Modify/${id}`);
   };
+  const columns = [
+    { header: "번호", key: "id" },
+    { header: "분야", key: "category" },
+    { header: "질문", key: "question" },
+    {
+      header: "공개 여부",
+      key: "isPublic",
+      render: (item) => (item.isPublic ? "공개" : "비공개"),
+    },
+    {
+      header: "수정",
+      key: "fix",
+      render: () => <Button text="수정하기" onClick={gotoModifyFormHandler} />,
+    },
+    {
+      header: "삭제",
+      key: "delete",
+      render: () => <Button text="삭제" />,
+    },
+  ];
   return (
     <>
-      <button onClick={gotoWriteHandler}>등록하기</button>
-      <table>
-        <thead>
-          <tr>
-            <th>번호</th>
-            <th>분야</th>
-            <th>질문</th>
-            <th>공개여부</th>
-            <th>수정</th>
-            <th>삭제</th>
-          </tr>
-        </thead>
-        <tbody>
-          {faqs.map((item) => (
-            <tr key={item.id}>
-              <td>{item.id}</td>
-              <td>{item.category}</td>
-              <td>{item.question}</td>
-              <td>{item.isPublic ? "공개" : "비공개"}</td>
-              <td>
-                <button onClick={gotoModifyFormHandler}>수정</button>
-              </td>
-              <td>
-                <button>삭제</button>
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      <Table columns={columns} data={faqs} />
+      <Button text="등록하기" onClick={gotoWriteHandler} variant="primary" />
     </>
   );
 };
