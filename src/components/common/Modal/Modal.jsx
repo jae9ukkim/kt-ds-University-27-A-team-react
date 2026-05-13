@@ -1,43 +1,41 @@
-import { useEffect } from "react";
+import { useImperativeHandle, useRef } from "react";
 import styles from "./Modal.module.css";
+import Button from "../button/Button";
 
-export default function Modal({ isOpen, onClose, title, children, onConfirm }) {
-  useEffect(() => {
-    if (!isOpen) return;
+const Modal = ({ dialogRef, title, onConfirm, onClose, children }) => {
+  const modalRef = useRef();
 
-    const handleKey = (e) => {
-      if (e.key === "Escape") onClose();
-    };
+  useImperativeHandle(dialogRef, () => ({
+    showModal() {
+      modalRef.current.showModal();
+    },
+    close() {
+      modalRef.current.close();
+    },
+  }));
 
-    document.addEventListener("keydown", handleKey);
-    document.body.style.overflow = "hidden";
+  const handleConfirm = () => {
+    onConfirm?.();
+    modalRef.current.close();
+  };
 
-    return () => {
-      document.removeEventListener("keydown", handleKey);
-      document.body.style.overflow = "";
-    };
-  }, [isOpen, onClose]);
-
-  if (!isOpen) return null;
+  const handleClose = () => {
+    onClose?.();
+    modalRef.current.close();
+  };
 
   return (
-    <div className={styles["modal-overlay"]} onClick={onClose}>
-      <div className={styles.modal} onClick={(e) => e.stopPropagation()}>
-        <div className={styles.modal_header}>
-          <h2 className={styles.modal_title}>{title}</h2>
-        </div>
-
-        <div className={styles.modal_body}>{children}</div>
-
-        <div className={styles.modal_footer}>
-          <button className={styles.submit} onClick={onConfirm}>
-            확인
-          </button>
-          <button className={styles.cancel} onClick={onClose}>
-            취소
-          </button>
-        </div>
+    <dialog className={styles.modal} ref={modalRef} onClose={handleClose}>
+      <div className={styles.modal_header}>
+        <h2 className={styles.modal_title}>{title}</h2>
       </div>
-    </div>
+      <div className={styles.modal_body}>{children}</div>
+      <div className={styles.modal_footer}>
+        <Button text="확인" onClick={handleConfirm} variant="primary" />
+        <Button text="취소" onClick={handleClose} variant="primary" />
+      </div>
+    </dialog>
   );
-}
+};
+
+export default Modal;

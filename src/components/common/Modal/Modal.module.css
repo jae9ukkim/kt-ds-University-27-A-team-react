@@ -1,4 +1,4 @@
-.modal-overlay {
+/* .modal-overlay {
   position: fixed;
   inset: 0;
   background: rgba(0, 0, 0, 0.151);
@@ -13,4 +13,60 @@
   border-radius: 12px;
   padding: 24px;
   width: 480px;
+} */
+
+.modal {
+  /* 브라우저 기본 스타일 초기화 */
+  padding: 0;
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+
+  /* 중앙 배치 */
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  width: 480px;
+  background: #fff;
+  margin: 0; /* 중요: dialog 기본 마진 제거 */
+}
+
+.modal::backdrop {
+  background: rgba(0, 0, 0, 0.5); /* 어두운 배경 */
+}
+
+.modal_header {
+  padding: 20px;
+  border-bottom: 1px solid #eee;
+}
+.modal_title {
+  margin: 0;
+  font-size: 18px;
+}
+.modal_body {
+  padding: 20px;
+}
+.modal_footer {
+  padding: 15px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.submit {
+  background: #007bff;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.cancel {
+  background: #eee;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
 }

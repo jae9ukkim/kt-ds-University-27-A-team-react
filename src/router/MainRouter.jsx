@@ -21,7 +21,7 @@ import { ManagerFAQmodifyForm } from "../components/psj/manager/faq/ManagerFAQmo
 import { UserInquiryMainPage } from "../components/psj/member/pages/UserInquiryMainPage";
 import { UserInquiryContentPage } from "../components/psj/member/pages/UserInquiryContentPage";
 import AdminLoginPage from "../components/swc/AdminLoginPage";
-import DemandSurveyRegist from "../layout/DemandSurveyRegist.jsx";
+import SurveyRegistLayout from "../layout/adminSurveyLayout/regist/SurveyRegistLayout.jsx";
 import CheckPassword from "../components/ihg/page/CheckPassword";
 import { UserAllInquiryListPage } from "../components/psj/member/pages/UserAllInquiryListPage";
 import { ManagerLayout } from "../layout/InquiryLayout/ManagerLayout";
@@ -37,6 +37,7 @@ import SurveyMainLayout from "../layout/memberSurveyLayout/surveyMainLayout/Surv
 import SurveyPage from "../components/jys/page/survey/SurveyPage.jsx";
 import PrePostPage from "../components/jys/page/survey/PrePostPage.jsx";
 import SatisfactionPage from "../components/jys/page/survey/SatisfactionPage.jsx";
+import SurveyParticipantsListLayout from "../layout/adminSurveyLayout/participantsMember/SurveyParticipantsListLayout.jsx";
 
 const MainRouter = () => {
   const router = createBrowserRouter([
@@ -174,8 +175,8 @@ const MainRouter = () => {
           element: <AdminLoginPage />, // 관리자 로그인 페이지
         },
         {
-          path: "demandsurvey",
-          element: <DemandSurveyRegist />,
+          path: "survey/regist",
+          element: <SurveyRegistLayout />, // 새 설문 등록 페이지
         },
         {
           path: "/admin/survey/demand/list",
@@ -209,6 +210,10 @@ const MainRouter = () => {
         {
           path: "/admin/survey/pre-post/response", // 사전/사후 설문 답변보기
           element: <SurveyResponse />,
+        },
+        {
+          path: "survey/participant",
+          element: <SurveyParticipantsListLayout />, // 설문 참여자 목록 보기
         },
       ],
     },
