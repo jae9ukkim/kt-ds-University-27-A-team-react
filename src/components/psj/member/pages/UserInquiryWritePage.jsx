@@ -1,7 +1,8 @@
 import { useState } from "react";
-import Modal from "../../../common/Modal/Modal";
+
 import Button from "../../../common/button/Button";
 import InputGroup from "../../../common/inputGroup/InputGroup";
+import { Modal } from "../../../common/Modal/Modal";
 
 export const UserInquiryWritePage = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);

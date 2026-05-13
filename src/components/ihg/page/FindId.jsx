@@ -51,7 +51,7 @@ export default function FindId() {
   return (
     <div style={{ maxWidth: 480, margin: "0 auto", padding: 20 }}>
       <h1>아이디 찾기</h1>
-      <form onSubmit={handleSubmit}>
+      <div>
         <div style={{ marginBottom: 12 }}>
           <InputGroup
             label="회사명"
@@ -76,8 +76,8 @@ export default function FindId() {
             onChange={(e) => setEmail(e.target.value)}
           />
         </div>
-        <Button text="찾기" type="submit" />
-      </form>
+        <Button text="찾기" onClick={handleSubmit} />
+      </div>
       {result && <Message message={result} />}
       <Link to="/login">로그인 하러 가기</Link>
     </div>

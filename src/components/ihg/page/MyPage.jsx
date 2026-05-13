@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 
 const MyPage = () => {
   return (
-    <section style={{ padding: "24px", maxWidth: "720px", margin: "0 auto" }}>
+    <div style={{ padding: "24px", maxWidth: "720px", margin: "0 auto" }}>
       <h1 style={{ marginBottom: "16px" }}>마이페이지</h1>
       <div
         style={{
@@ -29,7 +29,7 @@ const MyPage = () => {
           </Link>
         </div>
       </div>
-    </section>
+    </div>
   );
 };
 

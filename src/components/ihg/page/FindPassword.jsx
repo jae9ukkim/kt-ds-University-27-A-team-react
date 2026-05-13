@@ -50,7 +50,7 @@ const FindPassword = () => {
         fontFamily: "sans-serif",
       }}
     >
-      <form onSubmit={handleSearchSubmit}>
+      <div>
         <h2>비밀번호 찾기</h2>
         <div style={{ marginBottom: 12 }}>
           <InputGroup
@@ -84,8 +84,8 @@ const FindPassword = () => {
             onChange={(e) => setEmail(e.target.value)}
           />
         </div>
-        <Button text="찾기" type="submit" />
-      </form>
+        <Button text="찾기" onClick={handleSearchSubmit} />
+      </div>
 
       {searchResult === false && <Message message={message} color="#d32f2f" />}
     </div>

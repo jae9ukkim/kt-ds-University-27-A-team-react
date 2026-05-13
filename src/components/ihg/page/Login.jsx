@@ -86,7 +86,7 @@ const Login = () => {
           <Button text="회원가입" onClick={() => navigate("/signup")} />
         </div>
       </div>
-      <div>
+      <div style={{ marginTop: 16, display: "flex", justifyContent: "center" }}>
         <Link to="/find-id" style={{ textDecoration: "none" }}>
           아이디 찾기
         </Link>
@@ -97,9 +97,11 @@ const Login = () => {
           비밀번호 찾기
         </Link>
       </div>
-      <Link to="/admin/login" style={{ textDecoration: "none" }}>
-        관리자 로그인
-      </Link>
+      <div style={{ marginTop: 16, display: "flex", justifyContent: "center" }}>
+        <Link to="/admin/login" style={{ textDecoration: "none" }}>
+          관리자 로그인
+        </Link>
+      </div>
     </div>
   );
 };

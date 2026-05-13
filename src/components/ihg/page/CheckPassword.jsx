@@ -39,7 +39,7 @@ const CheckPassword = () => {
   return (
     <div className="check-password-container">
       <h1>비밀번호 확인</h1>
-      <form onSubmit={handleSubmit}>
+      <div>
         <div className="password-input-group">
           <InputGroup
             label="비밀번호"
@@ -56,8 +56,8 @@ const CheckPassword = () => {
             />
           )}
         </div>
-        <Button text="확인" type="submit"></Button>
-      </form>
+        <Button text="확인" onClick={handleSubmit} />
+      </div>
       <div className="attempt-count">시도: {failCount}/5</div>
     </div>
   );

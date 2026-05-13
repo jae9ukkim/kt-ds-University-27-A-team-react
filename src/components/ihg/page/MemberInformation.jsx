@@ -1,13 +1,14 @@
 import { useSelector } from "react-redux";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import Button from "../../common/button/Button";
 import InputGroup from "../../common/inputGroup/InputGroup";
 
 const MemberInformation = () => {
   const { userInfo } = useSelector((state) => state.user);
   // 조회 겸 수정페이지로 해야함
+  const navigate = useNavigate();
   return (
-    <section style={{ padding: "24px", maxWidth: "720px", margin: "0 auto" }}>
+    <div style={{ padding: "24px", maxWidth: "720px", margin: "0 auto" }}>
       <h1 style={{ marginBottom: "16px" }}>마이페이지</h1>
       <div
         style={{
@@ -39,28 +40,41 @@ const MemberInformation = () => {
             <div>가입일: {userInfo.joinedDate}</div>
           </div>
         </div>
-        <div style={{ display: "flex", gap: "12px", flexWrap: "wrap" }}>
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "row",
+            gap: 12,
+            alignItems: "center",
+            justifyContent: "space-around",
+          }}
+        >
           <Button
             text="정보 수정"
             onClick={() => alert("정보가 수정되었습니다")}
           />
-          {/* // 비밀번호 변경 페이지로 이동 ChangePassword.jsx */}
-          <Link
-            to="/change-password"
-            style={{
-              padding: "10px 16px",
-              borderRadius: "8px",
-              border: "1px solid #999",
-              background: "#f5f5f5",
-              color: "#333",
-              cursor: "pointer",
-            }}
-          >
-            비밀번호 변경
-          </Link>
+          <Button
+            text="비밀번호변경으로 이동"
+            onClick={() => navigate("/change-password")}
+          />
+        </div>
+        <div
+          style={{
+            marginTop: 16,
+            display: "flex",
+            gap: 12,
+            alignItems: "center",
+            justifyContent: "end",
+          }}
+        >
+          <Button
+            text="회원 탈퇴"
+            onClick={() => alert("회원 탈퇴가 완료되었습니다")}
+            variant="danger"
+          />
         </div>
       </div>
-    </section>
+    </div>
   );
 };
 
