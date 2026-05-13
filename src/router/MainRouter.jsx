@@ -7,7 +7,7 @@ import ProtectedRoute from "./ProtectedRoute";
 import Signup from "../components/ihg/page/Signup";
 import Login from "../components/ihg/page/Login";
 import Main from "../components/ihg/page/Main";
-import { NotFoundPage } from "../components/common/error/NotFoundPage";
+import NotFoundPage from "../components/common/error/NotFoundPage";
 import MainLayout from "../layout/MainLayout";
 import AddSuperManager from "../components/yjt/AddSuperManager";
 import AccountList from "../components/yjt/AccountList";
@@ -28,14 +28,18 @@ import { ManagerLayout } from "../layout/InquiryLayout/ManagerLayout";
 import { UserLayout } from "../layout/InquiryLayout/UserLayout";
 import { UserInquiryListPage } from "../components/psj/member/pages/UserInquiryListPage";
 import { UserInquiryWritePage } from "../components/psj/member/pages/UserInquiryWritePage";
-import SurveyMainPage from "../components/jys/page/surveyMainPage/SurveyMainPage";
 import SurveyDetailPage from "../components/jys/page/surveyDetailPage/SurveyDetailPage";
 import SurveyResponse from "../components/kjg/SurveyResponse";
 import SurveyReportPreview from "../components/kjg/SurveyReportPreview";
 import SurveyList from "../components/kjg/SurveyList";
 import ChangePassword from "../components/ihg/page/ChangePassword";
+import SurveyMainLayout from "../layout/memberSurveyLayout/surveyMainLayout/SurveyMainLayout.jsx";
+import SurveyPage from "../components/jys/page/survey/SurveyPage.jsx";
+import PrePostPage from "../components/jys/page/survey/PrePostPage.jsx";
+import SatisfactionPage from "../components/jys/page/survey/SatisfactionPage.jsx";
 import SurveyParticipantsListLayout from "../layout/adminSurveyLayout/participantsMember/SurveyParticipantsListLayout.jsx";
 import { ManagerDashboard } from "../components/psj/manager/page/ManagerDashboard.jsx";
+import SurveyView from "../components/kjg/SurveyView.jsx";
 
 const MainRouter = () => {
   const router = createBrowserRouter([
@@ -59,9 +63,28 @@ const MainRouter = () => {
         },
         {
           path: "survey",
+          element: <SurveyMainLayout />, // 사이드바 고정 레이아웃
+
           children: [
-            { index: true, element: <SurveyMainPage /> }, // 설문 조회 페이지
-            { path: ":surveyId", element: <SurveyDetailPage /> }, // 설문 디테일 페이지
+            {
+              index: true,
+              element: <SurveyPage />, // 설문 조회
+            },
+
+            {
+              path: "satisfaction",
+              element: <SatisfactionPage />, // 만족도 조사
+            },
+
+            {
+              path: "pre-post",
+              element: <PrePostPage />, // 사전/사후 설문
+            },
+
+            {
+              path: ":surveyId",
+              element: <SurveyDetailPage />, // 설문 상세
+            },
           ],
         },
         { path: "find-id", element: <FindId /> }, // 아이디 찾기 페이지
@@ -173,6 +196,21 @@ const MainRouter = () => {
           path: "/admin/survey/pre-post/list",
           element: <SurveyList surveyType={"pre-post"} />,
         }, // 사전/사후조사 목록
+        // 수요설문 내용 조회
+        {
+          path: "/admin/survey/demand/surveyView",
+          element: <SurveyView />,
+        },
+        // 만족도설문 내용 조회
+        {
+          path: "/admin/survey/satisfaction/surveyView",
+          element: <SurveyView />,
+        },
+        // 사전사후설문 내용 조회
+        {
+          path: "/admin/survey/pre-post/surveyView",
+          element: <SurveyView />,
+        },
         {
           path: "/admin/survey/demand/reportPreview", // 수요조사 결과 미리보기
           element: <SurveyReportPreview />,

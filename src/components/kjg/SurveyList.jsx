@@ -3,8 +3,8 @@ import surveyListData from "./surveys.json";
 import { useState } from "react";
 import surveyStyles from "./Survey.module.css";
 import Button from "../common/button/Button";
-import Modal from "../common/Modal/Modal";
 import tableStyles from "../common/table/Table.module.css";
+import Modal from "../common/Modal/Modal";
 
 const SurveyList = ({ surveyType }) => {
   const [surveys, setSurveys] = useState(surveyListData.surveys);
@@ -80,7 +80,11 @@ const SurveyList = ({ surveyType }) => {
                 <>
                   <tr>
                     <td rowSpan={2}>{rownum}</td>
-                    <td rowSpan={2}>{surveyTitle}</td>
+                    <td rowSpan={2}>
+                      <Link to={`/admin/survey/${surveyType}/surveyView`}>
+                        {surveyTitle}
+                      </Link>
+                    </td>
                     <td rowSpan={2}>{surveyItemCount}</td>
                     <td rowSpan={2}>{expectedTime}</td>
                     <td rowSpan={2}>{surveyState}</td>
@@ -121,7 +125,7 @@ const SurveyList = ({ surveyType }) => {
           )}
         </tbody>
       </table>
-      <div className={`flex ${surveyStyles.listButtons}`}>
+      <div className={`flex ${surveyStyles.surveyButtons}`}>
         <div>
           <Link>
             <Button text={"새 설문 등록"}></Button>

@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Message from "../../common/message/Message";
+import InputGroup from "../../common/inputGroup/InputGroup";
+import Button from "../../common/button/Button";
 
 const FindPassword = () => {
   const [id, setId] = useState("");
@@ -9,7 +11,6 @@ const FindPassword = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
-  const [step, setStep] = useState("search");
   const [message, setMessage] = useState("");
   const [searchResult, setSearchResult] = useState(null);
 
@@ -24,7 +25,6 @@ const FindPassword = () => {
     password,
     confirmPassword,
   );
-  const navigate = useNavigate();
 
   const handleSearchSubmit = (e) => {
     e.preventDefault();
@@ -41,26 +41,6 @@ const FindPassword = () => {
     );
     setSearchResult(true);
   };
-
-  const handleConfirmLink = () => {
-    setStep("reset");
-    setMessage("");
-  };
-
-  const handlePasswordSubmit = (e) => {
-    e.preventDefault();
-    if (!isPasswordValid) {
-      setMessage("비밀번호 규칙을 확인해주세요.");
-      return;
-    }
-    if (!isPasswordMatched) {
-      setMessage("비밀번호와 비밀번호 확인이 일치하지 않습니다.");
-      return;
-    }
-    setMessage("비밀번호가 변경되었습니다. 다시 로그인해주세요");
-    setStep("done");
-  };
-
   return (
     <div
       style={{
@@ -70,147 +50,46 @@ const FindPassword = () => {
         fontFamily: "sans-serif",
       }}
     >
-      {step === "search" && (
-        <form onSubmit={handleSearchSubmit}>
-          <h2>비밀번호 찾기</h2>
-          <div style={{ marginBottom: 12 }}>
-            <label htmlFor="userId">아이디</label>
-            <input
-              id="userId"
-              type="text"
-              value={id}
-              onChange={(e) => setId(e.target.value)}
-              style={{ width: "100%", padding: 8, marginTop: 4 }}
-            />
-          </div>
-          <div style={{ marginBottom: 12 }}>
-            <label htmlFor="company">회사명</label>
-            <input
-              id="company"
-              type="text"
-              value={company}
-              onChange={(e) => setCompany(e.target.value)}
-              style={{ width: "100%", padding: 8, marginTop: 4 }}
-            />
-          </div>
-          <div style={{ marginBottom: 12 }}>
-            <label htmlFor="userName">회원명</label>
-            <input
-              id="userName"
-              type="text"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              style={{ width: "100%", padding: 8, marginTop: 4 }}
-            />
-          </div>
-          <div style={{ marginBottom: 12 }}>
-            <label htmlFor="email">이메일</label>
-            <input
-              id="email"
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              style={{ width: "100%", padding: 8, marginTop: 4 }}
-            />
-          </div>
-          <button type="submit" style={{ padding: "10px 16px" }}>
-            찾기
-          </button>
-        </form>
-      )}
-
-      {searchResult === false && (
-        // <div style={{ marginTop: 20, color: "#d32f2f" }}>{message}</div>
-        <Message message={message} color="r##d32f2f" />
-      )}
-
-      {searchResult === true && step === "search" && (
-        <div
-          style={{
-            marginTop: 20,
-            padding: 16,
-            border: "1px solid #ccc",
-            borderRadius: 4,
-          }}
-        >
-          {/* <p>{message}</p> */}
-          <Message message={message} />
-          <button onClick={handleConfirmLink} style={{ padding: "10px 16px" }}>
-            확인
-          </button>
+      <div>
+        <h2>비밀번호 찾기</h2>
+        <div style={{ marginBottom: 12 }}>
+          <InputGroup
+            label="아이디"
+            type="text"
+            value={id}
+            onChange={(e) => setId(e.target.value)}
+          />
         </div>
-      )}
-
-      {step === "reset" && (
-        <form onSubmit={handlePasswordSubmit} style={{ marginTop: 24 }}>
-          <h2>비밀번호 변경</h2>
-          <div style={{ marginBottom: 12 }}>
-            <label htmlFor="newPassword">비밀번호</label>
-            <input
-              id="newPassword"
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              style={{ width: "100%", padding: 8, marginTop: 4 }}
-            />
-          </div>
-          <div style={{ marginBottom: 12 }}>
-            <label htmlFor="confirmPassword">비밀번호 확인</label>
-            <input
-              id="confirmPassword"
-              type="password"
-              value={confirmPassword}
-              onChange={(e) => setConfirmPassword(e.target.value)}
-              style={{ width: "100%", padding: 8, marginTop: 4 }}
-            />
-          </div>
-          <p style={{ marginBottom: 12, color: "#555" }}>
-            소문자/대문자/숫자/특수문자 포함 8자리 이상 입력해주세요.
-          </p>
-          <button
-            type="submit"
-            disabled={!isPasswordValid || !isPasswordMatched}
-            style={{
-              padding: "10px 16px",
-              backgroundColor:
-                !isPasswordValid || !isPasswordMatched ? "#ccc" : "#1976d2",
-              color: "#fff",
-              border: "none",
-              cursor:
-                !isPasswordValid || !isPasswordMatched
-                  ? "not-allowed"
-                  : "pointer",
-            }}
-          >
-            비밀번호 변경
-          </button>
-          {message && (
-            // <div style={{ marginTop: 16, color: "#d32f2f" }}>{message}</div>
-            <Message message={message} color="r##d32f2f" />
-          )}
-        </form>
-      )}
-
-      {step === "done" && (
-        <div
-          style={{
-            marginTop: 24,
-            padding: 16,
-            border: "1px solid #ccc",
-            borderRadius: 4,
-          }}
-        >
-          <p>비밀번호가 변경되었습니다. 다시 로그인해주세요</p>
-          <button
-            onClick={() => {
-              navigate("/login");
-            }}
-            style={{ padding: "10px 16px" }}
-          >
-            로그인 하러 가기
-          </button>
+        <div style={{ marginBottom: 12 }}>
+          <InputGroup
+            label="회사명"
+            type="text"
+            value={company}
+            onChange={(e) => setCompany(e.target.value)}
+          />
         </div>
-      )}
+        <div style={{ marginBottom: 12 }}>
+          <InputGroup
+            label="회원명"
+            type="text"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+          />
+        </div>
+        <div style={{ marginBottom: 12 }}>
+          <InputGroup
+            label="이메일"
+            type="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+          />
+        </div>
+        <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+          <Button text="찾기" onClick={handleSearchSubmit} />
+        </div>
+      </div>
+
+      {searchResult === false && <Message message={message} color="#d32f2f" />}
     </div>
   );
 };

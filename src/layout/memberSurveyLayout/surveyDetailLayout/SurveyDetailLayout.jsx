@@ -1,7 +1,7 @@
-import styles from "./SurveyLayout.module.css";
+import styles from "./SurveyDetailLayout.module.css";
 
 // 공통 레이아웃
-const SurveyLayout = ({ title, children }) => {
+const SurveyDetailLayout = ({ title, children }) => {
   return (
     <div>
       <h1 className={styles.surveyTitle}>{title}</h1>
@@ -11,4 +11,4 @@ const SurveyLayout = ({ title, children }) => {
   );
 };
 
-export default SurveyLayout;
+export default SurveyDetailLayout;

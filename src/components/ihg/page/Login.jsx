@@ -3,6 +3,8 @@ import { Link, useNavigate } from "react-router-dom";
 import { loginSuccess } from "../../../store/slices/userSlice";
 import { useDispatch } from "react-redux";
 import Message from "../../common/message/Message";
+import InputGroup from "../../common/inputGroup/InputGroup";
+import Button from "../../common/button/Button";
 
 const Login = () => {
   const [email, setEmail] = useState("");
@@ -58,93 +60,48 @@ const Login = () => {
   return (
     <div style={{ maxWidth: 420, margin: "0 auto", padding: 24 }}>
       <h1 style={{ textAlign: "center", marginBottom: 24 }}>로그인</h1>
-      <form onSubmit={handleSubmit}>
-        <label style={{ display: "block", marginBottom: 12 }}>
-          이메일
-          <input
-            type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            style={{
-              width: "100%",
-              padding: "10px 12px",
-              marginTop: 8,
-              borderRadius: 4,
-              border: "1px solid #ccc",
-            }}
-            placeholder="example@domain.com"
-            required
-          />
-        </label>
-
-        <label style={{ display: "block", marginBottom: 20 }}>
-          비밀번호
-          <input
-            type="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            style={{
-              width: "100%",
-              padding: "10px 12px",
-              marginTop: 8,
-              borderRadius: 4,
-              border: "1px solid #ccc",
-            }}
-            placeholder="비밀번호를 입력하세요"
-            required
-          />
-        </label>
+      <div onSubmit={handleSubmit}>
+        <InputGroup
+          label="이메일"
+          type="email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          placeholder="example@domain.com"
+        />
+        <InputGroup
+          label="비밀번호"
+          type="password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          placeholder="비밀번호를 입력하세요"
+        />
 
         {error && <Message message={error} color="red" />}
-
-        <button
-          type="submit"
-          disabled={loading}
-          onClick={handleLogin}
-          style={{
-            width: "100%",
-            padding: "12px 16px",
-            borderRadius: 4,
-            border: "none",
-            backgroundColor: "#1976d2",
-            color: "#fff",
-            cursor: loading ? "not-allowed" : "pointer",
-          }}
-        >
-          {loading ? "로그인 중..." : "로그인"}
-        </button>
-
-        <button
-          type="button"
-          onClick={() => navigate("/signup")}
-          style={{
-            marginTop: 12,
-            width: "100%",
-            padding: "12px 16px",
-            borderRadius: 4,
-            border: "1px solid #1976d2",
-            backgroundColor: "#fff",
-            color: "#1976d2",
-            cursor: "pointer",
-          }}
-        >
-          회원가입
-        </button>
-      </form>
-      <div>
-        <Link to="/find-id" style={{ textDecoration: "none" }}>
-          아이디 찾기
-        </Link>
-        <Link
-          to="/find-password"
-          style={{ textDecoration: "none", marginLeft: 16 }}
-        >
-          비밀번호 찾기
-        </Link>
+        <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+          <Button
+            text={loading ? "로그인 중..." : "로그인"}
+            onClick={handleLogin}
+            disabled={loading}
+          />
+          <Button text="회원가입" onClick={() => navigate("/signup")} />
+        </div>
       </div>
-      <Link to="/admin/login" style={{ textDecoration: "none" }}>
-        관리자 로그인
-      </Link>
+      <div
+        style={{
+          marginTop: 16,
+          display: "flex",
+          justifyContent: "space-around",
+        }}
+      >
+        <Button text="아이디 찾기" onClick={() => navigate("/find-id")} />
+        <Button
+          text="비밀번호 찾기"
+          onClick={() => navigate("/find-password")}
+        />
+      </div>
+      <div style={{ marginTop: 16, display: "flex", justifyContent: "center" }}>
+        <Button text="관리자 로그인" onClick={() => navigate("/admin/login")} />
+      </div>
     </div>
   );
 };

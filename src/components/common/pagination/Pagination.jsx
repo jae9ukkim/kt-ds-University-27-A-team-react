@@ -34,7 +34,7 @@ const Pagination = ({ totalItems, itemPerPage, currentPage, onPageChange }) => {
 
       {/* 다음 페이지 버튼 */}
       <button
-        onClick={() => onPageChange(currentPage + totalPages)}
+        onClick={() => onPageChange(currentPage + 1)}
         disabled={currentPage === totalPages}
       >
         {">"}

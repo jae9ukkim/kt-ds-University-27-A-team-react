@@ -1,0 +1,30 @@
+/* 검색 영역 */
+.searchBox {
+  display: flex;
+  align-items: end;
+  gap: var(--spacing-md);
+  justify-content: flex-end;
+
+  margin-bottom: var(--spacing-sm);
+}
+
+/* 검색 그룹 */
+.searchGroup {
+  display: flex;
+  gap: var(--spacing-xs);
+}
+
+/* 라벨 */
+.searchLabel {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+
+  color: var(--color-gray-700);
+}
+
+/* 검색 버튼 */
+.searchBox button {
+  height: 40px;
+  padding: 0 20px;
+  white-space: nowrap;
+}

@@ -3,8 +3,8 @@ import surveyDetailData from "../../data/surveyDetailData";
 import Button from "../../../common/button/Button";
 import InputGroup from "../../../common/inputGroup/InputGroup";
 import { useState } from "react";
-import SurveyLayout from "../../../../layout/memberSurveyLayout/surveyLayout/SurveyLayout";
 import SurveyQuestionLayout from "../../../../layout/memberSurveyLayout/surveyQuestionLayout/SurveyQuestionLayout";
+import SurveyDetailLayout from "../../../../layout/memberSurveyLayout/surveyDetailLayout/SurveyDetailLayout";
 
 // 설문 상세 페이지
 const SurveyDetailPage = () => {
@@ -60,7 +60,7 @@ const SurveyDetailPage = () => {
   }
 
   return (
-    <SurveyLayout title={survey.title}>
+    <SurveyDetailLayout title={survey.title}>
       {/* 질문 목록 출력 */}
       {survey.questions.map((question, index) => (
         <SurveyQuestionLayout
@@ -96,7 +96,7 @@ const SurveyDetailPage = () => {
 
         <Button text="취소" variant="cancel" onClick={cancelOnClickHandler} />
       </div>
-    </SurveyLayout>
+    </SurveyDetailLayout>
   );
 };
 
