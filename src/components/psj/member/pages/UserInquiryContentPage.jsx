@@ -14,6 +14,9 @@ export const UserInquiryContentPage = () => {
       <div>
         <h2>문의 제목</h2>
         <p>문의 내용</p>
+        <p>문의 내용</p>
+        <p>문의 내용</p>
+        <p>문의 내용</p>
       </div>
       <div>
         <h3>답변 내용</h3>
