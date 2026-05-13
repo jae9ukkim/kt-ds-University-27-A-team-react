@@ -1,7 +1,7 @@
 import styles from "./Table.module.css";
 
 // 공통 테이블 컴포넌트
-// 사용 방법 - SurveyMainPage 참고 바람
+// 사용 방법 - SurveyPage 참고 바람
 const Table = ({
   columns = [], // columns: 테이블 구조(헤더, 키, 렌더 방식 정의)
   data = [], // data: 실제 테이블에 표시할 데이터 목록

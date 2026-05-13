@@ -1,5 +1,5 @@
 import { NavLink } from "react-router-dom";
-import styles from "./SurveySidebar.module.css";
+import styles from "./Sidebar.module.css";
 
 const menuList = [
   {
@@ -18,7 +18,7 @@ const menuList = [
   },
 ];
 
-const SurveySidebar = () => {
+const Sidebar = () => {
   return (
     <aside className={styles.sidebar}>
       <h2 className={styles.sidebarTitle}>설문 서비스</h2>
@@ -40,4 +40,18 @@ const SurveySidebar = () => {
   );
 };
 
-export default SurveySidebar;
+export default Sidebar;
+
+{
+  /* <div className={styles.mainLayout}>
+  고정 사이드바 
+  <Sidebar />
+
+  오른쪽 내용만 변경
+  <div className={styles.content}>
+    <Outlet />
+  </div>
+</div>; 
+=> 이렇게 작성해서 사용하기
+*/
+}

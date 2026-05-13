@@ -1,0 +1,12 @@
+.mainLayout {
+  display: flex;
+  gap: 32px;
+
+  width: 100%;
+}
+
+/* 우측 컨텐츠 영역 */
+.content {
+  flex: 1;
+  min-width: 0;
+}
