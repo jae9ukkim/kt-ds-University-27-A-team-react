@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import Message from "../../common/message/Message";
+import InputGroup from "../../common/inputGroup/InputGroup";
+import Button from "../../common/button/Button";
 
 const mockMembers = [
   {
@@ -49,48 +51,34 @@ export default function FindId() {
   return (
     <div style={{ maxWidth: 480, margin: "0 auto", padding: 20 }}>
       <h1>아이디 찾기</h1>
-      <form onSubmit={handleSubmit}>
+      <div>
         <div style={{ marginBottom: 12 }}>
-          <label>
-            회사명
-            <input
-              type="text"
-              value={company}
-              onChange={(e) => setCompany(e.target.value)}
-              style={{ width: "100%", padding: 8, marginTop: 4 }}
-            />
-          </label>
+          <InputGroup
+            label="회사명"
+            type="text"
+            value={company}
+            onChange={(e) => setCompany(e.target.value)}
+          />
         </div>
         <div style={{ marginBottom: 12 }}>
-          <label>
-            회원명
-            <input
-              type="text"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              style={{ width: "100%", padding: 8, marginTop: 4 }}
-            />
-          </label>
+          <InputGroup
+            label="회원명"
+            type="text"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+          />
         </div>
         <div style={{ marginBottom: 12 }}>
-          <label>
-            이메일
-            <input
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              style={{ width: "100%", padding: 8, marginTop: 4 }}
-            />
-          </label>
+          <InputGroup
+            label="이메일"
+            type="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+          />
         </div>
-        <button type="submit" style={{ padding: "10px 16px" }}>
-          찾기
-        </button>
-      </form>
-      {result && (
-        //  <div style={{ marginTop: 20, fontWeight: 600 }}>{result}</div>
-        <Message message={result} />
-      )}
+        <Button text="찾기" onClick={handleSubmit} />
+      </div>
+      {result && <Message message={result} />}
       <Link to="/login">로그인 하러 가기</Link>
     </div>
   );

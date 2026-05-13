@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Message from "../../common/message/Message";
+import InputGroup from "../../common/inputGroup/InputGroup";
+import Button from "../../common/button/Button";
 
 const registeredUsers = {
   ids: ["admin123", "testuser", "member01"],
@@ -183,20 +185,15 @@ const Signup = () => {
       }}
     >
       <h1 style={{ marginBottom: 20 }}>회원가입</h1>
-      <form onSubmit={handleRegister}>
+      <div onSubmit={handleRegister}>
         <div style={{ marginBottom: 16 }}>
-          <label htmlFor="userId">아이디</label>
-          <input
-            id="userId"
+          <InputGroup
+            label="아이디"
             type="text"
             value={userId}
             onChange={(e) => setUserId(e.target.value.trim())}
             placeholder="아이디를 입력하세요"
-            style={{ width: "100%", padding: 8, marginTop: 4 }}
           />
-          {/* <div style={{ marginTop: 4, color: canUseId ? "green" : "red" }}>
-            {idInfo.msg}
-          </div> */}
           <Message message={idInfo.msg} color={canUseId ? "green" : "red"} />
         </div>
 
@@ -226,21 +223,18 @@ const Signup = () => {
         </div>
 
         <div style={{ marginBottom: 16 }}>
-          <label htmlFor="userName">회원명</label>
-          <input
-            id="userName"
+          <InputGroup
+            label="회원명"
             type="text"
             value={userName}
             onChange={(e) => setUserName(e.target.value)}
             placeholder="이름을 입력하세요"
-            style={{ width: "100%", padding: 8, marginTop: 4 }}
           />
         </div>
 
         <div style={{ marginBottom: 16 }}>
-          <label htmlFor="email">이메일</label>
-          <input
-            id="email"
+          <InputGroup
+            label="이메일"
             type="email"
             value={email}
             onChange={(e) => {
@@ -250,117 +244,75 @@ const Signup = () => {
               setCodeMessage("");
             }}
             placeholder="이메일을 입력하세요"
-            style={{ width: "100%", padding: 8, marginTop: 4 }}
           />
-          {/* <div style={{ marginTop: 4, color: canUseEmail ? "green" : "red" }}>
-            {emailInfo.msg}
-          </div> */}
           <Message
             message={emailInfo.msg}
             color={canUseEmail ? "green" : "red"}
           />
+        </div>
+        <div
+          style={{
+            marginBottom: 16,
+            display: "flex",
+            flexDirection: "column",
+            gap: 8,
+          }}
+        >
           {canRequestAuth && (
-            <button
-              type="button"
+            <Button
+              text="이메일 인증"
               onClick={handleSendEmailAuth}
-              disabled={codeSent} // 형식이 맞지 않거나 이미 보냈으면 비활성화
-              style={{
-                width: "100%",
-                marginTop: 10,
-                padding: "8px 12px",
-                cursor: !codeSent ? "pointer" : "not-allowed",
-                backgroundColor: canRequestAuth && !codeSent ? "#fff" : "#eee",
-                color: canRequestAuth && !codeSent ? "#007bff" : "#999",
-                border: "1px solid #ccc",
-                borderRadius: 4,
-              }}
-            >
-              이메일 인증
-            </button>
+              disabled={codeSent}
+              variant={codeSent ? "disabled" : "primary"}
+            />
+          )}
+
+          {codeSent && (
+            <>
+              <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
+                <input
+                  id="authCode"
+                  type="text"
+                  value={enteredCode}
+                  onChange={(e) => setEnteredCode(e.target.value.trim())}
+                  placeholder="인증번호를 입력하세요"
+                  style={{
+                    width: "80%",
+                    padding: 8,
+                    marginTop: 4,
+                  }}
+                />
+                <Button text="인증" onClick={handleVerifyCode} />
+              </div>
+              <Message
+                message={codeMessage}
+                color={emailVerified ? "green" : "red"}
+              />
+            </>
           )}
         </div>
-
-        {codeSent && (
-          <div style={{ marginBottom: 16 }}>
-            <label htmlFor="authCode">인증번호</label>
-            <div>
-              <input
-                id="authCode"
-                type="text"
-                value={enteredCode}
-                onChange={(e) => setEnteredCode(e.target.value.trim())}
-                placeholder="인증번호를 입력하세요"
-                style={{
-                  width: "80%",
-                  padding: 8,
-                  marginTop: 4,
-                }}
-              />
-              <button
-                type="button"
-                onClick={handleVerifyCode}
-                style={{
-                  width: "15%",
-                  marginTop: 10,
-                  padding: "8px 12px",
-                  cursor: "pointer",
-                }}
-              >
-                인증
-              </button>
-            </div>
-            {/* <div
-              style={{ marginTop: 4, color: emailVerified ? "green" : "red" }}
-            >
-              {codeMessage}
-            </div> */}
-            <Message
-              message={codeMessage}
-              color={emailVerified ? "green" : "red"}
-            />
-          </div>
-        )}
-
         <div style={{ marginBottom: 16 }}>
-          <label htmlFor="password">비밀번호</label>
-          <input
-            id="password"
+          <InputGroup
+            label="비밀번호"
             type="password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             placeholder="비밀번호를 입력하세요"
-            style={{ width: "100%", padding: 8, marginTop: 4 }}
           />
-          {/* <div
-            style={{
-              marginTop: 4,
-              color: validatePassword(password) ? "green" : "red",
-            }}
-          >
-            {passwordInfo.msg}
-          </div> */}
           <Message
             message={passwordInfo.msg}
             color={validatePassword(password) ? "green" : "red"}
           />
         </div>
-
-        <button
-          type="submit"
-          disabled={!canRegister}
-          style={{
-            width: "100%",
-            padding: 12,
-            background: canRegister ? "#007bff" : "#ccc",
-            color: "#fff",
-            border: "none",
-            borderRadius: 4,
-            cursor: canRegister ? "pointer" : "not-allowed",
-          }}
-        >
-          등록하기
-        </button>
-      </form>
+        <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+          <Button
+            text="등록하기"
+            onClick={handleRegister}
+            disabled={!canRegister}
+            variant={canRegister ? "primary" : "disabled"}
+          />
+        </div>
+      </div>
     </div>
   );
 };

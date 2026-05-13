@@ -2,6 +2,7 @@
 .cancel,
 .success,
 .danger,
+.disabled,
 .outline {
   display: inline-flex;
   justify-content: center;
@@ -75,6 +76,16 @@
 
 .danger:hover {
   opacity: 0.9;
+}
+
+/* disabled */
+/* 비활성화 */
+.disabled {
+  background-color: var(--color-gray-100);
+  color: var(--color-gray-700);
+
+  border-color: var(--color-gray-300);
+  cursor: not-allowed;
 }
 
 /* outline */
