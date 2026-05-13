@@ -1,10 +1,13 @@
 import styles from "./Table.module.css";
 
 // 공통 테이블 컴포넌트
-// columns: 테이블 구조(헤더, 키, 렌더 방식 정의)
-// data: 실제 테이블에 표시할 데이터 목록
-// 모를 시 - SurveyMainPage 확인
-const Table = ({ columns, data }) => {
+// 사용 방법 - SurveyMainPage 참고 바람
+const Table = ({
+  columns = [], // columns: 테이블 구조(헤더, 키, 렌더 방식 정의)
+  data = [], // data: 실제 테이블에 표시할 데이터 목록
+  rowKey = "id", // 각 row의 고유 key로 사용할 필드명
+  emptyText = "데이터가 없습니다.", // 글씨 수정 하고 싶을 시 인포트해서 수정
+}) => {
   return (
     <div className={styles.tableWrapper}>
       <table className={styles.table}>
@@ -12,8 +15,18 @@ const Table = ({ columns, data }) => {
         <thead>
           <tr>
             {/* columns 배열을 기반으로 헤더 생성 */}
-            {columns.map((column) => (
-              <th key={column.key}>
+            {columns.map((column, index) => (
+              <th
+                key={column.key || index} // key값이 없을 경우 index 사용
+                style={{
+                  width: column.width || "auto",
+                }}
+                // th 전용 클래스 + 정렬 클래스 적용
+                className={`
+                  ${column.thClassName || ""}
+                  ${column.align ? styles[column.align] : ""}
+                `}
+              >
                 {/* 각 컬럼의 header 값 출력 */}
                 {column.header}
               </th>
@@ -24,20 +37,39 @@ const Table = ({ columns, data }) => {
         {/* 테이블 본문 영역 */}
         <tbody>
           {/* data 배열을 기준으로 row 생성 */}
-          {data.length > 0 ? (
+          {/* '?' => API 호출 전 undefined 방지 */}
+          {data?.length > 0 ? (
             data.map((item, index) => (
-              <tr key={item.id || index}>
+              <tr key={item[rowKey] || index}>
+                {/* 
+                  rowKey 기준으로 고유 key 설정 
+                  ex) item.id 
+                  ex) item.boardId
+                  */}
                 {/* 각 row에서 columns 기준으로 cell 생성 */}
-                {columns.map((column) => (
+                {columns.map((column, colIndex) => (
                   <td
-                    key={column.key}
-                    className={column.className ? styles[column.className] : ""}
+                    key={column.key || colIndex}
+                    // td 전용 클래스 + 정렬 클래스 적용
+                    className={`
+                      ${column.tdClassName || ""}
+                      ${column.align ? styles[column.align] : ""}
+                    `}
                   >
-                    {/* 
-                      column.render가 있으면
-                      해당 함수로 커스텀 렌더링 실행
+                    {/*
+                      column.render 존재 시
 
-                      없으면 item[column.key] 값을 그대로 출력
+                      커스텀 렌더링 실행
+
+                      예:
+                      - Link
+                      - 버튼
+                      - 상태 뱃지
+                      - 날짜 포맷
+                      - JSX UI 등
+
+                      render가 없으면
+                      item[column.key] 값 그대로 출력
                     */}
                     {column.render
                       ? column.render(item, styles)
@@ -50,7 +82,7 @@ const Table = ({ columns, data }) => {
             <tr>
               {/* 해당 데이터가 없을 경우 */}
               <td colSpan={columns.length} className={styles.empty}>
-                데이터가 없습니다.
+                {emptyText}
               </td>
             </tr>
           )}

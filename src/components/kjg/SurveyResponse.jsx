@@ -1,18 +1,18 @@
 import { useState } from "react";
 import reponseResult from "./surveyResponseData.json";
-import styles from "../common/table/Table.module.css";
-import "./Survey.css";
+import tableStyles from "../common/table/Table.module.css";
+import surveyStyles from "./Survey.module.css";
 
 const SurveyResponse = () => {
   const [{ surveyTitle, results }, setResponseResult] = useState(reponseResult);
 
   return (
-    <div className="response-wrapper">
+    <div className="container">
       <h1>[{surveyTitle}] 답변</h1>
       {results.map(({ category, questions }) => {
         return (
           <>
-            <div className="flex-row">
+            <div className={`flex ${surveyStyles.category}`}>
               <div>설문 영역</div>
               <div>{category}</div>
             </div>
@@ -24,7 +24,7 @@ const SurveyResponse = () => {
                     <div></div>
                   </div> */}
                   {question_type !== "input" && (
-                    <table className={styles.surveyTable}>
+                    <table className={tableStyles.table}>
                       <thead>
                         <tr>
                           <th>설문 제목</th>
@@ -50,7 +50,7 @@ const SurveyResponse = () => {
                     </table>
                   )}
                   {question_type === "input" && (
-                    <table className={styles.surveyTable}>
+                    <table className={tableStyles.table}>
                       <thead>
                         <tr>
                           <th>설문 제목</th>

@@ -1,6 +1,6 @@
 import { useSelector } from "react-redux";
-import FirstPage from "../components/ksw/manager/demandSurvey/regist/FirstPage";
-import SecondPage from "../components/ksw/manager/demandSurvey/regist/SecondPage";
+import FirstPage from "../../../components/ksw/manager/demandSurvey/regist/FirstPage";
+import SecondPage from "../../../components/ksw/manager/demandSurvey/regist/SecondPage";
 
 /**
  * 설문 등록 메인 컴포넌트
@@ -8,7 +8,7 @@ import SecondPage from "../components/ksw/manager/demandSurvey/regist/SecondPage
  * SecondPage(설문 항목 입력)를 전환하는 역할을 담당한다.
  */
 
-const DemondSurveyRegist = () => {
+const SurveyRegistLayout = () => {
   // Redux store에서 현재 화면 모드를 가져온다.
   // viewMode 값은 "firstPage" 또는 "secondPage"로 설정된다.
   const viewMode = useSelector((state) => state.survey.viewMode);
@@ -21,4 +21,4 @@ const DemondSurveyRegist = () => {
   );
 };
 
-export default DemondSurveyRegist;
+export default SurveyRegistLayout;

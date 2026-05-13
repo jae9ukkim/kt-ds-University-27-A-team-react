@@ -1,8 +1,9 @@
 import { useState } from "react";
-import "./Survey.css";
+import surveyStyles from "./Survey.module.css";
 import reportData from "./reportData.json";
 import { category, questions } from "./chartData.json";
 import BarChart from "../common/chart/BarChart";
+import tableStyles from "../common/table/Table.module.css";
 
 const SurveyReportPreview = () => {
   const [
@@ -21,33 +22,33 @@ const SurveyReportPreview = () => {
   ] = useState(reportData.report);
   console.log(reportData.report);
   return (
-    <>
-      <div className="flex-row preview">
-        <div className="preview-headers">설문 제목</div>
-        <div className="preview-content">{title}</div>
+    <div className="container">
+      <div className={`flex ${surveyStyles.preview}`}>
+        <div className={surveyStyles.previewHeaders}>설문 제목</div>
+        <div className={surveyStyles.previewContent}>{title}</div>
       </div>
-      <div className="flex-row preview">
-        <div className="preview-headers">설문 부제목</div>
-        <div className="preview-content">{subTitle}</div>
+      <div className={`flex ${surveyStyles.preview}`}>
+        <div className={surveyStyles.previewHeaders}>설문 부제목</div>
+        <div className={surveyStyles.previewContent}>{subTitle}</div>
       </div>
-      <div className="flex-row preview">
-        <div className="preview-headers">설문 등록자</div>
-        <div className="preview-content">{register}</div>
+      <div className={`flex ${surveyStyles.preview}`}>
+        <div className={surveyStyles.previewHeaders}>설문 등록자</div>
+        <div className={surveyStyles.previewContent}>{register}</div>
       </div>
-      <div className="flex-row preview">
-        <div className="preview-headers">설문 기간</div>
-        <div className="preview-content">
+      <div className={`flex ${surveyStyles.preview}`}>
+        <div className={surveyStyles.previewHeaders}>설문 기간</div>
+        <div className={surveyStyles.previewContent}>
           '{startDate} ~ '{endDate}
         </div>
       </div>
-      <div className="flex-row preview">
-        <div className="preview-headers">보고서 개요</div>
-        <div className="preview-content">{overview}</div>
+      <div className={`flex ${surveyStyles.preview}`}>
+        <div className={surveyStyles.previewHeaders}>보고서 개요</div>
+        <div className={surveyStyles.previewContent}>{overview}</div>
       </div>
-      <div className="flex-row preview">
-        <div className="preview-headers">전체 모집단 참여율</div>
-        <div className="preview-content">
-          <table>
+      <div className={`flex ${surveyStyles.preview}`}>
+        <div className={surveyStyles.previewHeaders}>전체 모집단 참여율</div>
+        <div className={surveyStyles.previewContent}>
+          <table className={tableStyles.table}>
             <thead>
               <tr>
                 <th>구분</th>
@@ -67,9 +68,11 @@ const SurveyReportPreview = () => {
           </table>
         </div>
       </div>
-      <div className="flex-row preview">
-        <div className="preview-headers">수요 설문 분야 및 결과</div>
-        <div className="preview-content">
+      <div className={`flex ${surveyStyles.preview}`}>
+        <div className={surveyStyles.previewHeaders}>
+          수요 설문 분야 및 결과
+        </div>
+        <div className={surveyStyles.previewContent}>
           <div>{category}</div>
           <div>
             {questions.map(
@@ -89,7 +92,7 @@ const SurveyReportPreview = () => {
           </div>
         </div>
       </div>
-    </>
+    </div>
   );
 };
 

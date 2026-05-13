@@ -3,7 +3,7 @@ import styles from "./Select.module.css";
 const Select = ({ options, variant = "primary", ...props }) => {
   return (
     <>
-      <select className={styles[variant]} name="" id="">
+      <select className={styles[variant]} name="" id="" {...props}>
         {options.length > 0 ? (
           options.map((option) => {
             const getName =

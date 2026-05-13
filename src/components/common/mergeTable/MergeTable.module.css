@@ -1,0 +1,131 @@
+.tableWrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+/* 테이블 */
+.table {
+  width: 100%;
+  min-width: 768px;
+
+  border-collapse: collapse;
+  background-color: var(--color-white);
+
+  border-top: 2px solid var(--color-gray-900);
+  border-bottom: 1px solid var(--color-gray-300);
+}
+
+/* 헤더 */
+.table th {
+  padding: 14px 12px;
+
+  background-color: var(--color-gray-100);
+  border-bottom: 1px solid var(--color-gray-300);
+
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-gray-900);
+
+  text-align: center;
+  vertical-align: middle;
+
+  white-space: nowrap;
+}
+
+/* 본문 */
+.table td {
+  padding: 16px 12px;
+
+  border-bottom: 1px solid var(--color-gray-200);
+
+  font-size: var(--font-size-sm);
+  color: var(--color-gray-700);
+
+  text-align: center;
+  vertical-align: middle;
+
+  word-break: keep-all;
+}
+
+/* 마지막 row border 제거 */
+.table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* row hover */
+.table tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+.table tbody tr:hover {
+  background-color: var(--color-gray-50);
+}
+
+/* 정렬 */
+.left {
+  text-align: left !important;
+}
+
+.center {
+  text-align: center !important;
+}
+
+.right {
+  text-align: right !important;
+}
+
+/* 상태 공통 */
+.status {
+  display: inline-block;
+
+  min-width: 70px;
+  padding: 4px 10px;
+
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+}
+
+/* 진행중 */
+.progress {
+  background-color: #eef4ff;
+  color: var(--color-primary);
+  border-color: #bfdbfe;
+}
+
+/* 대기 */
+.wait {
+  background-color: #fff7ed;
+  color: #c2410c;
+  border-color: #fed7aa;
+}
+
+/* 완료 */
+.complete {
+  background-color: #f0fdf4;
+  color: var(--color-success);
+  border-color: #bbf7d0;
+}
+
+/* 종료 */
+.expired {
+  background-color: var(--color-gray-100);
+  color: var(--color-gray-500);
+  border-color: var(--color-gray-300);
+}
+
+/* 병합 셀 스타일 예시 */
+.mergeCell {
+  background-color: var(--color-gray-50);
+  font-weight: var(--font-weight-bold);
+  vertical-align: middle;
+}
+
+/* 빈 데이터 */
+.empty {
+  padding: 60px 0 !important;
+  color: var(--color-gray-500);
+  text-align: center;
+}

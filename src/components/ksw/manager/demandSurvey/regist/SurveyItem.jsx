@@ -10,7 +10,7 @@ import {
   updateSurvey,
   updateSurveyCategory,
   updateSurveyRequired,
-} from "../../store/slices/surveySlice";
+} from "../../../../../store/slices/surveySlice.js";
 import InputGroup from "../../../../common/inputGroup/InputGroup.jsx";
 import Button from "../../../../common/button/Button.jsx";
 
