@@ -39,6 +39,7 @@ import PrePostPage from "../components/jys/page/survey/PrePostPage.jsx";
 import SatisfactionPage from "../components/jys/page/survey/SatisfactionPage.jsx";
 import SurveyParticipantsListLayout from "../layout/adminSurveyLayout/participantsMember/SurveyParticipantsListLayout.jsx";
 import SurveyView from "../components/kjg/SurveyView.jsx";
+import EnvironmentVariableLayout from "../layout/environmentVariable/environmentVariableLayout.jsx";
 
 const MainRouter = () => {
   const router = createBrowserRouter([
@@ -230,6 +231,10 @@ const MainRouter = () => {
         {
           path: "survey/participant",
           element: <SurveyParticipantsListLayout />, // 설문 참여자 목록 보기
+        },
+        {
+          path: "env",
+          element: <EnvironmentVariableLayout />, // 환경 변수 목록
         },
       ],
     },

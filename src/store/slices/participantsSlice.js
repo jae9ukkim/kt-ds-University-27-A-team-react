@@ -55,7 +55,7 @@ const participantsSlice = createSlice({
         );
       }
 
-      state.searchResults = results; // ✅ 반드시 갱신
+      state.searchResults = results;
       state.searchMessage = results.length === 0 ? "검색결과가 없습니다." : "";
       state.filter.currentPage = 1;
 
