@@ -10,16 +10,14 @@ const SurveyQuestionLayout = ({
   return (
     // 질문 전체 영역
     <div className={styles.surveyQuestion}>
-      <div className={styles.questionTitle}>
-        {/* 질문 번호 */}
-        <span>{number}.</span>
+      {/* 질문 제목 */}
+      <span>{number}.</span>
 
-        {/* 질문 내용 */}
-        <span>{question}</span>
+      {/* 질문 내용 */}
+      <span>{question}</span>
 
-        {/* 필수 질문 표시 */}
-        {required && <span className={styles.required}>필수</span>}
-      </div>
+      {/* 필수 질문 표시 */}
+      {required && <span className={styles.required}>필수</span>}
 
       {/* 질문 입력 영역 */}
       <div className={styles.questionBody}>{children}</div>
