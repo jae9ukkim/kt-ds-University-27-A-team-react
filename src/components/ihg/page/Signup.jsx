@@ -3,19 +3,22 @@ import { useNavigate } from "react-router-dom";
 import Message from "../../common/message/Message";
 import InputGroup from "../../common/inputGroup/InputGroup";
 import Button from "../../common/button/Button";
+import Select from "../../common/Select/Select";
 
 const registeredUsers = {
   ids: ["admin123", "testuser", "member01"],
   emails: ["admin@company.com", "test@company.com", "member@company.com"],
 };
 
-const companyOptions = [
-  "직접 입력",
-  "삼성전자",
-  "LG전자",
-  "현대자동차",
-  "카카오",
-];
+const companyOptions = {
+  company: [
+    { name: "직접 입력" },
+    { name: "삼성전자" },
+    { name: "LG전자" },
+    { name: "현대자동차" },
+    { name: "카카오" },
+  ],
+};
 
 const validatePassword = (password) => {
   const lengthCheck = password.length >= 8;
@@ -29,7 +32,7 @@ const validatePassword = (password) => {
 const Signup = () => {
   const navigate = useNavigate();
   const [userId, setUserId] = useState("");
-  const [company, setCompany] = useState(companyOptions[0]);
+  const [company, setCompany] = useState(companyOptions.company[0].name);
   const [customCompany, setCustomCompany] = useState("");
   const [userName, setUserName] = useState("");
   const [email, setEmail] = useState("");
@@ -174,16 +177,7 @@ const Signup = () => {
   };
 
   return (
-    <div
-      style={{
-        maxWidth: 520,
-        margin: "40px auto",
-        padding: 20,
-        border: "1px solid #ccc",
-        borderRadius: 10,
-        background: "#f9f9f9",
-      }}
-    >
+    <div style={{ maxWidth: "50%", margin: "0 auto", padding: "1rem" }}>
       <h1 style={{ marginBottom: 20 }}>회원가입</h1>
       <div onSubmit={handleRegister}>
         <div style={{ marginBottom: 16 }}>
@@ -199,25 +193,37 @@ const Signup = () => {
 
         <div style={{ marginBottom: 16 }}>
           <label htmlFor="company">회사명</label>
-          <select
-            id="company"
-            value={company}
-            onChange={(e) => setCompany(e.target.value)}
-            style={{ width: "100%", padding: 8, marginTop: 4 }}
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              paddingBottom: 12,
+            }}
           >
-            {companyOptions.map((companyOption) => (
-              <option key={companyOption} value={companyOption}>
-                {companyOption}
-              </option>
-            ))}
-          </select>
+            <Select
+              options={companyOptions.company}
+              onChange={(e) => setCompany(e.target.value)}
+              variant="cancel"
+            />
+          </div>
           {company === "직접 입력" && (
             <input
               type="text"
               value={customCompany}
               onChange={(e) => setCustomCompany(e.target.value)}
               placeholder="회사명을 직접 입력하세요"
-              style={{ width: "100%", padding: 8, marginTop: 8 }}
+              style={{
+                width: "100%",
+                padding: "12px 14px",
+                border: "1px solid var(--color-border)",
+                borderRadius: "var(--radius-sm)",
+                backgroundColor: "var(--color-white)",
+                fontSize: "var(--font-size-md)",
+                color: "var(--color-gray-900)",
+                outline: "none",
+                transition:
+                  "border-color var(--transition-fast), box-shadow var(--transition-fast)",
+              }}
             />
           )}
         </div>

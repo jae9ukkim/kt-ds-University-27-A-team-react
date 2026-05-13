@@ -7,7 +7,7 @@ import ProtectedRoute from "./ProtectedRoute";
 import Signup from "../components/ihg/page/Signup";
 import Login from "../components/ihg/page/Login";
 import Main from "../components/ihg/page/Main";
-import { NotFoundPage } from "../components/common/error/NotFoundPage";
+import NotFoundPage from "../components/common/error/NotFoundPage";
 import MainLayout from "../layout/MainLayout";
 import AddSuperManager from "../components/yjt/AddSuperManager";
 import AccountList from "../components/yjt/AccountList";

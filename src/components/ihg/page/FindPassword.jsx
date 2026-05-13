@@ -84,7 +84,9 @@ const FindPassword = () => {
             onChange={(e) => setEmail(e.target.value)}
           />
         </div>
-        <Button text="찾기" onClick={handleSearchSubmit} />
+        <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+          <Button text="찾기" onClick={handleSearchSubmit} />
+        </div>
       </div>
 
       {searchResult === false && <Message message={message} color="#d32f2f" />}
