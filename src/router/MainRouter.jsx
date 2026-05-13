@@ -28,12 +28,15 @@ import { ManagerLayout } from "../layout/InquiryLayout/ManagerLayout";
 import { UserLayout } from "../layout/InquiryLayout/UserLayout";
 import { UserInquiryListPage } from "../components/psj/member/pages/UserInquiryListPage";
 import { UserInquiryWritePage } from "../components/psj/member/pages/UserInquiryWritePage";
-import SurveyMainPage from "../components/jys/page/surveyMainPage/SurveyMainPage";
 import SurveyDetailPage from "../components/jys/page/surveyDetailPage/SurveyDetailPage";
 import SurveyResponse from "../components/kjg/SurveyResponse";
 import SurveyReportPreview from "../components/kjg/SurveyReportPreview";
 import SurveyList from "../components/kjg/SurveyList";
 import ChangePassword from "../components/ihg/page/ChangePassword";
+import SurveyMainLayout from "../layout/memberSurveyLayout/surveyMainLayout/SurveyMainLayout.jsx";
+import SurveyPage from "../components/jys/page/survey/SurveyPage.jsx";
+import PrePostPage from "../components/jys/page/survey/PrePostPage.jsx";
+import SatisfactionPage from "../components/jys/page/survey/SatisfactionPage.jsx";
 import SurveyParticipantsListLayout from "../layout/adminSurveyLayout/participantsMember/SurveyParticipantsListLayout.jsx";
 
 const MainRouter = () => {
@@ -58,9 +61,28 @@ const MainRouter = () => {
         },
         {
           path: "survey",
+          element: <SurveyMainLayout />, // 사이드바 고정 레이아웃
+
           children: [
-            { index: true, element: <SurveyMainPage /> }, // 설문 조회 페이지
-            { path: ":surveyId", element: <SurveyDetailPage /> }, // 설문 디테일 페이지
+            {
+              index: true,
+              element: <SurveyPage />, // 설문 조회
+            },
+
+            {
+              path: "satisfaction",
+              element: <SatisfactionPage />, // 만족도 조사
+            },
+
+            {
+              path: "pre-post",
+              element: <PrePostPage />, // 사전/사후 설문
+            },
+
+            {
+              path: ":surveyId",
+              element: <SurveyDetailPage />, // 설문 상세
+            },
           ],
         },
         { path: "find-id", element: <FindId /> }, // 아이디 찾기 페이지
