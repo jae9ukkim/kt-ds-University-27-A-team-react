@@ -1,4 +1,4 @@
-import styles from "./SearchBox .module.css";
+import styles from "./SearchBox.module.css";
 
 // 검색
 const SearchBox = () => {
