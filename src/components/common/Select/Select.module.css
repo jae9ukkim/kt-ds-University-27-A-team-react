@@ -1,83 +1,74 @@
-* {
-  /* -moz-appearance: none;
+/* 기본 select 공통 스타일 */
+.primary,
+.success,
+.warning,
+.danger,
+.cancel {
+  width: 100%;
+  height: 40px;
+
+  padding: 0 40px 0 12px;
+
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+
+  background-color: var(--color-white);
+  color: var(--color-gray-900);
+
+  font-size: var(--font-size-sm);
+  font-family: var(--font-family-base);
+
+  outline: none;
+  cursor: pointer;
+
+  transition: var(--transition-fast);
+
+  /* 기본 브라우저 스타일 제거 */
+  appearance: none;
   -webkit-appearance: none;
-  appearance: none; */
-  /* 기본스타일제거  */
-  /* 출처: https://daleseo.com/css-selects/ */
-}
-.danger {
-  background-color: var(--color-danger);
-  color: white;
-  border: none;
-  padding: 10px 16px;
-  border-radius: 8px;
+  -moz-appearance: none;
+
+  /* 커스텀 화살표 */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%236b7280' stroke-width='2' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 16px;
 }
 
-.danger .option {
-  color: black;
-  text-align: justify;
-  background-color: var(--color-white);
-  padding: var(--spacing-md);
-}
-.warning {
-  background-color: var(--color-warning);
-  color: white;
-  border: none;
-  padding: 10px 16px;
-  border-radius: 8px;
+/* focus */
+.primary:focus,
+.success:focus,
+.warning:focus,
+.danger:focus,
+.cancel:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-light);
 }
 
-.warning .option {
-  color: black;
-  text-align: justify;
+/* option 공통 */
+.option {
   background-color: var(--color-white);
-  padding: var(--spacing-md);
-}
-.success {
-  background-color: var(--color-success);
-  color: white;
-  border: none;
-  padding: 10px 16px;
-  border-radius: 8px;
+  color: var(--color-gray-900);
 }
 
-.success .option {
-  color: black;
-  text-align: justify;
-  background-color: var(--color-white);
-  padding: var(--spacing-md);
-}
+/* variant 색상 */
 .primary {
-  background-color: var(--color-primary);
-  color: white;
-  border: none;
-  padding: 10px 16px;
-  border-radius: 8px;
+  border-color: var(--color-primary);
 }
 
-.primary .option {
-  color: black;
-  text-align: justify;
-  background-color: var(--color-white);
-  padding: var(--spacing-md);
+.success {
+  border-color: var(--color-success);
+}
+
+.warning {
+  border-color: var(--color-warning);
+}
+
+.danger {
+  border-color: var(--color-danger);
 }
 
 .cancel {
-  background-color: #d1d5db;
-  color: #111827;
-  border: none;
-  padding: 10px 16px;
-  border-radius: 8px;
+  border-color: var(--color-gray-300);
 }
-
-.cancel .option {
-  text-align: justify;
-  background-color: var(--color-white);
-  padding: var(--spacing-md);
-}
-
-/* select {
-  background-color: var(--color-gray-200);
-  border-radius: var(--radius-sm);
-  padding: var(--spacing-md);
-} */
