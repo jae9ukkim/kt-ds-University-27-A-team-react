@@ -1,24 +1,7 @@
 import { NavLink } from "react-router-dom";
 import styles from "./Sidebar.module.css";
 
-const menuList = [
-  {
-    title: "설문 조회",
-    path: "/survey",
-  },
-
-  {
-    title: "만족도 조사",
-    path: "/survey/satisfaction",
-  },
-
-  {
-    title: "사전 / 사후 설문",
-    path: "/survey/pre-post",
-  },
-];
-
-const Sidebar = () => {
+const Sidebar = ({ menuList }) => {
   return (
     <aside className={styles.sidebar}>
       <h2 className={styles.sidebarTitle}>설문 서비스</h2>
@@ -28,6 +11,7 @@ const Sidebar = () => {
           <NavLink
             key={menu.path}
             to={menu.path}
+            end
             className={({ isActive }) =>
               `${styles.menuItem} ${isActive ? styles.active : ""}`
             }
