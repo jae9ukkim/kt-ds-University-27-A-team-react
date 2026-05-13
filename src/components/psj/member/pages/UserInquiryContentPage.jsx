@@ -1,4 +1,5 @@
 import { useNavigate, useParams } from "react-router-dom";
+import Button from "../../../common/button/Button";
 
 export const UserInquiryContentPage = () => {
   const { id } = useParams();
@@ -9,16 +10,21 @@ export const UserInquiryContentPage = () => {
   };
 
   return (
-    <>
-      <section>
+    <div>
+      <div>
         <h2>문의 제목</h2>
         <p>문의 내용</p>
-      </section>
-      <section>
+        <p>문의 내용</p>
+        <p>문의 내용</p>
+        <p>문의 내용</p>
+      </div>
+      <div>
         <h3>답변 내용</h3>
         <p>답변 내용이 여기에 표시됩니다.</p>
-      </section>
-      <button onClick={gotoReInquiryHandler}>재문의하기</button>
-    </>
+        <p>답변 내용이 여기에 표시됩니다.</p>
+        <p>답변 내용이 여기에 표시됩니다.</p>
+      </div>
+      <Button text="재문의 하기" onClick={gotoReInquiryHandler} />
+    </div>
   );
 };

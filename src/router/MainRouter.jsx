@@ -38,6 +38,7 @@ import SurveyPage from "../components/jys/page/survey/SurveyPage.jsx";
 import PrePostPage from "../components/jys/page/survey/PrePostPage.jsx";
 import SatisfactionPage from "../components/jys/page/survey/SatisfactionPage.jsx";
 import SurveyParticipantsListLayout from "../layout/adminSurveyLayout/participantsMember/SurveyParticipantsListLayout.jsx";
+import { ManagerDashboard } from "../components/psj/manager/page/ManagerDashboard.jsx";
 import SurveyView from "../components/kjg/SurveyView.jsx";
 
 const MainRouter = () => {
@@ -141,12 +142,16 @@ const MainRouter = () => {
               path: "faq/Modify/:id",
               element: <ManagerFAQmodifyForm />,
             },
+            {
+              path: "dashboard",
+              element: <ManagerDashboard />,
+            },
           ],
         },
 
         // 사용자 페이지
         {
-          path: "user/",
+          path: "user",
           element: <UserLayout />,
           children: [
             {

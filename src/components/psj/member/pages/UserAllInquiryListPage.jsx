@@ -62,7 +62,11 @@ export const UserAllInquiryListPage = () => {
     {
       header: "제목",
       key: "title",
-      render: (item) => (item.isSecret ? item.title : "비밀글입니다."),
+      render: (item) => (
+        <div onClick={gotoDetailHandler} style={{ cursor: "pointer" }}>
+          {item.isSecret ? item.title : "비밀글입니다."}
+        </div>
+      ),
     },
     { header: "작성자", key: "author" },
     { header: "작성일", key: "createdAt" },
