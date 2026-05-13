@@ -4,7 +4,7 @@ import { useState } from "react";
 import surveyStyles from "./Survey.module.css";
 import Button from "../common/button/Button";
 import tableStyles from "../common/table/Table.module.css";
-import { Modal } from "../common/Modal/Modal";
+import Modal from "../common/Modal/Modal";
 
 const SurveyList = ({ surveyType }) => {
   const [surveys, setSurveys] = useState(surveyListData.surveys);
