@@ -2,6 +2,8 @@ import { useRef, useState } from "react";
 import Modal from "../../../common/Modal/Modal";
 import Select from "../../../common/Select/Select";
 import InputGroup from "../../../common/inputGroup/InputGroup";
+import Textarea from "../../../common/textarea/Textarea";
+import Button from "../../../common/button/Button";
 
 export const UserInquiryWritePage = () => {
   const categorySelectData = [
@@ -44,17 +46,17 @@ export const UserInquiryWritePage = () => {
     <>
       <div>
         <Select options={categorySelectData} />
+        <InputGroup label="제목" placeholder="제목을 입력하세요" />
+        <Textarea placeholder="내용을 입력하세요" />
         <InputGroup
-          label="비밀글"
+          label="공개 설정"
           type="checkbox"
-          checked={isSecret}
+          name="isSecret"
+          value={isSecret ? ["true"] : []}
           onChange={handleSecretChange}
+          options={[{ value: "true", label: "비밀글" }]}
         />
-
-        <input type="text" placeholder="제목을 입력하세요" />
-        <textarea placeholder="내용을 입력하세요"></textarea>
-        <p>문의 내용은 수정할 수 없으며 재 문의하기로 문의 완수 있습니다.</p>
-        <button>등록하기</button>
+        <Button text="등록하기" />
       </div>
 
       <Modal
