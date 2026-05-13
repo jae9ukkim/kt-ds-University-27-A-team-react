@@ -4,15 +4,17 @@ import SubVariablePanel from "../../components/ksw/manager/environmentVariable/S
 
 const EnvironmentVariableLayout = () => {
   return (
-    <div className={styles.variableAlignment}>
+    <>
       <h1>환경 변수 관리</h1>
-      <div>
-        <TopVariablePanel />
+      <div className={styles.variableAlignment}>
+        <div>
+          <TopVariablePanel />
+        </div>
       </div>
       <div>
         <SubVariablePanel />
       </div>
-    </div>
+    </>
   );
 };
 
