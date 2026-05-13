@@ -112,7 +112,7 @@ const Detail = ({ name }) => {
           </>
         </div>
         <Table columns={tableHeaders} data={TableDataDetail} />
-        <div className="buttonGroup">
+        <div className={styles.buttonGroup}>
           <Button variant="primary" text="초기화" />
           <Button variant="danger" text="삭제" />
         </div>
@@ -120,6 +120,7 @@ const Detail = ({ name }) => {
       {name === "userDetail" && (
         <>
           <div className={styles.wrapper}>
+            <h1 className={styles.alignCenter}>{data.userName}설문이력</h1>
             <Table columns={tableHeadersSurvey} data={TableDataSurveyList} />
           </div>
         </>
