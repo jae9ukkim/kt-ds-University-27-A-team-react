@@ -2,7 +2,7 @@ import styles from "./SurveyMainLayout.module.css";
 import Sidebar from "../../../components/common/sidebar/Sidebar";
 import { Outlet } from "react-router-dom";
 
-// 사이드바 데이터
+// 경로
 const menuList = [
   {
     title: "설문 조회",
