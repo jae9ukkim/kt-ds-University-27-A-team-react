@@ -303,7 +303,7 @@ const columns = [
   },
 ];
 
-헤더 데이터 넣는 방법
+header 데이터 넣을 시 이 형식으로 작성
 const headerRows = [
   [
     {
