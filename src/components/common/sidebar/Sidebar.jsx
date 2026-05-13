@@ -1,10 +1,10 @@
 import { NavLink } from "react-router-dom";
 import styles from "./Sidebar.module.css";
 
-const Sidebar = ({ menuList }) => {
+const Sidebar = ({ maintitle, menuList }) => {
   return (
     <aside className={styles.sidebar}>
-      <h2 className={styles.sidebarTitle}>설문 서비스</h2>
+      <h2 className={styles.sidebarTitle}>{maintitle}</h2>
 
       <nav className={styles.menu}>
         {menuList.map((menu) => (

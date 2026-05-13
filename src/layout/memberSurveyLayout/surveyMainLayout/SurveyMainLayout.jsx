@@ -25,7 +25,7 @@ const SurveyMainLayout = () => {
   return (
     <div className={styles.mainLayout}>
       {/* 왼쪽 사이드바 */}
-      <Sidebar menuList={menuList} />
+      <Sidebar menuList={menuList} maintitle="설문 서비스" />
 
       {/* 오른쪽 컨텐츠 */}
       <div className={styles.container}>
