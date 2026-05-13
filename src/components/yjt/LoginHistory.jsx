@@ -1,5 +1,4 @@
 import { datas } from "./data/PageData";
-import { SelectData } from "../common/Select/SelectData";
 import TableData from "./data/TableData";
 import styles from "./css/LoginHistory.module.css";
 import Select from "../common/Select/Select";
