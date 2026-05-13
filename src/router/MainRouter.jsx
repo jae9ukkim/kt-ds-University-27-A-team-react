@@ -38,6 +38,7 @@ import SurveyPage from "../components/jys/page/survey/SurveyPage.jsx";
 import PrePostPage from "../components/jys/page/survey/PrePostPage.jsx";
 import SatisfactionPage from "../components/jys/page/survey/SatisfactionPage.jsx";
 import SurveyParticipantsListLayout from "../layout/adminSurveyLayout/participantsMember/SurveyParticipantsListLayout.jsx";
+import SurveyView from "../components/kjg/SurveyView.jsx";
 
 const MainRouter = () => {
   const router = createBrowserRouter([
@@ -190,6 +191,21 @@ const MainRouter = () => {
           path: "/admin/survey/pre-post/list",
           element: <SurveyList surveyType={"pre-post"} />,
         }, // 사전/사후조사 목록
+        // 수요설문 내용 조회
+        {
+          path: "/admin/survey/demand/surveyView",
+          element: <SurveyView />,
+        },
+        // 만족도설문 내용 조회
+        {
+          path: "/admin/survey/satisfaction/surveyView",
+          element: <SurveyView />,
+        },
+        // 사전사후설문 내용 조회
+        {
+          path: "/admin/survey/pre-post/surveyView",
+          element: <SurveyView />,
+        },
         {
           path: "/admin/survey/demand/reportPreview", // 수요조사 결과 미리보기
           element: <SurveyReportPreview />,

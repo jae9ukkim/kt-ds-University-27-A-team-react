@@ -1,0 +1,106 @@
+{
+  "surveyTitle": "2027년 상반기 교육 수요 조사",
+  "surveyItemCount": 147,
+  "expectedTime": 14,
+  "surveyState": "작성 중",
+  "totalTargetCount": 1500,
+  "participantCount": 0,
+  "participationRate": "",
+  "startDate": "2026-06-01",
+  "endDate": "2026-07-15",
+  "periodDays": 45,
+  "registDate": "2026-04-13 11:52:37",
+  "register": "권철우",
+  "updateDate": "-",
+  "updater": "-",
+  "results": [
+    {
+      "category": "1. 설문분야 명",
+      "questions": [
+        {
+          "question_number": 1,
+          "question_text": "1. 설문 제목",
+          "question_type": "radio",
+          "options": [
+            {
+              "value": "5",
+              "label": "매우 그렇다"
+            },
+            {
+              "value": "4",
+              "label": "그렇다"
+            },
+            {
+              "value": "3",
+              "label": "보통이다"
+            },
+            {
+              "value": "2",
+              "label": "그렇지 않다"
+            },
+            {
+              "value": "1",
+              "label": "매우 그렇지 않다"
+            }
+          ]
+        },
+        {
+          "question_number": 2,
+          "question_text": "2. 설문 제목",
+          "question_type": "checkbox",
+          "responses": {
+            "매우 그렇다": 55,
+            "그렇다": 30,
+            "보통이다": 3,
+            "그렇지 않다": 15,
+            "매우 그렇지 않다": 2,
+            "합계": 105
+          }
+        },
+        {
+          "question_number": 3,
+          "question_text": "3. 설문 제목",
+          "question_type": "input",
+          "responses": ["답변 1", "답변 2", "답변 3", "답변 4", "답변 5"]
+        }
+      ]
+    },
+    {
+      "category": "2. 설문분야 명",
+      "questions": [
+        {
+          "question_number": 4,
+          "question_text": "1. 설문 제목",
+          "question_type": "scale",
+          "responses": {
+            "매우 그렇다": 15,
+            "그렇다": 25,
+            "보통이다": 33,
+            "그렇지 않다": 23,
+            "매우 그렇지 않다": 9,
+            "합계": 105
+          }
+        },
+        {
+          "question_number": 5,
+          "question_text": "2. 설문 제목",
+          "question_type": "select",
+          "responses": {
+            "매우 그렇다": 55,
+            "그렇다": 30,
+            "보통이다": 3,
+            "그렇지 않다": 15,
+            "매우 그렇지 않다": 2,
+            "합계": 105
+          }
+        },
+        {
+          "question_number": 6,
+          "question_text": "3. 설문 제목",
+          "question_type": "input",
+          "responses": ["답변 1", "답변 2", "답변 3", "답변 4", "답변 5"]
+        }
+      ]
+    }
+  ]
+}

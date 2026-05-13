@@ -12,6 +12,36 @@
 
 /* 목록 끝 */
 
+/* 설문 내용 시작 */
+.container div {
+  font-size: var(--font-size-md);
+  padding: var(--spacing-xs);
+  margin: var(--spacing-xs);
+  justify-content: space-evenly;
+}
+
+/* .surveyView {
+  font-size: var(--font-size-md);
+  padding: var(--spacing-xs);
+  margin: var(--spacing-xs);
+  justify-content: space-evenly;
+} */
+
+.surveyView > div:first-child {
+  flex-basis: 300px;
+}
+
+.surveyView > div:nth-child(2) {
+  flex-basis: 900px;
+}
+
+.viewHeaders {
+}
+
+.viewContent {
+}
+/* 설문 내용 끝 */
+
 /* 결과 미리보기 시작 */
 .preview {
   font-size: var(--font-size-md);

@@ -80,7 +80,11 @@ const SurveyList = ({ surveyType }) => {
                 <>
                   <tr>
                     <td rowSpan={2}>{rownum}</td>
-                    <td rowSpan={2}>{surveyTitle}</td>
+                    <td rowSpan={2}>
+                      <Link to={`/admin/survey/${surveyType}/surveyView`}>
+                        {surveyTitle}
+                      </Link>
+                    </td>
                     <td rowSpan={2}>{surveyItemCount}</td>
                     <td rowSpan={2}>{expectedTime}</td>
                     <td rowSpan={2}>{surveyState}</td>
