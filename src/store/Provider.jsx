@@ -4,6 +4,7 @@ import authReducer from "./slices/authSlice";
 import userReducer from "./slices/userSlice";
 import surveyReducer from "./slices/surveySlice.js";
 import participantsReducer from "./slices/participantsSlice.js";
+import environmentVariableReducer from "./slices/environmentVariableSlice.js";
 
 const toolkitStore = configureStore({
   // toolkit store에 slice store 등록
@@ -12,6 +13,7 @@ const toolkitStore = configureStore({
     user: userReducer,
     survey: surveyReducer,
     participants: participantsReducer,
+    environment: environmentVariableReducer,
   },
 });
 
