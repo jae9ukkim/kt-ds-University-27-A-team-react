@@ -21,6 +21,8 @@ export const UserInquiryContentPage = () => {
       <div>
         <h3>답변 내용</h3>
         <p>답변 내용이 여기에 표시됩니다.</p>
+        <p>답변 내용이 여기에 표시됩니다.</p>
+        <p>답변 내용이 여기에 표시됩니다.</p>
       </div>
       <Button text="재문의 하기" onClick={gotoReInquiryHandler} />
     </div>
