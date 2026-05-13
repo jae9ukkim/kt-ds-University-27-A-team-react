@@ -5,6 +5,7 @@ import surveyStyles from "./Survey.module.css";
 import Button from "../common/button/Button";
 import tableStyles from "../common/table/Table.module.css";
 import Modal from "../common/Modal/Modal";
+import MergeTable from "../common/mergeTable/MergeTable";
 
 const SurveyList = ({ surveyType }) => {
   const [surveys, setSurveys] = useState(surveyListData.surveys);
@@ -27,9 +28,147 @@ const SurveyList = ({ surveyType }) => {
     console.log("상태변경");
   };
 
+  const data = surveyListData.surveys.flatMap(
+    (
+      rownum,
+      surveyTitle,
+      surveyItemCount,
+      expectedTime,
+      surveyState,
+      totalTargetCount,
+      participantCount,
+      participationRate,
+      startDate,
+      endDate,
+      periodDays,
+      registDate,
+      register,
+      updateDate,
+      updater,
+    ) => {
+      const firstRow = {
+        rownum,
+        surveyTitle,
+        surveyItemCount,
+        expectedTime,
+        surveyState,
+        totalTargetCount,
+        participantCount,
+        participationRate,
+        startDate,
+        endDate,
+        periodDays,
+        registDate,
+        register,
+        updateDate,
+        updater,
+      };
+
+      const secondRow = {
+        totalTargetCount,
+        participantCount,
+        startDate,
+        endDate,
+        registDate,
+        register,
+        updateDate,
+        updater,
+      };
+
+      return [firstRow, secondRow];
+    },
+  );
+
+  console.log(data);
+  const columns = [
+    { header: "수요 설문 번호", key: "rownum" },
+    { header: "수요 설문 명", key: "surveyTitle" },
+    { header: "설문 문항 수", key: "surveyItemCount" },
+    { header: "예상 완료 시간", key: "expectedTime" },
+    { header: "진행 여부", key: "surveyState" },
+    {
+      key: "participationRate",
+      render: (item) => ({
+        colSpan: 2,
+        content: (
+          <div className="multi-data-cell">
+            <div className="top-val">{item.participationRate || "0%"}</div>
+            <div className="bottom-val">
+              {item.totalTargetCount.toLocaleString()}{" "}
+              {item.participantCount.toLocaleString()}
+            </div>
+          </div>
+        ),
+      }),
+    },
+    // { header: "전체 대상자 수", key: "totalTargetCount" },
+    // { header: "참여자 수", key: "participantCount" },
+    {
+      header: "설문 기간",
+      key: "periodDays",
+      render: (item) => ({
+        colSpan: 2,
+        content: (
+          <div className="multi-data-cell">
+            <div className="top-val">{item.periodDays || "0"}</div>
+            <div className="bottom-val">
+              {item.startDate} {item.endDate}
+            </div>
+          </div>
+        ),
+      }),
+    },
+
+    { header: "설문 시작일", key: "startDate" },
+    { header: "설문 종료일", key: "endDate" },
+    { header: "상태변경", key: "" },
+    { header: "설문 복사", key: "" },
+    { header: "보고서 미리보기", key: "" },
+    { header: "답변보기", key: "", colSpan: 2 },
+    // { header: "등록", key: "", rowSpan: 2 },
+    // { header: "수정", key: "", rowSpan: 2 },
+    { header: "등록일", key: "registDate" },
+    { header: "등록자", key: "register" },
+    { header: "수정일", key: "updateDate" },
+    { header: "수정자", key: "updater" },
+  ];
+  const headerRows = [
+    [
+      { content: "수요 설문 번호", rowSpan: 2 },
+      { content: "수요 설문 명", rowSpan: 2 },
+      { content: "설문 문항 수", rowSpan: 2 },
+      { content: "예상 완료 시간", rowSpan: 2 },
+      { content: "진행 여부", rowSpan: 2 },
+      { content: "참여율(%)", colSpan: 2 },
+      { content: "설문 기간", colSpan: 2 },
+      { content: "상태변경", rowSpan: 2 },
+      { content: "설문 복사", rowSpan: 2 },
+      { content: "보고서 미리보기", rowSpan: 2 },
+      { content: "답변보기", rowSpan: 2 },
+      { content: "등록", colSpan: 2 },
+      { content: "수정", colSpan: 2 },
+    ],
+    [
+      { content: "전체 대상자 수" },
+      { content: "참여자 수" },
+      { content: "설문 시작일" },
+      { content: "설문 종료일" },
+      { content: "등록일" },
+      { content: "등록자" },
+      { content: "수정일" },
+      { content: "수정자" },
+    ],
+  ];
+  console.log(data);
   return (
-    <div className={tableStyles.tableWrapper}>
-      <table className={tableStyles.table}>
+    <div>
+      <MergeTable
+        columns={columns}
+        data={data}
+        headerRows={headerRows}
+        emptyText="등록된 설문이 없습니다."
+      ></MergeTable>
+      {/* <table className={tableStyles.table}>
         <thead>
           <tr>
             <th rowSpan={2}>수요 설문 번호</th>
@@ -124,7 +263,7 @@ const SurveyList = ({ surveyType }) => {
             </tr>
           )}
         </tbody>
-      </table>
+      </table> */}
       <div className={`flex ${surveyStyles.surveyButtons}`}>
         <div>
           <Link>
