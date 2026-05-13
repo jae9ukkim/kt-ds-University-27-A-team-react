@@ -1,6 +1,6 @@
 import SurveyListTemplate from "./SurveyListTemplate";
 import surveyListData from "../../data/surveyListData";
-import surveyColumns from "../../data/surveyColums";
+import surveyColumns from "../../data/surveyColumns";
 
 // 설문 조회
 const SurveyPage = () => {

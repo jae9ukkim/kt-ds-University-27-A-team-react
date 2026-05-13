@@ -1,4 +1,4 @@
-import surveyColumns from "../../data/surveyColums";
+import surveyColumns from "../../data/surveyColumns";
 import surveyListData from "../../data/surveyListData";
 import SurveyListTemplate from "./SurveyListTemplate";
 

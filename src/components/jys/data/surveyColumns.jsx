@@ -1,4 +1,3 @@
-// src/components/jys/data/surveyColumns.jsx
 import { Link } from "react-router-dom";
 
 // 상태 스타일 함수 (재사용 가능)

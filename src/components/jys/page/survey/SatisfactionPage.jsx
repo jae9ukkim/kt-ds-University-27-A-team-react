@@ -1,6 +1,6 @@
 import SurveyListTemplate from "./SurveyListTemplate";
 import surveyListData from "../../data/surveyListData";
-import surveyColumns from "../../data/surveyColums";
+import surveyColumns from "../../data/surveyColumns";
 
 // 만족도 조회
 const SatisfactionPage = () => {
