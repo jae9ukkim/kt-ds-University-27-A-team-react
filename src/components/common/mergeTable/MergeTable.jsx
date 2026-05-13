@@ -7,6 +7,8 @@ const MergeTable = ({
   columns = [], // 테이블 컬럼 구조 정의 배열
   data = [], // 테이블에 출력할 데이터 배열
 
+  headerRows = [], // 다중 헤더 구조 rowSpan / colSpan 지원
+
   // 각 row의 고유 key로 사용할 필드명
   // 기본값은 "id"
   // 데이터 구조에 따라 boardId, userId 등으로 변경 가능
@@ -20,27 +22,86 @@ const MergeTable = ({
   return (
     <div className={styles.tableWrapper}>
       <table className={styles.table}>
-        {/* 테이블 헤더 영 */}
         <thead>
-          <tr>
-            {/* columns 배열 기준으로 th 생성 */}
-            {columns.map((column, index) => (
-              <th
-                // key값이 없을 경우 index 사용
-                key={column.key || index}
-                // 컬럼 width 지정 가능
-                // ex) width: "120px"
-                style={{
-                  width: column.width || "auto",
-                }}
-                // 정렬 클래스 적용
-                className={column.align ? styles[column.align] : ""}
-              >
-                {/* 헤더 이름 출력 */}
-                {column.header}
-              </th>
-            ))}
-          </tr>
+          {/*
+    headerRows가 존재하면 병합 가능한 다중 헤더 구조 사용
+
+    ex)
+    [
+      [
+        { content: "회원정보", colSpan: 2 },
+        { content: "상태", rowSpan: 2 },
+      ],
+
+      [
+        { content: "이름" },
+        { content: "이메일" },
+      ],
+    ]
+  */}
+          {headerRows.length > 0 ? (
+            /*
+      headerRows 배열 기준으로
+      tr 생성
+
+      row = 헤더 한 줄
+    */
+            headerRows.map((row, rowIndex) => (
+              <tr key={rowIndex}>
+                {/*
+          현재 row 내부 cell 기준으로
+          th 생성
+        */}
+                {row.map((cell, cellIndex) => (
+                  <th
+                    // 고유 key 설정
+                    key={cellIndex}
+                    // 세로 병합 지정 안 하면 기본 1
+                    rowSpan={cell.rowSpan || 1}
+                    // 가로 병합 수 지정 안 하면 기본 1
+                    colSpan={cell.colSpan || 1}
+                    /*
+              정렬 클래스 적용
+
+              ex)
+              align: "center"
+            */
+                    className={cell.align ? styles[cell.align] : ""}
+                    /*
+              width 지정 가능
+
+              ex)
+              width: "120px"
+            */
+                    style={{
+                      width: cell.width || "auto",
+                    }}
+                  >
+                    {/* 헤더 내용 출력 */}
+                    {cell.content}
+                  </th>
+                ))}
+              </tr>
+            ))
+          ) : (
+            <tr>
+              {columns.map((column, index) => (
+                <th
+                  // key가 없으면 index 사용
+                  key={column.key || index}
+                  /*
+            컬럼 정렬 클래스 적용
+
+            ex)
+            align: "right"
+          */
+                  className={column.align ? styles[column.align] : ""}
+                >
+                  {column.header}
+                </th>
+              ))}
+            </tr>
+          )}
         </thead>
 
         {/* 테이블 본문 영역 */}
@@ -240,6 +301,35 @@ const columns = [
     header: "상태",
     key: "status",
   },
+];
+
+헤더 데이터 넣는 방법
+const headerRows = [
+  [
+    {
+      content: "회원정보",
+      colSpan: 2,
+      align: "center",
+    },
+
+    {
+      content: "상태",
+      rowSpan: 2,
+      align: "center",
+    },
+  ],
+
+  [
+    {
+      content: "이름",
+      align: "center",
+    },
+
+    {
+      content: "이메일",
+      align: "center",
+    },
+  ],
 ];
   
 */

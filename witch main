@@ -1,0 +1,171 @@
+* [33m26ace2e[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mfeat/Table-thead[m[33m, [m[1;31morigin/feat/Table-thead[m[33m, [m[1;32mmain[m[33m)[m feat: MergeTable 다중 헤더 및 headerRows 지원 추가, inputGroup ref 필요시 수정 예정
+* [33m42d5d48[m mergeTalbe 수정
+*   [33m7472904[m Merge branch 'dev' of https://github.com/ktds-university-27th-A-team/kt-ds-University-27-A-team-react
+[32m|[m[33m\[m  
+[32m|[m * [33m1fdb884[m[33m ([m[1;31morigin/dev[m[33m)[m 파일 경로 수정 (#72)
+[32m|[m *   [33md2932f0[m[33m ([m[1;31morigin/feat/demand-survey[m[33m)[m Merge pull request #71 from ktds-university-27th-A-team/feat/survey-pages
+[32m|[m [34m|[m[35m\[m  
+[32m|[m [34m|[m * [33mfd184b3[m 겹치는 jsx surveyColumns 삭제
+[32m|[m [34m|[m * [33m488c479[m fix: searchbox css 파일명 수정
+[32m|[m [34m|[m * [33m5dcaa37[m 설문조회, 만족도 조회, 사후사전 조회 페이지 제작
+[32m|[m [34m|[m * [33m1226f17[m feat:설문 공통컴포넌트 적용 임시저장
+[32m|[m [34m|[m * [33ma254ea7[m router survey
+[32m|[m [34m|[m * [33m3834b3c[m survey 데이터값 이동 colums
+[32m|[m [34m|[m[34m/[m  
+[32m|[m *   [33me550c21[m Merge pull request #70 from ktds-university-27th-A-team/chore/detailPage
+[32m|[m [36m|[m[1;31m\[m  
+[32m|[m [36m|[m * [33m6d5843e[m chore: 유저,관리자 상세페이지 ui수정 & css재수정
+[32m|[m [36m|[m * [33mdb90f66[m chore: 유저,관리자 상세페이지 ui수정
+[32m|[m [36m|[m[36m/[m  
+[32m|[m * [33m283ce15[m hotfix : fix modal import (#68)
+[32m|[m *   [33m24c38dc[m Merge pull request #67 from ktds-university-27th-A-team/feat/use_common_component_user
+[32m|[m [1;32m|[m[1;33m\[m  
+[32m|[m [1;32m|[m * [33mc97e513[m feat : common component 변경 및 스타일 변경
+[32m|[m [1;32m|[m * [33m0a84b8c[m feat : user 코드 common component로 변경
+[32m|[m [1;32m|[m[1;32m/[m  
+[32m|[m *   [33m87d28df[m Merge pull request #66 from ktds-university-27th-A-team/feat/menu-sideber
+[32m|[m [1;34m|[m[1;35m\[m  
+[32m|[m [1;34m|[m *   [33m101801d[m Merge branch 'dev' into feat/menu-sideber
+[32m|[m [1;34m|[m [1;36m|[m[1;34m\[m  
+[32m|[m [1;34m|[m [1;36m|[m[1;34m/[m  
+[32m|[m [1;34m|[m[1;34m/[m[1;36m|[m   
+[32m|[m * [1;36m|[m [33mb107242[m fix:전역으로 적용되는 css 삭제 (#64)
+[32m|[m * [1;36m|[m [33m01b39ca[m feat : modal fix (#63)
+[32m|[m * [1;36m|[m [33m435254e[m fix:Modal수정 (#62)
+[32m|[m * [1;36m|[m   [33m763c33c[m Merge pull request #61 from ktds-university-27th-A-team/feat/demand-survey
+[32m|[m [32m|[m[33m\[m [1;36m\[m  
+[32m|[m [32m|[m * [1;36m|[m [33meca8319[m feat: 설문 참여자 목록 보기
+[32m|[m [32m|[m * [1;36m|[m [33m0d7c41c[m feat : 설문 참여자 목록 보기 페이지 구현 시작
+[32m|[m * [33m|[m [1;36m|[m [33m3c9e069[m[33m ([m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m chore:설문목록 컴포넌트에 설문종류 props로 전달 (#56)
+[32m|[m * [33m|[m [1;36m|[m [33m44e97c8[m fix:설문css파일 module로 수정 (#55)
+[32m|[m * [33m|[m [1;36m|[m [33m9cdb673[m chore/admin-addpage,loginHistoryPage공통컴포넌트 적용 및 개선 (#54)
+[32m|[m * [33m|[m [1;36m|[m   [33m51ede1f[m Merge pull request #53 from ktds-university-27th-A-team/feat/survey-common-components
+[32m|[m [34m|[m[35m\[m [33m\[m [1;36m\[m  
+[32m|[m [34m|[m * [33m|[m [1;36m|[m [33m05afd06[m chore:설문목록 하단 버튼 조정
+[32m|[m [34m|[m * [33m|[m [1;36m|[m [33md38bd65[m feat:조회목록 상태변경모달창, 미리보기/답변보기 Link수정
+[32m|[m [34m|[m * [33m|[m [1;36m|[m [33m6a83842[m feat:설문 공통컴포넌트 적용 임시저장
+[32m|[m * [35m|[m [33m|[m [1;36m|[m   [33m512005e[m Merge pull request #52 from ktds-university-27th-A-team/feat/common-mergetable
+[32m|[m [33m|[m[1;31m\[m [35m\[m [33m\[m [1;36m\[m  
+[32m|[m [33m|[m [1;31m|[m[33m_[m[35m|[m[33m/[m [1;36m/[m  
+[32m|[m [33m|[m[33m/[m[1;31m|[m [35m|[m [1;36m|[m   
+[32m|[m [33m|[m [1;31m|[m [35m|[m * [33mb8c8020[m[33m ([m[1;31morigin/feat/menu-sideber[m[33m)[m 저장
+[32m|[m [33m|[m [1;31m|[m [35m|[m * [33mc42c641[m 설문조회, 만족도 조회, 사후사전 조회 페이지 제작
+[32m|[m [33m|[m [1;31m|[m [35m|[m * [33mb327e76[m chore:설문목록 컴포넌트에 설문종류 props로 전달 (#56)
+[32m|[m [33m|[m [1;31m|[m [35m|[m * [33mb1c8180[m fix:설문css파일 module로 수정 (#55)
+[32m|[m [33m|[m [1;31m|[m [35m|[m * [33m5909af3[m chore/admin-addpage,loginHistoryPage공통컴포넌트 적용 및 개선 (#54)
+[32m|[m [33m|[m [1;31m|[m [35m|[m * [33mc49383b[m chore:설문목록 하단 버튼 조정
+[32m|[m [33m|[m [1;31m|[m [35m|[m * [33ma181c65[m feat:조회목록 상태변경모달창, 미리보기/답변보기 Link수정
+[32m|[m [33m|[m [1;31m|[m [35m|[m * [33m286e883[m feat:설문 공통컴포넌트 적용 임시저장
+[32m|[m [33m|[m [1;31m|[m [35m|[m * [33m4670596[m survey page 수정 및 추가 상태, sidbar 제작
+[32m|[m [33m|[m [1;31m|[m [35m|[m * [33mcff8cb2[m 서브 사이드바
+[32m|[m [33m|[m [1;31m|[m [35m|[m[1;31m/[m  
+[32m|[m [33m|[m [1;31m|[m[1;31m/[m[35m|[m   
+[32m|[m [33m|[m * [35m|[m [33m33a247f[m[33m ([m[1;31morigin/feat/common-mergetable[m[33m)[m mergeTable 제작
+[32m|[m [33m|[m * [35m|[m [33m473068f[m table 수정 공통 컴포넌 일반용
+[32m|[m [33m|[m[33m/[m [35m/[m  
+[32m|[m * [35m|[m   [33m3627e4d[m Merge pull request #51 from ktds-university-27th-A-team/feat/layout_route_change
+[32m|[m [1;32m|[m[1;33m\[m [35m\[m  
+[32m|[m [1;32m|[m * [35m|[m [33mc1eafc0[m feat : layour 변경 후 import 수정
+[32m|[m [1;32m|[m[1;32m/[m [35m/[m  
+[32m|[m * [35m|[m   [33m9f7e79c[m Merge pull request #50 from ktds-university-27th-A-team/feat/layout_route_change
+[32m|[m [1;34m|[m[1;35m\[m [35m\[m  
+[32m|[m [1;34m|[m * [35m|[m [33m0530b1a[m feat : layout 경로 변경
+[32m|[m [1;34m|[m[1;34m/[m [35m/[m  
+[32m|[m * [35m|[m   [33m5c12296[m Merge pull request #49 from ktds-university-27th-A-team/feat/demand-survey
+[32m|[m [1;36m|[m[31m\[m [35m\[m  
+[32m|[m [1;36m|[m * [35m|[m [33m12b3b04[m refactor : Provider 구조 변경으로 인한 import 경로 수정
+[32m|[m [1;36m|[m * [35m|[m   [33m8a155b8[m Merge branch 'dev' into feat/demand-survey
+[32m|[m [1;36m|[m [32m|[m[1;36m\[m [35m\[m  
+[32m|[m [1;36m|[m [32m|[m[1;36m/[m [35m/[m  
+[32m|[m [1;36m|[m[1;36m/[m[32m|[m [35m|[m   
+[32m|[m * [32m|[m [35m|[m   [33mbe2fa53[m Merge pull request #46 from ktds-university-27th-A-team/feat/change_route_add_user_code
+[32m|[m [34m|[m[35m\[m [32m\[m [35m\[m  
+[32m|[m [34m|[m * [32m|[m [35m|[m [33m2a32bc3[m feat : 파일 경로 변경 및 사용자 코드 추가
+[32m|[m [34m|[m[34m/[m [32m/[m [35m/[m  
+[32m|[m * [32m|[m [35m|[m   [33mce47e36[m Merge pull request #45 from ktds-university-27th-A-team/feat/Layout수정-Router수정/Layoutcss추가
+[32m|[m [36m|[m[1;31m\[m [32m\[m [35m\[m  
+[32m|[m [36m|[m * [32m\[m [35m\[m   [33m903e651[m Merge branch 'dev' into feat/Layout수정-Router수정/Layoutcss추가
+[32m|[m [36m|[m [1;32m|[m[36m\[m [32m\[m [35m\[m  
+[32m|[m [36m|[m [1;32m|[m[36m/[m [32m/[m [35m/[m  
+[32m|[m [36m|[m[36m/[m[1;32m|[m [32m|[m [35m|[m   
+[32m|[m [36m|[m * [32m|[m [35m|[m [33m2a0b7ea[m feat:Layout수정-Router수정-Layouutcss추가
+[32m|[m [36m|[m [1;33m|[m * [35m|[m [33mf73e5b0[m refactor : Select Component => 기본 select로 변경 ,select에 추가할 TODO 작성
+[32m|[m [36m|[m [1;33m|[m * [35m|[m   [33m4e0702b[m Merge branch 'dev' into feat/demand-survey
+[32m|[m [36m|[m [1;33m|[m [1;34m|[m[36m\[m [35m\[m  
+[32m|[m [36m|[m [1;33m|[m[36m_[m[1;34m|[m[36m/[m [35m/[m  
+[32m|[m [36m|[m[36m/[m[1;33m|[m [1;34m|[m [35m|[m   
+[32m|[m * [1;33m|[m [1;34m|[m [35m|[m   [33m9b033a5[m Merge pull request #43 from ktds-university-27th-A-team/pref/common-select-props
+[32m|[m [1;36m|[m[31m\[m [1;33m\[m [1;34m\[m [35m\[m  
+[32m|[m [1;36m|[m * [1;33m|[m [1;34m|[m [35m|[m [33m689a37e[m pref: select 데이터 name값 추가
+[32m|[m [1;36m|[m[1;36m/[m [1;33m/[m [1;34m/[m [35m/[m  
+[32m|[m [1;36m|[m [1;33m|[m * [35m|[m [33m9f44aaa[m refactor : 공용 component로 변환(input, button, select, textarea)
+[32m|[m [1;36m|[m [1;33m|[m * [35m|[m   [33ma6033e1[m Merge branch 'dev' into feat/demand-survey
+[32m|[m [1;36m|[m [1;33m|[m [32m|[m[1;36m\[m [35m\[m  
+[32m|[m [1;36m|[m [1;33m|[m[1;36m_[m[32m|[m[1;36m/[m [35m/[m  
+[32m|[m [1;36m|[m[1;36m/[m[1;33m|[m [32m|[m [35m|[m   
+[32m|[m * [1;33m|[m [32m|[m [35m|[m   [33m724911c[m Merge pull request #42 from ktds-university-27th-A-team/feat/button-style
+[32m|[m [34m|[m[35m\[m [1;33m\[m [32m\[m [35m\[m  
+[32m|[m [34m|[m * [1;33m\[m [32m\[m [35m\[m   [33m9470506[m[33m ([m[1;31morigin/feat/button-style[m[33m)[m 5월 12일 오후 2시 병합
+[32m|[m [34m|[m [36m|[m[34m\[m [1;33m\[m [32m\[m [35m\[m  
+[32m|[m [34m|[m [36m|[m[34m/[m [1;33m/[m [32m/[m [35m/[m  
+[32m|[m [34m|[m[34m/[m[36m|[m [1;33m|[m [32m|[m [35m|[m   
+[32m|[m * [36m|[m [1;33m|[m [32m|[m [35m|[m   [33m5621008[m Merge pull request #41 from ktds-university-27th-A-team/fix/survey-css-fix
+[32m|[m [1;32m|[m[1;33m\[m [36m\[m [1;33m\[m [32m\[m [35m\[m  
+[32m|[m [1;32m|[m * [36m|[m [1;33m|[m [32m|[m [35m|[m [33m0e8a4d7[m fix:테이블 컴포넌트 import 수정
+[32m|[m [1;32m|[m[1;32m/[m [36m/[m [1;33m/[m [32m/[m [35m/[m  
+[32m|[m * [36m|[m [1;33m|[m [32m|[m [35m|[m   [33m2cc39d8[m Merge pull request #39 from ktds-university-27th-A-team/chore/move-layout
+[32m|[m [1;34m|[m[1;35m\[m [36m\[m [1;33m\[m [32m\[m [35m\[m  
+[32m|[m [1;34m|[m * [36m|[m [1;33m|[m [32m|[m [35m|[m [33mda26e73[m chore: managerLayout 메인으로 이동
+[32m|[m [1;34m|[m [1;35m|[m * [1;33m|[m [32m|[m [35m|[m [33m0c3fa18[m main css, table css 수정 및 버튼 css 추가
+[32m|[m [1;34m|[m [1;35m|[m [1;35m|[m [1;33m|[m * [35m|[m   [33m4e570dd[m Merge branch 'dev' into feat/demand-survey
+[32m|[m [1;34m|[m [1;35m|[m [1;35m|[m [1;33m|[m [1;36m|[m[1;34m\[m [35m\[m  
+[32m|[m [1;34m|[m [1;35m|[m[1;34m_[m[1;35m|[m[1;34m_[m[1;33m|[m[1;34m_[m[1;36m|[m[1;34m/[m [35m/[m  
+[32m|[m [1;34m|[m[1;34m/[m[1;35m|[m [1;35m|[m [1;33m|[m [1;36m|[m [35m|[m   
+[32m|[m * [1;35m|[m [1;35m|[m [1;33m|[m [1;36m|[m [35m|[m [33mdad0112[m Merge pull request #38 from ktds-university-27th-A-team/perf/common-select
+[32m|[m [35m|[m[1;35m\[m[1;35m|[m [1;35m|[m [1;33m|[m [1;36m|[m [35m|[m 
+[32m|[m [35m|[m [1;35m|[m[35m_[m[1;35m|[m[35m_[m[1;33m|[m[35m_[m[1;36m|[m[35m/[m  
+[32m|[m [35m|[m[35m/[m[1;35m|[m [1;35m|[m [1;33m|[m [1;36m|[m   
+[32m|[m [35m|[m * [1;35m|[m [1;33m|[m [1;36m|[m   [33m4a01dec[m Merge branch 'dev' of https://github.com/ktds-university-27th-A-team/kt-ds-University-27-A-team-react into perf/common-select
+[32m|[m [35m|[m [34m|[m[35m\[m [1;35m\[m [1;33m\[m [1;36m\[m  
+[32m|[m [35m|[m [34m|[m[35m/[m [1;35m/[m [1;33m/[m [1;36m/[m  
+[32m|[m [35m|[m[35m/[m[34m|[m [1;35m|[m [1;33m|[m [1;36m|[m   
+[32m|[m * [34m|[m [1;35m|[m [1;33m|[m [1;36m|[m   [33m3dd7f82[m Merge pull request #37 from ktds-university-27th-A-team/feat/common-textarea
+[32m|[m [36m|[m[1;31m\[m [34m\[m [1;35m\[m [1;33m\[m [1;36m\[m  
+[32m|[m [36m|[m * [34m\[m [1;35m\[m [1;33m\[m [1;36m\[m   [33md6d5861[m Merge branch 'dev' into feat/common-textarea
+[32m|[m [36m|[m [1;35m|[m[36m\[m [34m\[m [1;35m\[m [1;33m\[m [1;36m\[m  
+[32m|[m [36m|[m [1;35m|[m[36m/[m [34m/[m [1;35m/[m [1;33m/[m [1;36m/[m  
+[32m|[m [36m|[m[36m/[m[1;35m|[m [34m|[m [1;35m/[m [1;33m/[m [1;36m/[m   
+[32m|[m [36m|[m [1;35m|[m [34m|[m[1;35m/[m [1;33m/[m [1;36m/[m    
+[32m|[m [36m|[m [1;35m|[m[1;35m/[m[34m|[m [1;33m|[m [1;36m|[m     
+[32m|[m * [1;35m|[m [34m|[m [1;33m|[m [1;36m|[m   [33mb4a608c[m Merge pull request #36 from ktds-university-27th-A-team/feat/common-textarea
+[32m|[m [1;34m|[m[1;35m\[m [1;35m\[m [34m\[m [1;33m\[m [1;36m\[m  
+[32m|[m [1;34m|[m [1;35m|[m * [34m|[m [1;33m|[m [1;36m|[m [33mcbb8e9b[m[33m ([m[1;31morigin/feat/common-textarea[m[33m)[m import 수정 및 파일이름 수정
+[32m|[m [1;34m|[m [1;35m|[m[1;35m/[m [34m/[m [1;33m/[m [1;36m/[m  
+[32m|[m [1;34m|[m * [34m|[m [1;33m|[m [1;36m|[m [33m6674990[m 설문 조회 디테 페이지 수정 예시본으로 볼 수 있도록
+[32m|[m [1;34m|[m * [34m|[m [1;33m|[m [1;36m|[m [33me7571d7[m inputGroup 공통 컴포넌트 수정 사용방법 주석으로 처리
+[32m|[m [1;34m|[m * [34m|[m [1;33m|[m [1;36m|[m [33m9577f38[m 테이블 수정 및 SurveyMainPage 변경, common에 textarea 추가
+[32m|[m [1;34m|[m * [34m|[m [1;33m|[m [1;36m|[m   [33m88fec4e[m Merge branch 'dev' of https://github.com/ktds-university-27th-A-team/kt-ds-University-27-A-team-react into feat/common-inputGroup
+[32m|[m [1;34m|[m [1;36m|[m[1;33m\[m [34m\[m [1;33m\[m [1;36m\[m  
+[32m|[m [1;34m|[m [1;36m|[m [1;33m|[m [34m|[m[1;33m/[m [1;36m/[m  
+[32m|[m [1;34m|[m [1;36m|[m [1;33m|[m[1;33m/[m[34m|[m [1;36m|[m   
+[32m|[m [1;34m|[m * [1;33m|[m [34m|[m [1;36m|[m   [33m5606891[m 5월 12일 10시 병합
+[32m|[m [1;34m|[m [32m|[m[33m\[m [1;33m\[m [34m\[m [1;36m\[m  
+[32m|[m [1;34m|[m * [33m|[m [1;33m|[m [34m|[m [1;36m|[m [33ma2b4bee[m 수정
+[32m|[m [1;34m|[m * [33m|[m [1;33m|[m [34m|[m [1;36m|[m   [33m77d0033[m Merge branch 'main' of https://github.com/ktds-university-27th-A-team/kt-ds-University-27-A-team-react into feat/common-inputGroup
+[32m|[m [1;34m|[m [34m|[m[35m\[m [33m\[m [1;33m\[m [34m\[m [1;36m\[m  
+[32m|[m [1;34m|[m * [35m\[m [33m\[m [1;33m\[m [34m\[m [1;36m\[m   [33mc76fccb[m 5월 12일 병합
+[32m|[m [1;34m|[m [36m|[m[1;31m\[m [35m\[m [33m\[m [1;33m\[m [34m\[m [1;36m\[m  
+[32m|[m [1;34m|[m * [1;31m|[m [35m|[m [33m|[m [1;33m|[m [34m|[m [1;36m|[m [33m4bf24b5[m 들여쓰기 수정
+[32m|[m [1;34m|[m [1;31m|[m [1;31m|[m [35m|[m [33m|[m [1;33m|[m * [1;36m|[m [33m01e5892[m perf: select태그 색상선택 추가
+[32m|[m [1;34m|[m [1;31m|[m [1;31m|[m [35m|[m [33m|[m [1;33m|[m[1;33m/[m [1;36m/[m  
+[32m|[m [1;34m|[m [1;31m|[m [1;31m|[m [35m|[m [33m|[m [1;33m|[m * [33m82921e1[m refactor : DemandSurveyRegist 폴더 변경(components/ksw/manager/demandSurvey/regist => components/layout)
+[32m|[m [1;34m|[m [1;31m|[m [1;31m|[m [35m|[m [33m|[m [1;33m|[m * [33m18e943c[m refactor : DemandSurveyRegist 폴더 변경(components/ksw/manager/demandSurvey/regist => components/layout)
+[32m|[m [1;34m|[m [1;31m|[m [1;31m|[m [35m|[m [33m|[m [1;33m|[m * [33mfb1c6f6[m chore : 필요 없는 common 폴더 삭제
+[32m|[m [1;34m|[m [1;31m|[m [1;31m|[m [35m|[m [33m|[m [1;33m|[m *   [33m2b92c21[m Merge branch 'dev' into feat/demand-survey
+[32m|[m [1;34m|[m [1;31m|[m [1;31m|[m [35m|[m [33m|[m [1;33m|[m [1;32m|[m[1;34m\[m  
+[32m|[m [1;34m|[m [1;31m|[m[1;34m_[m[1;31m|[m[1;34m_[m[35m|[m[1;34m_[m[33m|[m[1;34m_[m[1;33m|[m[1;34m_[m[1;32m|[m[1;34m/[m  
+[32m|[m [1;34m|[m[1;34m/[m[1;31m|[m [1;31m|[m [35m|[m [33m|[m [1;33m|[m [1;32m|[m   
+[32m|[m * [1;31m|[m [1;31m|[m [35m|[m [33m|[m [1;33m|[m [1;32m|[m   [33mdeee251[m Merge pull request #34 from ktds-university-27th-A-team/feat/survey-router
+[32m|[m [1;33m|[m[1;35m\[m [1;31m\[m [1;31m\[m [35m\[m [33m\[m [1;33m\[m [1;32m\[m  
+[32m|[m [1;33m|[m [1;35m|[m[1;33m_[m[1;31m|[m[1;33m_[m[1;31m|[m[1;33m_[m[35m|[m[1;33m_[m[33m|[m[1;33m/[m [1;32m/[m  
+[32m|[m [1;33m|[m[1;33m/[m[1;35m|[m [1;31m|[m [1;31m|[m [35m|[m [33m|[m [1;32m|[m   
