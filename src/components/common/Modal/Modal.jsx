@@ -37,3 +37,5 @@ export const Modal = ({ dialogRef, title, onConfirm, onClose, children }) => {
     </dialog>
   );
 };
+
+export default Modal;
