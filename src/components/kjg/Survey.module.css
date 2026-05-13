@@ -1,10 +1,5 @@
 @import "../common/table/Table.module.css";
 
-* {
-  box-sizing: content-box;
-  margin: 0;
-}
-
 /* 목록 시작 */
 .listButtons {
   justify-content: flex-end;
