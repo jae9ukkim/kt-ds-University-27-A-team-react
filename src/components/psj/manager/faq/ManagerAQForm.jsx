@@ -1,17 +1,36 @@
+import Button from "../../../common/button/Button";
+import InputGroup from "../../../common/inputGroup/InputGroup";
+import Select from "../../../common/Select/Select";
+import Textarea from "../../../common/textarea/Textarea";
+
 export const ManagerFAQForm = () => {
+  const categorySelectData = [
+    {
+      value: "서비스 이용/오류",
+    },
+    {
+      value: "개선 제안",
+    },
+    {
+      value: "데이터 요청",
+    },
+    {
+      value: "보안/신고",
+    },
+  ];
+
+  const onSubmitHandler = () => {
+    console.log("등록완료");
+  };
+
   return (
     <>
-      <section>
-        <select>
-          <option value="">분야 선택</option>
-          <option value="계정">계정</option>
-          <option value="결제">결제</option>
-          <option value="기타">기타</option>
-        </select>
-        <input type="text" placeholder="질문을 입력하세요" />
-        <textarea placeholder="답변을 입력하세요"></textarea>
-        <button>등록하기</button>
-      </section>
+      <div>
+        <Select options={categorySelectData} />
+        <InputGroup label="제목" type="text" name="title" />
+        <Textarea placeholder="내용을 입력하세요" />
+        <Button text="등록하기" onClick={onSubmitHandler} variant="primary" />
+      </div>
     </>
   );
 };

@@ -12,6 +12,10 @@ export const ManagerLayout = () => {
 
   const currentTitle = titleMap[location.pathname] || "관리자 시스템";
 
+  const gotoDashboadrHandler = () => {
+    navigate("dashboard");
+  };
+
   const gotoFaqHandler = () => {
     navigate("faq/list");
   };
@@ -24,8 +28,9 @@ export const ManagerLayout = () => {
       <aside className={styles.leftSide}>
         <div>
           <ul>
-            <li>대시보드</li>
-            {/* 전체 문의수, 미답변 문의 수, faq 등록 수 */}
+            <li onClick={gotoDashboadrHandler} style={{ cursor: "pointer" }}>
+              대시보드
+            </li>
             <li onClick={gotoInquiryList} style={{ cursor: "pointer" }}>
               1:1 문의
             </li>

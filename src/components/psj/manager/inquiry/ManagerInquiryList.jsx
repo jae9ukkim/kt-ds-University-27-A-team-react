@@ -1,5 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import styles from "./ManagerInquiryList.module.css";
+import Table from "../../../common/table/Table";
 
 const inquiries = [
   {
@@ -38,57 +39,49 @@ export const ManagerInquiryList = () => {
     navigate(`/manager/inquiry/${id}`);
   };
 
-  return (
-    <>
-      <div className={styles.container}>
-        <table className={styles.table}>
-          <thead>
-            <tr>
-              <th>번호</th>
-              <th>문의유형</th>
-              <th>답변상태</th>
-              <th>대기일</th>
-              <th>회사</th>
-              <th>문의자</th>
-              <th>등록 일시</th>
-              <th>답변자</th>
-              <th>제목</th>
-            </tr>
-          </thead>
-          <tbody>
-            {inquiries.map((item) => {
-              const waitDays = getWaitDay(item.date);
-              const isUrgent = waitDays > 5 && item.status === "답변대기";
+  const columns = [
+    { header: "번호", key: "id" },
+    { header: "문의유형", key: "type" },
+    {
+      header: "답변상태",
+      key: "status",
+      render: (item) => (
+        <span
+          className={`${styles.statusBadge} ${
+            item.status === "답변대기" ? styles.waiting : styles.completed
+          }`}
+        >
+          {item.status}
+        </span>
+      ),
+    },
+    {
+      header: "대기일",
+      key: "waitDay",
+      render: (item) => `${getWaitDay(item.date)}일`,
+    },
+    { header: "회사", key: "company" },
+    { header: "문의자", key: "user" },
+    { header: "등록 일시", key: "date" },
+    { header: "답변자", key: "answerer" },
+    {
+      header: "제목",
+      key: "title",
+      render: (item) => (
+        <div
+          className={styles.titleCell}
+          onClick={() => gotoDetailHandler(item.id)}
+        >
+          {item.title}
+        </div>
+      ),
+    },
+  ];
 
-              return (
-                <tr key={item.id} className={isUrgent ? styles.urgent : ""}>
-                  <td>{item.id}</td>
-                  <td>{item.type}</td>
-                  <td>
-                    <span
-                      className={`${styles.statusBadge} ${item.status === "답변대기" ? styles.waiting : styles.completed}`}
-                    >
-                      {item.status}
-                    </span>
-                  </td>
-                  <td>{waitDays}일</td>
-                  <td>{item.company}</td>
-                  <td>{item.user}</td>
-                  <td>{item.date}</td>
-                  <td>{item.answerer}</td>
-                  <td
-                    className={styles.titleCell}
-                    onClick={() => gotoDetailHandler(item.id)}
-                    style={{ cursor: "pointer" }}
-                  >
-                    {item.title}
-                  </td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
-      </div>
-    </>
+  return (
+    <div>
+      <h2 className={styles.pageTitle}>문의 내역 관리</h2>
+      <Table columns={columns} data={inquiries} />
+    </div>
   );
 };

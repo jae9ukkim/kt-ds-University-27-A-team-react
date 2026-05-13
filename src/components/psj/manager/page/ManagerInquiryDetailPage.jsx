@@ -1,5 +1,7 @@
 import { useParams } from "react-router-dom";
 import { useState } from "react";
+import Textarea from "../../../common/textarea/Textarea";
+import Button from "../../../common/button/Button";
 
 export const ManagerInquiryDetailPage = () => {
   const { id } = useParams();
@@ -11,18 +13,18 @@ export const ManagerInquiryDetailPage = () => {
 
   return (
     <>
-      <section>
+      <div>
         <h2>{id}번의 문의 제목</h2>
         <p>
           상태: <strong>{answer}</strong>
         </p>
         <p>문의자: 김땡땡</p>
         <p>문의 내용: .....</p>
-      </section>
-      <section>
-        <textarea></textarea>
-        <button onClick={onAnswerHandler}>답변하기</button>
-      </section>
+      </div>
+      <div>
+        <Textarea placeholder="답변을 등록해주세요!!" />
+        <Button text="답변하기" onClick={onAnswerHandler} />
+      </div>
     </>
   );
 };

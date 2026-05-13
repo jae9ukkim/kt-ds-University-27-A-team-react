@@ -35,6 +35,7 @@ import SurveyReportPreview from "../components/kjg/SurveyReportPreview";
 import SurveyList from "../components/kjg/SurveyList";
 import ChangePassword from "../components/ihg/page/ChangePassword";
 import SurveyParticipantsListLayout from "../layout/adminSurveyLayout/participantsMember/SurveyParticipantsListLayout.jsx";
+import { ManagerDashboard } from "../components/psj/manager/page/ManagerDashboard.jsx";
 
 const MainRouter = () => {
   const router = createBrowserRouter([
@@ -118,12 +119,16 @@ const MainRouter = () => {
               path: "faq/Modify/:id",
               element: <ManagerFAQmodifyForm />,
             },
+            {
+              path: "dashboard",
+              element: <ManagerDashboard />,
+            },
           ],
         },
 
         // 사용자 페이지
         {
-          path: "user/",
+          path: "user",
           element: <UserLayout />,
           children: [
             {

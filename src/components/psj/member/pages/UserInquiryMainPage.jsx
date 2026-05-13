@@ -22,26 +22,24 @@ const faqs = [
 export const UserInquiryMainPage = () => {
   return (
     <>
-      <section>
-        <table>
-          <thead>
-            <tr>
-              <th>분야</th>
-              <th>질문</th>
-              <th>답변</th>
+      <table>
+        <thead>
+          <tr>
+            <th>분야</th>
+            <th>질문</th>
+            <th>답변</th>
+          </tr>
+        </thead>
+        <tbody>
+          {faqs.map((item) => (
+            <tr key={item.id}>
+              <td>{item.category}</td>
+              <td>{item.question}</td>
+              <td>{item.answer}</td>
             </tr>
-          </thead>
-          <tbody>
-            {faqs.map((item) => (
-              <tr key={item.id}>
-                <td>{item.category}</td>
-                <td>{item.question}</td>
-                <td>{item.answer}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </section>
+          ))}
+        </tbody>
+      </table>
     </>
   );
 };

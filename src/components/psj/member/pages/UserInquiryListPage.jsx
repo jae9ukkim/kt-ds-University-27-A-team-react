@@ -10,7 +10,7 @@ export const UserInquiryListPage = () => {
   const navigate = useNavigate();
 
   const gotoDetailHandler = (id) => {
-    navigate(`inquiry/${id}`);
+    navigate(`/user/inquiry/${id}`);
   };
 
   return (

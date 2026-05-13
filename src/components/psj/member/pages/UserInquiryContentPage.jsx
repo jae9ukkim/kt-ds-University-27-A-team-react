@@ -5,7 +5,7 @@ export const UserInquiryContentPage = () => {
   const navigate = useNavigate();
 
   const gotoReInquiryHandler = () => {
-    navigate("inquiry/write");
+    navigate("/user/inquiry/write");
   };
 
   return (
