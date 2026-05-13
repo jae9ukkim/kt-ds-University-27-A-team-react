@@ -36,7 +36,7 @@ const Header = () => {
             사용자-설문조회
           </NavLink>
 
-          <NavLink className="nav-link" to="/manager/inquiry/page">
+          <NavLink className="nav-link" to="/manager/dashboard">
             고객센터-관리자
           </NavLink>
 

@@ -77,6 +77,7 @@ export const UserAllInquiryListPage = () => {
       render: (item) => (item.isSecret ? "공개" : "비공개"),
     },
   ];
+
   return (
     <>
       <Table columns={columns} data={QAList} />
