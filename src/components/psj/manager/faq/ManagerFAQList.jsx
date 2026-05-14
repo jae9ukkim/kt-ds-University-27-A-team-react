@@ -1,6 +1,8 @@
 import { useNavigate } from "react-router-dom";
 import Table from "../../../common/table/Table";
 import Button from "../../../common/button/Button";
+import Modal from "../../../common/modal/Modal";
+import { useState, useRef } from "react";
 
 const faqs = [
   {
@@ -25,18 +27,43 @@ const faqs = [
 
 export const ManagerFAQList = () => {
   const navigate = useNavigate();
+  const [faqList, setFaqList] = useState(faqs);
+  const [selectedFaq, setSelectedFaq] = useState(null);
+  const dialogRef = useRef();
 
-  const gotoWriteHandler = () => {
-    navigate("/manager/faq/write");
+  const gotoWriteHandler = () => navigate("/manager/faq/write");
+
+  const gotoModifyFormHandler = (id) => navigate(`/manager/faq/Modify/${id}`);
+
+  const onQuestionClickHandler = (item) => {
+    setSelectedFaq(item);
+    dialogRef.current.showModal();
   };
 
-  const gotoModifyFormHandler = (id) => {
-    navigate(`/manager/faq/Modify/${id}`);
+  const onConfirmHandler = () => {
+    setFaqList((prev) =>
+      prev.map((faq) =>
+        faq.id === selectedFaq.id ? { ...faq, isPublic: !faq.isPublic } : faq,
+      ),
+    );
   };
+  const onCloseHandler = () => setSelectedFaq(null);
+
   const columns = [
     { header: "번호", key: "id" },
     { header: "분야", key: "category" },
-    { header: "질문", key: "question" },
+    {
+      header: "질문",
+      key: "question",
+      render: (item) => (
+        <span
+          style={{ cursor: "pointer", textDecoration: "underline" }}
+          onClick={() => onQuestionClickHandler(item)}
+        >
+          {item.question}
+        </span>
+      ),
+    },
     {
       header: "공개 여부",
       key: "isPublic",
@@ -45,7 +72,12 @@ export const ManagerFAQList = () => {
     {
       header: "수정",
       key: "fix",
-      render: () => <Button text="수정하기" onClick={gotoModifyFormHandler} />,
+      render: (item) => (
+        <Button
+          text="수정하기"
+          onClick={() => gotoModifyFormHandler(item.id)}
+        />
+      ),
     },
     {
       header: "삭제",
@@ -53,10 +85,27 @@ export const ManagerFAQList = () => {
       render: () => <Button text="삭제" />,
     },
   ];
+
   return (
     <>
-      <Table columns={columns} data={faqs} />
-      <Button text="등록하기" onClick={gotoWriteHandler} variant="primary" />
+      <Table columns={columns} data={faqList} />
+      <div>
+        <Button text="등록하기" onClick={gotoWriteHandler} variant="primary" />
+      </div>
+
+      <Modal
+        dialogRef={dialogRef}
+        title="공개 여부 변경"
+        onConfirm={onConfirmHandler}
+        onClose={onCloseHandler}
+      >
+        <div>{selectedFaq?.question}</div>
+
+        <p>
+          해당 FAQ를 {selectedFaq?.isPublic ? "비공개" : "공개"}로
+          변경하시겠습니까?
+        </p>
+      </Modal>
     </>
   );
 };
