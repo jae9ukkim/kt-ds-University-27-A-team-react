@@ -13,8 +13,8 @@ export const datas = {
   },
   managerList: {
     title: "managerList",
-    adminName: "adminName",
-    adminEmail: "adminEmail",
+    managerName: "managerName",
+    managerEmail: "managerEmail",
   },
   userList: {
     title: "userList",
@@ -26,12 +26,12 @@ export const datas = {
   },
   managerDetail: {
     title: "managerDetail",
-    admin: "관리자아이디",
+    manager: "관리자아이디",
     companyName: "회사명",
     companyCrtDt: "등록일자",
-    adminName: "관리자명",
+    managerName: "관리자명",
     email: "이메일",
-    adminCrtDt: "등록일",
+    managerCrtDt: "등록일",
     lastMdf: "마지막 수정일",
     unableDate: "비활성화일자",
     unableComment: "비활성화 사유",

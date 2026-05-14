@@ -12,7 +12,7 @@ const tableHeaders = [
   },
   {
     header: "변경자",
-    key: "adminName",
+    key: "managerName",
     width: "200px",
   },
   {
@@ -83,27 +83,19 @@ const Detail = ({ name }) => {
               </>
             ) : (
               <>
-                {/* <div className={styles.frameItem}>
-                  <div className={styles.label}>{data.admin}</div>
-                  <div className={styles.value}>{data.admin}</div>
-                  <div className={styles.label}>{data.companyName}</div>
-                  <div className={styles.value}>{data.companyName}</div>
-                  <div className={styles.label}>{data.companyCrtDt}</div>
-                  <div className={styles.value}>{data.companyCrtDt}</div>
-                </div> */}
                 <div className={styles.frameItem}>
-                  <div className={styles.label}>{data.adminName}</div>
+                  <div className={styles.label}>{data.manager}</div>
                   <input
                     className={styles.value}
-                    placeholder={data.adminName}
+                    placeholder={data.manager}
                   ></input>
                   <div className={styles.label}>{data.email}</div>
                   <input
                     className={styles.value}
                     placeholder={data.email}
                   ></input>
-                  <div className={styles.label}>{data.adminCrtDt}</div>
-                  <div className={styles.value}>{data.adminCrtDt}</div>
+                  <div className={styles.label}>{data.managerCrtDt}</div>
+                  <div className={styles.value}>{data.managerCrtDt}</div>
                 </div>
                 <div className={styles.frameItem}>
                   <div className={styles.label}>{data.lastMdf}</div>

@@ -22,7 +22,7 @@ const getStatusClass = (status) => {
   }
 };
 const LoginHistory = ({ name }) => {
-  const adminAndUserSelectData = [
+  const managerAndUserSelectData = [
     {
       value: "전체보기",
     },
@@ -99,7 +99,7 @@ const LoginHistory = ({ name }) => {
           <div className={styles.frameItem}>
             <div className={styles.frameItem}>
               <div className={styles.label}>{data.auth}</div>
-              <Select options={adminAndUserSelectData} variant="cancel" />
+              <Select options={managerAndUserSelectData} variant="cancel" />
             </div>
             <div className={styles.frameItemRow}>
               <div className={styles.frameItem}>

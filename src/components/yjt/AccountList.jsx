@@ -99,7 +99,7 @@ const AccountList = ({ name }) => {
                     </div>
                     <div className={styles.frameItem}>
                       <div className={styles.label}>{data.crtDt}</div>
-                      <InputGroup type="date" placeholder={data.adminEmail} />
+                      <InputGroup type="date" placeholder={data.managerEmail} />
                     </div>
                   </div>
                   <div className={styles.frameItemRow}>
@@ -109,7 +109,7 @@ const AccountList = ({ name }) => {
                     </div>
 
                     <div className={styles.frameItemWidth100}>
-                      <InputGroup type="date" placeholder={data.adminEmail} />
+                      <InputGroup type="date" placeholder={data.managerEmail} />
                     </div>
                   </div>
                   <div className={styles.frameItemRow}>
@@ -131,12 +131,12 @@ const AccountList = ({ name }) => {
               <>
                 <div className={styles.frameItemRow}>
                   <div className={styles.frameItem}>
-                    <div className={styles.label}>{data.adminName}</div>
-                    <InputGroup placeholder={data.adminName} />
+                    <div className={styles.label}>{data.managerName}</div>
+                    <InputGroup placeholder={data.managerName} />
                   </div>
                   <div className={styles.frameItem}>
-                    <div className={styles.label}>{data.adminEmail}</div>
-                    <InputGroup placeholder={data.adminEmail} />
+                    <div className={styles.label}>{data.managerEmail}</div>
+                    <InputGroup placeholder={data.managerEmail} />
                   </div>
                   <div className={styles.frameItemRowButton}>
                     <Button text="검색" variant="primary" />
