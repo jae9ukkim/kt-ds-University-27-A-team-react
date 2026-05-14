@@ -1,4 +1,4 @@
-import styles from "./css/SecondPage.module.css";
+import styles from "./SecondPage.module.css";
 import { useDispatch, useSelector } from "react-redux";
 import SurveyField from "./SurveyField";
 import {

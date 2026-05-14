@@ -1,5 +1,5 @@
-import ParticipantsListHeader from "../../../components/ksw/manager/demandSurvey/memberView/ParticipantsListHeader.jsx";
-import ParticipantsListMain from "../../../components/ksw/manager/demandSurvey/memberView/ParticipantsListMain.jsx";
+import ParticipantsListHeader from "../../../components/pages/manager/survey/participantsList/ParticipantsListHeader.jsx";
+import ParticipantsListMain from "../../../components/pages/manager/survey/participantsList/ParticipantsListMain.jsx";
 
 const SurveyParticipantsListLayout = () => {
   return (

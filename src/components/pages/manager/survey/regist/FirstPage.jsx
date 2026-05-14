@@ -1,4 +1,4 @@
-import styles from "./css/FirstPage.module.css";
+import styles from "./FirstPage.module.css";
 import { useDispatch } from "react-redux";
 import { setViewMode } from "../../../../../store/slices/surveySlice.js";
 import Textarea from "../../../../common/textarea/Textarea.jsx";

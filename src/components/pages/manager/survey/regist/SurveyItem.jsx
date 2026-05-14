@@ -1,4 +1,4 @@
-import styles from "./css/SurveyItem.module.css";
+import styles from "./SurveyItem.module.css";
 import { useDispatch } from "react-redux";
 import {
   addSelectOption,

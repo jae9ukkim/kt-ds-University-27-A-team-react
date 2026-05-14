@@ -1,5 +1,9 @@
 import Button from "../../../common/button/Button.jsx";
 
+/**
+ * 환경 변수 관리
+ * 각 변수 하단 버튼 관리 component
+ */
 const VariableAction = (onAdd, onSave) => {
   return (
     <div style={{ marginTop: "10px" }}>

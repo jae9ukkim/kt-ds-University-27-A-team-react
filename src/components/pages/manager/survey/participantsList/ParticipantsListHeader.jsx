@@ -10,7 +10,7 @@ import {
 import Button from "../../../../common/button/Button.jsx";
 import Select from "../../../../common/Select/Select.jsx";
 import Pagination from "../../../../common/pagination/Pagination.jsx";
-import selectData from "./Select/selectData.json";
+import selectData from "../../../../dummyData/manager/survey/pagination/participantsListSelectData.json";
 
 /**
  * Header 안에 들어갈 내용

@@ -1,5 +1,5 @@
 import { createSlice } from "@reduxjs/toolkit";
-import members from "../../components/ksw/manager/demandSurvey/memberView/members.json";
+import members from "../../components/dummyData/manager/survey/participantsList/participantsList.json";
 const initialState = {
   members: members,
   filter: {
