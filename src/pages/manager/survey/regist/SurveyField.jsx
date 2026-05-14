@@ -8,6 +8,8 @@ import {
 } from "../../../../store/slices/surveySlice.js";
 import InputGroup from "../../../../components/common/inputGroup/InputGroup.jsx";
 import Button from "../../../../components/common/button/Button.jsx";
+import Modal from "../../../../components/common/Modal/Modal.jsx";
+import { useRef } from "react";
 
 /**
  * SurveyField.jsx
@@ -18,6 +20,10 @@ import Button from "../../../../components/common/button/Button.jsx";
 
 const SurveyField = ({ field, fieldIndex }) => {
   const dispatch = useDispatch();
+  const dialogRef = useRef();
+  const handleDeleteConfirm = () => {
+    dispatch(deleteSurveyField({ fieldIndex }));
+  };
 
   return (
     <div className={styles["survey-field"]}>
@@ -29,10 +35,15 @@ const SurveyField = ({ field, fieldIndex }) => {
             dispatch(updateSurveyField({ fieldIndex, value: e.target.value }))
           }
         />
-        <Button
-          text="삭제"
-          onClick={() => dispatch(deleteSurveyField({ fieldIndex }))}
-        />
+        <Button text="삭제" onClick={() => dialogRef.current.showModal()} />
+        <Modal
+          dialogRef={dialogRef}
+          title="삭제 확인"
+          onConfirm={handleDeleteConfirm}
+          onClose={() => console.log("취소됨")}
+        >
+          <p>정말로 이 항목을 삭제하시겠습니까?</p>
+        </Modal>
       </div>
 
       {/* 분야 안의 설문 항목들 렌더링 */}

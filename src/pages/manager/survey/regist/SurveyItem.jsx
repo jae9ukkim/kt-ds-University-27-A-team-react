@@ -13,6 +13,8 @@ import {
 } from "../../../../store/slices/surveySlice.js";
 import InputGroup from "../../../../components/common/inputGroup/InputGroup.jsx";
 import Button from "../../../../components/common/button/Button.jsx";
+import { useRef } from "react";
+import Modal from "../../../../components/common/Modal/Modal.jsx";
 
 /**
  * SurveyItem.jsx
@@ -23,6 +25,10 @@ import Button from "../../../../components/common/button/Button.jsx";
 
 const SurveyItem = ({ survey, surveyIndex, fieldIndex }) => {
   const dispatch = useDispatch();
+  const dialogRef = useRef();
+  const handleDeleteConfirm = () => {
+    dispatch(deleteSurvey({ fieldIndex, surveyIndex }));
+  };
 
   return (
     <div
@@ -44,10 +50,15 @@ const SurveyItem = ({ survey, surveyIndex, fieldIndex }) => {
             )
           }
         />
-        <Button
-          text="삭제"
-          onClick={() => dispatch(deleteSurvey({ fieldIndex, surveyIndex }))}
-        />
+        <Button text="삭제" onClick={() => dialogRef.current.showModal()} />
+        <Modal
+          dialogRef={dialogRef}
+          title="삭제 확인"
+          onConfirm={handleDeleteConfirm}
+          onClose={() => console.log("취소됨")}
+        >
+          <p>정말로 이 항목을 삭제하시겠습니까?</p>
+        </Modal>
         {/* TODO : Select Component와 styles 맞추기. */}
         <select
           value={survey.category}
