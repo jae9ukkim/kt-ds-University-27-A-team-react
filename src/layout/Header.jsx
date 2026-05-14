@@ -32,19 +32,19 @@ const Header = () => {
         </Link>
 
         <nav className="nav">
-          <NavLink className="nav-link" to="/addAdmin">
+          <NavLink className="nav-link" to="/addSuperManager">
             슈퍼관리자추가
           </NavLink>
-          <NavLink className="nav-link" to="/addUser">
+          <NavLink className="nav-link" to="/addManager">
             관리자추가
           </NavLink>
-          <NavLink className="nav-link" to="/adminList">
+          <NavLink className="nav-link" to="/managerList">
             관리자리스트
           </NavLink>
           <NavLink className="nav-link" to="/userList">
             유저리스트
           </NavLink>
-          <NavLink className="nav-link" to="/adminDetail">
+          <NavLink className="nav-link" to="/managerDetail">
             관리자 상세정보
           </NavLink>
           <NavLink className="nav-link" to="/userDetail">

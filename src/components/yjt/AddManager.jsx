@@ -1,6 +1,6 @@
 import Button from "../common/button/Button";
 import InputGroup from "../common/inputGroup/InputGroup";
-import styles from "./css/Admin.module.css";
+import styles from "./css/AddManager.module.css";
 import { datas } from "./data/PageData";
 
 const AddSuperManager = ({ name }) => {

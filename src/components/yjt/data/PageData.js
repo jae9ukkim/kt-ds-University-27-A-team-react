@@ -1,18 +1,18 @@
 export const datas = {
-  addAdmin: {
-    title: "SuperAdmin",
+  addSuperManager: {
+    title: "addSuperManager",
     input1: "Email address",
     input2: "ID",
     input3: "Password",
   },
-  addUser: {
-    title: "user",
+  addManager: {
+    title: "addManager",
     input1: "userEmail ",
     input2: "userID",
     input3: "userPassword",
   },
-  adminList: {
-    title: "adminList",
+  managerList: {
+    title: "managerList",
     adminName: "adminName",
     adminEmail: "adminEmail",
   },
@@ -24,8 +24,8 @@ export const datas = {
     userName: "userName",
     userEmail: "userEmail",
   },
-  adminDetail: {
-    title: "adminDetail",
+  managerDetail: {
+    title: "managerDetail",
     admin: "관리자아이디",
     companyName: "회사명",
     companyCrtDt: "등록일자",

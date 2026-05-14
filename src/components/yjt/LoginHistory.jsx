@@ -24,6 +24,9 @@ const getStatusClass = (status) => {
 const LoginHistory = ({ name }) => {
   const adminAndUserSelectData = [
     {
+      value: "전체보기",
+    },
+    {
       value: "관리자",
     },
     {
