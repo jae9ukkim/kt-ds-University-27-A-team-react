@@ -7,6 +7,7 @@ const Table = ({
   data = [], // data: 실제 테이블에 표시할 데이터 목록
   rowKey = "id", // 각 row의 고유 key로 사용할 필드명
   emptyText = "데이터가 없습니다.", // 글씨 수정 하고 싶을 시 인포트해서 수정
+  onRowClick,
 }) => {
   return (
     <div className={styles.tableWrapper}>
@@ -40,7 +41,10 @@ const Table = ({
           {/* '?' => API 호출 전 undefined 방지 */}
           {data?.length > 0 ? (
             data.map((item, index) => (
-              <tr key={item[rowKey] || index}>
+              <tr
+                key={item[rowKey] || index}
+                onClick={() => onRowClick && onRowClick(item)}
+              >
                 {/* 
                   rowKey 기준으로 고유 key 설정 
                   ex) item.id 

@@ -8,8 +8,12 @@ import {
   updateVariableName,
 } from "../../../../store/slices/environmentVariableSlice";
 import Table from "../../../common/table/Table.jsx";
+import KeyValueTable from "../../../common/table/KeyValueTable.jsx";
+
 import InputGroup from "../../../common/inputGroup/InputGroup.jsx";
 import VariableAction from "./VariableAction.jsx";
+
+import styles from "./css/VariablePanel.module.css";
 
 const TopVariablePanel = () => {
   const dispatch = useDispatch();
@@ -27,23 +31,15 @@ const TopVariablePanel = () => {
     {
       header: "환경 변수 이름",
       key: "ENVIRONMENT_VARIABLE_NAME",
-      render: (item) => (
-        <span
-          onClick={() =>
-            dispatch(selectTopVariable(item.ENVIRONMENT_VARIABLE_ID))
-          }
-        >
-          {item.ENVIRONMENT_VARIABLE_NAME}
-        </span>
-      ),
     },
   ];
 
   const detailColumns = [
-    { header: "환경 변수 ID", key: "ENVIRONMENT_VARIABLE_ID" },
+    { header: "환경 변수 ID", key: "ENVIRONMENT_VARIABLE_ID", mode: "single" },
     {
       header: "환경 변수 이름",
       key: "ENVIRONMENT_VARIABLE_NAME",
+      mode: "single",
       render: (item) => (
         <InputGroup
           type="text"
@@ -59,10 +55,10 @@ const TopVariablePanel = () => {
         />
       ),
     },
-    { header: "등록자", key: "REGIST_USER" },
-    { header: "등록일", key: "REGIST_DATE" },
-    { header: "수정자", key: "MODIFY_USER" },
-    { header: "수정일", key: "MODIFY_DATE" },
+    { header: "등록자", key: "REGIST_USER", mode: "single" },
+    { header: "등록일", key: "REGIST_DATE", mode: "single" },
+    { header: "수정자", key: "MODIFY_USER", mode: "single" },
+    { header: "수정일", key: "MODIFY_DATE", mode: "single" },
   ];
 
   const newColumns = [
@@ -107,27 +103,35 @@ const TopVariablePanel = () => {
   return (
     <>
       <h2>상위 분류</h2>
-      <Table
-        columns={listColumns}
-        data={variables.filter((v) => v.TOP_ENVIRONMENT_VARIABLE_ID === null)}
-        rowKey="ENVIRONMENT_VARIABLE_ID"
-      />
-      {selectVariable && (
-        <Table
-          columns={detailColumns}
-          data={[selectVariable]}
-          rowKey="ENVIRONMENT_VARIABLE_ID"
-        />
-      )}
-      {/* 신규 입력폼 */}
-      {!selectVariable && newVariable && (
-        <Table
-          columns={newColumns}
-          data={[newVariable]}
-          rowKey="ENVIRONMENT_VARIABLE_ID"
-        />
-      )}
 
+      <div className={styles.block}>
+        <Table
+          columns={listColumns}
+          data={variables.filter((v) => v.TOP_ENVIRONMENT_VARIABLE_ID === null)}
+          rowKey="ENVIRONMENT_VARIABLE_ID"
+          onRowClick={(item) =>
+            dispatch(selectTopVariable(item.ENVIRONMENT_VARIABLE_ID))
+          }
+        />
+      </div>
+
+      <div className={styles.block}>
+        {selectVariable && (
+          <KeyValueTable
+            columns={detailColumns}
+            data={[selectVariable]}
+            rowKey="ENVIRONMENT_VARIABLE_ID"
+          />
+        )}
+        {/* 신규 입력폼 */}
+        {!selectVariable && newVariable && (
+          <Table
+            columns={newColumns}
+            data={[newVariable]}
+            rowKey="ENVIRONMENT_VARIABLE_ID"
+          />
+        )}
+      </div>
       <VariableAction
         onAdd={() => dispatch(addTopVariable())}
         onSave={() =>

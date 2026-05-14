@@ -6,8 +6,13 @@ import {
   saveNewSubVariable,
   selectSubVariable,
   updateNewSubVariable,
+  updateVariableName,
 } from "../../../../store/slices/environmentVariableSlice";
 import Table from "../../../common/table/Table";
+import KeyValueTable from "../../../common/table/KeyValueTable";
+import InputGroup from "../../../common/inputGroup/InputGroup";
+
+import styles from "./css/VariablePanel.module.css";
 
 const SubVariablePanel = () => {
   const dispatch = useDispatch();
@@ -27,53 +32,48 @@ const SubVariablePanel = () => {
     {
       header: "하위 변수 이름",
       key: "ENVIRONMENT_VARIABLE_NAME",
-      render: (item) => (
-        <span
-          onClick={() =>
-            dispatch(selectSubVariable(item.ENVIRONMENT_VARIABLE_ID))
-          }
-        >
-          {item.ENVIRONMENT_VARIABLE_NAME}
-        </span>
-      ),
     },
   ];
 
   // 상세정보 컬럼
   const detailColumns = [
-    { header: "하위 변수 ID", key: "ENVIRONMENT_VARIABLE_ID" },
-    { header: "상위 변수 ID", key: "TOP_ENVIRONMENT_VARIABLE_ID" },
+    {
+      header: "상위 변수 ID",
+      key: "TOP_ENVIRONMENT_VARIABLE_ID",
+      mode: "pair",
+    },
+    { header: "하위 변수 ID", key: "ENVIRONMENT_VARIABLE_ID", mode: "pair" },
     {
       header: "하위 변수 이름",
       key: "ENVIRONMENT_VARIABLE_NAME",
+      mode: "single",
       render: (item) => (
-        <input
+        <InputGroup
           type="text"
           value={item.ENVIRONMENT_VARIABLE_NAME || ""}
           onChange={(e) =>
             dispatch(
-              updateNewSubVariable({
-                field: "ENVIRONMENT_VARIABLE_NAME",
-                value: e.target.value,
+              updateVariableName({
+                id: item.ENVIRONMENT_VARIABLE_ID,
+                name: e.target.value,
               }),
             )
           }
         />
       ),
     },
-    { header: "등록자", key: "REGIST_USER" },
-    { header: "등록일", key: "REGIST_DATE" },
-    { header: "수정자", key: "MODIFY_USER" },
-    { header: "수정일", key: "MODIFY_DATE" },
+    { header: "등록자", key: "REGIST_USER", mode: "single" },
+    { header: "등록일", key: "REGIST_DATE", mode: "single" },
+    { header: "수정자", key: "MODIFY_USER", mode: "single" },
+    { header: "수정일", key: "MODIFY_DATE", mode: "single" },
   ];
-
   // 신규 입력폼 컬럼
   const newColumns = [
     {
       header: "하위 변수 ID",
       key: "ENVIRONMENT_VARIABLE_ID",
       render: (item) => (
-        <input
+        <InputGroup
           type="text"
           value={item.ENVIRONMENT_VARIABLE_ID || ""}
           onChange={(e) =>
@@ -96,7 +96,7 @@ const SubVariablePanel = () => {
       header: "하위 변수 이름",
       key: "ENVIRONMENT_VARIABLE_NAME",
       render: (item) => (
-        <input
+        <InputGroup
           type="text"
           value={item.ENVIRONMENT_VARIABLE_NAME || ""}
           onChange={(e) =>
@@ -115,48 +115,62 @@ const SubVariablePanel = () => {
   return (
     <>
       <h2>하위 분류</h2>
-      <Table
-        columns={listColumns}
-        data={variables.filter(
-          (v) => v.TOP_ENVIRONMENT_VARIABLE_ID === selectTopId,
+
+      <div className={styles.block}>
+        <Table
+          columns={listColumns}
+          data={variables.filter(
+            (v) => v.TOP_ENVIRONMENT_VARIABLE_ID === selectTopId,
+          )}
+          rowKey="ENVIRONMENT_VARIABLE_ID"
+          onRowClick={(item) =>
+            dispatch(selectSubVariable(item.ENVIRONMENT_VARIABLE_ID))
+          }
+        />
+      </div>
+      <div className={styles.block}>
+        {selectVariable ? (
+          // 선택된 변수 → 상세정보 출력
+          <KeyValueTable
+            columns={detailColumns}
+            data={[selectVariable]}
+            rowKey="ENVIRONMENT_VARIABLE_ID"
+          />
+        ) : (
+          // 아무것도 없으면 테이블 형식만 출력
+          <KeyValueTable
+            columns={detailColumns}
+            data={[{}]}
+            rowKey="ENVIRONMENT_VARIABLE_ID"
+          />
         )}
-        rowKey="ENVIRONMENT_VARIABLE_ID"
-      />
-
-      {selectVariable && (
-        <Table
-          columns={detailColumns}
-          data={[selectVariable]}
-          rowKey="ENVIRONMENT_VARIABLE_ID"
+        {/* 신규 입력폼 */}
+        {!selectVariable && newVariable && (
+          <Table
+            columns={newColumns}
+            data={[newVariable]}
+            rowKey="ENVIRONMENT_VARIABLE_ID"
+          />
+        )}
+      </div>
+      {/* TODO : 추가, 저장 버튼은 DB연결 후 진행예정.
+       * 현재 구조 : 입력시 store에 값이 변경 => 화면에 즉시 반영
+       * 추후 구조 : 입력시 로컬상태에만 반영 => 저장 버튼을 눌러야 store에 반영
+       */}
+      <div className={styles.block}>
+        <VariableAction
+          onAdd={() => dispatch(addSubVariable())}
+          onSave={() =>
+            dispatch(
+              saveNewSubVariable({
+                id: newVariable?.ENVIRONMENT_VARIABLE_ID,
+                name: newVariable?.ENVIRONMENT_VARIABLE_NAME,
+              }),
+            )
+          }
         />
-      )}
+      </div>
 
-      {!selectVariable && newVariable && (
-        <Table
-          columns={newColumns}
-          data={newVariable}
-          rowKey="ENVIRONMENT_VARIABLE_ID"
-        />
-      )}
-
-      <VariableAction
-        onAdd={() =>
-          dispatch(
-            addSubVariable({
-              topId: selectTopId,
-            }),
-          )
-        }
-        onSave={() =>
-          dispatch(
-            saveNewSubVariable({
-              id: newVariable?.ENVIRONMENT_VARIABLE_ID,
-              name: newVariable?.ENVIRONMENT_VARIABLE_NAME,
-              topId: selectTopId,
-            }),
-          )
-        }
-      />
       {/* 에러 모달 */}
       {error && (
         <div className="modal">
