@@ -32,6 +32,10 @@ const Header = () => {
         </Link>
 
         <nav className="nav">
+          <NavLink className="nav-link" to="/admin/survey/demand/list">
+            관리자-설문조회
+          </NavLink>
+
           <NavLink className="nav-link" to="/survey">
             사용자-설문조회
           </NavLink>
