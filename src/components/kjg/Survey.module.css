@@ -1,6 +1,6 @@
 @import "../common/table/Table.module.css";
 
-/* 목록 시작 */
+/* SurveyList - 버튼 영역 */
 .surveyButtons {
   justify-content: flex-end;
   padding: var(--spacing-xs);
@@ -12,81 +12,126 @@
   margin: var(--spacing-xs);
 }
 
-/* 목록 끝 */
+/* SurveyView - 설문 상세 내용 */
+/*
+JSX
 
-/* 설문 내용 시작 */
-.container div {
+<div className={`flex ${surveyStyles.surveyView}`}>
+*/
+
+.surveyView > div {
   font-size: var(--font-size-md);
   padding: var(--spacing-xs);
   margin: var(--spacing-xs);
-  /* justify-content: space-evenly; */
 }
+/*
+JSX
+
+<div className={`flex ${surveyStyles.surveyView}`}>
+  <div>제목</div>
+  <div>내용</div>
+</div>
+*/
+/* 좌측 제목 영역 */
+.surveyView > div:first-child {
+  flex: 0 0 250px;
+  font-weight: var(--font-weight-bold);
+}
+
+/* 우측 내용 영역 */
+.surveyView > div:nth-child(2) {
+  flex: 1;
+}
+
+/*
+JSX
+
+<h1 className={`flex ${surveyStyles.surveyViewTitle}`}>
+*/
 
 .surveyViewTitle {
   justify-content: center;
   align-items: center;
 }
 
-/* .surveyView {
-  font-size: var(--font-size-md);
-  padding: var(--spacing-xs);
-  margin: var(--spacing-xs);
-  justify-content: space-evenly;
-} */
-
-.surveyView > div:first-child {
-  flex-basis: 300px;
-}
-
-.surveyView > div:nth-child(2) {
-  flex-basis: 900px;
-}
-
-/* 설문 내용 끝 */
-
-/* 결과 미리보기 시작 */
+/* SurveyReportPreview - 미리보기 영역 */
 .preview {
+  display: flex;
+  align-items: center;
+
   font-size: var(--font-size-md);
+
   padding: var(--spacing-xs);
   margin: var(--spacing-xs);
+
   justify-content: space-evenly;
 }
 
 .previewHeaders {
-  flex-basis: 150px;
+  flex: 0 0 150px;
+  font-weight: var(--font-weight-bold);
 }
 
 .previewContent {
-  flex-basis: 900px;
+  flex: 1;
 }
-/* 결과 미리보기 끝 */
 
-/* 답변보기 시작 */
-.category {
+/* SurveyResponse - 카테고리 영역 */
+.sectionCategory {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 24px 0 16px;
+  padding: 14px 18px;
+
+  border-left: 5px solid var(--color-primary);
+  background-color: var(--color-gray-50);
+  border-radius: var(--radius-md);
+
   font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  box-shadow: var(--shadow-sm);
 }
 
-.category > div {
-  padding: var(--spacing-sm);
-}
-/* 답변보기 끝 */
+/* SurveyResponse - 페이지 제목 */
+.pageTitle {
+  margin-bottom: 32px;
 
+  font-size: 32px;
+  font-weight: 700;
+
+  color: var(--color-gray-900);
+}
+
+/* MergeTable / Table 간격*/
+.tableSection {
+  margin-bottom: 32px;
+}
+
+/* 기존 일반 테이블 스타일 */
 .surveyListTable {
   width: 100%;
+
   border-collapse: collapse;
+
   background-color: white;
 }
 
 .surveyListTable th {
   background-color: #f3f4f6;
+
   padding: 16px 0;
+
   border-top: 2px solid #333;
   border-bottom: 1px solid #ddd;
+
   font-size: 15px;
 }
 
 .surveyListTable td {
   padding: 18px 16px;
+
   border-bottom: 1px solid #eee;
+
   text-align: center;
 }

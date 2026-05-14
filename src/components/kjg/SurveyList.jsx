@@ -64,11 +64,13 @@ const SurveyList = ({ surveyType }) => {
     {
       header: "수요 설문 번호",
       key: "rownum",
+      width: "90px",
       render: rowSpanRender("rownum"),
     },
     {
       header: "수요 설문 명",
       key: "surveyTitle",
+      width: "300px",
       render: (item) => {
         if (!item.isFirstRow) return null; // 하단행은 위에서 병합되므로 그리지 않음
         return {
@@ -84,16 +86,19 @@ const SurveyList = ({ surveyType }) => {
     {
       header: "설문 문항 수",
       key: "surveyItemCount",
+      width: "90px",
       render: rowSpanRender("surveyItemCount"),
     },
     {
       header: "예상 완료 시간",
       key: "expectedTime",
+      width: "120px",
       render: rowSpanRender("expectedTime"),
     },
     {
       header: "진행 여부",
       key: "surveyState",
+      width: "100px",
       render: rowSpanRender("surveyState"),
     },
 
@@ -178,6 +183,7 @@ const SurveyList = ({ surveyType }) => {
     {
       header: "등록일",
       key: "registDate",
+      width: "120px",
       render: (item) =>
         item.isFirstRow ? { content: item.registDate, rowSpan: 2 } : null,
     },
@@ -229,14 +235,7 @@ const SurveyList = ({ surveyType }) => {
   ];
 
   return (
-    <div>
-      <MergeTable
-        columns={columns}
-        data={data}
-        headerRows={headerRows}
-        emptyText="등록된 설문이 없습니다."
-      ></MergeTable>
-
+    <div className="container">
       <div className={`flex ${surveyStyles.surveyButtons}`}>
         <div>
           <Link to={"/manager/survey/regist"}>
@@ -251,6 +250,13 @@ const SurveyList = ({ surveyType }) => {
           />
         </div>
       </div>
+
+      <MergeTable
+        columns={columns}
+        data={data}
+        headerRows={headerRows}
+        emptyText="등록된 설문이 없습니다."
+      ></MergeTable>
 
       <Modal
         isOpen={isModalOpen}
