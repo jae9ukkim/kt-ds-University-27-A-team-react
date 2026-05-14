@@ -10,9 +10,9 @@ const EnvironmentVariableLayout = () => {
         <div>
           <TopVariablePanel />
         </div>
-      </div>
-      <div>
-        <SubVariablePanel />
+        <div>
+          <SubVariablePanel />
+        </div>
       </div>
     </>
   );
