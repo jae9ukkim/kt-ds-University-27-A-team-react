@@ -41,6 +41,7 @@ import SurveyParticipantsListLayout from "../layout/adminSurveyLayout/participan
 import { ManagerDashboard } from "../components/psj/manager/page/ManagerDashboard.jsx";
 import SurveyView from "../components/kjg/SurveyView.jsx";
 import EnvironmentVariableLayout from "../layout/environmentVariable/environmentVariableLayout.jsx";
+import ManagerMyPage from "../components/yjt/ManagerMyPage.jsx";
 
 const MainRouter = () => {
   const router = createBrowserRouter([
@@ -109,6 +110,14 @@ const MainRouter = () => {
         {
           path: "loginHistory",
           element: <LoginHistory name="loginHistory" />,
+        },
+        {
+          path: "superManagerMyPage",
+          element: <ManagerMyPage name="superManagerMyPage" />,
+        },
+        {
+          path: "managerMyPage",
+          element: <ManagerMyPage name="managerMyPage" />,
         },
         // 관리자 페이지
         {
