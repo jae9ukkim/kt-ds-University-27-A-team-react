@@ -1,6 +1,5 @@
 import { useState } from "react";
 import reponseResult from "./surveyResponseData.json";
-import tableStyles from "../common/table/Table.module.css";
 import surveyStyles from "./Survey.module.css";
 import Table from "../common/table/Table";
 import MergeTable from "../common/mergeTable/MergeTable";
