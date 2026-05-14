@@ -100,6 +100,7 @@ body {
 .main-layout {
   padding: var(--spacing-lg);
   min-height: calc(100vh - var(--header-height));
+  display: flex;
 }
 
 .card {
