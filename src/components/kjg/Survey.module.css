@@ -12,26 +12,12 @@
   margin: var(--spacing-xs);
 }
 
-/* SurveyView - 설문 상세 내용 */
-/*
-JSX
-
-<div className={`flex ${surveyStyles.surveyView}`}>
-*/
-
 .surveyView > div {
   font-size: var(--font-size-md);
   padding: var(--spacing-xs);
   margin: var(--spacing-xs);
 }
-/*
-JSX
 
-<div className={`flex ${surveyStyles.surveyView}`}>
-  <div>제목</div>
-  <div>내용</div>
-</div>
-*/
 /* 좌측 제목 영역 */
 .surveyView > div:first-child {
   flex: 0 0 250px;
@@ -42,12 +28,6 @@ JSX
 .surveyView > div:nth-child(2) {
   flex: 1;
 }
-
-/*
-JSX
-
-<h1 className={`flex ${surveyStyles.surveyViewTitle}`}>
-*/
 
 .surveyViewTitle {
   justify-content: center;
