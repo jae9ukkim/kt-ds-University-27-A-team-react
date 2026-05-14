@@ -1,6 +1,6 @@
 import { useSelector } from "react-redux";
-import FirstPage from "../../../components/pages/manager/survey/regist/FirstPage.jsx";
-import SecondPage from "../../../components/pages/manager/survey/regist/SecondPage.jsx";
+import FirstPage from "../../../pages/manager/survey/regist/FirstPage.jsx";
+import SecondPage from "../../../pages/manager/survey/regist/SecondPage.jsx";
 
 /**
  * 설문 등록 메인 컴포넌트

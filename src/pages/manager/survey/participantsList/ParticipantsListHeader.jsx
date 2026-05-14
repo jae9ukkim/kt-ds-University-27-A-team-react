@@ -1,15 +1,15 @@
 import { useDispatch, useSelector } from "react-redux";
-import InputGroup from "../../../../common/inputGroup/InputGroup.jsx";
+import InputGroup from "../../../../components/common/inputGroup/InputGroup.jsx";
 import {
   setCompanyFilter,
   setParticipationFilter,
   setCurrentPage,
   runSearch,
   setPageSize,
-} from "../../../../../store/slices/participantsSlice.js";
-import Button from "../../../../common/button/Button.jsx";
-import Select from "../../../../common/Select/Select.jsx";
-import Pagination from "../../../../common/pagination/Pagination.jsx";
+} from "../../../../store/slices/participantsSlice.js";
+import Button from "../../../../components/common/button/Button.jsx";
+import Select from "../../../../components/common/Select/Select.jsx";
+import Pagination from "../../../../components/common/pagination/Pagination.jsx";
 import selectData from "../../../../dummyData/manager/survey/pagination/participantsListSelectData.json";
 
 /**

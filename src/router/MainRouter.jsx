@@ -174,10 +174,6 @@ const MainRouter = () => {
           element: <AdminLoginPage />, // 관리자 로그인 페이지
         },
         {
-          path: "survey/regist",
-          element: <SurveyRegistLayout />, // 새 설문 등록 페이지
-        },
-        {
           path: "/admin/survey/demand/list",
           element: <SurveyList surveyType={"demand"} />,
         }, // 수요조사 목록
@@ -226,12 +222,26 @@ const MainRouter = () => {
           element: <SurveyResponse />,
         },
         {
-          path: "survey/participant",
-          element: <SurveyParticipantsListLayout />, // 설문 참여자 목록 보기
-        },
-        {
-          path: "env",
-          element: <EnvironmentVariableLayout />, // 환경 변수 목록
+          path: "manager",
+          children: [
+            {
+              path: "survey",
+              children: [
+                {
+                  path: "regist",
+                  element: <SurveyRegistLayout />, // 새 설문 등록 페이지
+                },
+                {
+                  path: "participant",
+                  element: <SurveyParticipantsListLayout />, // 설문 참여자 목록 보기
+                },
+              ],
+            },
+            {
+              path: "env",
+              element: <EnvironmentVariableLayout />, // 환경 변수 목록
+            },
+          ],
         },
       ],
     },

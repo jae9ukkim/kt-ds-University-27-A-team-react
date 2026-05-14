@@ -1,47 +1,54 @@
 import { useDispatch, useSelector } from "react-redux";
-import {
-  addTopVariable,
-  clearError,
-  saveNewTopVariable,
-  selectTopVariable,
-  updateNewTopVariable,
-  updateVariableName,
-} from "../../../../store/slices/environmentVariableSlice.js";
-import Table from "../../../common/table/Table.jsx";
-import KeyValueTable from "../../../common/table/KeyValueTable.jsx";
-
-import InputGroup from "../../../common/inputGroup/InputGroup.jsx";
 import VariableAction from "./VariableAction.jsx";
+import {
+  addSubVariable,
+  clearError,
+  saveNewSubVariable,
+  selectSubVariable,
+  updateNewSubVariable,
+  updateVariableName,
+} from "../../../store/slices/environmentVariableSlice.js";
+import Table from "../../../components/common/table/Table.jsx";
+import KeyValueTable from "../../../components/common/table/KeyValueTable.jsx";
+import InputGroup from "../../../components/common/inputGroup/InputGroup.jsx";
 
 import styles from "./VariablePanel.module.css";
 
 /**
  * 환경 변수 관리
- * 상위 변수 ( 우측 ) 관리 component
+ * 하위 변수 ( 좌측 ) 관리 component
  */
-const TopVariablePanel = () => {
+const SubVariablePanel = () => {
   const dispatch = useDispatch();
   const variables = useSelector((state) => state.environment.variables);
-  const selectTopId = useSelector((state) => state.environment.selectTopId);
+  const selectSubId = useSelector((state) => state.environment.selectSubId);
   const selectVariable = variables.find(
-    (v) => v.ENVIRONMENT_VARIABLE_ID === selectTopId,
+    (v) => v.ENVIRONMENT_VARIABLE_ID === selectSubId,
   );
 
+  const selectTopId = useSelector((state) => state.environment.selectTopId);
   const newVariable = useSelector((state) => state.environment.newTopVariable);
   const error = useSelector((state) => state.environment.error);
 
+  // 리스트 컬럼 (하위 변수 전용)
   const listColumns = [
-    { header: "환경 변수 ID", key: "ENVIRONMENT_VARIABLE_ID" },
+    { header: "하위 변수 ID", key: "ENVIRONMENT_VARIABLE_ID" },
     {
-      header: "환경 변수 이름",
+      header: "하위 변수 이름",
       key: "ENVIRONMENT_VARIABLE_NAME",
     },
   ];
 
+  // 상세정보 컬럼
   const detailColumns = [
-    { header: "환경 변수 ID", key: "ENVIRONMENT_VARIABLE_ID", mode: "single" },
     {
-      header: "환경 변수 이름",
+      header: "상위 변수 ID",
+      key: "TOP_ENVIRONMENT_VARIABLE_ID",
+      mode: "pair",
+    },
+    { header: "하위 변수 ID", key: "ENVIRONMENT_VARIABLE_ID", mode: "pair" },
+    {
+      header: "하위 변수 이름",
       key: "ENVIRONMENT_VARIABLE_NAME",
       mode: "single",
       render: (item) => (
@@ -64,10 +71,10 @@ const TopVariablePanel = () => {
     { header: "수정자", key: "MODIFY_USER", mode: "single" },
     { header: "수정일", key: "MODIFY_DATE", mode: "single" },
   ];
-
+  // 신규 입력폼 컬럼
   const newColumns = [
     {
-      header: "환경 변수 ID",
+      header: "하위 변수 ID",
       key: "ENVIRONMENT_VARIABLE_ID",
       render: (item) => (
         <InputGroup
@@ -75,7 +82,7 @@ const TopVariablePanel = () => {
           value={item.ENVIRONMENT_VARIABLE_ID || ""}
           onChange={(e) =>
             dispatch(
-              updateNewTopVariable({
+              updateNewSubVariable({
                 field: "ENVIRONMENT_VARIABLE_ID",
                 value: e.target.value,
               }),
@@ -85,7 +92,12 @@ const TopVariablePanel = () => {
       ),
     },
     {
-      header: "환경 변수 이름",
+      header: "상위 변수 ID",
+      key: "TOP_ENVIRONMENT_VARIABLE_ID",
+      render: (item) => <span>{item.TOP_ENVIRONMENT_VARIABLE_ID}</span>, // 상위 ID는 유지
+    },
+    {
+      header: "하위 변수 이름",
       key: "ENVIRONMENT_VARIABLE_NAME",
       render: (item) => (
         <InputGroup
@@ -93,7 +105,7 @@ const TopVariablePanel = () => {
           value={item.ENVIRONMENT_VARIABLE_NAME || ""}
           onChange={(e) =>
             dispatch(
-              updateNewTopVariable({
+              updateNewSubVariable({
                 field: "ENVIRONMENT_VARIABLE_NAME",
                 value: e.target.value,
               }),
@@ -106,24 +118,33 @@ const TopVariablePanel = () => {
 
   return (
     <>
-      <h2>상위 분류</h2>
+      <h2>하위 분류</h2>
 
       <div className={styles.block}>
         <Table
           columns={listColumns}
-          data={variables.filter((v) => v.TOP_ENVIRONMENT_VARIABLE_ID === null)}
+          data={variables.filter(
+            (v) => v.TOP_ENVIRONMENT_VARIABLE_ID === selectTopId,
+          )}
           rowKey="ENVIRONMENT_VARIABLE_ID"
           onRowClick={(item) =>
-            dispatch(selectTopVariable(item.ENVIRONMENT_VARIABLE_ID))
+            dispatch(selectSubVariable(item.ENVIRONMENT_VARIABLE_ID))
           }
         />
       </div>
-
       <div className={styles.block}>
-        {selectVariable && (
+        {selectVariable ? (
+          // 선택된 변수 → 상세정보 출력
           <KeyValueTable
             columns={detailColumns}
             data={[selectVariable]}
+            rowKey="ENVIRONMENT_VARIABLE_ID"
+          />
+        ) : (
+          // 아무것도 없으면 테이블 형식만 출력
+          <KeyValueTable
+            columns={detailColumns}
+            data={[{}]}
             rowKey="ENVIRONMENT_VARIABLE_ID"
           />
         )}
@@ -136,17 +157,23 @@ const TopVariablePanel = () => {
           />
         )}
       </div>
-      <VariableAction
-        onAdd={() => dispatch(addTopVariable())}
-        onSave={() =>
-          dispatch(
-            saveNewTopVariable({
-              id: newVariable?.ENVIRONMENT_VARIABLE_ID,
-              name: newVariable?.ENVIRONMENT_VARIABLE_NAME,
-            }),
-          )
-        }
-      />
+      {/* TODO : 추가, 저장 버튼은 DB연결 후 진행예정.
+       * 현재 구조 : 입력시 store에 값이 변경 => 화면에 즉시 반영
+       * 추후 구조 : 입력시 로컬상태에만 반영 => 저장 버튼을 눌러야 store에 반영
+       */}
+      <div className={styles.block}>
+        <VariableAction
+          onAdd={() => dispatch(addSubVariable())}
+          onSave={() =>
+            dispatch(
+              saveNewSubVariable({
+                id: newVariable?.ENVIRONMENT_VARIABLE_ID,
+                name: newVariable?.ENVIRONMENT_VARIABLE_NAME,
+              }),
+            )
+          }
+        />
+      </div>
 
       {/* 에러 모달 */}
       {error && (
@@ -158,4 +185,5 @@ const TopVariablePanel = () => {
     </>
   );
 };
-export default TopVariablePanel;
+
+export default SubVariablePanel;

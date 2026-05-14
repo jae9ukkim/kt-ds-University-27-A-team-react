@@ -1,4 +1,4 @@
-import Button from "../../../common/button/Button.jsx";
+import Button from "../../../components/common/button/Button.jsx";
 
 /**
  * 환경 변수 관리

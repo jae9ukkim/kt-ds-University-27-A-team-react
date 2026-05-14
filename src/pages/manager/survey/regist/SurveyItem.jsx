@@ -10,9 +10,9 @@ import {
   updateSurvey,
   updateSurveyCategory,
   updateSurveyRequired,
-} from "../../../../../store/slices/surveySlice.js";
-import InputGroup from "../../../../common/inputGroup/InputGroup.jsx";
-import Button from "../../../../common/button/Button.jsx";
+} from "../../../../store/slices/surveySlice.js";
+import InputGroup from "../../../../components/common/inputGroup/InputGroup.jsx";
+import Button from "../../../../components/common/button/Button.jsx";
 
 /**
  * SurveyItem.jsx
