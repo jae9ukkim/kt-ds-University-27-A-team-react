@@ -55,4 +55,23 @@ export const datas = {
     company: "company",
     loginDt: "loginDt",
   },
+  superManagerMyPage: {
+    title: "superManagerMyPage",
+    title2: "IP List",
+    id: "id",
+    email: "이메일",
+
+    // auth: "auth",
+    // company: "company",
+    // loginDt: "loginDt",
+  },
+  managerMyPage: {
+    title: "managerMyPage",
+    title2: "IP List",
+    id: "id",
+    email: "이메일",
+    // auth: "auth",
+    // company: "company",
+    // loginDt: "loginDt",
+  },
 };

@@ -1,0 +1,99 @@
+.wrapper {
+  border: 1px solid rgb(192, 190, 190);
+  border-radius: 1rem;
+  background-color: rgb(255, 255, 255);
+  padding: 3rem;
+  margin: 0.625rem;
+}
+.ipWrapper {
+  background-color: rgb(255, 255, 255);
+  padding: 1rem;
+  margin: 5% 20%;
+}
+.ipWrapper2 {
+  background-color: rgb(255, 255, 255);
+  padding: 1rem;
+}
+.bframe {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin: 5%;
+}
+.label {
+  gap: var(--spacing-sm);
+  width: 20%;
+  height: 3rem;
+  padding: 12px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-primary-light);
+  font-size: var(--font-size-md);
+  color: var(--color-gray-900);
+  outline: none;
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+.value {
+  gap: var(--spacing-sm);
+  width: 100%;
+  height: 3rem;
+  padding: 12px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-white);
+  font-size: var(--font-size-md);
+  color: var(--color-gray-900);
+  margin-right: 0.625rem;
+  outline: none;
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+.frameItem {
+  display: flex;
+  flex-direction: row;
+  white-space: nowrap;
+
+  width: 100%;
+}
+.alignCenter {
+  display: flex;
+  justify-content: center;
+}
+/* 검색 영역 */
+.searchBox {
+  display: flex;
+  align-items: end;
+  gap: var(--spacing-md);
+  justify-content: flex-end;
+
+  margin-bottom: var(--spacing-sm);
+}
+
+/* 검색 그룹 */
+.searchGroup {
+  display: flex;
+  gap: var(--spacing-xs);
+}
+
+/* 라벨 */
+.searchLabel {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+
+  color: var(--color-gray-700);
+}
+
+/* 검색 버튼 */
+.searchBox button {
+  height: 40px;
+  padding: 0 20px;
+  white-space: nowrap;
+}
+.buttonGroup {
+  margin: 1rem;
+  display: flex;
+  justify-content: space-evenly;
+}
