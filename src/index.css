@@ -50,7 +50,8 @@
   --shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.12);
 
   /* ===== Layout Size - 주요 레이아웃 규격 ===== */
-  --layout-width: 1200px;
+  --layout-width-lg: 1400px;
+  --layout-width-md: 1200px;
   --header-height: 72px;
   --footer-height: 80px;
 
@@ -88,7 +89,7 @@ body {
 /* 폭 / 정렬 */
 .container {
   width: 100%;
-  max-width: var(--layout-width);
+  max-width: var(--layout-width-lg);
   margin: 0 auto;
 }
 
@@ -194,10 +195,11 @@ body {
   width: 100%;
   background-color: var(--color-white);
   border-bottom: 1px solid var(--color-border);
+  z-index: var(--z-header);
 }
 
 .header {
-  max-width: var(--layout-width);
+  max-width: var(--layout-width-lg);
   margin: 0 auto;
 
   display: flex;
