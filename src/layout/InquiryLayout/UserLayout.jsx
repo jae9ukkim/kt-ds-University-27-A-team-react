@@ -25,6 +25,9 @@ export const UserLayout = () => {
       title: "1:1 문의",
       path: "inquiry/write",
     },
+    {
+      title: "자주 받는 질문",
+    },
   ];
   return (
     <div className={styles.mainLayout}>
