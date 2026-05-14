@@ -43,6 +43,19 @@ const Header = () => {
           <NavLink className="nav-link" to="/user/inquiry/mainpage">
             고객센터-사용자
           </NavLink>
+
+          <NavLink className="nav-link" to="/manager/env">
+            관리자-환경 변수 관리
+          </NavLink>
+
+          <NavLink className="nav-link" to="/manager/survey/participant">
+            관리자-설문-설문 참여자 목록 보기
+          </NavLink>
+
+          <NavLink className="nav-link" to="/manager/survey/regist">
+            관리자-설문-새 설문 등록
+          </NavLink>
+
           {isAuthenticated ? (
             <>
               <span className="welcome-text">
