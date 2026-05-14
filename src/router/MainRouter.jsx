@@ -1,4 +1,5 @@
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
+import AddManager from "../components/yjt/AddManager.jsx";
 import MyPage from "../components/ihg/page/MyPage";
 import MemberInformation from "../components/ihg/page/MemberInformation";
 import FindId from "../components/ihg/page/FindId";
@@ -9,7 +10,6 @@ import Login from "../components/ihg/page/Login";
 import Main from "../components/ihg/page/Main";
 import NotFoundPage from "../components/common/error/NotFoundPage";
 import MainLayout from "../layout/MainLayout";
-import AddSuperManager from "../components/yjt/AddSuperManager";
 import AccountList from "../components/yjt/AccountList";
 import Detail from "../components/yjt/Detail";
 import LoginHistory from "../components/yjt/LoginHistory";
@@ -84,24 +84,24 @@ const MainRouter = () => {
         { path: "find-id", element: <FindId /> }, // 아이디 찾기 페이지
         { path: "find-password", element: <FindPassword /> }, // 비밀번호 찾기 페이지
         {
-          path: "addAdmin",
-          element: <AddSuperManager name="addAdmin" />,
+          path: "addSuperManager",
+          element: <AddManager name="addSuperManager" />,
         },
         {
-          path: "addUser",
-          element: <AddSuperManager name="addUser" />,
+          path: "addManager",
+          element: <AddManager name="addManager" />,
         },
         {
-          path: "adminList",
-          element: <AccountList name="adminList" />,
+          path: "managerList",
+          element: <AccountList name="managerList" />,
         },
         {
           path: "userList",
           element: <AccountList name="userList" />,
         },
         {
-          path: "adminDetail",
-          element: <Detail name="adminDetail" />,
+          path: "managerDetail",
+          element: <Detail name="managerDetail" />,
         },
         {
           path: "userDetail",

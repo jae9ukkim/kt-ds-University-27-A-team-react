@@ -1,20 +1,20 @@
 export const datas = {
-  addAdmin: {
-    title: "SuperAdmin",
+  addSuperManager: {
+    title: "addSuperManager",
     input1: "Email address",
     input2: "ID",
     input3: "Password",
   },
-  addUser: {
-    title: "user",
+  addManager: {
+    title: "addManager",
     input1: "userEmail ",
     input2: "userID",
     input3: "userPassword",
   },
-  adminList: {
-    title: "adminList",
-    adminName: "adminName",
-    adminEmail: "adminEmail",
+  managerList: {
+    title: "managerList",
+    managerName: "managerName",
+    managerEmail: "managerEmail",
   },
   userList: {
     title: "userList",
@@ -24,14 +24,14 @@ export const datas = {
     userName: "userName",
     userEmail: "userEmail",
   },
-  adminDetail: {
-    title: "adminDetail",
-    admin: "관리자아이디",
+  managerDetail: {
+    title: "managerDetail",
+    manager: "관리자아이디",
     companyName: "회사명",
     companyCrtDt: "등록일자",
-    adminName: "관리자명",
+    managerName: "관리자명",
     email: "이메일",
-    adminCrtDt: "등록일",
+    managerCrtDt: "등록일",
     lastMdf: "마지막 수정일",
     unableDate: "비활성화일자",
     unableComment: "비활성화 사유",
