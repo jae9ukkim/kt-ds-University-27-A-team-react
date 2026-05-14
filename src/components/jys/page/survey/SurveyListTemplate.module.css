@@ -1,10 +1,11 @@
 .content {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-lg);
+  gap: var(--spacing-sm);
 
   flex: 1;
   min-width: 0;
+  height: 100%;
 }
 
 /* 상단 */
@@ -31,4 +32,6 @@
 .pagination {
   display: flex;
   justify-content: center;
+
+  margin-top: auto;
 }

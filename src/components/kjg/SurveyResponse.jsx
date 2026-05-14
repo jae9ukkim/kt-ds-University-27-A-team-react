@@ -7,7 +7,7 @@ import MergeTable from "../common/mergeTable/MergeTable";
 const SurveyResponse = () => {
   const [{ surveyTitle, results }, setResponseResult] = useState(reponseResult);
 
-  const createMergHeader = (question_text, responses) => {
+  const createMergeHeader = (question_text, responses) => {
     return [
       [
         { content: "설문제목" },
@@ -27,9 +27,10 @@ const SurveyResponse = () => {
       {
         header: "설문답변",
         key: "answer",
+        width: "120px",
       },
       ...Object.keys(responses).map((ans, index) => {
-        return { header: ans, key: index };
+        return { header: ans, key: index, width: "100px" };
       }),
     ];
   };
@@ -48,6 +49,7 @@ const SurveyResponse = () => {
       header: "설문 제목",
       key: "question_title",
       align: "center",
+      width: "300px",
     },
     {
       header: "설문 답변",
@@ -64,11 +66,11 @@ const SurveyResponse = () => {
 
   return (
     <div className="container">
-      <h1>[{surveyTitle}] 답변</h1>
+      <h1 className={surveyStyles.pageTitle}>[{surveyTitle}] 답변</h1>
       {results.map(({ category, questions }) => {
         return (
           <>
-            <div className={`flex ${surveyStyles.category}`}>
+            <div className={surveyStyles.sectionCategory}>
               <div>설문 영역</div>
               <div>{category}</div>
             </div>
@@ -76,11 +78,13 @@ const SurveyResponse = () => {
               return (
                 <>
                   {question_type !== "input" && (
-                    <MergeTable
-                      headerRows={createMergHeader(question_text, responses)}
-                      columns={createMergeColumns(responses)}
-                      data={createMergeData(responses)}
-                    />
+                    <div className={surveyStyles.tableSection}>
+                      <MergeTable
+                        headerRows={createMergeHeader(question_text, responses)}
+                        columns={createMergeColumns(responses)}
+                        data={createMergeData(responses)}
+                      />
+                    </div>
                   )}
                   {question_type === "input" && (
                     <Table
