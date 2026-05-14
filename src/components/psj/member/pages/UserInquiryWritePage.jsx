@@ -4,6 +4,7 @@ import Select from "../../../common/Select/Select";
 import InputGroup from "../../../common/inputGroup/InputGroup";
 import Textarea from "../../../common/textarea/Textarea";
 import Button from "../../../common/button/Button";
+import { useNavigate } from "react-router-dom";
 
 export const UserInquiryWritePage = () => {
   const categorySelectData = [
@@ -22,6 +23,7 @@ export const UserInquiryWritePage = () => {
   ];
   const modalRef = useRef();
   const [isSecret, setIsSecret] = useState(false);
+  const navigate = useNavigate();
   const handleSecretChange = (e) => {
     if (e.target.checked) {
       // 체크박스를 켤 때는 먼저 모달을 띄워 사용자 확인을 받음
@@ -42,6 +44,11 @@ export const UserInquiryWritePage = () => {
     console.log("취소되었습니다.");
   };
 
+  const submitHandler = () => {
+    console.log("등록완료!");
+    navigate("/user/inquiry/list");
+  };
+
   return (
     <>
       <div>
@@ -56,7 +63,7 @@ export const UserInquiryWritePage = () => {
           onChange={handleSecretChange}
           options={[{ value: "true", label: "비밀글" }]}
         />
-        <Button text="등록하기" />
+        <Button text="등록하기" onClick={submitHandler} />
       </div>
 
       <Modal
