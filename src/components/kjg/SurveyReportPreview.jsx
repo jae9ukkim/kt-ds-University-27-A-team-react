@@ -3,7 +3,7 @@ import surveyStyles from "./Survey.module.css";
 import reportData from "./reportData.json";
 import { category, questions } from "./chartData.json";
 import BarChart from "../common/chart/BarChart";
-import tableStyles from "../common/table/Table.module.css";
+import Table from "../common/table/Table";
 
 const SurveyReportPreview = () => {
   const [
@@ -20,7 +20,23 @@ const SurveyReportPreview = () => {
     },
     setReportData,
   ] = useState(reportData.report);
-  console.log(reportData.report);
+
+  const columns = [
+    { header: "구분", key: "category", align: "center" },
+    { header: "유효 모집단", key: "totalTargetCount", align: "center" },
+    { header: "조사 참여자", key: "participantCount", align: "center" },
+    { header: "참여율 (%)", key: "participationRate", align: "center" },
+  ];
+  const tableData = [
+    {
+      id: 1, // rowKey로 사용할 고유 값
+      category: "참여기업",
+      totalTargetCount,
+      participantCount,
+      participationRate,
+    },
+  ];
+
   return (
     <div className="container">
       <div className={`flex ${surveyStyles.preview}`}>
@@ -48,24 +64,7 @@ const SurveyReportPreview = () => {
       <div className={`flex ${surveyStyles.preview}`}>
         <div className={surveyStyles.previewHeaders}>전체 모집단 참여율</div>
         <div className={surveyStyles.previewContent}>
-          <table className={tableStyles.table}>
-            <thead>
-              <tr>
-                <th>구분</th>
-                <th>유효 모집단</th>
-                <th>조사 참여자</th>
-                <th>참여율 (%)</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>참여기업</td>
-                <td>{totalTargetCount}</td>
-                <td>{participantCount}</td>
-                <td>{participationRate}%</td>
-              </tr>
-            </tbody>
-          </table>
+          <Table columns={columns} data={tableData} />
         </div>
       </div>
       <div className={`flex ${surveyStyles.preview}`}>

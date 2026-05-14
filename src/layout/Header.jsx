@@ -43,6 +43,7 @@ const Header = () => {
           <NavLink className="nav-link" to="/user/inquiry/mainpage">
             고객센터-사용자
           </NavLink>
+
           {isAuthenticated ? (
             <>
               <span className="welcome-text">
@@ -54,18 +55,18 @@ const Header = () => {
             </>
           ) : (
             <>
-              <NavLink className="nav-link" to="/login">
+              <NavLink className="nav-link-btn" to="/login">
                 로그인
               </NavLink>
 
-              <NavLink className="nav-link" to="/signup">
+              <NavLink className="nav-link-btn" to="/signup">
                 회원가입
               </NavLink>
             </>
           )}
 
           {isAuthenticated && (
-            <NavLink className="nav-link" to="/mypage">
+            <NavLink className="nav-link-btn" to="/mypage">
               마이페이지
             </NavLink>
           )}
