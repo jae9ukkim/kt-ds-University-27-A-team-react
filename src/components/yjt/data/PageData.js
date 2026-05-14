@@ -50,8 +50,9 @@ export const datas = {
   },
   loginHistory: {
     title: "loginHistory",
-    input1: "userEmail address",
-    input2: "userID",
-    input3: "userPassword",
+    auth: "auth",
+    id: "id",
+    company: "company",
+    loginDt: "loginDt",
   },
 };
