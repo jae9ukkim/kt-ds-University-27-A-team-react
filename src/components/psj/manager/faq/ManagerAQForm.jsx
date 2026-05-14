@@ -6,16 +6,19 @@ import Textarea from "../../../common/textarea/Textarea";
 export const ManagerFAQForm = () => {
   const categorySelectData = [
     {
-      value: "서비스 이용/오류",
+      value: "계정 및 인증",
     },
     {
-      value: "개선 제안",
+      value: "설문 설계 및 기능",
     },
     {
-      value: "데이터 요청",
+      value: "배포 및 수집",
     },
     {
-      value: "보안/신고",
+      value: "데이터 및 분석",
+    },
+    {
+      value: "기타",
     },
   ];
 

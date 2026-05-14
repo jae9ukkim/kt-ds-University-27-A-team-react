@@ -85,6 +85,7 @@ const categoryOption = [
   { value: "배포", name: "배포 및 수집" },
   { value: "데이터", name: "데이터 및 분석" },
   { value: "기타", name: "기타" },
+  { value: "서비스 이용/오류", name: "서비스 이용/오류" },
 ];
 
 const responseOption = [

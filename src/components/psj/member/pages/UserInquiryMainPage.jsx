@@ -3,15 +3,16 @@ import Table from "../../../common/table/Table";
 const faqs = [
   {
     id: 1,
-    category: "계정",
+    category: "계정 및 인증",
     question: "비밀번호를 잊어버렸어요",
     answer: "비밀번호 찾기 페이지에서 재설정 가능합니다",
   },
   {
     id: 2,
-    category: "결제",
-    question: "환불은 어떻게 하나요",
-    answer: "고객센터로 문의해주세요",
+    category: "설문 설계 및 기능",
+    question: "분기문은 어떻게 설정하나요?",
+    answer:
+      "설문 편집 페이지의 '로직 설정' 메뉴에서 답변에 따른 문항 이동 규칙을 지정할 수 있습니다.",
   },
   {
     id: 3,

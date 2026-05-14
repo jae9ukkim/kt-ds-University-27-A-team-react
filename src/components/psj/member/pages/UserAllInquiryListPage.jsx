@@ -4,7 +4,7 @@ import Table from "../../../common/table/Table";
 const QAList = [
   {
     id: 5,
-    category: "개선 제안",
+    category: "데이터 및 분석",
     title: "대량 데이터 처리 시 성능 최적화 제안",
     author: "최현우",
     createdAt: "2026-05-22",
@@ -13,7 +13,7 @@ const QAList = [
   },
   {
     id: 4,
-    category: "보안/신고",
+    category: "계정 및 인증",
     title: "개인 정보 암호화 방식에 대해 문의드립니다.",
     author: "박**",
     createdAt: "2026-05-21",
@@ -31,7 +31,7 @@ const QAList = [
   },
   {
     id: 2,
-    category: "보안/신고",
+    category: "계정 및 인증",
     title: "계정 보안 설정 강화 방법 문의",
     author: "김**",
     createdAt: "2026-05-18",
@@ -40,7 +40,7 @@ const QAList = [
   },
   {
     id: 1,
-    category: "데이터 요청",
+    category: "데이터 및 분석",
     title: "로그 기록 데이터 추출 가능 여부 확인 부탁드립니다.",
     author: "홍길동",
     createdAt: "2026-05-15",

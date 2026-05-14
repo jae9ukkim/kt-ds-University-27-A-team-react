@@ -7,14 +7,14 @@ import { useState, useRef } from "react";
 const faqs = [
   {
     id: 1,
-    category: "계정",
+    category: "계정 및 인증",
     question: "비밀번호를 잊어버렸어요",
     isPublic: true,
   },
   {
     id: 2,
-    category: "결제",
-    question: "환불은 어떻게 하나요",
+    category: "설문 설계 및 기능",
+    question: "설문 문항 수정이 안됩니다",
     isPublic: false,
   },
   {
