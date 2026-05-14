@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import surveyListData from "./surveys.json";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import surveyStyles from "./Survey.module.css";
 import Button from "../common/button/Button";
 import Modal from "../common/Modal/Modal";
@@ -10,21 +10,33 @@ const SurveyList = ({ surveyType }) => {
   const [surveys, setSurveys] = useState(surveyListData.surveys);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
-  const handleConfirm = () => {
-    setIsModalOpen(false);
-  };
+  const modalRef = useRef();
+  const [modalTitle, setModalTitle] = useState();
+  const [modalContents, setModalContents] = useState();
+  // const [surveyState, setSurveyState] = useState(state);
+  const [confirmHandler, setConfirmHandler] = useState();
 
-  const handleClose = () => {
-    setIsModalOpen(false);
+  const onClickChangeStateHandler = (surveyState) => {
+    console.log("상태 변경");
+    let nextState;
+    setModalTitle("작성 상태 변경");
+
+    modalRef.current.close();
+    setConfirmHandler(() => {
+      console.log(surveyState);
+      if (surveyState === "작성중") {
+        nextState = "진행중";
+      } else if (surveyState === "진행중") {
+        nextState = "완료";
+      }
+      setModalContents(`작성 상태를 변경하시겠습니까?`);
+      // setSurveyState(nextState);
+    });
+    modalRef.current.showModal();
   };
 
   const surveyListExcelDownloadHandler = (surveyType) => {
     console.log("엑셀다운로드");
-  };
-
-  const changeStateHandler = () => {
-    setIsModalOpen(true);
-    console.log("상태변경");
   };
 
   // 데이터 구조 변환
@@ -146,7 +158,12 @@ const SurveyList = ({ surveyType }) => {
       header: "상태변경",
       key: "surveyState",
       render: (item) => ({
-        content: <Link onClick={changeStateHandler}> {item.surveyState}</Link>,
+        content: (
+          <Link onClick={() => onClickChangeStateHandler(item.surveyState)}>
+            {" "}
+            {item.surveyState}
+          </Link>
+        ),
         rowSpan: 2,
       }),
     },
@@ -258,16 +275,8 @@ const SurveyList = ({ surveyType }) => {
         emptyText="등록된 설문이 없습니다."
       ></MergeTable>
 
-      <Modal
-        isOpen={isModalOpen}
-        onClose={handleClose}
-        title="상태변경"
-        onConfirm={handleConfirm}
-      >
-        <p>
-          작성 중 상태를 진행 중 상태로 변경 시 더 이상 설문 내용을
-          수정/삭제/추가 할 수 없습니다. 계속 진행하시겠습니까?
-        </p>
+      <Modal dialogRef={modalRef} title={modalTitle} onConfirm={confirmHandler}>
+        <div>{modalContents}</div>
       </Modal>
     </div>
   );

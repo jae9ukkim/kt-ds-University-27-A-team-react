@@ -4,6 +4,8 @@ import surveyStyles from "./Survey.module.css";
 import surveyData from "./surveyData.json";
 import SurveyQuestionLayout from "../../layout/memberSurveyLayout/surveyQuestionLayout/SurveyQuestionLayout";
 import InputGroup from "../common/inputGroup/InputGroup";
+import Modal from "../common/Modal/Modal";
+import { useRef, useState } from "react";
 
 const SurveyView = () => {
   const {
@@ -24,12 +26,36 @@ const SurveyView = () => {
     results,
   } = surveyData;
 
+  const modalRef = useRef();
+  const [modalTitle, setModalTitle] = useState();
+  const [modalContents, setModalContents] = useState();
+  const [surveyState, setSurveyState] = useState(state);
+  const [confirmHandler, setConfirmHandler] = useState();
+
   const surveyDeleteHandler = () => {
     console.log("설문삭제");
+
+    setModalTitle("설문삭제");
+    setModalContents("설문을 삭제하시겠습니까?");
+    modalRef.current.showModal();
   };
 
   const onClickChangeStateHandler = () => {
-    console.log("설문 상태 변경");
+    console.log("상태 변경");
+    let nextState;
+    setModalTitle("작성 상태 변경");
+
+    modalRef.current.close();
+    setConfirmHandler(() => {
+      if (surveyState === "작성중") {
+        nextState = "진행중";
+      } else if (surveyState === "진행중") {
+        nextState = "완료";
+      }
+      setModalContents(`작성 상태를 ${nextState}(으)로 변경하시겠습니까?`);
+      setSurveyState(nextState);
+    });
+    modalRef.current.showModal();
   };
 
   return (
@@ -38,7 +64,6 @@ const SurveyView = () => {
         <div>
           <h1>{surveyTitle}</h1>
         </div>
-        <div onClick={onClickChangeStateHandler}>{state}</div>
       </div>
       <div className={`flex ${surveyStyles.surveyView}`}>
         <div>설문 문항 수</div>
@@ -113,15 +138,32 @@ const SurveyView = () => {
       </div>
       <div className={`flex ${surveyStyles.surveyButtons}`}>
         <div>
-          <Link to={"/survey/regist"}>
-            <Button text={"수정"} />
-          </Link>
+          <Button
+            variant="outline"
+            text={surveyState}
+            onClick={onClickChangeStateHandler}
+          />
         </div>
-
-        <div>
-          <Button text={"삭제"} onClick={surveyDeleteHandler} />
-        </div>
+        {surveyState === "작성중" && (
+          <>
+            <div>
+              <Link to={"/survey/regist"}>
+                <Button text={"수정"} />
+              </Link>
+            </div>
+            <div>
+              <Button
+                text={"삭제"}
+                variant="danger"
+                onClick={surveyDeleteHandler}
+              />
+            </div>
+          </>
+        )}
       </div>
+      <Modal dialogRef={modalRef} title={modalTitle} onConfirm={confirmHandler}>
+        <div>{modalContents}</div>
+      </Modal>
     </div>
   );
 };
