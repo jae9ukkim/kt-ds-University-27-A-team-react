@@ -15,11 +15,15 @@ const ManagerMyPage = ({ name }) => {
           <div className={styles.bframe}>
             <div className={styles.frameItem}>
               <div className={styles.label}>{data.id}</div>
-              <input className={styles.value} placeholder={data.id} />
+              <input className={styles.value} placeholder={data.id} disabled />
             </div>
             <div className={styles.frameItem}>
               <div className={styles.label}>{data.email}</div>
-              <input className={styles.value} placeholder={data.email} />
+              <input
+                className={styles.value}
+                placeholder={data.email}
+                disabled
+              />
             </div>
           </div>
           <div className={styles.buttonGroup}>

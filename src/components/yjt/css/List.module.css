@@ -72,3 +72,6 @@
   display: flex;
   justify-content: space-evenly;
 }
+.selectBox {
+  width: 15%;
+}

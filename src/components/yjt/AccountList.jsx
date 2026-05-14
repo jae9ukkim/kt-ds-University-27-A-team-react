@@ -147,7 +147,9 @@ const AccountList = ({ name }) => {
           </>
         </div>
 
-        <Select options={selectOptionData} variant="cancel" />
+        <div className={styles.selectBox}>
+          <Select options={selectOptionData} variant="cancel" />
+        </div>
         <Table columns={tableHeaders} data={currentData} />
         <div className={styles.pagination}>
           <Pagination
