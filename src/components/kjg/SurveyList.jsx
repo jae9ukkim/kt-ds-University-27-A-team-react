@@ -114,7 +114,10 @@ const SurveyList = ({ surveyType }) => {
           ? null // 첫 줄은 위에서 colSpan
           : {
               content: (
-                <Link to={"/survey/participant"}> {item.participantCount}</Link>
+                <Link to={"/manager/survey/participant"}>
+                  {" "}
+                  {item.participantCount}
+                </Link>
               ),
             }, // 둘째 줄 두 번째 칸
     },
@@ -146,7 +149,7 @@ const SurveyList = ({ surveyType }) => {
       header: "설문 복사",
       key: "",
       render: () => ({
-        content: <Link to={"/survey/regist"}>복사</Link>,
+        content: <Link to={"/manager/survey/regist"}>복사</Link>,
         rowSpan: 2,
       }),
     },
@@ -236,7 +239,7 @@ const SurveyList = ({ surveyType }) => {
 
       <div className={`flex ${surveyStyles.surveyButtons}`}>
         <div>
-          <Link to={"/survey/regist"}>
+          <Link to={"/manager/survey/regist"}>
             <Button text={"새 설문 등록"}></Button>
           </Link>
         </div>

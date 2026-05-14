@@ -76,6 +76,10 @@ const Header = () => {
             고객센터-사용자
           </NavLink>
 
+          <NavLink className="nav-link" to="/manager/env">
+            관리자-환경 변수 관리
+          </NavLink>
+
           {isAuthenticated ? (
             <>
               <span className="welcome-text">

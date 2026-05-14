@@ -1,11 +1,11 @@
-import styles from "./css/SecondPage.module.css";
+import styles from "./SecondPage.module.css";
 import { useDispatch, useSelector } from "react-redux";
-import SurveyField from "./SurveyField";
+import SurveyField from "./SurveyField.jsx";
 import {
   addSurveyField,
   setViewMode,
-} from "../../../../../store/slices/surveySlice";
-import Button from "../../../../common/button/Button";
+} from "../../../../store/slices/surveySlice.js";
+import Button from "../../../../components/common/button/Button.jsx";
 
 /**
  * SecondPage.jsx

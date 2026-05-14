@@ -1,6 +1,6 @@
 import styles from "./EnvironmentVariableLayout.module.css";
-import TopVariablePanel from "../../components/ksw/manager/environmentVariable/TopVariablePanel.jsx";
-import SubVariablePanel from "../../components/ksw/manager/environmentVariable/SubVariablePanel.jsx";
+import TopVariablePanel from "../../pages/manager/environmentVariable/TopVariablePanel.jsx";
+import SubVariablePanel from "../../pages/manager/environmentVariable/SubVariablePanel.jsx";
 
 const EnvironmentVariableLayout = () => {
   return (

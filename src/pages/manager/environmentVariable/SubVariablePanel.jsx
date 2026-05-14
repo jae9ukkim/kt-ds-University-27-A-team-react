@@ -1,5 +1,5 @@
 import { useDispatch, useSelector } from "react-redux";
-import VariableAction from "./VariableAction";
+import VariableAction from "./VariableAction.jsx";
 import {
   addSubVariable,
   clearError,
@@ -7,13 +7,17 @@ import {
   selectSubVariable,
   updateNewSubVariable,
   updateVariableName,
-} from "../../../../store/slices/environmentVariableSlice";
-import Table from "../../../common/table/Table";
-import KeyValueTable from "../../../common/table/KeyValueTable";
-import InputGroup from "../../../common/inputGroup/InputGroup";
+} from "../../../store/slices/environmentVariableSlice.js";
+import Table from "../../../components/common/table/Table.jsx";
+import KeyValueTable from "../../../components/common/table/KeyValueTable.jsx";
+import InputGroup from "../../../components/common/inputGroup/InputGroup.jsx";
 
-import styles from "./css/VariablePanel.module.css";
+import styles from "./VariablePanel.module.css";
 
+/**
+ * 환경 변수 관리
+ * 하위 변수 ( 좌측 ) 관리 component
+ */
 const SubVariablePanel = () => {
   const dispatch = useDispatch();
   const variables = useSelector((state) => state.environment.variables);

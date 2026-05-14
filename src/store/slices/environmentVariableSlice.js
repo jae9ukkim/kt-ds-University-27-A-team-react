@@ -1,5 +1,5 @@
 import { createSlice } from "@reduxjs/toolkit";
-import environmentVariables from "../../components/ksw/manager/environmentVariable/environmentVariable.json";
+import environmentVariables from "../../dummyData/manager/environmentVariable/environmentVariable.json";
 
 const initialState = {
   variables: environmentVariables.ENVIRONMENT_VARIABLE, // 전체 환경 변수
