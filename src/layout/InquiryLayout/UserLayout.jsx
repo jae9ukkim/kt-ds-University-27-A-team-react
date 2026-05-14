@@ -8,6 +8,7 @@ export const UserLayout = () => {
     "/user/allinquiry/List": "Q&A 전체 보기",
     "/user/inquiry/list": "문의 내역",
     "/user/inquiry/write": "1:1 문의",
+    "/user/inquiry/mainpage": "자주 묻는 질문 게시판",
   };
 
   const currentTitle = titleMap[location.pathname] || "사용자 시스템";
@@ -24,6 +25,10 @@ export const UserLayout = () => {
     {
       title: "1:1 문의",
       path: "inquiry/write",
+    },
+    {
+      title: "자주 받는 질문",
+      path: "inquiry/mainpage",
     },
   ];
   return (

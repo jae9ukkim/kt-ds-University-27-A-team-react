@@ -31,7 +31,6 @@ const columns = [
 export const UserInquiryMainPage = () => {
   return (
     <>
-      <h2>자주 받는 질문</h2>
       <Table columns={columns} data={faqs} />
     </>
   );
