@@ -6,7 +6,7 @@ import Textarea from "../../../common/textarea/Textarea";
 import Button from "../../../common/button/Button";
 import { useNavigate } from "react-router-dom";
 
-export const UserInquiryWritePage = () => {
+const UserInquiryWritePage = () => {
   const categorySelectData = [
     {
       value: "계정 및 인증",
@@ -80,3 +80,4 @@ export const UserInquiryWritePage = () => {
     </>
   );
 };
+export default UserInquiryWritePage;

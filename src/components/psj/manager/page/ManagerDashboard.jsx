@@ -54,7 +54,7 @@ const Inquiries = [
 // <th>작성자</th>
 // <th>작성일</th>
 // <th>답변 상태</th>
-export const ManagerDashboard = () => {
+const ManagerDashboard = () => {
   const columns = [
     { header: "번호", key: "id" },
     { header: "제목", key: "title" },
@@ -97,3 +97,4 @@ export const ManagerDashboard = () => {
     </div>
   );
 };
+export default ManagerDashboard;

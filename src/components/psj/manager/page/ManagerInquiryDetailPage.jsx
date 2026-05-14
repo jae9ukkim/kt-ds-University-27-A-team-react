@@ -3,7 +3,7 @@ import { useState } from "react";
 import Textarea from "../../../common/textarea/Textarea";
 import Button from "../../../common/button/Button";
 
-export const ManagerInquiryDetailPage = () => {
+const ManagerInquiryDetailPage = () => {
   const { id } = useParams();
   const [answer, setAnswer] = useState("대기");
 
@@ -28,3 +28,4 @@ export const ManagerInquiryDetailPage = () => {
     </>
   );
 };
+export default ManagerInquiryDetailPage;

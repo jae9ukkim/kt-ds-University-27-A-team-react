@@ -3,7 +3,7 @@ import InputGroup from "../../../common/inputGroup/InputGroup";
 import Select from "../../../common/Select/Select";
 import Textarea from "../../../common/textarea/Textarea";
 
-export const ManagerFAQmodifyForm = () => {
+const ManagerFAQmodifyForm = () => {
   const categorySelectData = [
     {
       value: "서비스 이용/오류",
@@ -35,3 +35,4 @@ export const ManagerFAQmodifyForm = () => {
     </>
   );
 };
+export default ManagerFAQmodifyForm;

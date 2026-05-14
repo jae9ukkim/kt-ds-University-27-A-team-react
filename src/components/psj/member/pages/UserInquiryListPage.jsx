@@ -22,7 +22,7 @@ const inquiries = [
   },
 ];
 
-export const UserInquiryListPage = () => {
+const UserInquiryListPage = () => {
   const navigate = useNavigate();
 
   const gotoDetailHandler = (id) => {
@@ -48,3 +48,5 @@ export const UserInquiryListPage = () => {
     </>
   );
 };
+
+export default UserInquiryListPage;

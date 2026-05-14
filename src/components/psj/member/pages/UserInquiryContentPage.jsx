@@ -1,7 +1,7 @@
 import { useNavigate, useParams } from "react-router-dom";
 import Button from "../../../common/button/Button";
 
-export const UserInquiryContentPage = () => {
+const UserInquiryContentPage = () => {
   const { id } = useParams();
   const navigate = useNavigate();
 
@@ -23,3 +23,4 @@ export const UserInquiryContentPage = () => {
     </div>
   );
 };
+export default UserInquiryContentPage;

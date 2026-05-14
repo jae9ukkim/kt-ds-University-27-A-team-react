@@ -29,10 +29,12 @@ const columns = [
   { header: "답변", key: "answer" },
 ];
 
-export const UserInquiryMainPage = () => {
+const UserInquiryMainPage = () => {
   return (
     <>
       <Table columns={columns} data={faqs} />
     </>
   );
 };
+
+export default UserInquiryMainPage;

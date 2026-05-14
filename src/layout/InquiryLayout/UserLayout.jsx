@@ -2,7 +2,7 @@ import { Outlet, useLocation } from "react-router-dom";
 import styles from "./Layout.module.css";
 import Sidebar from "../../components/common/sidebar/Sidebar";
 
-export const UserLayout = () => {
+const UserLayout = () => {
   const location = useLocation();
   const titleMap = {
     "/user/allinquiry/List": "Q&A 전체 보기",
@@ -41,3 +41,5 @@ export const UserLayout = () => {
     </div>
   );
 };
+
+export default UserLayout;

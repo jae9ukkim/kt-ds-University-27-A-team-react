@@ -3,7 +3,7 @@ import InputGroup from "../../../common/inputGroup/InputGroup";
 import Select from "../../../common/Select/Select";
 import Textarea from "../../../common/textarea/Textarea";
 
-export const ManagerFAQForm = () => {
+const ManagerFAQForm = () => {
   const categorySelectData = [
     {
       value: "계정 및 인증",
@@ -37,3 +37,4 @@ export const ManagerFAQForm = () => {
     </>
   );
 };
+export default ManagerFAQForm;

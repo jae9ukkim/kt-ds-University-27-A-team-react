@@ -25,7 +25,7 @@ const faqs = [
   },
 ];
 
-export const ManagerFAQList = () => {
+const ManagerFAQList = () => {
   const navigate = useNavigate();
   const [faqList, setFaqList] = useState(faqs);
   const [selectedFaq, setSelectedFaq] = useState(null);
@@ -109,3 +109,4 @@ export const ManagerFAQList = () => {
     </>
   );
 };
+export default ManagerFAQList;

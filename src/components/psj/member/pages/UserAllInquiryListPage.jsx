@@ -49,7 +49,7 @@ const QAList = [
   },
 ];
 
-export const UserAllInquiryListPage = () => {
+const UserAllInquiryListPage = () => {
   const navigate = useNavigate();
 
   const gotoDetailHandler = (id) => {
@@ -84,3 +84,5 @@ export const UserAllInquiryListPage = () => {
     </>
   );
 };
+
+export default UserAllInquiryListPage;

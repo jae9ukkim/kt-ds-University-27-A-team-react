@@ -2,7 +2,7 @@ import { Outlet, useLocation } from "react-router-dom";
 import styles from "./Layout.module.css";
 import Sidebar from "../../components/common/sidebar/Sidebar";
 
-export const ManagerLayout = () => {
+const ManagerLayout = () => {
   const location = useLocation();
   const titleMap = {
     "/manager/faq/list": "자주 묻는 질문 관리",
@@ -36,3 +36,5 @@ export const ManagerLayout = () => {
     </div>
   );
 };
+
+export default ManagerLayout;

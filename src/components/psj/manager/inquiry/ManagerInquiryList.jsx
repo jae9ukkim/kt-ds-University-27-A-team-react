@@ -100,7 +100,7 @@ const getWaitDay = (date) => {
   return Math.floor((today - writeDate) / (1000 * 60 * 60 * 24));
 };
 
-export const ManagerInquiryList = () => {
+const ManagerInquiryList = () => {
   const navigate = useNavigate();
 
   const [selectedCategory, setSelectedCategory] = useState("");
@@ -207,3 +207,4 @@ export const ManagerInquiryList = () => {
     </div>
   );
 };
+export default ManagerInquiryList;
