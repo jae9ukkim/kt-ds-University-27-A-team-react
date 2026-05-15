@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { loginSuccess } from "../../../store/slices/userSlice";
 import { useDispatch } from "react-redux";
 import Message from "../../common/message/Message";
@@ -29,7 +29,7 @@ const Login = () => {
       console.log("로그인 시도:", { email, password });
       // 로그인 후 이동이나 상태 갱신을 처리
     } catch (e) {
-      setError("로그인 중 오류가 발생했습니다. 다시 시도해주세요.");
+      setError("로그인 중 오류가 발생했습니다. 다시 시도해주세요.", e);
     } finally {
       setLoading(false);
     }
