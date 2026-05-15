@@ -13,7 +13,15 @@ import MainLayout from "../layout/MainLayout";
 import AccountList from "../components/yjt/AccountList";
 import Detail from "../components/yjt/Detail";
 import LoginHistory from "../components/yjt/LoginHistory";
-import AdminLoginPage from "../components/swc/AdminLoginPage";
+import { ManagerInquiryList } from "../components/psj/manager/inquiry/ManagerInquiryList";
+import { ManagerInquiryDetailPage } from "../components/psj/manager/page/ManagerInquiryDetailPage";
+import { ManagerFAQList } from "../components/psj/manager/faq/ManagerFAQList";
+import { ManagerFAQForm } from "../components/psj/manager/faq/ManagerAQForm";
+import { ManagerFAQmodifyForm } from "../components/psj/manager/faq/ManagerFAQmodifyForm";
+import { UserInquiryMainPage } from "../components/psj/member/pages/UserInquiryMainPage";
+import { UserInquiryContentPage } from "../components/psj/member/pages/UserInquiryContentPage";
+import AdminLoginPage from "../components/swc/AdminLoginPage.jsx";
+import OTUChangePassword from "../components/swc/OTUChangePassword.jsx";
 import SurveyRegistLayout from "../layout/adminSurveyLayout/regist/SurveyRegistLayout.jsx";
 import CheckPassword from "../components/ihg/page/CheckPassword";
 import SurveyDetailPage from "../components/jys/page/surveyDetailPage/SurveyDetailPage";
@@ -60,7 +68,7 @@ const MainRouter = () => {
             { path: "check-password", element: <CheckPassword /> }, // 비밀번호 확인 페이지
             { path: "member-information", element: <MemberInformation /> }, // 회원 정보 페이지
             { path: "change-password", element: <ChangePassword /> }, // 비밀번호 변경 페이지
-            { path: "change-password/:token", element: <ChangePassword /> }, // 비밀번호 변경 페이지
+            { path: "change-password/:token", element: <OTUChangePassword /> }, // 비밀번호 변경 페이지
           ],
         },
         {
