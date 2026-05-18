@@ -1,0 +1,29 @@
+/* 상단 영역 */
+.surveyHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  margin-bottom: var(--spacing-xl);
+}
+
+/* 설문 제목 */
+.surveyTitle {
+  font-size: 32px;
+  font-weight: 700;
+
+  margin: 0;
+}
+
+/* 우측 버튼 영역 */
+.actions {
+  display: flex;
+  gap: var(--spacing-sm);
+}
+
+/* 설문 내용 */
+.surveyContent {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}

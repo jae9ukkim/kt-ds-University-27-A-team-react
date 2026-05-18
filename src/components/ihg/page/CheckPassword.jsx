@@ -1,6 +1,8 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import Message from "../../common/message/Message";
+import InputGroup from "../../common/inputGroup/InputGroup";
+import Button from "../../common/button/Button";
 
 const CheckPassword = () => {
   const [password, setPassword] = useState("");
@@ -12,11 +14,6 @@ const CheckPassword = () => {
   useEffect(() => {
     console.log("임시 비밀번호:", tempPassword);
   }, []);
-
-  const handlePasswordChange = (e) => {
-    setPassword(e.target.value);
-    setErrorMessage("");
-  };
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -42,16 +39,14 @@ const CheckPassword = () => {
   return (
     <div className="check-password-container">
       <h1>비밀번호 확인</h1>
-      <form onSubmit={handleSubmit}>
+      <div>
         <div className="password-input-group">
-          <label htmlFor="password">비밀번호</label>
-          <input
-            id="password"
+          <InputGroup
+            label="비밀번호"
             type="password"
-            value={password}
-            onChange={handlePasswordChange}
             placeholder="비밀번호를 입력하세요"
-            disabled={failCount >= 5}
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
           />
           {errorMessage && <Message message={errorMessage} color="red" />}
           {failCount >= 5 && (
@@ -61,10 +56,8 @@ const CheckPassword = () => {
             />
           )}
         </div>
-        <button type="submit" disabled={failCount >= 5}>
-          확인
-        </button>
-      </form>
+        <Button text="확인" onClick={handleSubmit} />
+      </div>
       <div className="attempt-count">시도: {failCount}/5</div>
     </div>
   );

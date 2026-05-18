@@ -2,6 +2,7 @@ import styles from "./InputGroup.module.css";
 
 // 공통 Input 컴포넌트
 // radio / checkbox / text / email / password 모두 처리 가능
+// intput useRef 필요시 수정
 const InputGroup = ({
   label, // input 제목
   type = "text", // input 타입

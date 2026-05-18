@@ -1,55 +1,45 @@
-import { Outlet, useNavigate } from "react-router-dom";
+import { Outlet, useLocation } from "react-router-dom";
 import styles from "./Layout.module.css";
+import Sidebar from "../../components/common/sidebar/Sidebar";
 
-export const UserLayout = () => {
-  const navigate = useNavigate();
-
+const UserLayout = () => {
+  const location = useLocation();
   const titleMap = {
     "/user/allinquiry/List": "Q&A 전체 보기",
     "/user/inquiry/list": "문의 내역",
     "/user/inquiry/write": "1:1 문의",
+    "/user/inquiry/mainpage": "자주 묻는 질문 게시판",
   };
 
   const currentTitle = titleMap[location.pathname] || "사용자 시스템";
 
-  const gotoAllInquiryList = () => {
-    navigate("/user/allinquiry/List");
-  };
-
-  const gotoInquiryList = () => {
-    navigate("/user/inquiry/list");
-  };
-
-  const gotoInquiryWrite = () => {
-    navigate("inquiry/write");
-  };
-
+  const menuList = [
+    {
+      title: "Q&A 전체보기",
+      path: "/user/allinquiry/List",
+    },
+    {
+      title: "문의 내역",
+      path: "/user/inquiry/list",
+    },
+    {
+      title: "1:1 문의",
+      path: "inquiry/write",
+    },
+    {
+      title: "자주 받는 질문",
+      path: "inquiry/mainpage",
+    },
+  ];
   return (
-    <div className={styles.wrapper}>
-      <aside className={styles.leftSide}>
-        <nav>
-          <ul>
-            <li onClick={gotoAllInquiryList} style={{ cursor: "pointer" }}>
-              Q&A 전체보기
-            </li>
-            <li onClick={gotoInquiryList} style={{ cursor: "pointer" }}>
-              문의 내역
-            </li>
-            <li onClick={gotoInquiryWrite} style={{ cursor: "pointer" }}>
-              1:1 문의
-            </li>
-          </ul>
-        </nav>
-      </aside>
-      <div className={styles.mainsection}>
-        <header>
-          <h2>{currentTitle}</h2>
-          <span>사용자</span>
-        </header>
-        <main>
-          <Outlet />
-        </main>
+    <div className={styles.mainLayout}>
+      <Sidebar menuList={menuList} maintitle="고객센터" />
+      <div className={styles.container}>
+        <h2 className={styles.pageTitle}>{currentTitle}</h2>
+        <Outlet />
       </div>
     </div>
   );
 };
+
+export default UserLayout;

@@ -1,4 +1,7 @@
-import { useRef } from "react";
+import { useState } from "react";
+
+import InputGroup from "../common/inputGroup/InputGroup.jsx";
+import Button from "../common/button/Button";
 
 /**
  * 
@@ -14,30 +17,52 @@ import { useRef } from "react";
  */
 const AdminLoginPage = () => {
 
-    const adminIdRef = useRef();
-    const adminPasswordRef = useRef();
+    // const adminIdRef = useRef();
+    // const adminPasswordRef = useRef();
+    const [adminId, setAdminId] = useState();
+    const [adminPassword, setAdminPassword] = useState();
+
+    const [loading, setLoading] = useState(false);
 
     const loginButtonClickHandler = () => {
+        setLoading(true);
         console.log("로그인 클릭");
-        console.log("Id = " + adminIdRef.current.value);
-        console.log("PW = " + adminPasswordRef.current.value);
+        setLoading(false);
     }
 
 
-
-
     return (<>
-        <div>관리자 로그인 페이지</div>
 
-        <div className="login-box">
-            <input type="text" placeholder="asd" ref={adminIdRef} />
-            <input type="password" ref={adminPasswordRef} />
+        <div style={{ maxWidth: 420, margin: "0 auto", padding: 24 }}>
+            <h1 style={{ textAlign: "center", marginBottom: 24 }}>관리자 로그인 페이지</h1>
             <div>
-                {/* 여기 Valid Check */}
-            </div>
-            <button type="button" onClick={loginButtonClickHandler}> Login </button>
-        </div>
+                <InputGroup
+                    label="아이디"
+                    type="email"
+                    value={adminId}
+                    onChange={(e) => setAdminId(e.target.value)}
+                    placeholder="아이디를 입력하세요"
+                />
+                <InputGroup
+                    label="비밀번호"
+                    type="password"
+                    value={adminPassword}
+                    onChange={(e) => setAdminPassword(e.target.value)}
+                    placeholder="비밀번호를 입력하세요"
+                />
+                <div>
+                    {/* 여기 Valid Check */}
+                </div>
+                <div style={{ textAlign: "right" }}>
+                    <Button
+                        text={loading ? "로그인 중..." : "로그인"}
+                        onClick={loginButtonClickHandler}
+                        disabled={loading}
+                    />
+                </div>
 
+            </div>
+        </div>
     </>);
 };
 

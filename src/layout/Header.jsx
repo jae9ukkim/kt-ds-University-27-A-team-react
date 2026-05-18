@@ -32,6 +32,54 @@ const Header = () => {
         </Link>
 
         <nav className="nav">
+          <NavLink className="nav-link" to="/addSuperManager">
+            슈퍼관리자추가
+          </NavLink>
+          <NavLink className="nav-link" to="/addManager">
+            관리자추가
+          </NavLink>
+          <NavLink className="nav-link" to="/managerList">
+            관리자리스트
+          </NavLink>
+          <NavLink className="nav-link" to="/userList">
+            유저리스트
+          </NavLink>
+          <NavLink className="nav-link" to="/managerDetail">
+            관리자 상세정보
+          </NavLink>
+          <NavLink className="nav-link" to="/userDetail">
+            유저 상세정보
+          </NavLink>
+          <NavLink className="nav-link" to="/loginHistory">
+            로그인내역
+          </NavLink>
+          <NavLink className="nav-link" to="/superManagerMyPage">
+            슈퍼관리자 내정보보기
+          </NavLink>
+          <NavLink className="nav-link" to="/managerMyPage">
+            관리자 내정보보기
+          </NavLink>
+
+          <NavLink className="nav-link" to="/admin/survey/demand/list">
+            관리자-설문조회
+          </NavLink>
+
+          <NavLink className="nav-link" to="/survey">
+            사용자-설문조회
+          </NavLink>
+
+          <NavLink className="nav-link" to="/manager/dashboard">
+            고객센터-관리자
+          </NavLink>
+
+          <NavLink className="nav-link" to="/user/inquiry/mainpage">
+            고객센터-사용자
+          </NavLink>
+
+          <NavLink className="nav-link" to="/manager/env">
+            관리자-환경 변수 관리
+          </NavLink>
+
           {isAuthenticated ? (
             <>
               <span className="welcome-text">
@@ -43,30 +91,18 @@ const Header = () => {
             </>
           ) : (
             <>
-              <NavLink className="nav-link" to="/survey">
-                사용자-설문조회
-              </NavLink>
-
-              <NavLink className="nav-link" to="/manager/inquiry/page">
-                고객센터-관리자
-              </NavLink>
-
-              <NavLink className="nav-link" to="/user/inquiry/mainpage">
-                고객센터-사용자
-              </NavLink>
-
-              <NavLink className="nav-link" to="/login">
+              <NavLink className="nav-link-btn" to="/login">
                 로그인
               </NavLink>
 
-              <NavLink className="nav-link" to="/signup">
+              <NavLink className="nav-link-btn" to="/signup">
                 회원가입
               </NavLink>
             </>
           )}
 
           {isAuthenticated && (
-            <NavLink className="nav-link" to="/mypage">
+            <NavLink className="nav-link-btn" to="/mypage">
               마이페이지
             </NavLink>
           )}

@@ -1,6 +1,6 @@
 import Header from "../../../layout/Header";
 
-export const NotFoundPage = () => {
+const NotFoundPage = () => {
   return (
     <div className="main-container">
       <Header />
@@ -8,3 +8,4 @@ export const NotFoundPage = () => {
     </div>
   );
 };
+export default NotFoundPage;

@@ -3,52 +3,75 @@
   border-radius: 1rem;
   background-color: rgb(255, 255, 255);
   padding: 3rem;
+  margin: 1rem;
 }
-.lframe {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  gap: 1rem;
-  justify-content: center;
-  margin: 0 5rem;
-}
-.h1text {
-  text-align: center;
-}
-.searchButton {
-  display: flex;
-  margin: 0.625rem;
-  flex-direction: row-reverse;
-}
-.logframe {
+.bframe {
   display: flex;
   flex-direction: column;
-  gap: 0.625rem;
-  margin: 0.625rem 0.625rem;
+  gap: 1rem;
+  margin: 5%;
 }
-.logtopframe {
+.bframe > .frameItemRowButton {
+  align-items: flex-end;
+}
+.layer {
+  display: flex;
+}
+.alignCenter {
+  display: flex;
+  justify-content: center;
+}
+.frameItem {
   display: flex;
   flex-direction: row;
-  gap: 0.625rem;
+  white-space: nowrap;
 }
-.loginput {
-  width: 20rem;
+.frameItemRow {
+  display: flex;
+  flex-direction: column;
+  white-space: nowrap;
+  align-items: self-end;
 }
-
-.llistTable {
-  border: 1px solid black;
+.frameItemWidth100 {
+  width: 100%;
 }
-.lbuttonGroup > button {
-  width: 10%;
-  height: 2rem;
-  margin: 0.625rem;
+.frameItemRowButton {
+  display: flex;
+  flex-direction: row-reverse;
 }
-.marginLeft {
-  margin-left: 13%;
+.label {
+  gap: var(--spacing-sm);
+  width: 10rem;
+  height: 3rem;
+  padding: 12px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-primary-light);
+  font-size: var(--font-size-md);
+  color: var(--color-gray-900);
+  outline: none;
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
 }
-
-.logsearchBox {
-  width: 10%;
-  height: 2rem;
-  margin: 0.625rem;
+.value {
+  gap: var(--spacing-sm);
+  width: 100%;
+  height: 3rem;
+  padding: 12px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-white);
+  font-size: var(--font-size-md);
+  color: var(--color-gray-900);
+  margin-right: 0.625rem;
+  outline: none;
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+.buttonGroup {
+  margin: 1rem;
+  display: flex;
+  justify-content: space-evenly;
 }

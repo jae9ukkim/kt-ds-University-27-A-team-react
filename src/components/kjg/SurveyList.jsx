@@ -1,129 +1,261 @@
 import { Link } from "react-router-dom";
 import surveyListData from "./surveys.json";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import surveyStyles from "./Survey.module.css";
 import Button from "../common/button/Button";
 import Modal from "../common/Modal/Modal";
-import tableStyles from "../common/table/Table.module.css";
+import MergeTable from "../common/mergeTable/MergeTable";
 
 const SurveyList = ({ surveyType }) => {
   const [surveys, setSurveys] = useState(surveyListData.surveys);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
-  const handleConfirm = () => {
-    setIsModalOpen(false);
-  };
+  const modalRef = useRef();
+  const [modalTitle, setModalTitle] = useState();
+  const [modalContents, setModalContents] = useState();
+  // const [surveyState, setSurveyState] = useState(state);
+  const [confirmHandler, setConfirmHandler] = useState();
 
-  const handleClose = () => {
-    setIsModalOpen(false);
+  const onClickChangeStateHandler = (surveyState) => {
+    console.log("상태 변경");
+    let nextState;
+    setModalTitle("작성 상태 변경");
+
+    modalRef.current.close();
+    setConfirmHandler(() => {
+      console.log(surveyState);
+      if (surveyState === "작성중") {
+        nextState = "진행중";
+      } else if (surveyState === "진행중") {
+        nextState = "완료";
+      }
+      setModalContents(`작성 상태를 변경하시겠습니까?`);
+      // setSurveyState(nextState);
+    });
+    modalRef.current.showModal();
   };
 
   const surveyListExcelDownloadHandler = (surveyType) => {
     console.log("엑셀다운로드");
   };
 
-  const changeStateHandler = () => {
-    setIsModalOpen(true);
-    console.log("상태변경");
+  // 데이터 구조 변환
+  const data = surveys.flatMap(
+    ({
+      rownum,
+      totalTargetCount,
+      participantCount,
+      startDate,
+      endDate,
+      ...rest
+    }) => [
+      { ...rest, rownum, id: `${rownum}-top`, isFirstRow: true },
+      {
+        id: `${rownum}-bottom`,
+        totalTargetCount,
+        participantCount,
+        startDate,
+        endDate,
+        isFirstRow: false,
+      },
+    ],
+  );
+
+  const rowSpanRender = (key) => (item) => {
+    if (!item.isFirstRow) {
+      return null;
+    }
+
+    return {
+      content: item[key] || "",
+      rowSpan: 2,
+    };
   };
 
+  const columns = [
+    {
+      header: "수요 설문 번호",
+      key: "rownum",
+      width: "90px",
+      render: rowSpanRender("rownum"),
+    },
+    {
+      header: "수요 설문 명",
+      key: "surveyTitle",
+      width: "300px",
+      render: (item) => {
+        if (!item.isFirstRow) return null; // 하단행은 위에서 병합되므로 그리지 않음
+        return {
+          content: (
+            <Link to={`/admin/survey/${surveyType}/surveyView`}>
+              {item.surveyTitle}
+            </Link>
+          ),
+          rowSpan: 2,
+        };
+      },
+    },
+    {
+      header: "설문 문항 수",
+      key: "surveyItemCount",
+      width: "90px",
+      render: rowSpanRender("surveyItemCount"),
+    },
+    {
+      header: "예상 완료 시간",
+      key: "expectedTime",
+      width: "120px",
+      render: rowSpanRender("expectedTime"),
+    },
+    {
+      header: "진행 여부",
+      key: "surveyState",
+      width: "100px",
+      render: rowSpanRender("surveyState"),
+    },
+
+    // 참여율(첫 줄) / 전체 대상자 수, 참여자 수(둘째 줄)
+    {
+      header: "참여율(%)",
+      key: "participationRate",
+      render: (item) =>
+        item.isFirstRow
+          ? { content: item.participationRate, colSpan: 2 }
+          : { content: item.totalTargetCount }, // 둘째 줄 첫 칸
+    },
+    {
+      header: "참여자 수",
+      key: "participantCount",
+      render: (item) =>
+        item.isFirstRow
+          ? null // 첫 줄은 위에서 colSpan
+          : {
+              content: (
+                <Link to={"/manager/survey/participant"}>
+                  {" "}
+                  {item.participantCount}
+                </Link>
+              ),
+            }, // 둘째 줄 두 번째 칸
+    },
+
+    // 설문 기간(첫 줄) / 시작일, 종료일(둘째 줄)
+    {
+      header: "설문 기간",
+      key: "periodDays",
+      render: (item) =>
+        item.isFirstRow
+          ? { content: item.periodDays, colSpan: 2 }
+          : { content: item.startDate },
+    },
+    {
+      header: "설문 시작일",
+      key: "endDate",
+      render: (item) => (item.isFirstRow ? null : { content: item.endDate }),
+    },
+
+    {
+      header: "상태변경",
+      key: "surveyState",
+      render: (item) => ({
+        content: (
+          <Link onClick={() => onClickChangeStateHandler(item.surveyState)}>
+            {" "}
+            {item.surveyState}
+          </Link>
+        ),
+        rowSpan: 2,
+      }),
+    },
+    {
+      header: "설문 복사",
+      key: "",
+      render: () => ({
+        content: <Link to={"/manager/survey/regist"}>복사</Link>,
+        rowSpan: 2,
+      }),
+    },
+    {
+      header: "보고서 미리보기",
+      key: "",
+      render: () => ({
+        content: (
+          <Link to={`/admin/survey/${surveyType}/reportPreview`}>미리보기</Link>
+        ),
+        rowSpan: 2,
+      }),
+    },
+    {
+      header: "답변보기",
+      key: "",
+      render: () => ({
+        content: (
+          <Link to={`/admin/survey/${surveyType}/response`}>답변보기</Link>
+        ),
+        rowSpan: 2,
+      }),
+    },
+
+    // 등록/수정 정보 (2단 구조)
+    {
+      header: "등록일",
+      key: "registDate",
+      width: "120px",
+      render: (item) =>
+        item.isFirstRow ? { content: item.registDate, rowSpan: 2 } : null,
+    },
+    {
+      header: "등록자",
+      key: "register",
+      render: (item) =>
+        item.isFirstRow ? { content: item.register, rowSpan: 2 } : null,
+    },
+    {
+      header: "수정일",
+      key: "updateDate",
+      render: (item) =>
+        item.isFirstRow ? { content: item.updateDate, rowSpan: 2 } : null,
+    },
+    {
+      header: "수정자",
+      key: "updater",
+      render: (item) =>
+        item.isFirstRow ? { content: item.updater, rowSpan: 2 } : null,
+    },
+  ];
+  const headerRows = [
+    [
+      { content: "수요 설문 번호", rowSpan: 2 },
+      { content: "수요 설문 명", rowSpan: 2 },
+      { content: "설문 문항 수", rowSpan: 2 },
+      { content: "예상 완료 시간", rowSpan: 2 },
+      { content: "진행 여부", rowSpan: 2 },
+      { content: "참여율(%)", colSpan: 2 },
+      { content: "설문 기간", colSpan: 2 },
+      { content: "상태변경", rowSpan: 2 },
+      { content: "설문 복사", rowSpan: 2 },
+      { content: "보고서 미리보기", rowSpan: 2 },
+      { content: "답변보기", rowSpan: 2 },
+      { content: "등록", colSpan: 2 },
+      { content: "수정", colSpan: 2 },
+    ],
+    [
+      { content: "전체 대상자 수" },
+      { content: "참여자 수" },
+      { content: "설문 시작일" },
+      { content: "설문 종료일" },
+      { content: "등록일" },
+      { content: "등록자" },
+      { content: "수정일" },
+      { content: "수정자" },
+    ],
+  ];
+
   return (
-    <div className={tableStyles.tableWrapper}>
-      <table className={tableStyles.table}>
-        <thead>
-          <tr>
-            <th rowSpan={2}>수요 설문 번호</th>
-            <th rowSpan={2}>수요 설문 명</th>
-            <th rowSpan={2}>설문 문항 수</th>
-            <th rowSpan={2}>예상 완료 시간</th>
-            <th rowSpan={2}>진행 여부</th>
-            <th colSpan={2}>참여율(%)</th>
-            <th colSpan={2}>설문 기간</th>
-            <th rowSpan={2}>상태 변경</th>
-            <th rowSpan={2}>설문 복사</th>
-            <th rowSpan={2}>보고서 미리보기</th>
-            <th rowSpan={2}>답변보기</th>
-            <th colSpan={2}>등록</th>
-            <th colSpan={2}>수정</th>
-          </tr>
-          <tr>
-            <th>전체 대상자 수</th>
-            <th>참여자 수</th>
-            <th>설문 시작일</th>
-            <th>설문 종료일</th>
-            <th>등록일</th>
-            <th>등록자</th>
-            <th>수정일</th>
-            <th>수정자</th>
-          </tr>
-        </thead>
-        <tbody>
-          {surveys?.map(
-            ({
-              rownum,
-              surveyTitle,
-              surveyItemCount,
-              expectedTime,
-              surveyState,
-              totalTargetCount,
-              participantCount,
-              participationRate,
-              startDate,
-              endDate,
-              periodDays,
-              registDate,
-              register,
-              updateDate,
-              updater,
-            }) => {
-              return (
-                <>
-                  <tr>
-                    <td rowSpan={2}>{rownum}</td>
-                    <td rowSpan={2}>{surveyTitle}</td>
-                    <td rowSpan={2}>{surveyItemCount}</td>
-                    <td rowSpan={2}>{expectedTime}</td>
-                    <td rowSpan={2}>{surveyState}</td>
-                    <td colSpan={2}>{participationRate}</td>
-                    <td colSpan={2}>{periodDays}</td>
-                    <td rowSpan={2} onClick={changeStateHandler}>
-                      {surveyState}
-                    </td>
-                    <td rowSpan={2}>설문 복사</td>
-                    <td rowSpan={2}>
-                      <Link to={`/admin/survey/${surveyType}/reportpreview`}>
-                        미리보기
-                      </Link>
-                    </td>
-                    <td rowSpan={2}>
-                      <Link to={`/admin/survey/${surveyType}/response`}>
-                        답변보기
-                      </Link>
-                    </td>
-                    <td rowSpan={2}>{registDate}</td>
-                    <td rowSpan={2}>{register}</td>
-                    <td rowSpan={2}>{updateDate}</td>
-                    <td rowSpan={2}>{updater}</td>
-                  </tr>
-                  <tr>
-                    <td>{totalTargetCount}</td>
-                    <td>{participantCount}</td>
-                    <td>{startDate}</td>
-                    <td>{endDate}</td>
-                  </tr>
-                </>
-              );
-            },
-          ) ?? (
-            <tr>
-              <td colSpan={17}>등록된 설문이 없습니다.</td>
-            </tr>
-          )}
-        </tbody>
-      </table>
-      <div className={`flex ${surveyStyles.listButtons}`}>
+    <div className="container">
+      <div className={`flex ${surveyStyles.surveyButtons}`}>
         <div>
-          <Link>
+          <Link to={"/manager/survey/regist"}>
             <Button text={"새 설문 등록"}></Button>
           </Link>
         </div>
@@ -136,16 +268,15 @@ const SurveyList = ({ surveyType }) => {
         </div>
       </div>
 
-      <Modal
-        isOpen={isModalOpen}
-        onClose={handleClose}
-        title="상태변경"
-        onConfirm={handleConfirm}
-      >
-        <p>
-          작성 중 상태를 진행 중 상태로 변경 시 더 이상 설문 내용을
-          수정/삭제/추가 할 수 없습니다. 계속 진행하시겠습니까?
-        </p>
+      <MergeTable
+        columns={columns}
+        data={data}
+        headerRows={headerRows}
+        emptyText="등록된 설문이 없습니다."
+      ></MergeTable>
+
+      <Modal dialogRef={modalRef} title={modalTitle} onConfirm={confirmHandler}>
+        <div>{modalContents}</div>
       </Modal>
     </div>
   );

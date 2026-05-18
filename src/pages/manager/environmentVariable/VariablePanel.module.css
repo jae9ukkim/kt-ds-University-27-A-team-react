@@ -1,0 +1,8 @@
+.block {
+  flex: 1; /* 같은 비율로 높이 차지 */
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1rem;
+  min-height: 20rem; /* 상세 테이블 최소 높이 */
+  min-width: 22.5rem;
+}
