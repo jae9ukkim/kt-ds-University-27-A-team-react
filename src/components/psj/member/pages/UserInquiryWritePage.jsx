@@ -1,5 +1,4 @@
 import { useRef, useState } from "react";
-import Modal from "../../../common/Modal/Modal";
 import Select from "../../../common/Select/Select";
 import InputGroup from "../../../common/inputGroup/InputGroup";
 import Textarea from "../../../common/textarea/Textarea";
@@ -8,76 +7,113 @@ import { useNavigate } from "react-router-dom";
 
 const UserInquiryWritePage = () => {
   const categorySelectData = [
-    {
-      value: "계정 및 인증",
-    },
-    {
-      value: "설문 설계 및 기능",
-    },
-    {
-      value: "배포 및 수집",
-    },
-    {
-      value: "데이터 및 분석",
-    },
-    {
-      value: "기타",
-    },
+    { value: "201", name: "계정 및 인증" },
+    { value: "202", name: "설문 설계 및 기능" },
+    { value: "203", name: "배포 및 수집" },
+    { value: "204", name: "데이터 및 분석" },
+    { value: "299", name: "기타" },
   ];
-  const modalRef = useRef();
-  const [isSecret, setIsSecret] = useState(false);
+
+  const [formData, setFormData] = useState({
+    envVarId: "",
+    title: "",
+    content: "",
+  });
+  const [files, setFiles] = useState([]);
   const navigate = useNavigate();
-  const handleSecretChange = (e) => {
-    if (e.target.checked) {
-      // 체크박스를 켤 때는 먼저 모달을 띄워 사용자 확인을 받음
-      modalRef.current.showModal();
-    } else {
-      // 체크를 끌 때는 즉시 상태 반영
-      setIsSecret(false);
+
+  const handleFileChange = (e) => {
+    const selected = Array.from(e.target.files);
+    setFiles((prev) => [...prev, ...selected]);
+    e.target.value = "";
+  };
+
+  const handleFileRemove = (indexToRemove) => {
+    setFiles((prev) => prev.filter((_, i) => i !== indexToRemove));
+  };
+
+  const submitHandler = async () => {
+    const token = localStorage.getItem("token");
+
+    // if (!token) {
+    //   alert("로그인이 필요한 서비스입니다. 다시 로그인해주세요.");
+    //   navigate("/login");
+    //   return;
+    // }
+
+    const body = new FormData();
+    body.append("envVarId", formData.envVarId);
+    body.append("title", formData.title);
+    body.append("content", formData.content);
+    files.forEach((file) => body.append("attachFile", file));
+
+    try {
+      const res = await fetch("http://localhost:8080/api/inquiryWrite", {
+        method: "POST",
+        headers: {
+          // Authorization: token,
+        },
+        body,
+      });
+
+      const data = await res.json();
+
+      if (data.result) {
+        alert("문의가 등록되었습니다.");
+        navigate("/user/inquiry/list");
+      } else {
+        alert(data.message || "등록에 실패했습니다.");
+      }
+    } catch (err) {
+      console.error("등록 실패:", err);
     }
   };
 
-  const handleConfirm = () => {
-    // 모달에서 '확인'을 눌렀을 때만 실제 체크 상태를 true로 변경
-    setIsSecret(true);
-  };
-
-  const handleClose = () => {
-    // '취소'를 누르거나 모달을 닫으면 아무 일도 일어나지 않음 (isSecret은 계속 false)
-    console.log("취소되었습니다.");
-  };
-
-  const submitHandler = () => {
-    console.log("등록완료!");
-    navigate("/user/inquiry/list");
-  };
-
   return (
-    <>
+    <div>
+      <Select
+        options={categorySelectData}
+        value={formData.envVarId}
+        onChange={(e) =>
+          setFormData((prev) => ({ ...prev, envVarId: e.target.value }))
+        }
+      />
+      <InputGroup
+        label="제목"
+        placeholder="제목을 입력하세요"
+        onChange={(e) =>
+          setFormData((prev) => ({ ...prev, title: e.target.value }))
+        }
+      />
+      <Textarea
+        placeholder="내용을 입력하세요"
+        onChange={(e) =>
+          setFormData((prev) => ({ ...prev, content: e.target.value }))
+        }
+      />
+
       <div>
-        <Select options={categorySelectData} />
-        <InputGroup label="제목" placeholder="제목을 입력하세요" />
-        <Textarea placeholder="내용을 입력하세요" />
-        <InputGroup
-          label="공개 설정"
-          type="checkbox"
-          name="isSecret"
-          value={isSecret ? ["true"] : []}
-          onChange={handleSecretChange}
-          options={[{ value: "true", label: "비밀글" }]}
-        />
-        <Button text="등록하기" onClick={submitHandler} />
+        <InputGroup type="file" multiple onChange={handleFileChange} />
+
+        {files.length > 0 && (
+          <ul>
+            {files.map((file, index) => (
+              <li key={index}>
+                <span>{file.name}</span>
+                <span>({(file.size / 1024).toFixed(1)} KB)</span>
+                <Button
+                  text="삭제하기"
+                  onClick={() => handleFileRemove(index)}
+                />
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
 
-      <Modal
-        dialogRef={modalRef}
-        title="비밀글 설정"
-        onConfirm={handleConfirm}
-        onClose={handleClose}
-      >
-        <div>비밀글로 설정하시겠습니까?</div>
-      </Modal>
-    </>
+      <Button text="등록하기" onClick={submitHandler} />
+    </div>
   );
 };
+
 export default UserInquiryWritePage;
