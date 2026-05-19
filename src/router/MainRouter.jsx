@@ -170,7 +170,7 @@ const MainRouter = () => {
               element: <UserInquiryListPage />,
             },
             {
-              path: "inquiry/:id",
+              path: "inquiry/:questionBoardId",
               element: <UserInquiryContentPage />,
             },
             {
