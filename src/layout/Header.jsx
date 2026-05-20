@@ -9,10 +9,8 @@ const Header = () => {
   const navigate = useNavigate();
   const localToken = localStorage.getItem("accessToken"); // 로컬 스토리지에서 토큰 확인
   // console.log("Header: localToken =", localToken); // 디버그 로그
-
   if (localToken) {
-    // 토큰이 존재하면 인증 상태를 유지하도록 설정
-    // console.log("Header: User is authenticated based on localToken");
+    // 토큰이 존재할 때 사용자 이름을 userInfo에서 가져옵니다
   }
 
   const logoutHandler = () => {
@@ -83,7 +81,7 @@ const Header = () => {
           {isAuthenticated ? (
             <>
               <span className="welcome-text">
-                {userInfo?.user.name}님 환영합니다!
+                {userInfo?.user?.name || "사용자"}님 환영합니다!
               </span>
               <button className="btn btn-primary" onClick={logoutHandler}>
                 로그아웃

@@ -46,12 +46,65 @@ const Signup = () => {
     }
   }, [isLoggedIn, navigate]);
 
-  const canUseId = useMemo(() => {
-    if (userId.length < 5) return false;
-    if (!/^[A-Za-z0-9]+$/.test(userId)) return false;
-    if (registeredUsers.ids.includes(userId)) return false;
-    return true;
+  // 1. 서버 중복 여부 상태만 남깁니다.
+  const [isDuplicate, setIsDuplicate] = useState(false);
+
+  // 2. 먼저 입력된 아이디가 '서버 검사를 보낼 만한 형태'인지 동기적으로 판단합니다.
+  const isFormValid = useMemo(() => {
+    return userId.length >= 5 && /^[A-Za-z0-9]+$/.test(userId);
   }, [userId]);
+
+  // 3. useEffect는 '형식이 올바를 때만' 비동기 서버 검사를 수행합니다.
+  useEffect(() => {
+    // 형식이 올바르지 않으면 아예 아무것도 하지 않습니다. (setState 호출 안 함)
+    if (!isFormValid) return;
+
+    const checkIdFromServer = async () => {
+      try {
+        const response = await fetch(
+          "http://localhost:8080/api/member/check-id",
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ id: userId }),
+          },
+        );
+
+        const result = await response.json();
+
+        // 비동기 콜백 함수 내부에서 setState를 하는 것은 안전합니다.
+        if (result.error) {
+          setIsDuplicate(true);
+        } else {
+          setIsDuplicate(result.isDuplicate || false);
+        }
+      } catch (error) {
+        console.error("네트워크 에러:", error);
+      }
+    };
+
+    const timer = setTimeout(() => {
+      checkIdFromServer();
+    }, 300);
+
+    return () => clearTimeout(timer);
+  }, [userId, isFormValid]); // 조건이 바뀔 때만 실행
+
+  // 4. 최종 메시지 출력
+  const idInfo = useMemo(() => {
+    if (userId.length === 0)
+      return { msg: "아이디는 5글자 이상, 특수문자 사용 불가", color: "gray" };
+    if (userId.length < 5)
+      return { msg: "아이디는 5글자 이상이어야 합니다.", color: "red" };
+    if (!/^[A-Za-z0-9]+$/.test(userId))
+      return { msg: "특수문자, 한글은 사용할 수 없습니다.", color: "red" };
+
+    // 위의 유효성 검사들을 다 통과(isFormValid === true)했을 때만 서버 결과를 반영합니다.
+    if (isDuplicate)
+      return { msg: "이미 사용 중인 아이디입니다.", color: "red" };
+
+    return { msg: "사용 가능한 아이디입니다.", color: "green" };
+  }, [userId, isDuplicate]);
 
   const canUseEmail = useMemo(() => {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return false;
@@ -61,18 +114,6 @@ const Signup = () => {
 
   const selectedCompany =
     company === "직접 입력" ? customCompany.trim() : company;
-
-  const idInfo = useMemo(() => {
-    if (userId.length === 0)
-      return { msg: "아이디는 5글자 이상, 특수문자 사용 불가", color: "gray" };
-    if (userId.length < 5)
-      return { msg: "아이디는 5글자 이상이어야 합니다.", color: "red" };
-    if (!/^[A-Za-z0-9]+$/.test(userId))
-      return { msg: "특수문자는 사용할 수 없습니다.", color: "red" };
-    if (registeredUsers.ids.includes(userId))
-      return { msg: "이미 사용 중인 아이디입니다.", color: "red" };
-    return { msg: "사용 가능한 아이디입니다.", color: "green" };
-  }, [userId]);
 
   const emailInfo = useMemo(() => {
     if (email.length === 0) {
@@ -196,7 +237,7 @@ const Signup = () => {
             onChange={(e) => setUserId(e.target.value.trim())}
             placeholder="아이디를 입력하세요"
           />
-          <Message message={idInfo.msg} color={canUseId ? "green" : "red"} />
+          <Message message={idInfo.msg} color={idInfo.color} />
         </div>
 
         <div style={{ marginBottom: 16 }}>

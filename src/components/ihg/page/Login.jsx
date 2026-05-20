@@ -12,15 +12,11 @@ const Login = () => {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const dispatch = useDispatch();
+  const [resError, setResError] = useState("");
 
   const handleSubmit = async (event) => {
     event.preventDefault();
     setError("");
-
-    if (!id.trim() || !password.trim()) {
-      setError("이메일과 비밀번호를 모두 입력해주세요.");
-      return;
-    }
 
     setLoading(true);
     try {
@@ -38,6 +34,10 @@ const Login = () => {
   const navigate = useNavigate();
 
   const handleLogin = async () => {
+    if (!id.trim() || !password.trim()) {
+      setError("이메일과 비밀번호를 모두 입력해주세요.");
+      return;
+    }
     // 1. 로그인 API 호출 (실제 구현에서는 백엔드와 통신해야 함)
     // localhost:8080/api/member/login 으로 호출
     const response = await fetch("http://localhost:8080/api/member/login", {
@@ -48,12 +48,16 @@ const Login = () => {
       body: JSON.stringify({ id, password }),
     });
 
-    if (!response.ok) {
-      throw new Error("로그인 실패");
-    }
+    // console.log("API 응답:", response);
 
     const mockUser = await response.json();
     // console.log("로그인 성공:", mockUser);
+
+    if (mockUser.error) {
+      console.log("백엔드에서 던져준 로그인 실패:", mockUser.error);
+      setResError(mockUser.error);
+      return;
+    }
     localStorage.setItem("accessToken", mockUser.accessToken);
 
     // 3. 리덕스 상태를 강제로 업데이트 (이 순간 Header의 UI가 실시간으로 바뀜)
@@ -81,6 +85,7 @@ const Login = () => {
           onChange={(e) => setPassword(e.target.value)}
           placeholder="비밀번호를 입력하세요"
         />
+        {resError && <Message message={resError} color="red" />}
 
         {error && <Message message={error} color="red" />}
         <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
