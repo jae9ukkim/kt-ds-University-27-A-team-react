@@ -7,7 +7,8 @@ import Select from "../common/Select/Select";
 import Pagination from "../common/pagination/Pagination";
 import { useEffect, useState } from "react";
 import InputGroup from "../common/inputGroup/InputGroup.jsx";
-import { fetchManagerList } from "./fetch/fetch.js";
+import { fetchManagerList, stateChangeManagers } from "./fetch/fetch.js";
+import SearchBox from "../jys/page/searchBox/SearchBox.jsx";
 const getStatusClass = (status) => {
   switch (status) {
     case "활성화":
@@ -43,7 +44,54 @@ const AccountList = ({ name }) => {
   const [managers, setManagers] = useState([]);
   const [pagination, setPagination] = useState({});
   const [error, setError] = useState("");
+  const [isEditMode, setIsEditMode] = useState(false);
+  const [status, setStatus] = useState("all");
+  const [keyword, setKeyword] = useState("");
+  const [selectedIds, setSelectedIds] = useState([]);
+  const [isAllSelected, setIsAllSelected] = useState(false);
 
+  const handleStateChange = async () => {
+    if (selectedIds.length === 0) {
+      alert("비활성화할 계정을 선택하세요.");
+      return;
+    }
+
+    try {
+      const result = await stateChangeManagers(selectedIds);
+      console.log("상태 결과:", result);
+
+      // 삭제 성공 후 다시 목록 불러오기
+      const data = await fetchManagerList(0, 10);
+      if (data.error) {
+        setError(data.error);
+      } else {
+        setManagers(data.result.result);
+        setPagination(data.pagination);
+      }
+
+      setSelectedIds([]);
+    } catch (err) {
+      setError("삭제 중 오류 발생");
+    }
+  };
+  // 검색시 페이지 초기화
+  const handleStatusChange = (value) => {
+    setStatus(value);
+    setCurrentPage(1);
+  };
+
+  const handleKeywordChange = (value) => {
+    setKeyword(value);
+    setCurrentPage(1);
+  };
+
+  const toggleEditMode = () => {
+    setIsEditMode((prev) => !prev);
+
+    if (isEditMode) {
+      setSelectedIds([]);
+    }
+  };
   useEffect(() => {
     const loadManagers = async () => {
       const data = await fetchManagerList(0, 10);
@@ -61,7 +109,45 @@ const AccountList = ({ name }) => {
   if (!data) {
     return <h1>데이터 없음</h1>;
   }
+
   const managertTableHeaders = [
+    {
+      header: (
+        <input
+          type="checkbox"
+          checked={isAllSelected}
+          onChange={(e) => {
+            if (e.target.checked) {
+              setIsAllSelected(true);
+              setSelectedIds(currentData.map((m) => m.id)); // 현재 페이지 데이터만 선택
+            } else {
+              setIsAllSelected(false);
+              setSelectedIds([]);
+            }
+          }}
+        />
+      ),
+      key: "checkboxAll",
+      render: (item) => (
+        <input
+          type="checkbox"
+          checked={selectedIds.includes(item.id)}
+          onChange={(e) => {
+            if (e.target.checked) {
+              const newSelected = [...selectedIds, item.id];
+              setSelectedIds(newSelected);
+              if (newSelected.length === currentData.length) {
+                setIsAllSelected(true);
+              }
+            } else {
+              const newSelected = selectedIds.filter((id) => id !== item.id);
+              setSelectedIds(newSelected);
+              setIsAllSelected(false);
+            }
+          }}
+        />
+      ),
+    },
     {
       header: "번호",
       key: "count",
@@ -91,7 +177,7 @@ const AccountList = ({ name }) => {
     },
     {
       header: "잠김상태",
-      key: "managerBlockNY",
+      key: "blockYn",
     },
     {
       header: "비밀번호 실패횟수",
@@ -213,6 +299,46 @@ const AccountList = ({ name }) => {
           <Select options={selectOptionData} variant="cancel" />
         </div>
         {/* <Table columns={managertTableHeaders} data={currentData} /> */}
+        <div className={styles.searchBoxs}>
+          {/* 왼쪽: 삭제 버튼 */}
+          <div className={styles.leftArea}>
+            {isEditMode ? (
+              <>
+                <button
+                  className={`${styles.btn} ${styles.btnSecondary}`}
+                  onClick={toggleEditMode}
+                >
+                  취소
+                </button>
+
+                <button
+                  className={`${styles.btn} ${styles.btnDanger}`}
+                  onClick={handleStateChange}
+                >
+                  활성화/비활성화
+                </button>
+              </>
+            ) : (
+              <button
+                className={`${styles.btn} ${styles.btnDanger}`}
+                onClick={toggleEditMode}
+              >
+                비활성화
+              </button>
+            )}
+          </div>
+
+          {/* 오른쪽: 검색 */}
+          <div className={styles.rightArea}>
+            {/* 검색 */}
+            <SearchBox
+              status={status}
+              keyword={keyword}
+              onStatusChange={handleStatusChange}
+              onKeywordChange={handleKeywordChange}
+            />
+          </div>
+        </div>
         <Table
           columns={managertTableHeaders}
           data={currentData.map((item, index) => ({

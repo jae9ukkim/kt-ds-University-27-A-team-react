@@ -1,7 +1,7 @@
 export const fetchManagerList = async (pageNo = 0, listSize = 10) => {
   try {
     const fetchResult = await fetch(
-      `http://192.168.0.37:8080/api/managers?pageNo=${pageNo}&listSize=${listSize}`,
+      `http://localhost:8080/api/managers?pageNo=${pageNo}&listSize=${listSize}`,
     );
     const listResult = await fetchResult.json();
     return listResult;
@@ -11,5 +11,30 @@ export const fetchManagerList = async (pageNo = 0, listSize = 10) => {
       pagination: {},
       error: "서비스가 잠시 중단되었습니다. 잠시 후 다시 시도해주세요.",
     };
+  }
+};
+export const stateChangeManagers = async (id) => {
+  try {
+    console.log(id);
+
+    const response = await fetch(
+      "http://localhost:8080/api/managers/stateChange",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(id), // 선택된 id 배열 전달
+      },
+    );
+
+    if (!response.ok) {
+      throw new Error("비활성화 요청 실패");
+    }
+
+    return await response.json(); // 서버 응답 반환
+  } catch (err) {
+    console.error("비활성화 중 오류:", err);
+    throw err;
   }
 };
