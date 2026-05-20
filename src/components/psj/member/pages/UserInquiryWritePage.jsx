@@ -35,11 +35,11 @@ const UserInquiryWritePage = () => {
   const submitHandler = async () => {
     const token = localStorage.getItem("token");
 
-    // if (!token) {
-    //   alert("로그인이 필요한 서비스입니다. 다시 로그인해주세요.");
-    //   navigate("/login");
-    //   return;
-    // }
+    if (!token) {
+      alert("로그인이 필요한 서비스입니다. 다시 로그인해주세요.");
+      navigate("/login");
+      return;
+    }
 
     const body = new FormData();
     body.append("envVarId", formData.envVarId);
@@ -51,7 +51,7 @@ const UserInquiryWritePage = () => {
       const res = await fetch("http://localhost:8080/api/inquiryWrite", {
         method: "POST",
         headers: {
-          // Authorization: token,
+          Authorization: token,
         },
         body,
       });
