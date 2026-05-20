@@ -46,7 +46,7 @@ const SurveyPage = () => {
       // 가공된 데이터를 state에 저장
       setData(surveyListWithNo);
     });
-  }, [location.pathname]); // URL이 변경될 때마다 API 호출
+  }, [config.surveyType, location.pathname]); // URL이 변경될 때마다 API 호출
 
   return (
     <SurveyListTemplate
