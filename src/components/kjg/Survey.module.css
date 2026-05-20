@@ -1,6 +1,14 @@
 @import "../common/table/Table.module.css";
 
 /* SurveyList - 버튼 영역 */
+.wideWrapper {
+  position: relative;
+  left: 50%;
+  width: 90vw; /* 원하는 폭 */
+  transform: translateX(-50%);
+}
+
+/* SurveyList - 버튼 영역 */
 .surveyButtons {
   justify-content: flex-end;
   padding: var(--spacing-xs);
