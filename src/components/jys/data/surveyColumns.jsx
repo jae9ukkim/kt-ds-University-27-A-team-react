@@ -2,32 +2,25 @@ import { Link } from "react-router-dom";
 
 // 상태 스타일 함수 (재사용 가능)
 // 데이터 / 변수
-export const getStatusClass = (status) => {
-  switch (status) {
-    case "응답 중":
-      return "progress";
-    case "미응답":
-      return "wait";
-    case "제출 완료":
-      return "complete";
-    default:
-      return "expired";
-  }
+export const STATUS_MAP = {
+  IN_PROGRESS: { label: "응답 중", class: "progress" },
+  WAITING: { label: "미응답", class: "wait" },
+  COMPLETED: { label: "제출 완료", class: "complete" },
+  EXPIRED: { label: "종료", class: "expired" },
 };
 
 const surveyColumns = [
   {
     header: "번호",
-    key: "id",
-    width: "80px",
+    key: "rowNo",
     align: "center",
+    width: "80px",
   },
 
   {
     header: "설문 제목",
     key: "title",
     align: "left",
-
     render: (item, tableStyles) => (
       <Link to={`/survey/${item.id}`} className={tableStyles.titleLink}>
         {item.title}
@@ -38,26 +31,26 @@ const surveyColumns = [
   {
     header: "상태",
     key: "status",
-    width: "120px",
     align: "center",
+    width: "120px",
+    render: (item, tableStyles) => {
+      const statusInfo = STATUS_MAP[item.status] || STATUS_MAP.EXPIRED;
 
-    render: (item, tableStyles) => (
-      <span
-        className={`
-          ${tableStyles.status}
-          ${tableStyles[getStatusClass(item.status)]}
-        `}
-      >
-        {item.status}
-      </span>
-    ),
+      return (
+        <span
+          className={`${tableStyles.status} ${tableStyles[statusInfo.class]}`}
+        >
+          {statusInfo.label}
+        </span>
+      );
+    },
   },
 
   {
     header: "설문 기간",
     key: "period",
-    width: "240px",
     align: "center",
+    width: "240px",
     render: (item) => `${item.startDate} ~ ${item.endDate}`,
   },
 ];

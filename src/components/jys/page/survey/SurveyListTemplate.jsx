@@ -3,21 +3,9 @@ import Pagination from "../../../common/pagination/Pagination";
 import Table from "../../../common/table/Table";
 import styles from "./SurveyListTemplate.module.css";
 import SearchBox from "../searchBox/SearchBox";
-import createSurveyTableColumns from "../../data/createSurveyTableColumns";
 
 // 설문 공통 컴포넌트
 const SurveyListTemplate = ({ title, description, columns, data }) => {
-  // 삭제 / 취소를 위한
-  const [surveyData, setSurveyData] = useState(data);
-  const [selectedIds, setSelectedIds] = useState([]);
-  const [isEditMode, setIsEditMode] = useState(false);
-  // input checkBox 나타나기
-  const tableColumns = useMemo(() => {
-    if (!isEditMode) return columns;
-
-    return createSurveyTableColumns(columns, selectedIds, setSelectedIds);
-  }, [isEditMode, columns, selectedIds, setSelectedIds]);
-
   // 검색 상태
   const [status, setStatus] = useState("all");
   const [keyword, setKeyword] = useState("");
@@ -28,7 +16,7 @@ const SurveyListTemplate = ({ title, description, columns, data }) => {
 
   // 필터링
   const filteredData = useMemo(() => {
-    return surveyData.filter((item) => {
+    return data.filter((item) => {
       const statusMatch =
         status === "all" || item.status.trim() === status.trim();
 
@@ -39,7 +27,7 @@ const SurveyListTemplate = ({ title, description, columns, data }) => {
 
       return statusMatch && keywordMatch;
     });
-  }, [surveyData, status, keyword]);
+  }, [data, status, keyword]);
 
   // 페이지 데이터
   const startIndex = (currentPage - 1) * itemPerPage;
@@ -57,24 +45,6 @@ const SurveyListTemplate = ({ title, description, columns, data }) => {
     setCurrentPage(1);
   };
 
-  // 삭제 버튼
-  const handleDelete = () => {
-    const filtered = surveyData.filter(
-      (item) => !selectedIds.includes(item.id),
-    );
-
-    setSurveyData(filtered);
-    setSelectedIds([]);
-  };
-
-  const toggleEditMode = () => {
-    setIsEditMode((prev) => !prev);
-
-    if (isEditMode) {
-      setSelectedIds([]);
-    }
-  };
-
   return (
     <div className={styles.content}>
       {/* 상단 영역 */}
@@ -83,48 +53,16 @@ const SurveyListTemplate = ({ title, description, columns, data }) => {
         <p className={styles.description}>{description}</p>
       </div>
 
-      <div className={styles.searchBoxs}>
-        {/* 왼쪽: 삭제 버튼 */}
-        <div className={styles.leftArea}>
-          {isEditMode ? (
-            <>
-              <button
-                className={`${styles.btn} ${styles.btnSecondary}`}
-                onClick={toggleEditMode}
-              >
-                취소
-              </button>
+      {/* 검색 */}
+      <SearchBox
+        status={status}
+        keyword={keyword}
+        onStatusChange={handleStatusChange}
+        onKeywordChange={handleKeywordChange}
+      />
 
-              <button
-                className={`${styles.btn} ${styles.btnDanger}`}
-                onClick={handleDelete}
-              >
-                삭제
-              </button>
-            </>
-          ) : (
-            <button
-              className={`${styles.btn} ${styles.btnDanger}`}
-              onClick={toggleEditMode}
-            >
-              삭제
-            </button>
-          )}
-        </div>
-
-        {/* 오른쪽: 검색 */}
-        <div className={styles.rightArea}>
-          {/* 검색 */}
-          <SearchBox
-            status={status}
-            keyword={keyword}
-            onStatusChange={handleStatusChange}
-            onKeywordChange={handleKeywordChange}
-          />
-        </div>
-      </div>
       {/* 테이블 */}
-      <Table columns={tableColumns} data={currentData} />
+      <Table columns={columns} data={currentData} />
 
       {/* 페이지네이션 */}
       <div className={styles.pagination}>

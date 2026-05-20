@@ -1,0 +1,108 @@
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+}
+
+/* 상단 */
+.pageHeader {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.title {
+  font-size: 28px;
+  font-weight: var(--font-weight-bold);
+
+  color: var(--color-gray-900);
+}
+
+.description {
+  font-size: var(--font-size-sm);
+
+  color: var(--color-gray-500);
+}
+
+/* 취소 및 검색 영역 */
+.searchBoxs {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+
+  margin-bottom: var(--spacing-sm);
+}
+
+.leftArea {
+  display: flex;
+  align-items: center;
+}
+
+.rightArea {
+  display: flex;
+  align-items: end;
+  gap: var(--spacing-md);
+}
+
+/* 버튼 기본 스타일 */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-sm);
+
+  cursor: pointer;
+  text-decoration: none;
+
+  transition: var(--transition-fast);
+}
+
+/* 삭제 */
+.btnDanger {
+  background: var(--color-danger);
+  color: var(--color-white);
+  border: 1px solid var(--color-danger);
+}
+
+.btnDanger:hover {
+  background: #c02121;
+  border-color: #c02121;
+}
+
+/* 취소 */
+.btnSecondary {
+  background: var(--color-gray-50);
+  color: var(--color-gray-900);
+  border: 1px solid var(--color-secondary);
+
+  margin-right: 12px;
+}
+
+.btnSecondary:hover {
+  background: var(--color-secondary);
+  color: var(--color-white);
+  border-color: var(--color-secondary);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* 페이지네이션  */
+.pagination {
+  display: flex;
+  justify-content: center;
+
+  margin-top: auto;
+}
