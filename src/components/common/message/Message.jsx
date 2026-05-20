@@ -1,6 +1,6 @@
 import styles from "./Message.module.css";
 const Message = ({ message, color, ...props }) => {
-  console.log(color);
+  // console.log(color);
   const textcolor = {
     color: color,
     backgroundColor: props.backgroundColor,

@@ -31,17 +31,17 @@ const MemberInformation = () => {
             내 정보
           </div>
           <div style={{ lineHeight: "1.75" }}>
-            <div>아이디: {userInfo.userId}</div>
+            <div>아이디: {userInfo.user.id}</div>
             <InputGroup
               label="이름"
               type="text"
-              value={userInfo.userName}
+              value={userInfo.user.name}
               onChange={() => {}}
             />
             <InputGroup
               label="이메일"
               type="email"
-              value={userInfo.email}
+              value={userInfo.user.email}
               onChange={() => {}}
             />
             <div>
@@ -51,7 +51,7 @@ const MemberInformation = () => {
             <InputGroup
               label="회사명"
               type="text"
-              value={userInfo.companyName}
+              value={userInfo.user.company}
               onChange={() => {}}
             />
             <div>가입일: {userInfo.joinedDate}</div>

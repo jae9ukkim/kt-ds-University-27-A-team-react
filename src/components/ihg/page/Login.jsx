@@ -7,7 +7,7 @@ import InputGroup from "../../common/inputGroup/InputGroup";
 import Button from "../../common/button/Button";
 
 const Login = () => {
-  const [email, setEmail] = useState("");
+  const [id, setId] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -17,7 +17,7 @@ const Login = () => {
     event.preventDefault();
     setError("");
 
-    if (!email.trim() || !password.trim()) {
+    if (!id.trim() || !password.trim()) {
       setError("이메일과 비밀번호를 모두 입력해주세요.");
       return;
     }
@@ -26,7 +26,7 @@ const Login = () => {
     try {
       // 실제 로그인 API 호출 로직을 여기에 추가
       await new Promise((resolve) => setTimeout(resolve, 500));
-      console.log("로그인 시도:", { email, password });
+      console.log("로그인 시도:", { id, password });
       // 로그인 후 이동이나 상태 갱신을 처리
     } catch (e) {
       setError("로그인 중 오류가 발생했습니다. 다시 시도해주세요.", e);
@@ -37,18 +37,24 @@ const Login = () => {
 
   const navigate = useNavigate();
 
-  const handleLogin = () => {
-    // 1. 실제로는 백엔드 API를 호출해야 하지만, 테스트를 위해 가짜 데이터를 만듭니다.
-    const mockUser = {
-      userId: "testUser",
-      userName: "홍길동",
-      email: "test@example.com",
-      companyName: "ABC 회사",
-      joinedDate: "2024-01-10",
-    };
+  const handleLogin = async () => {
+    // 1. 로그인 API 호출 (실제 구현에서는 백엔드와 통신해야 함)
+    // localhost:8080/api/member/login 으로 호출
+    const response = await fetch("http://localhost:8080/api/member/login", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ id, password }),
+    });
 
-    // 2. 로컬 스토리지에 가짜 토큰 저장
-    localStorage.setItem("accessToken", "mock_token_123");
+    if (!response.ok) {
+      throw new Error("로그인 실패");
+    }
+
+    const mockUser = await response.json();
+    // console.log("로그인 성공:", mockUser);
+    localStorage.setItem("accessToken", mockUser.accessToken);
 
     // 3. 리덕스 상태를 강제로 업데이트 (이 순간 Header의 UI가 실시간으로 바뀜)
     dispatch(loginSuccess(mockUser));
@@ -62,11 +68,11 @@ const Login = () => {
       <h1 style={{ textAlign: "center", marginBottom: 24 }}>로그인</h1>
       <div onSubmit={handleSubmit}>
         <InputGroup
-          label="이메일"
-          type="email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          placeholder="example@domain.com"
+          label="아이디"
+          type="id"
+          value={id}
+          onChange={(e) => setId(e.target.value)}
+          placeholder="아이디를 입력하세요"
         />
         <InputGroup
           label="비밀번호"

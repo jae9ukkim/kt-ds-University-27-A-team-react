@@ -11,13 +11,7 @@ const registeredUsers = {
 };
 
 const companyOptions = {
-  company: [
-    { name: "직접 입력" },
-    { name: "삼성전자" },
-    { name: "LG전자" },
-    { name: "현대자동차" },
-    { name: "카카오" },
-  ],
+  company: [{ name: "직접 입력" }],
 };
 
 const validatePassword = (password) => {
@@ -162,8 +156,22 @@ const Signup = () => {
     emailVerified,
   ]);
 
-  const handleRegister = (event) => {
-    event.preventDefault();
+  const handleRegister = async () => {
+    const response = await fetch("http://localhost:8080/api/member/signup", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        id: userId,
+        company: selectedCompany,
+        name: userName,
+        email,
+        pwd: password,
+      }),
+    });
+
+    const result = await response.json();
+    console.log("회원가입 응답:", result);
+
     if (!canRegister) return;
     console.log("회원가입 정보:", {
       userId,
