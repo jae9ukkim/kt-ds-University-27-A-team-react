@@ -36,7 +36,11 @@ const UserInquiryContentPage = () => {
   const gotoReInquiryHandler = () => {
     navigate("/user/inquiry/write");
   };
-
+  const gotoFixInquiryHandler = () => {
+    navigate(`/user/inquiry/fix/${questionBoardId}`, {
+      state: { inquiry },
+    });
+  };
   if (loading) return <div>로딩 중...</div>;
   if (error) return <div>{error}</div>;
   if (!inquiry) return <div>문의 내용을 찾을 수 없습니다.</div>;
@@ -53,9 +57,30 @@ const UserInquiryContentPage = () => {
         <div>
           답변 내용: <div>{inquiry.answerId ?? "아직 답변이 없습니다."}</div>
         </div>
+        <div>
+          첨부파일:
+          <div>
+            {inquiry.files && inquiry.files.length > 0 ? (
+              inquiry.files.map((file) => (
+                <div key={file.fileNum}>
+                  <a
+                    href={`http://localhost:8080/api/files/download/${file.fileNum}`}
+                  >
+                    {file.displayName}
+                  </a>
+                </div>
+              ))
+            ) : (
+              <span>첨부파일 없음</span>
+            )}
+          </div>
+        </div>
       </div>
       {inquiry.answerId ? (
         <Button text="재문의 하기" onClick={gotoReInquiryHandler} />
+      ) : null}
+      {!inquiry.answerId ? (
+        <Button text="수정하기" onClick={gotoFixInquiryHandler} />
       ) : null}
     </div>
   );

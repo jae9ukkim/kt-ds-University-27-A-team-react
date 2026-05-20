@@ -41,6 +41,7 @@ import UserInquiryWritePage from "../components/psj/member/pages/UserInquiryWrit
 import UserInquiryListPage from "../components/psj/member/pages/UserInquiryListPage.jsx";
 import UserInquiryContentPage from "../components/psj/member/pages/UserInquiryContentPage.jsx";
 import UserAllInquiryListPage from "../components/psj/member/pages/UserAllInquiryListPage.jsx";
+import UserInquiryFixPage from "../components/psj/member/pages/UserInquiryFixPage.jsx";
 
 const MainRouter = () => {
   const router = createBrowserRouter([
@@ -173,6 +174,10 @@ const MainRouter = () => {
             {
               path: "allinquiry/List",
               element: <UserAllInquiryListPage />,
+            },
+            {
+              path: "/user/inquiry/fix/:questionBoardId",
+              element: <UserInquiryFixPage />,
             },
           ],
         },
