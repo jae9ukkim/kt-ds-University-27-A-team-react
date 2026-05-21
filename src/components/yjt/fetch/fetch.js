@@ -43,3 +43,22 @@ export const stateChangeManagers = async (id) => {
     throw err;
   }
 };
+
+// src/api/manager.js
+
+export const registManager = async (payload) => {
+  const response = await fetch("http://localhost:8080/api/manager/regist", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(payload),
+  });
+
+  if (!response.ok) {
+    // 여기서 throw → 호출하는 쪽에서 catch
+    throw new Error("서버 오류 발생");
+  }
+
+  return response.json();
+};

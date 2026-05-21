@@ -1,15 +1,17 @@
 export const datas = {
   addSuperManager: {
     title: "addSuperManager",
-    input1: "Email address",
-    input2: "ID",
-    input3: "Password",
+    email: "email ",
+    name: "name ",
+    id: "id",
+    password: "password",
   },
   addManager: {
     title: "addManager",
-    input1: "userEmail ",
-    input2: "userID",
-    input3: "userPassword",
+    email: "email ",
+    name: "name ",
+    id: "id",
+    password: "password",
   },
   managerList: {
     title: "managerList",
