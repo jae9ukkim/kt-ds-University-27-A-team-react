@@ -1,6 +1,9 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { loginSuccess } from "../../store/slices/userSlice";
+import { useDispatch } from "react-redux";
 
-import InputGroup from "../common/inputGroup/InputGroup.jsx";
+import InputGroup from "../common/inputGroup/InputGroup";
 import Button from "../common/button/Button";
 
 /**
@@ -19,17 +22,51 @@ const AdminLoginPage = () => {
 
     // const adminIdRef = useRef();
     // const adminPasswordRef = useRef();
-    const [adminId, setAdminId] = useState();
-    const [adminPassword, setAdminPassword] = useState();
+    const [adminId, setAdminId] = useState("");
+    const [adminPassword, setAdminPassword] = useState("");
 
     const [loading, setLoading] = useState(false);
+    const navigate = useNavigate();
+    const dispatch = useDispatch();
 
-    const loginButtonClickHandler = () => {
-        setLoading(true);
-        console.log("로그인 클릭");
-        setLoading(false);
+    // 1. IP 가져와서 확인하기 
+    const initIpCheck = async () => {
+        const ipData = await fetch('https://geolocation-db.com/json/');
+        const locationIp = await ipData.json();
+        console.log(locationIp.IPv4);
     }
 
+    initIpCheck();
+
+    // fetch 로그인
+    const loginButtonClickHandler = async () => {
+        setLoading(true);
+        if (!adminId || !adminPassword) {
+            return;
+        }
+
+        const response = await fetch("http://localhost:8080/api/manager/authorization", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify({ id: adminId, pwd: adminPassword }),
+        });
+        console.log("API 응답:", response);
+        const userResult = await response.json();
+        console.log("로그인 성공:", userResult);
+        if (userResult.error) {
+            return;
+        }
+
+        localStorage.setItem("accessToken", userResult.token);
+        setLoading(false);
+
+
+        dispatch(loginSuccess(userResult));
+        navigate("/");
+
+    };
 
     return (<>
 
@@ -38,7 +75,7 @@ const AdminLoginPage = () => {
             <div>
                 <InputGroup
                     label="아이디"
-                    type="email"
+                    type="text"
                     value={adminId}
                     onChange={(e) => setAdminId(e.target.value)}
                     placeholder="아이디를 입력하세요"

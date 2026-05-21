@@ -10,8 +10,8 @@ const OTUChangePassword = () => {
 
     const { token } = useParams();
 
-    //1. 일단 오자마자 토큰을 이용해서 fecth를 통해 유효한 사용자인지 확인해야할 것 같다
-
+    // 1. 일단 오자마자 토큰을 이용해서 fecth를 통해 유효한 사용자인지 확인해야할 것 같다
+    // 
 
 
     console.log("OTUChangePassword");
