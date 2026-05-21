@@ -14,6 +14,29 @@ const companyOptions = {
   company: [{ name: "직접 입력" }],
 };
 
+const fetchCompanyOptions = async () => {
+  try {
+    const response = await fetch(
+      "http://localhost:8080/api/company/getcompanyList",
+    );
+    const data = await response.json();
+    if (Array.isArray(data.company)) {
+      companyOptions.company = [
+        { name: "직접 입력" },
+        ...data.company.map((company) => ({ name: company.companyName })),
+      ];
+    } else {
+      console.error("회사 목록 응답이 배열이 아닙니다:", data);
+    }
+  } catch (error) {
+    console.error("회사 목록을 가져오는 중 오류가 발생했습니다:", error);
+  } finally {
+    console.log("최종 회사 옵션:", companyOptions);
+  }
+};
+
+fetchCompanyOptions();
+
 const validatePassword = (password) => {
   const lengthCheck = password.length >= 8;
   const lowerCheck = /[a-z]/.test(password);
@@ -196,6 +219,30 @@ const Signup = () => {
   const selectedCompany =
     company === "직접 입력" ? customCompany.trim() : company;
 
+  // 1. 입력값에 따라 기존 회사 목록에서 필터링하는 로직 (단, '직접 입력'은 제외)
+  const filteredCompanies =
+    customCompany.trim() !== ""
+      ? companyOptions.company.filter((item) => {
+          // 데이터 안정성을 위해 item과 item.name이 존재하는지 체크
+          if (!item || !item.name) return false;
+
+          const companyName = String(item.name);
+
+          return (
+            companyName !== "직접 입력" &&
+            companyName.toLowerCase().includes(customCompany.toLowerCase())
+          );
+        })
+      : [];
+
+  // 2. 추천된 회사를 클릭했을 때 실행될 핸들러
+  const handleSuggestionClick = (selectedCompanyName) => {
+    // Select 박스의 값을 해당 회사명으로 변경
+    setCompany(selectedCompanyName);
+    // (선택사항) input 창의 텍스트도 깨끗하게 정리하거나 해당 값으로 채워줍니다.
+    setCustomCompany("");
+  };
+
   const handleSendEmailAuth = () => {
     if (!emailInfo.isValid) {
       alert("사용 가능한 이메일을 입력한 뒤 인증을 요청해주세요.");
@@ -283,7 +330,7 @@ const Signup = () => {
           <Message message={idInfo.msg} color={idInfo.color} />
         </div>
 
-        <div style={{ marginBottom: 16 }}>
+        <div style={{ marginBottom: 16, position: "relative" }}>
           <label htmlFor="company">회사명</label>
           <div
             style={{
@@ -292,31 +339,85 @@ const Signup = () => {
               paddingBottom: 12,
             }}
           >
+            {/* value 속성을 연결해 주어야 클릭 시 Select UI가 동기화됩니다 */}
             <Select
               options={companyOptions.company}
-              onChange={(e) => setCompany(e.target.value)}
+              value={company}
+              onChange={(e) => {
+                // 커스텀 Select 라이브러리에 따라 e.target.value 일 수도 있고 그냥 value 일 수도 있습니다.
+                const val = e.target ? e.target.value : e;
+                setCompany(val);
+              }}
               variant="cancel"
             />
           </div>
+
           {company === "직접 입력" && (
-            <input
-              type="text"
-              value={customCompany}
-              onChange={(e) => setCustomCompany(e.target.value)}
-              placeholder="회사명을 직접 입력하세요"
-              style={{
-                width: "100%",
-                padding: "12px 14px",
-                border: "1px solid var(--color-border)",
-                borderRadius: "var(--radius-sm)",
-                backgroundColor: "var(--color-white)",
-                fontSize: "var(--font-size-md)",
-                color: "var(--color-gray-900)",
-                outline: "none",
-                transition:
-                  "border-color var(--transition-fast), box-shadow var(--transition-fast)",
-              }}
-            />
+            <div style={{ position: "relative" }}>
+              <input
+                type="text"
+                value={customCompany}
+                onChange={(e) => setCustomCompany(e.target.value)}
+                placeholder="회사명을 직접 입력하세요"
+                style={{
+                  width: "100%",
+                  padding: "12px 14px",
+                  border: "1px solid var(--color-border)",
+                  borderRadius: "var(--radius-sm)",
+                  backgroundColor: "var(--color-white)",
+                  fontSize: "var(--font-size-md)",
+                  color: "var(--color-gray-900)",
+                  outline: "none",
+                  transition:
+                    "border-color var(--transition-fast), box-shadow var(--transition-fast)",
+                }}
+              />
+
+              {/* 3. 필터링된 결과가 있을 때 아래에 목록을 나열해 줍니다 */}
+              {filteredCompanies.length > 0 && (
+                <ul
+                  style={{
+                    position: "absolute",
+                    top: "100%",
+                    left: 0,
+                    right: 0,
+                    zIndex: 10,
+                    backgroundColor: "var(--color-white)",
+                    border: "1px solid var(--color-border)",
+                    borderRadius: "var(--radius-sm)",
+                    listStyle: "none",
+                    padding: 0,
+                    margin: "4px 0 0 0",
+                    boxShadow: "0 4px 6px rgba(0, 0, 0, 0.1)",
+                    maxHeight: "150px",
+                    overflowY: "auto",
+                  }}
+                >
+                  {filteredCompanies.map((item) => (
+                    <li
+                      key={item.name} // 💡 item.value 대신 item.name 사용
+                      onClick={() => handleSuggestionClick(item.name)} // 💡 item.value 대신 item.name 사용
+                      style={{
+                        padding: "10px 14px",
+                        cursor: "pointer",
+                        borderBottom: "1px solid var(--color-gray-100)",
+                        fontSize: "var(--font-size-md)",
+                        color: "var(--color-gray-900)",
+                      }}
+                      onMouseEnter={(e) =>
+                        (e.target.style.backgroundColor =
+                          "var(--color-gray-100)")
+                      }
+                      onMouseLeave={(e) =>
+                        (e.target.style.backgroundColor = "transparent")
+                      }
+                    >
+                      {item.name} {/* 💡 item.label 대신 item.name 사용 */}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
           )}
         </div>
 
@@ -379,10 +480,7 @@ const Signup = () => {
                 />
                 <Button text="인증" onClick={handleVerifyCode} />
               </div>
-              <Message
-                message={codeMessage}
-                color={emailInfo.color ? "green" : "red"}
-              />
+              <Message message={codeMessage} color={emailInfo.color} />
             </>
           )}
         </div>
@@ -394,10 +492,7 @@ const Signup = () => {
             onChange={(e) => setPassword(e.target.value)}
             placeholder="비밀번호를 입력하세요"
           />
-          <Message
-            message={passwordInfo.msg}
-            color={passwordInfo.color ? "green" : "red"}
-          />
+          <Message message={passwordInfo.msg} color={passwordInfo.color} />
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
           <Button
