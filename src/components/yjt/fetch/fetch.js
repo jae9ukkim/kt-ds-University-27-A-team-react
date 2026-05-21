@@ -1,7 +1,12 @@
-export const fetchManagerList = async (pageNo = 0, listSize = 10) => {
+export const fetchManagerList = async (
+  pageNo,
+  listSize,
+  searchType,
+  searchKeyword,
+) => {
   try {
     const fetchResult = await fetch(
-      `http://localhost:8080/api/managers?pageNo=${pageNo}&listSize=${listSize}`,
+      `http://localhost:8080/api/managers?pageNo=${pageNo}&listSize=${listSize ?? 10}&searchType=${searchType}&searchKeyword=${searchKeyword}`,
     );
     const listResult = await fetchResult.json();
     return listResult;

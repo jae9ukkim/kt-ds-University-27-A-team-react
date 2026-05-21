@@ -8,7 +8,7 @@ import Pagination from "../common/pagination/Pagination";
 import { useEffect, useState } from "react";
 import InputGroup from "../common/inputGroup/InputGroup.jsx";
 import { fetchManagerList, stateChangeManagers } from "./fetch/fetch.js";
-import SearchBox from "../jys/page/searchBox/SearchBox.jsx";
+import SearchInputBox from "./SearchInputBox.jsx";
 const getStatusClass = (status) => {
   switch (status) {
     case "활성화":
@@ -45,10 +45,19 @@ const AccountList = ({ name }) => {
   const [pagination, setPagination] = useState({});
   const [error, setError] = useState("");
   const [isEditMode, setIsEditMode] = useState(false);
-  const [status, setStatus] = useState("all");
-  const [keyword, setKeyword] = useState("");
   const [selectedIds, setSelectedIds] = useState([]);
   const [isAllSelected, setIsAllSelected] = useState(false);
+  const [curPage, setCurPage] = useState(1);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [pageSelectCount, setPageSelectCount] = useState(10);
+  const [searchType, setSearchType] = useState("name"); // 기본값: 이름
+  const [searchKeyword, setSearchKeyword] = useState("");
+
+  const itemPerPage = pagination?.listSize || pageSelectCount; // 한 페이지에 10개씩 보여줌
+  // 현재 페이지 데이터 계산
+  const startIndex = (currentPage - 1) * itemPerPage;
+  const currentData = managers.slice(startIndex, startIndex + itemPerPage);
+  console.log(currentData);
 
   const handleStateChange = async () => {
     if (selectedIds.length === 0) {
@@ -74,16 +83,6 @@ const AccountList = ({ name }) => {
       setError("삭제 중 오류 발생");
     }
   };
-  // 검색시 페이지 초기화
-  const handleStatusChange = (value) => {
-    setStatus(value);
-    setCurrentPage(1);
-  };
-
-  const handleKeywordChange = (value) => {
-    setKeyword(value);
-    setCurrentPage(1);
-  };
 
   const toggleEditMode = () => {
     setIsEditMode((prev) => !prev);
@@ -92,9 +91,17 @@ const AccountList = ({ name }) => {
       setSelectedIds([]);
     }
   };
+  const handleChange = (e) => {
+    setPageSelectCount(Number(e.target.value));
+  };
   useEffect(() => {
     const loadManagers = async () => {
-      const data = await fetchManagerList(0, 10);
+      const data = await fetchManagerList(
+        curPage - 1,
+        pageSelectCount,
+        searchType,
+        searchKeyword,
+      );
       if (data.error) {
         setError(data.error);
       } else {
@@ -103,8 +110,47 @@ const AccountList = ({ name }) => {
       }
     };
     loadManagers();
-  }, []);
+  }, [curPage, pageSelectCount]);
 
+  const handleStatusChange = (value) => {
+    setSearchType(value);
+  };
+
+  const handleKeywordChange = (value) => {
+    setSearchKeyword(value);
+  };
+
+  const handleSearch = async () => {
+    setCurPage(1);
+
+    const data = await fetchManagerList(
+      0,
+      pageSelectCount,
+      searchType,
+      searchKeyword,
+    );
+
+    if (data.error) {
+      setError(data.error);
+      return;
+    }
+
+    if (data.result.result.length === 0) {
+      // 검색 결과 없음 → alert 띄우기
+      const confirmed = window.confirm(
+        "검색 결과가 없습니다. 전체 리스트를 다시 불러올까요?",
+      );
+      if (confirmed) {
+        const defaultData = await fetchManagerList(0, pageSelectCount, "", "");
+        setManagers(defaultData.result.result);
+        setPagination(defaultData.pagination);
+      }
+    } else {
+      // 검색 결과 있음 → 정상적으로 반영
+      setManagers(data.result.result);
+      setPagination(data.pagination);
+    }
+  };
   const data = datas[name];
   if (!data) {
     return <h1>데이터 없음</h1>;
@@ -223,13 +269,9 @@ const AccountList = ({ name }) => {
       ),
     },
   ];
-  const [currentPage, setCurrentPage] = useState(1);
-  const itemPerPage = pagination?.listSize || 10; // 한 페이지에 10개씩 보여줌
-
-  // 현재 페이지 데이터 계산
-  const startIndex = (currentPage - 1) * itemPerPage;
-  const currentData = managers.slice(startIndex, startIndex + itemPerPage);
-  console.log(currentData);
+  const onPageChangeHandler = (pageNo) => {
+    setCurPage(pageNo);
+  };
 
   return (
     <>
@@ -245,6 +287,7 @@ const AccountList = ({ name }) => {
                       <div className={styles.label}>{data.companyId}</div>
                       <InputGroup placeholder={data.companyId} />
                     </div>
+
                     <div className={styles.frameItem}>
                       <div className={styles.label}>{data.crtDt}</div>
                       <InputGroup type="date" placeholder={data.managerEmail} />
@@ -276,27 +319,17 @@ const AccountList = ({ name }) => {
                 </div>
               </>
             ) : (
-              <>
-                <div className={styles.frameItemRow}>
-                  <div className={styles.frameItem}>
-                    <div className={styles.label}>{data.managerName}</div>
-                    <InputGroup placeholder={data.managerName} />
-                  </div>
-                  <div className={styles.frameItem}>
-                    <div className={styles.label}>{data.managerEmail}</div>
-                    <InputGroup placeholder={data.managerEmail} />
-                  </div>
-                  <div className={styles.frameItemRowButton}>
-                    <Button text="검색" variant="primary" />
-                  </div>
-                </div>
-              </>
+              <></>
             )}
           </>
         </div>
 
         <div className={styles.selectBox}>
-          <Select options={selectOptionData} variant="cancel" />
+          <Select
+            options={selectOptionData}
+            variant="cancel"
+            onChange={handleChange}
+          />
         </div>
         {/* <Table columns={managertTableHeaders} data={currentData} /> */}
         <div className={styles.searchBoxs}>
@@ -331,9 +364,10 @@ const AccountList = ({ name }) => {
           {/* 오른쪽: 검색 */}
           <div className={styles.rightArea}>
             {/* 검색 */}
-            <SearchBox
-              status={status}
-              keyword={keyword}
+            <SearchInputBox
+              handleSearch={handleSearch}
+              status={searchType}
+              keyword={searchKeyword}
               onStatusChange={handleStatusChange}
               onKeywordChange={handleKeywordChange}
             />
@@ -348,10 +382,10 @@ const AccountList = ({ name }) => {
         />
         <div className={styles.pagination}>
           <Pagination
-            totalItems={pagination?.pageCount * itemPerPage || managers.length}
-            itemPerPage={itemPerPage}
-            currentPage={currentPage}
-            onPageChange={setCurrentPage}
+            totalItems={pagination?.pageCount * pagination.pageCountInGroup}
+            itemPerPage={pagination.pageCountInGroup}
+            currentPage={pagination.pageNo + 1}
+            onPageChange={onPageChangeHandler}
           />
         </div>
 
