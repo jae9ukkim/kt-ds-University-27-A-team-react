@@ -5,10 +5,10 @@ import InputGroup from "../../common/inputGroup/InputGroup";
 import Button from "../../common/button/Button";
 import Select from "../../common/Select/Select";
 
-const registeredUsers = {
-  ids: ["admin123", "testuser", "member01"],
-  emails: ["admin@company.com", "test@company.com", "member@company.com"],
-};
+// const registeredUsers = {
+//   ids: ["admin123", "testuser", "member01"],
+//   emails: ["admin@company.com", "test@company.com", "member@company.com"],
+// };
 
 const companyOptions = {
   company: [{ name: "직접 입력" }],
@@ -106,39 +106,79 @@ const Signup = () => {
     return { msg: "사용 가능한 아이디입니다.", color: "green" };
   }, [userId, isDuplicate]);
 
-  const canUseEmail = useMemo(() => {
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return false;
-    if (registeredUsers.emails.includes(email)) return false;
-    return true;
+  // 1. 서버에서 확인한 이메일 중복 여부 상태 관리
+  const [isEmailDuplicate, setIsEmailDuplicate] = useState(false);
+
+  // 2. 이메일 형식(정규식)이 올바른지 동기적으로 먼저 판단 (useMemo)
+  const isEmailFormatValid = useMemo(() => {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
   }, [email]);
 
-  const selectedCompany =
-    company === "직접 입력" ? customCompany.trim() : company;
+  // 3. 형식이 올바를 때만 디바운싱(300ms)을 거쳐 서버에 중복 검사 요청
+  useEffect(() => {
+    if (!isEmailFormatValid) return;
 
+    const checkEmailFromServer = async () => {
+      try {
+        const response = await fetch(
+          "http://localhost:8080/api/member/check-email",
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email: email }), // memberCheckVO.getEmail()로 매핑됨
+          },
+        );
+
+        const result = await response.json();
+        console.log("이메일 중복 확인 응답:", result);
+
+        // 백엔드가 보낸 message 문자열을 검사합니다.
+        if (result.message === "이미 사용 중인 이메일입니다.") {
+          setIsEmailDuplicate(true);
+        } else {
+          setIsEmailDuplicate(false); // "이메일 사용 가능"인 경우
+        }
+      } catch (error) {
+        console.error("이메일 검증 네트워크 에러:", error);
+        // 네트워크 에러 시 안전하게 중복으로 처리하거나 에러 핸들링
+        setIsEmailDuplicate(true);
+      }
+    };
+
+    const timer = setTimeout(() => {
+      checkEmailFromServer();
+    }, 300);
+
+    return () => clearTimeout(timer);
+  }, [email, isEmailFormatValid]);
+
+  // 4. 화면에 표시할 메시지 및 유효성 최종 판단 (useMemo)
   const emailInfo = useMemo(() => {
     if (email.length === 0) {
       return { msg: "이메일을 입력해주세요.", color: "gray", isValid: false };
     }
-    // 이메일 형식 검사 (정규표현식)
-    const isFormatValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-    if (!isFormatValid) {
+
+    if (!isEmailFormatValid) {
       return {
         msg: "유효한 이메일 주소를 입력해주세요.",
         color: "red",
         isValid: false,
       };
     }
-    // 중복 이메일 검사 (Mock Data 기준)
-    if (registeredUsers.emails.includes(email)) {
+
+    // 형식이 맞고, 서버에서 중복이라고 판정된 경우
+    if (isEmailDuplicate) {
       return {
         msg: "이미 사용 중인 이메일입니다.",
         color: "red",
         isValid: false,
       };
     }
-    return { msg: "사용 가능한 이메일입니다.", color: "green", isValid: true };
-  }, [email]);
 
+    return { msg: "사용 가능한 이메일입니다.", color: "green", isValid: true };
+  }, [email, isEmailFormatValid, isEmailDuplicate]);
+
+  // 5. 인증 요청 가능 여부 (기존 로직 그대로 유지)
   const canRequestAuth = emailInfo.isValid;
 
   const passwordInfo = useMemo(() => {
@@ -152,6 +192,9 @@ const Signup = () => {
       isValid: false,
     };
   }, [password]);
+
+  const selectedCompany =
+    company === "직접 입력" ? customCompany.trim() : company;
 
   const handleSendEmailAuth = () => {
     if (!emailInfo.isValid) {
@@ -300,10 +343,7 @@ const Signup = () => {
             }}
             placeholder="이메일을 입력하세요"
           />
-          <Message
-            message={emailInfo.msg}
-            color={canUseEmail ? "green" : "red"}
-          />
+          <Message message={emailInfo.msg} color={emailInfo.color} />
         </div>
         <div
           style={{
@@ -341,7 +381,7 @@ const Signup = () => {
               </div>
               <Message
                 message={codeMessage}
-                color={emailVerified ? "green" : "red"}
+                color={emailInfo.color ? "green" : "red"}
               />
             </>
           )}
@@ -356,7 +396,7 @@ const Signup = () => {
           />
           <Message
             message={passwordInfo.msg}
-            color={validatePassword(password) ? "green" : "red"}
+            color={passwordInfo.color ? "green" : "red"}
           />
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>

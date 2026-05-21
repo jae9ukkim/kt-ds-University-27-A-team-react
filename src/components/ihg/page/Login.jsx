@@ -45,7 +45,7 @@ const Login = () => {
       headers: {
         "Content-Type": "application/json",
       },
-      body: JSON.stringify({ id, password }),
+      body: JSON.stringify({ id, pwd: password }),
     });
 
     // console.log("API 응답:", response);
