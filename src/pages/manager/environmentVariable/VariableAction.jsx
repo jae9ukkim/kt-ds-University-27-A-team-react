@@ -6,10 +6,13 @@ import Modal from "../../../components/common/Modal/Modal.jsx";
  * 환경 변수 관리
  * 각 변수 하단 버튼 관리 component
  */
-const VariableAction = (onAdd, onSave) => {
+const VariableAction = ({ onAdd, onSave }) => {
   const dialogRef = useRef();
   const handleSaveConfirm = () => {
-    onSave;
+    if (typeof onSave === "function") {
+      onSave();
+    }
+    dialogRef.current.close();
   };
 
   return (
