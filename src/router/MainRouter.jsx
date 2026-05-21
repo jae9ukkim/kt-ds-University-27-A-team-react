@@ -24,8 +24,6 @@ import SurveyList from "../components/kjg/SurveyList";
 import ChangePassword from "../components/ihg/page/ChangePassword";
 import SurveyMainLayout from "../layout/memberSurveyLayout/surveyMainLayout/SurveyMainLayout.jsx";
 import SurveyPage from "../components/jys/page/survey/SurveyPage.jsx";
-import PrePostPage from "../components/jys/page/survey/PrePostPage.jsx";
-import SatisfactionPage from "../components/jys/page/survey/SatisfactionPage.jsx";
 import SurveyParticipantsListLayout from "../layout/adminSurveyLayout/participantsMember/SurveyParticipantsListLayout.jsx";
 import SurveyView from "../components/kjg/SurveyView.jsx";
 import EnvironmentVariableLayout from "../layout/environmentVariable/environmentVariableLayout.jsx";
@@ -43,6 +41,7 @@ import UserInquiryWritePage from "../components/psj/member/pages/UserInquiryWrit
 import UserInquiryListPage from "../components/psj/member/pages/UserInquiryListPage.jsx";
 import UserInquiryContentPage from "../components/psj/member/pages/UserInquiryContentPage.jsx";
 import UserAllInquiryListPage from "../components/psj/member/pages/UserAllInquiryListPage.jsx";
+import UserInquiryFixPage from "../components/psj/member/pages/UserInquiryFixPage.jsx";
 
 const MainRouter = () => {
   const router = createBrowserRouter([
@@ -71,8 +70,7 @@ const MainRouter = () => {
               element: <SurveyMainLayout />, // 사이드바 있는 영역
               children: [
                 { index: true, element: <SurveyPage /> }, // 설문 조회
-                { path: "satisfaction", element: <SatisfactionPage /> }, // 만족도 조회
-                { path: "pre-post", element: <PrePostPage /> }, // 사후 / 사전 조회
+                { path: ":type", element: <SurveyPage /> }, // 만족도 조사, 사전/사후 설문 (type: satisfaction, pre-post
               ],
             },
 
@@ -170,12 +168,16 @@ const MainRouter = () => {
               element: <UserInquiryListPage />,
             },
             {
-              path: "inquiry/:id",
+              path: "inquiry/:questionBoardId",
               element: <UserInquiryContentPage />,
             },
             {
               path: "allinquiry/List",
               element: <UserAllInquiryListPage />,
+            },
+            {
+              path: "/user/inquiry/fix/:questionBoardId",
+              element: <UserInquiryFixPage />,
             },
           ],
         },

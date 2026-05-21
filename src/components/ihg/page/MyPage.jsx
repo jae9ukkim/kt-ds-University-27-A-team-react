@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import ListandDelete from "../../jys/page/survey/ListandDelete";
 
 const MyPage = () => {
   return (
@@ -12,6 +13,16 @@ const MyPage = () => {
           background: "#fff",
         }}
       >
+        <ListandDelete
+          title="내가 작성한 설문"
+          description="내가 작성한 설문 리스트입니다."
+          columns={[{ header: "설문 제목", accessor: "title" }]}
+          data={[
+            { id: 1, title: "설문 1" },
+            { id: 2, title: "설문 2" },
+            { id: 3, title: "설문 3" },
+          ]}
+        />
         <div style={{ display: "flex", gap: "12px", flexWrap: "wrap" }}>
           {/* 비밀번호 체크 페이지로 이동 CheckPassword.jsx */}
           <Link

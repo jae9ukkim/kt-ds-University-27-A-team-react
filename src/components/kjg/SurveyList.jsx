@@ -1,20 +1,28 @@
 import { Link } from "react-router-dom";
 import surveyListData from "./surveys.json";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import surveyStyles from "./Survey.module.css";
 import Button from "../common/button/Button";
 import Modal from "../common/Modal/Modal";
 import MergeTable from "../common/mergeTable/MergeTable";
+import { fetchSurveyList } from "./fetch/surveyFetch";
+import Pagination from "../common/pagination/Pagination";
 
 const SurveyList = ({ surveyType }) => {
-  const [surveys, setSurveys] = useState(surveyListData.surveys);
+  // const [surveys, setSurveys] = useState(surveyListData.surveys);
+  const [surveys, setSurveys] = useState([]);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  // const [isModalOpen, setIsModalOpen] = useState(false);
 
   const modalRef = useRef();
   const [modalTitle, setModalTitle] = useState();
   const [modalContents, setModalContents] = useState();
   // const [surveyState, setSurveyState] = useState(state);
   const [confirmHandler, setConfirmHandler] = useState();
+  const [error, setError] = useState("");
+  const [pagination, setPagination] = useState({});
+  const [data, setData] = useState([]);
+  const [curPage, setCurPage] = useState(1);
 
   const onClickChangeStateHandler = (surveyState) => {
     console.log("상태 변경");
@@ -39,27 +47,62 @@ const SurveyList = ({ surveyType }) => {
     console.log("엑셀다운로드");
   };
 
+  useEffect(() => {
+    const loadSurveyList = async () => {
+      const fetchResult = await fetchSurveyList(surveyType, curPage - 1);
+      if (fetchResult.error) {
+        setError(fetchResult.error);
+      } else {
+        setSurveys(fetchResult.result.surveys);
+        setPagination(fetchResult.pagination);
+      }
+    };
+    loadSurveyList();
+  }, [curPage]);
+
   // 데이터 구조 변환
-  const data = surveys.flatMap(
-    ({
-      rownum,
-      totalTargetCount,
-      participantCount,
-      startDate,
-      endDate,
-      ...rest
-    }) => [
-      { ...rest, rownum, id: `${rownum}-top`, isFirstRow: true },
-      {
-        id: `${rownum}-bottom`,
-        totalTargetCount,
-        participantCount,
-        startDate,
-        endDate,
-        isFirstRow: false,
-      },
-    ],
-  );
+  useEffect(() => {
+    const dataTransform = () => {
+      if (surveys.length > 0) {
+        setData(
+          surveys.flatMap(
+            ({ rownum, totalCnt, participantCnt, bgngDt, endDt, ...rest }) => [
+              { ...rest, rownum, id: `${rownum}-top`, isFirstRow: true },
+              {
+                id: `${rownum}-bottom`,
+                totalCnt,
+                participantCnt,
+                bgngDt,
+                endDt,
+                isFirstRow: false,
+              },
+            ],
+          ),
+        );
+      }
+    };
+    dataTransform();
+  }, [surveys]);
+  // const data = surveys.flatMap(
+  //   ({
+  //     rownum,
+  //     totalTargetCount,
+  //     participantCount,
+  //     startDate,
+  //     endDate,
+  //     ...rest
+  //   }) => [
+  //     { ...rest, rownum, id: `${rownum}-top`, isFirstRow: true },
+  //     {
+  //       id: `${rownum}-bottom`,
+  //       totalTargetCount,
+  //       participantCount,
+  //       startDate,
+  //       endDate,
+  //       isFirstRow: false,
+  //     },
+  //   ],
+  // );
 
   const rowSpanRender = (key) => (item) => {
     if (!item.isFirstRow) {
@@ -88,7 +131,7 @@ const SurveyList = ({ surveyType }) => {
         return {
           content: (
             <Link to={`/admin/survey/${surveyType}/surveyView`}>
-              {item.surveyTitle}
+              {item.srvyTtl}
             </Link>
           ),
           rowSpan: 2,
@@ -99,19 +142,19 @@ const SurveyList = ({ surveyType }) => {
       header: "설문 문항 수",
       key: "surveyItemCount",
       width: "90px",
-      render: rowSpanRender("surveyItemCount"),
+      render: rowSpanRender("questionCnt"),
     },
     {
       header: "예상 완료 시간",
       key: "expectedTime",
       width: "120px",
-      render: rowSpanRender("expectedTime"),
+      render: rowSpanRender("estmTime"),
     },
     {
       header: "진행 여부",
       key: "surveyState",
       width: "100px",
-      render: rowSpanRender("surveyState"),
+      render: rowSpanRender("state"),
     },
 
     // 참여율(첫 줄) / 전체 대상자 수, 참여자 수(둘째 줄)
@@ -121,7 +164,7 @@ const SurveyList = ({ surveyType }) => {
       render: (item) =>
         item.isFirstRow
           ? { content: item.participationRate, colSpan: 2 }
-          : { content: item.totalTargetCount }, // 둘째 줄 첫 칸
+          : { content: item.totalCnt }, // 둘째 줄 첫 칸
     },
     {
       header: "참여자 수",
@@ -133,7 +176,7 @@ const SurveyList = ({ surveyType }) => {
               content: (
                 <Link to={"/manager/survey/participant"}>
                   {" "}
-                  {item.participantCount}
+                  {item.participantCnt}
                 </Link>
               ),
             }, // 둘째 줄 두 번째 칸
@@ -145,23 +188,23 @@ const SurveyList = ({ surveyType }) => {
       key: "periodDays",
       render: (item) =>
         item.isFirstRow
-          ? { content: item.periodDays, colSpan: 2 }
-          : { content: item.startDate },
+          ? { content: item.surveyPeriod, colSpan: 2 }
+          : { content: item.bgngDt },
     },
     {
       header: "설문 시작일",
       key: "endDate",
-      render: (item) => (item.isFirstRow ? null : { content: item.endDate }),
+      render: (item) => (item.isFirstRow ? null : { content: item.endDt }),
     },
 
     {
       header: "상태변경",
-      key: "surveyState",
+      key: "stateChange",
       render: (item) => ({
         content: (
           <Link onClick={() => onClickChangeStateHandler(item.surveyState)}>
             {" "}
-            {item.surveyState}
+            {item.state}
           </Link>
         ),
         rowSpan: 2,
@@ -202,31 +245,31 @@ const SurveyList = ({ surveyType }) => {
       key: "registDate",
       width: "120px",
       render: (item) =>
-        item.isFirstRow ? { content: item.registDate, rowSpan: 2 } : null,
+        item.isFirstRow ? { content: item.regDt, rowSpan: 2 } : null,
     },
     {
       header: "등록자",
       key: "register",
       render: (item) =>
-        item.isFirstRow ? { content: item.register, rowSpan: 2 } : null,
+        item.isFirstRow ? { content: item.regUser, rowSpan: 2 } : null,
     },
     {
       header: "수정일",
       key: "updateDate",
       render: (item) =>
-        item.isFirstRow ? { content: item.updateDate, rowSpan: 2 } : null,
+        item.isFirstRow ? { content: item.mdfDt, rowSpan: 2 } : null,
     },
     {
       header: "수정자",
       key: "updater",
       render: (item) =>
-        item.isFirstRow ? { content: item.updater, rowSpan: 2 } : null,
+        item.isFirstRow ? { content: item.mdfUser, rowSpan: 2 } : null,
     },
   ];
   const headerRows = [
     [
-      { content: "수요 설문 번호", rowSpan: 2 },
-      { content: "수요 설문 명", rowSpan: 2 },
+      { content: "수요 설문 번호", rowSpan: 2, width: "130px" },
+      { content: "수요 설문 명", rowSpan: 2, width: "280px" },
       { content: "설문 문항 수", rowSpan: 2 },
       { content: "예상 완료 시간", rowSpan: 2 },
       { content: "진행 여부", rowSpan: 2 },
@@ -244,15 +287,19 @@ const SurveyList = ({ surveyType }) => {
       { content: "참여자 수" },
       { content: "설문 시작일" },
       { content: "설문 종료일" },
-      { content: "등록일" },
-      { content: "등록자" },
-      { content: "수정일" },
-      { content: "수정자" },
+      { content: "등록일", width: "180px" },
+      { content: "등록자", width: "70px" },
+      { content: "수정일", width: "180px" },
+      { content: "수정자", width: "70px" },
     ],
   ];
 
+  const onPageChangeHandler = (pageNo) => {
+    setCurPage(pageNo);
+  };
+
   return (
-    <div className="container">
+    <div className={surveyStyles.wideWrapper}>
       <div className={`flex ${surveyStyles.surveyButtons}`}>
         <div>
           <Link to={"/manager/survey/regist"}>
@@ -274,6 +321,13 @@ const SurveyList = ({ surveyType }) => {
         headerRows={headerRows}
         emptyText="등록된 설문이 없습니다."
       ></MergeTable>
+
+      <Pagination
+        totalItems={pagination?.pageCount * pagination.pageCountInGroup}
+        itemPerPage={pagination.pageCountInGroup}
+        currentPage={pagination.pageNo + 1}
+        onPageChange={onPageChangeHandler}
+      />
 
       <Modal dialogRef={modalRef} title={modalTitle} onConfirm={confirmHandler}>
         <div>{modalContents}</div>

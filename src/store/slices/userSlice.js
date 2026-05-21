@@ -12,6 +12,7 @@ const userSlice = createSlice({
     loginSuccess: (state, action) => {
       state.isAuthenticated = true;
       state.userInfo = action.payload;
+      console.log("로그인 성공 - userSlice:", state.userInfo);
     },
     // 로그아웃 시 호출
     logout: (state) => {

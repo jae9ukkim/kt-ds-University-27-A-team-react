@@ -5,19 +5,13 @@ import InputGroup from "../../common/inputGroup/InputGroup";
 import Button from "../../common/button/Button";
 import Select from "../../common/Select/Select";
 
-const registeredUsers = {
-  ids: ["admin123", "testuser", "member01"],
-  emails: ["admin@company.com", "test@company.com", "member@company.com"],
-};
+// const registeredUsers = {
+//   ids: ["admin123", "testuser", "member01"],
+//   emails: ["admin@company.com", "test@company.com", "member@company.com"],
+// };
 
 const companyOptions = {
-  company: [
-    { name: "직접 입력" },
-    { name: "삼성전자" },
-    { name: "LG전자" },
-    { name: "현대자동차" },
-    { name: "카카오" },
-  ],
+  company: [{ name: "직접 입력" }],
 };
 
 const validatePassword = (password) => {
@@ -52,58 +46,139 @@ const Signup = () => {
     }
   }, [isLoggedIn, navigate]);
 
-  const canUseId = useMemo(() => {
-    if (userId.length < 5) return false;
-    if (!/^[A-Za-z0-9]+$/.test(userId)) return false;
-    if (registeredUsers.ids.includes(userId)) return false;
-    return true;
+  // 1. 서버 중복 여부 상태만 남깁니다.
+  const [isDuplicate, setIsDuplicate] = useState(false);
+
+  // 2. 먼저 입력된 아이디가 '서버 검사를 보낼 만한 형태'인지 동기적으로 판단합니다.
+  const isFormValid = useMemo(() => {
+    return userId.length >= 5 && /^[A-Za-z0-9]+$/.test(userId);
   }, [userId]);
 
-  const canUseEmail = useMemo(() => {
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return false;
-    if (registeredUsers.emails.includes(email)) return false;
-    return true;
-  }, [email]);
+  // 3. useEffect는 '형식이 올바를 때만' 비동기 서버 검사를 수행합니다.
+  useEffect(() => {
+    // 형식이 올바르지 않으면 아예 아무것도 하지 않습니다. (setState 호출 안 함)
+    if (!isFormValid) return;
 
-  const selectedCompany =
-    company === "직접 입력" ? customCompany.trim() : company;
+    const checkIdFromServer = async () => {
+      try {
+        const response = await fetch(
+          "http://localhost:8080/api/member/check-id",
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ id: userId }),
+          },
+        );
 
+        const result = await response.json();
+
+        // 비동기 콜백 함수 내부에서 setState를 하는 것은 안전합니다.
+        if (result.error) {
+          setIsDuplicate(true);
+        } else {
+          setIsDuplicate(result.isDuplicate || false);
+        }
+      } catch (error) {
+        console.error("네트워크 에러:", error);
+      }
+    };
+
+    const timer = setTimeout(() => {
+      checkIdFromServer();
+    }, 300);
+
+    return () => clearTimeout(timer);
+  }, [userId, isFormValid]); // 조건이 바뀔 때만 실행
+
+  // 4. 최종 메시지 출력
   const idInfo = useMemo(() => {
     if (userId.length === 0)
       return { msg: "아이디는 5글자 이상, 특수문자 사용 불가", color: "gray" };
     if (userId.length < 5)
       return { msg: "아이디는 5글자 이상이어야 합니다.", color: "red" };
     if (!/^[A-Za-z0-9]+$/.test(userId))
-      return { msg: "특수문자는 사용할 수 없습니다.", color: "red" };
-    if (registeredUsers.ids.includes(userId))
-      return { msg: "이미 사용 중인 아이디입니다.", color: "red" };
-    return { msg: "사용 가능한 아이디입니다.", color: "green" };
-  }, [userId]);
+      return { msg: "특수문자, 한글은 사용할 수 없습니다.", color: "red" };
 
+    // 위의 유효성 검사들을 다 통과(isFormValid === true)했을 때만 서버 결과를 반영합니다.
+    if (isDuplicate)
+      return { msg: "이미 사용 중인 아이디입니다.", color: "red" };
+
+    return { msg: "사용 가능한 아이디입니다.", color: "green" };
+  }, [userId, isDuplicate]);
+
+  // 1. 서버에서 확인한 이메일 중복 여부 상태 관리
+  const [isEmailDuplicate, setIsEmailDuplicate] = useState(false);
+
+  // 2. 이메일 형식(정규식)이 올바른지 동기적으로 먼저 판단 (useMemo)
+  const isEmailFormatValid = useMemo(() => {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  }, [email]);
+
+  // 3. 형식이 올바를 때만 디바운싱(300ms)을 거쳐 서버에 중복 검사 요청
+  useEffect(() => {
+    if (!isEmailFormatValid) return;
+
+    const checkEmailFromServer = async () => {
+      try {
+        const response = await fetch(
+          "http://localhost:8080/api/member/check-email",
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email: email }), // memberCheckVO.getEmail()로 매핑됨
+          },
+        );
+
+        const result = await response.json();
+        console.log("이메일 중복 확인 응답:", result);
+
+        // 백엔드가 보낸 message 문자열을 검사합니다.
+        if (result.message === "이미 사용 중인 이메일입니다.") {
+          setIsEmailDuplicate(true);
+        } else {
+          setIsEmailDuplicate(false); // "이메일 사용 가능"인 경우
+        }
+      } catch (error) {
+        console.error("이메일 검증 네트워크 에러:", error);
+        // 네트워크 에러 시 안전하게 중복으로 처리하거나 에러 핸들링
+        setIsEmailDuplicate(true);
+      }
+    };
+
+    const timer = setTimeout(() => {
+      checkEmailFromServer();
+    }, 300);
+
+    return () => clearTimeout(timer);
+  }, [email, isEmailFormatValid]);
+
+  // 4. 화면에 표시할 메시지 및 유효성 최종 판단 (useMemo)
   const emailInfo = useMemo(() => {
     if (email.length === 0) {
       return { msg: "이메일을 입력해주세요.", color: "gray", isValid: false };
     }
-    // 이메일 형식 검사 (정규표현식)
-    const isFormatValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-    if (!isFormatValid) {
+
+    if (!isEmailFormatValid) {
       return {
         msg: "유효한 이메일 주소를 입력해주세요.",
         color: "red",
         isValid: false,
       };
     }
-    // 중복 이메일 검사 (Mock Data 기준)
-    if (registeredUsers.emails.includes(email)) {
+
+    // 형식이 맞고, 서버에서 중복이라고 판정된 경우
+    if (isEmailDuplicate) {
       return {
         msg: "이미 사용 중인 이메일입니다.",
         color: "red",
         isValid: false,
       };
     }
-    return { msg: "사용 가능한 이메일입니다.", color: "green", isValid: true };
-  }, [email]);
 
+    return { msg: "사용 가능한 이메일입니다.", color: "green", isValid: true };
+  }, [email, isEmailFormatValid, isEmailDuplicate]);
+
+  // 5. 인증 요청 가능 여부 (기존 로직 그대로 유지)
   const canRequestAuth = emailInfo.isValid;
 
   const passwordInfo = useMemo(() => {
@@ -117,6 +192,9 @@ const Signup = () => {
       isValid: false,
     };
   }, [password]);
+
+  const selectedCompany =
+    company === "직접 입력" ? customCompany.trim() : company;
 
   const handleSendEmailAuth = () => {
     if (!emailInfo.isValid) {
@@ -162,8 +240,22 @@ const Signup = () => {
     emailVerified,
   ]);
 
-  const handleRegister = (event) => {
-    event.preventDefault();
+  const handleRegister = async () => {
+    const response = await fetch("http://localhost:8080/api/member/signup", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        id: userId,
+        company: selectedCompany,
+        name: userName,
+        email,
+        pwd: password,
+      }),
+    });
+
+    const result = await response.json();
+    console.log("회원가입 응답:", result);
+
     if (!canRegister) return;
     console.log("회원가입 정보:", {
       userId,
@@ -188,7 +280,7 @@ const Signup = () => {
             onChange={(e) => setUserId(e.target.value.trim())}
             placeholder="아이디를 입력하세요"
           />
-          <Message message={idInfo.msg} color={canUseId ? "green" : "red"} />
+          <Message message={idInfo.msg} color={idInfo.color} />
         </div>
 
         <div style={{ marginBottom: 16 }}>
@@ -251,10 +343,7 @@ const Signup = () => {
             }}
             placeholder="이메일을 입력하세요"
           />
-          <Message
-            message={emailInfo.msg}
-            color={canUseEmail ? "green" : "red"}
-          />
+          <Message message={emailInfo.msg} color={emailInfo.color} />
         </div>
         <div
           style={{
@@ -292,7 +381,7 @@ const Signup = () => {
               </div>
               <Message
                 message={codeMessage}
-                color={emailVerified ? "green" : "red"}
+                color={emailInfo.color ? "green" : "red"}
               />
             </>
           )}
@@ -307,7 +396,7 @@ const Signup = () => {
           />
           <Message
             message={passwordInfo.msg}
-            color={validatePassword(password) ? "green" : "red"}
+            color={passwordInfo.color ? "green" : "red"}
           />
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
