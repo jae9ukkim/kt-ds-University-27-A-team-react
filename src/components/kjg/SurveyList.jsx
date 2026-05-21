@@ -83,26 +83,6 @@ const SurveyList = ({ surveyType }) => {
     };
     dataTransform();
   }, [surveys]);
-  // const data = surveys.flatMap(
-  //   ({
-  //     rownum,
-  //     totalTargetCount,
-  //     participantCount,
-  //     startDate,
-  //     endDate,
-  //     ...rest
-  //   }) => [
-  //     { ...rest, rownum, id: `${rownum}-top`, isFirstRow: true },
-  //     {
-  //       id: `${rownum}-bottom`,
-  //       totalTargetCount,
-  //       participantCount,
-  //       startDate,
-  //       endDate,
-  //       isFirstRow: false,
-  //     },
-  //   ],
-  // );
 
   const rowSpanRender = (key) => (item) => {
     if (!item.isFirstRow) {
@@ -130,7 +110,7 @@ const SurveyList = ({ surveyType }) => {
         if (!item.isFirstRow) return null; // 하단행은 위에서 병합되므로 그리지 않음
         return {
           content: (
-            <Link to={`/admin/survey/${surveyType}/surveyView`}>
+            <Link to={`/admin/survey/${surveyType}/surveyView/${item.srvyId}`}>
               {item.srvyTtl}
             </Link>
           ),

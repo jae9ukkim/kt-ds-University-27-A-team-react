@@ -199,17 +199,17 @@ const MainRouter = () => {
         }, // 사전/사후조사 목록
         // 수요설문 내용 조회
         {
-          path: "/admin/survey/demand/surveyView",
+          path: "/admin/survey/:surveyType/surveyView/:surveyId",
           element: <SurveyView />,
         },
         // 만족도설문 내용 조회
         {
-          path: "/admin/survey/satisfaction/surveyView",
+          path: "/admin/survey/satisfaction/surveyView/:surveyId",
           element: <SurveyView />,
         },
         // 사전사후설문 내용 조회
         {
-          path: "/admin/survey/pre-post/surveyView",
+          path: "/admin/survey/pre-post/surveyView/:surveyId",
           element: <SurveyView />,
         },
         {
