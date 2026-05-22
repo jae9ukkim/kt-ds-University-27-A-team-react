@@ -4,7 +4,7 @@ const userSlice = createSlice({
   name: "user",
   initialState: {
     isAuthenticated: !!localStorage.getItem("accessToken"), // 로그인 여부
-    userInfo: null, // 유저 상세 정보 (이름, 이메일 등)
+    userInfo: null, // 로그인한 사용자 정보 (예: { id, name, email, role })
     status: "idle", // 'loading' | 'succeeded' | 'failed'
   },
   reducers: {
