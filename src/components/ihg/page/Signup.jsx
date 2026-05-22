@@ -5,11 +5,6 @@ import InputGroup from "../../common/inputGroup/InputGroup";
 import Button from "../../common/button/Button";
 import Select from "../../common/Select/Select";
 
-// const registeredUsers = {
-//   ids: ["admin123", "testuser", "member01"],
-//   emails: ["admin@company.com", "test@company.com", "member@company.com"],
-// };
-
 const companyOptions = {
   company: [{ name: "직접 입력" }],
 };
@@ -20,7 +15,7 @@ const fetchCompanyOptions = async () => {
       "http://localhost:8080/api/company/getcompanyList",
     );
     const data = await response.json();
-    console.log("회사 목록 응답:", data);
+    // console.log("회사 목록 응답:", data);
     if (Array.isArray(data.company)) {
       companyOptions.company = [
         { name: "직접 입력" },
@@ -35,8 +30,6 @@ const fetchCompanyOptions = async () => {
     console.log("최종 회사 옵션:", companyOptions);
   }
 };
-
-fetchCompanyOptions();
 
 const validatePassword = (password) => {
   const lengthCheck = password.length >= 8;
@@ -63,6 +56,10 @@ const Signup = () => {
   const [codeMessage, setCodeMessage] = useState("");
 
   const isLoggedIn = useMemo(() => !!localStorage.getItem("authToken"), []);
+
+  useEffect(() => {
+    fetchCompanyOptions();
+  }, []);
 
   useEffect(() => {
     if (isLoggedIn) {
@@ -396,8 +393,8 @@ const Signup = () => {
                 >
                   {filteredCompanies.map((item) => (
                     <li
-                      key={item.name} // 💡 item.value 대신 item.name 사용
-                      onClick={() => handleSuggestionClick(item.name)} // 💡 item.value 대신 item.name 사용
+                      key={item.name}
+                      onClick={() => handleSuggestionClick(item.name)}
                       style={{
                         padding: "10px 14px",
                         cursor: "pointer",
@@ -413,7 +410,7 @@ const Signup = () => {
                         (e.target.style.backgroundColor = "transparent")
                       }
                     >
-                      {item.name} {/* 💡 item.label 대신 item.name 사용 */}
+                      {item.name}
                     </li>
                   ))}
                 </ul>

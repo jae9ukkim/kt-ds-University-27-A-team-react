@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
 import Message from "../../common/message/Message";
 import InputGroup from "../../common/inputGroup/InputGroup";
 import Button from "../../common/button/Button";
@@ -9,29 +8,33 @@ const FindPassword = () => {
   const [company, setCompany] = useState("");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [confirmPassword, setConfirmPassword] = useState("");
   const [message, setMessage] = useState("");
   const [searchResult, setSearchResult] = useState(null);
 
-  const passwordRule =
-    /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*()_+\-=[\]{};':"\\|,.<>/?]).{8,}$/;
-  const isPasswordValid = passwordRule.test(password);
-  console.log("비밀번호 유효성:", isPasswordValid, password);
-  const isPasswordMatched = password && password === confirmPassword;
-  console.log(
-    "비밀번호 일치 여부:",
-    isPasswordMatched,
-    password,
-    confirmPassword,
-  );
-
-  const handleSearchSubmit = (e) => {
-    e.preventDefault();
+  const handleSearchSubmit = async () => {
     const found = id.trim() && company.trim() && name.trim() && email.trim();
 
     if (!found) {
-      setMessage("회원정보를 찾을 수 없습니다.");
+      setMessage("모든 필드를 입력해주세요.");
+      setSearchResult(false);
+      return;
+    }
+
+    const response = await fetch(
+      "http://localhost:8080/api/member/find-password",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ id, company, name, email }),
+      },
+    );
+    const result = await response.json();
+    console.log("비밀번호 찾기 응답:", result);
+
+    if (result.error) {
+      setMessage(result.error);
       setSearchResult(false);
       return;
     }
@@ -89,7 +92,9 @@ const FindPassword = () => {
         </div>
       </div>
 
-      {searchResult === false && <Message message={message} color="#d32f2f" />}
+      {message && (
+        <Message message={message} color={searchResult ? "green" : "red"} />
+      )}
     </div>
   );
 };
