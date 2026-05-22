@@ -135,9 +135,6 @@ const environmentSlice = createSlice({
         state.editingSubVariable[field] = value;
       }
     },
-    clearEditingSubVariable(state) {
-      state.editingSubVariable = null;
-    },
     // 하위 변수 선택
     selectSubVariable(state, action) {
       state.selectSubId =
@@ -172,8 +169,6 @@ const environmentSlice = createSlice({
       const topId = state.selectTopId;
 
       if (!topId) {
-        state.error =
-          "상위 변수를 먼저 선택해야 하위 변수를 추가할 수 있습니다.";
         return;
       }
 
@@ -266,13 +261,10 @@ export const {
   selectSubVariable,
   addTopVariable,
   addSubVariable,
-  updateVariableName,
   updateNewTopVariable,
   updateNewSubVariable,
   updateEditingTopVariable,
-  clearEditingTopVariable,
   updateEditingSubVariable,
-  clearEditingSubVariable,
   resetSubVariable,
   clearError,
 } = environmentSlice.actions;

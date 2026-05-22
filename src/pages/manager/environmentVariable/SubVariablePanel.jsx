@@ -1,15 +1,9 @@
 import { useDispatch, useSelector } from "react-redux";
 import VariableAction from "./VariableAction.jsx";
 import {
-  addSavedVariable,
   addSubVariable,
-  clearError,
-  clearNewSubVariable,
-  replaceVariable,
   resetSubVariable,
   selectSubVariable,
-  setError,
-  setLoading,
   updateEditingSubVariable,
   updateNewSubVariable,
 } from "../../../store/slices/environmentVariableSlice.js";
@@ -17,10 +11,11 @@ import Table from "../../../components/common/table/Table.jsx";
 import KeyValueTable from "../../../components/common/table/KeyValueTable.jsx";
 import InputGroup from "../../../components/common/inputGroup/InputGroup.jsx";
 import {
-  createChildEnv,
-  getChildById,
-  updateChildEnv,
-} from "./fetch/envfetch.js";
+  createSubVariable,
+  saveSubVariable,
+} from "../../../store/slices/environmentVariableThunks.js";
+import EnvErrorMessage from "./EnvErrorMessage.jsx";
+import useEnvPanelError from "./useEnvPanelError.js";
 
 import styles from "./VariablePanel.module.css";
 
@@ -37,7 +32,7 @@ const SubVariablePanel = () => {
 
   const selectTopId = useSelector((state) => state.environment.selectTopId);
   const newVariable = useSelector((state) => state.environment.newSubVariable);
-  const error = useSelector((state) => state.environment.error);
+  const { error, setError, clearError } = useEnvPanelError();
 
   // 리스트 컬럼 (하위 변수 전용)
   const listColumns = [
@@ -178,48 +173,42 @@ const SubVariablePanel = () => {
 
       <div className={styles.block}>
         <VariableAction
-          onAdd={() => dispatch(addSubVariable({ topId: selectTopId }))}
+          onAdd={() => {
+            clearError();
+            dispatch(resetSubVariable());
+            if (!selectTopId) {
+              setError(
+                "상위 변수를 먼저 선택해야 하위 변수를 추가할 수 있습니다.",
+              );
+              return;
+            }
+            dispatch(addSubVariable({ topId: selectTopId }));
+          }}
           onSave={async () => {
             const isEditing = Boolean(editingSubVariable);
             const editingTarget = editingSubVariable;
 
             if (isEditing) {
               if (!editingTarget.ENVIRONMENT_VARIABLE_NAME) {
-                dispatch(setError("환경 변수 이름은 필수 입력값입니다."));
+                setError("환경 변수 이름은 필수 입력값입니다.");
                 return;
               }
 
-              dispatch(setLoading(true));
-              dispatch(clearError());
+              clearError();
               try {
-                const payload = {
-                  ENVIRONMENT_VARIABLE_ID:
-                    editingTarget.ENVIRONMENT_VARIABLE_ID,
-                  ENVIRONMENT_VARIABLE_NAME:
-                    editingTarget.ENVIRONMENT_VARIABLE_NAME,
-                  TOP_ENVIRONMENT_VARIABLE_ID:
-                    editingTarget.TOP_ENVIRONMENT_VARIABLE_ID,
-                };
-                await updateChildEnv(
-                  editingTarget.TOP_ENVIRONMENT_VARIABLE_ID,
-                  editingTarget.ENVIRONMENT_VARIABLE_ID,
-                  payload,
+                await dispatch(
+                  saveSubVariable({
+                    TOP_ENVIRONMENT_VARIABLE_ID:
+                      editingTarget.TOP_ENVIRONMENT_VARIABLE_ID,
+                    ENVIRONMENT_VARIABLE_ID:
+                      editingTarget.ENVIRONMENT_VARIABLE_ID,
+                    ENVIRONMENT_VARIABLE_NAME:
+                      editingTarget.ENVIRONMENT_VARIABLE_NAME,
+                  }),
                 );
-
-                // 항상 최신 조회
-                const refreshed = await getChildById(
-                  editingTarget.TOP_ENVIRONMENT_VARIABLE_ID,
-                  editingTarget.ENVIRONMENT_VARIABLE_ID,
-                );
-
-                dispatch(replaceVariable(refreshed));
-                dispatch(selectSubVariable(refreshed.ENVIRONMENT_VARIABLE_ID));
-                dispatch(resetSubVariable());
               } catch (e) {
                 console.error("Sub env update error:", e);
-                dispatch(setError("하위 환경 변수 수정에 실패했습니다."));
-              } finally {
-                dispatch(setLoading(false));
+                setError("하위 환경 변수 수정에 실패했습니다.");
               }
               return;
             }
@@ -229,13 +218,13 @@ const SubVariablePanel = () => {
               !newVariable?.ENVIRONMENT_VARIABLE_ID ||
               !newVariable?.ENVIRONMENT_VARIABLE_NAME
             ) {
-              dispatch(setError("환경 변수 ID와 명은 필수 입력값입니다."));
+              setError("환경 변수 ID와 명은 필수 입력값입니다.");
               return;
             }
             const topId =
               newVariable?.TOP_ENVIRONMENT_VARIABLE_ID || selectTopId;
             if (!topId) {
-              dispatch(setError("상위 변수 ID가 필요합니다."));
+              setError("상위 변수 ID가 필요합니다.");
               return;
             }
             // 중복 ID 체크
@@ -246,52 +235,29 @@ const SubVariablePanel = () => {
                 v.TOP_ENVIRONMENT_VARIABLE_ID === topId,
             );
             if (exists) {
-              dispatch(
-                setError(
-                  "이미 사용중인 아이디입니다. 다른 아이디를 입력하세요",
-                ),
-              );
+              setError("이미 사용중인 아이디입니다. 다른 아이디를 입력하세요");
               return;
             }
 
-            dispatch(setLoading(true));
-            dispatch(clearError());
+            clearError();
             try {
-              const payload = {
-                envVarId: newVariable.ENVIRONMENT_VARIABLE_ID,
-                envVarName: newVariable.ENVIRONMENT_VARIABLE_NAME,
-                prntEnvVarId: topId,
-              };
-              await createChildEnv(topId, payload);
-
-              // 항상 최신 조회
-              const refreshed = await getChildById(
-                topId,
-                newVariable.ENVIRONMENT_VARIABLE_ID,
+              await dispatch(
+                createSubVariable({
+                  TOP_ENVIRONMENT_VARIABLE_ID: topId,
+                  ENVIRONMENT_VARIABLE_ID: newVariable.ENVIRONMENT_VARIABLE_ID,
+                  ENVIRONMENT_VARIABLE_NAME:
+                    newVariable.ENVIRONMENT_VARIABLE_NAME,
+                }),
               );
-
-              dispatch(addSavedVariable(refreshed));
-              dispatch(clearNewSubVariable());
-              dispatch(selectSubVariable(refreshed.ENVIRONMENT_VARIABLE_ID));
             } catch (e) {
               console.error("Create sub env error:", e);
-              dispatch(
-                setError(e.message || "하위 환경 변수 저장에 실패했습니다."),
-              );
-            } finally {
-              dispatch(setLoading(false));
+              setError(e.message || "하위 환경 변수 저장에 실패했습니다.");
             }
           }}
         />
       </div>
 
-      {/* 에러 모달 */}
-      {error && (
-        <div className="modal">
-          <p>{error}</p>
-          <button onClick={() => dispatch(clearError())}>닫기</button>
-        </div>
-      )}
+      <EnvErrorMessage error={error} onClose={clearError} />
     </>
   );
 };
