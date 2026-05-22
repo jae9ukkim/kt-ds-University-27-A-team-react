@@ -13,10 +13,11 @@ const UserInquiryListPage = () => {
 
   useEffect(() => {
     const fetchInquiries = async () => {
+      const token = localStorage.getItem("accessToken");
       try {
-        const response = await fetch(
-          "http://localhost:8080/api/inquiryViewPage",
-        );
+        const response = await fetch("http://localhost:8080/api/inquiryPage", {
+          headers: { Authorization: token },
+        });
 
         if (!response.ok) {
           throw new Error(`HTTP error! status: ${response.status}`);

@@ -1,112 +1,68 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import styles from "./ManagerInquiryList.module.css";
 import Table from "../../../common/table/Table";
 import Select from "../../../common/Select/Select";
 import InputGroup from "../../../common/inputGroup/InputGroup";
 
-const inquiries = [
-  {
-    id: 1,
-    type: "계정",
-    status: "답변대기",
-    date: "2024-01-01",
-    company: "A회사",
-    user: "홍길동",
-    answerer: "-",
-    title: "로그인이 안돼요",
-  },
-  {
-    id: 2,
-    type: "결제",
-    status: "답변완료",
-    date: "2024-01-02",
-    company: "B회사",
-    user: "김철수",
-    answerer: "관리자1",
-    title: "비밀번호 변경 문의",
-  },
-  {
-    id: 3,
-    type: "설문",
-    status: "답변대기",
-    date: "2024-01-05",
-    company: "C회사",
-    user: "이영희",
-    answerer: "-",
-    title: "설문 문항 수정이 안됩니다",
-  },
-  {
-    id: 4,
-    type: "배포",
-    status: "답변완료",
-    date: "2024-01-07",
-    company: "D회사",
-    user: "박민준",
-    answerer: "관리자2",
-    title: "설문 링크 공유 오류",
-  },
-  {
-    id: 5,
-    type: "데이터",
-    status: "답변대기",
-    date: "2024-01-10",
-    company: "E회사",
-    user: "최수진",
-    answerer: "-",
-    title: "응답 결과 엑셀 다운로드가 안돼요",
-  },
-  {
-    id: 6,
-    type: "기타",
-    status: "답변완료",
-    date: "2024-01-12",
-    company: "F회사",
-    user: "정다은",
-    answerer: "관리자1",
-    title: "서비스 이용 요금 문의",
-  },
-  {
-    id: 7,
-    type: "계정",
-    status: "답변대기",
-    date: "2024-01-15",
-    company: "G회사",
-    user: "강태양",
-    answerer: "-",
-    title: "계정 이메일 변경 요청",
-  },
-];
-
-const categoryOption = [
-  { value: "", name: "전체 유형" },
-  { value: "계정", name: "계정 및 인증" },
-  { value: "설문", name: "설문 설계 및 기능" },
-  { value: "배포", name: "배포 및 수집" },
-  { value: "데이터", name: "데이터 및 분석" },
-  { value: "기타", name: "기타" },
-  { value: "서비스 이용/오류", name: "서비스 이용/오류" },
-];
-
-const responseOption = [
-  { value: "", name: "전체 상태" },
-  { value: "답변완료", name: "완료" },
-  { value: "답변대기", name: "미완료" },
-];
-
-const getWaitDay = (date) => {
-  const today = new Date();
-  const writeDate = new Date(date);
-  return Math.floor((today - writeDate) / (1000 * 60 * 60 * 24));
-};
-
 const ManagerInquiryList = () => {
   const navigate = useNavigate();
-
+  const [inquiries, setInquiries] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
   const [selectedCategory, setSelectedCategory] = useState("");
   const [selectedStatus, setSelectedStatus] = useState("");
   const [titleKeyword, setTitleKeyword] = useState("");
   const [userKeyword, setUserKeyword] = useState("");
+
+  const categoryOption = [
+    { value: "", name: "전체 유형" },
+    { value: "계정", name: "계정 및 인증" },
+    { value: "설문", name: "설문 설계 및 기능" },
+    { value: "배포", name: "배포 및 수집" },
+    { value: "데이터", name: "데이터 및 분석" },
+    { value: "기타", name: "기타" },
+    { value: "서비스 이용/오류", name: "서비스 이용/오류" },
+  ];
+
+  const responseOption = [
+    { value: "", name: "전체 상태" },
+    { value: "답변완료", name: "완료" },
+    { value: "답변대기", name: "미완료" },
+  ];
+
+  const getWaitDay = (date) => {
+    const today = new Date();
+    const writeDate = new Date(date);
+    return Math.floor((today - writeDate) / (1000 * 60 * 60 * 24));
+  };
+  useEffect(() => {
+    const fetchInquiries = async () => {
+      const token = localStorage.getItem("accessToken");
+      try {
+        const response = await fetch(
+          "http://localhost:8080/api/findAllInquiryViewPage",
+          {
+            headers: { Authorization: token },
+          },
+        );
+
+        if (!response.ok) {
+          throw new Error(`HTTP error! status: ${response.status}`);
+        }
+
+        const data = await response.json();
+        console.log("백엔드에서 넘어온 전체 데이터:", data);
+        setInquiries(data.result?.result ?? []);
+      } catch (err) {
+        console.error("문의 목록 조회 실패:", err);
+        setError("데이터를 불러오는 데 실패했습니다.");
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchInquiries();
+  }, []);
 
   const filteredInquiries = useMemo(() => {
     return inquiries.filter((item) => {
@@ -119,7 +75,7 @@ const ManagerInquiryList = () => {
       const matchUser = userKeyword === "" || item.user.includes(userKeyword);
       return matchCategory && matchStatus && matchTitle && matchUser;
     });
-  }, [selectedCategory, selectedStatus, titleKeyword, userKeyword]);
+  }, [inquiries, selectedCategory, selectedStatus, titleKeyword, userKeyword]);
 
   const gotoDetailHandler = (id) => {
     navigate(`/manager/inquiry/${id}`);
@@ -163,6 +119,9 @@ const ManagerInquiryList = () => {
       ),
     },
   ];
+
+  if (loading) return <div>로딩중 ...</div>;
+  if (error) return <div>{error}</div>;
 
   return (
     <div>
