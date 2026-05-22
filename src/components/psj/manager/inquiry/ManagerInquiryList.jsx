@@ -17,23 +17,24 @@ const ManagerInquiryList = () => {
 
   const categoryOption = [
     { value: "", name: "전체 유형" },
-    { value: "계정", name: "계정 및 인증" },
-    { value: "설문", name: "설문 설계 및 기능" },
-    { value: "배포", name: "배포 및 수집" },
-    { value: "데이터", name: "데이터 및 분석" },
-    { value: "기타", name: "기타" },
-    { value: "서비스 이용/오류", name: "서비스 이용/오류" },
+    { value: "201", name: "계정 및 인증" },
+    { value: "202", name: "설문 설계 및 기능" },
+    { value: "203", name: "배포 및 수집" },
+    { value: "204", name: "데이터 및 분석" },
+    { value: "299", name: "기타" },
   ];
 
   const responseOption = [
     { value: "", name: "전체 상태" },
     { value: "답변완료", name: "완료" },
-    { value: "답변대기", name: "미완료" },
+    { value: "미응답", name: "미완료" },
   ];
 
-  const getWaitDay = (date) => {
+  const getWaitDay = (regDt) => {
     const today = new Date();
-    const writeDate = new Date(date);
+    console.log("22222222", today);
+    const writeDate = new Date(regDt);
+    console.log("333333333", writeDate);
     return Math.floor((today - writeDate) / (1000 * 60 * 60 * 24));
   };
   useEffect(() => {
@@ -53,6 +54,7 @@ const ManagerInquiryList = () => {
 
         const data = await response.json();
         console.log("백엔드에서 넘어온 전체 데이터:", data);
+        console.log("첫번째 항목 envVO 확인:", data.result?.result?.[0]?.envVO);
         setInquiries(data.result?.result ?? []);
       } catch (err) {
         console.error("문의 목록 조회 실패:", err);
@@ -65,14 +67,22 @@ const ManagerInquiryList = () => {
   }, []);
 
   const filteredInquiries = useMemo(() => {
-    return inquiries.filter((item) => {
+    return inquiries.filter((row) => {
       const matchCategory =
-        selectedCategory === "" || item.type === selectedCategory;
+        selectedCategory === "" ||
+        String(row.envVO?.envVarId) === selectedCategory;
+
       const matchStatus =
-        selectedStatus === "" || item.status === selectedStatus;
+        selectedStatus === "" ||
+        row.memberInquiryBoardVO?.status === selectedStatus;
+
       const matchTitle =
-        titleKeyword === "" || item.title.includes(titleKeyword);
-      const matchUser = userKeyword === "" || item.user.includes(userKeyword);
+        titleKeyword === "" ||
+        row.memberInquiryBoardVO?.title?.includes(titleKeyword);
+
+      const matchUser =
+        userKeyword === "" || row.memberVO?.name?.includes(userKeyword);
+
       return matchCategory && matchStatus && matchTitle && matchUser;
     });
   }, [inquiries, selectedCategory, selectedStatus, titleKeyword, userKeyword]);
@@ -82,39 +92,55 @@ const ManagerInquiryList = () => {
   };
 
   const columns = [
-    { header: "번호", key: "id" },
-    { header: "문의유형", key: "type" },
+    {
+      header: "번호",
+      key: "id",
+      render: (row) => row.memberInquiryBoardVO.questionBoardId,
+    },
+    { header: "문의유형", key: "type", render: (row) => row.envVO?.envVarName },
     {
       header: "답변상태",
       key: "status",
-      render: (item) => (
+      render: (row) => (
         <span
           className={`${styles.statusBadge} ${
-            item.status === "답변대기" ? styles.waiting : styles.completed
+            row.memberInquiryBoardVO?.status === "미응답"
+              ? styles.waiting
+              : styles.completed
           }`}
         >
-          {item.status}
+          {row.memberInquiryBoardVO?.status}
         </span>
       ),
     },
     {
       header: "대기일",
       key: "waitDay",
-      render: (item) => `${getWaitDay(item.date)}일`,
+      render: (row) => `${getWaitDay(row.memberInquiryBoardVO?.regDt)}일`,
     },
-    { header: "회사", key: "company" },
-    { header: "문의자", key: "user" },
-    { header: "등록 일시", key: "date" },
-    { header: "답변자", key: "answerer" },
+    {
+      header: "회사",
+      key: "company",
+      render: (row) => row.memberVO?.company,
+    },
+    { header: "문의자", key: "user", render: (row) => row.memberVO?.name },
+    {
+      header: "등록 일시",
+      key: "regDt",
+      render: (row) => row.memberInquiryBoardVO?.regDt,
+    },
+    { header: "답변자", key: "answerer", render: (row) => row.managerVO?.name },
     {
       header: "제목",
       key: "title",
-      render: (item) => (
+      render: (row) => (
         <div
           className={styles.titleCell}
-          onClick={() => gotoDetailHandler(item.id)}
+          onClick={() =>
+            gotoDetailHandler(row.memberInquiryBoardVO?.questionBoardId)
+          }
         >
-          {item.title}
+          {row.memberInquiryBoardVO?.title}
         </div>
       ),
     },
