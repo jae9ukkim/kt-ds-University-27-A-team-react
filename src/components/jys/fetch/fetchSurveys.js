@@ -4,27 +4,38 @@ import request from "./config";
  * 설문 전체 조회 API
  * GET /surveys
  */
-export const fetchSurveys = (surveyType) => {
+export const fetchSurveys = async (surveyType) => {
   const query = surveyType ? `?surveyType=${surveyType}` : "";
-  return request(`/surveys${query}`);
+  return await request(`/surveys${query}`);
 };
 
 /**
- * 설문 상세 조회 API
- * GET /surveys/{id}
+ * 설문 디테일 조회 API
+ * GET /surveys/{surveyId}
  */
-export const fetchSurveyById = (id) => {
-  return request(`/surveys/${id}`);
+export const fetchSurveyById = async (surveyId) => {
+  return await request(`/surveys/${surveyId}`);
 };
 
 /**
- * 설문 생성 API
- * POST /surveys
+ * 설문 시작 API
+//  * POST /surveys/${surveyId}/start
  */
-export const createSurvey = (data) => {
-  return request("/surveys", {
+export const startSurvey = async (surveyId) => {
+  return await request(`/surveys/${surveyId}/start`, {
     method: "POST",
-    body: JSON.stringify(data), // 객체 → JSON 문자열로 변환
+    body: JSON.stringify({}),
+  });
+};
+
+/**
+ * 설문 제출 API
+ * POST /surveys/${surveyId}/submit
+ */
+export const createSurvey = async (surveyId, data) => {
+  return await request(`/surveys/${surveyId}/submit`, {
+    method: "POST",
+    body: JSON.stringify(data),
   });
 };
 
@@ -32,8 +43,8 @@ export const createSurvey = (data) => {
  * 설문 수정 API
  * PUT /surveys/{id}
  */
-export const updateSurvey = (id, data) => {
-  return request(`/surveys/${id}`, {
+export const updateSurvey = async (surveyId, data) => {
+  return await request(`/surveys/${surveyId}`, {
     method: "PUT",
     body: JSON.stringify(data),
   });
@@ -43,8 +54,8 @@ export const updateSurvey = (id, data) => {
  * 설문 삭제 API
  * DELETE /surveys/{id}
  */
-export const deleteSurvey = (id) => {
-  return request(`/surveys/${id}`, {
+export const deleteSurvey = async (surveyId) => {
+  return await request(`/surveys/${surveyId}`, {
     method: "DELETE",
   });
 };

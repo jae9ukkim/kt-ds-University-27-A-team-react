@@ -13,12 +13,19 @@ const request = async (endpoint, options = {}) => {
   // 실제 요청 URL 만들기 (BASE_URL + endpoint)
   const url = `${BASE_URL}${endpoint}`;
 
+  // 토큰 가져오기 (인증이 필요한 경우)
+  const token = localStorage.getItem("accessToken");
+  console.log("토큰 확인", token);
+
   // fetch 실행
   const response = await fetch(url, {
     // 기본 헤더 설정 (JSON 사용 기준)
     headers: {
       "Content-Type": "application/json",
-      ...options.headers, // 필요하면 추가 헤더 덮어쓰기 가능
+
+      // JWT 인증 헤더
+      Authorization: token ? `Bearer ${token}` : "",
+      ...options.headers,
     },
     ...options,
   });

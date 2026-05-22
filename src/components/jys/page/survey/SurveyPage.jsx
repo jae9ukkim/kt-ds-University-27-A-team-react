@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useLocation } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 
 import SurveyListTemplate from "./SurveyListTemplate";
 import surveyColumns from "../../data/surveyColumns";
@@ -13,12 +13,12 @@ const pageConfig = {
     description: "현재 참여 가능한 설문 목록입니다.",
     surveyType: "DMD",
   },
-  "/survey/satisfaction": {
+  "/survey/type/satisfaction": {
     title: "만족도 조사",
     description: "만족도 조사 목록입니다.",
     surveyType: "STFC",
   },
-  "/survey/pre-post": {
+  "/survey/type/pre-post": {
     title: "사전 / 사후 설문",
     description: "사전 / 사후 설문 목록입니다.",
     surveyType: "BFAF",
@@ -27,26 +27,43 @@ const pageConfig = {
 
 const SurveyPage = () => {
   const location = useLocation(); // 현재 URL 정보 가져오기
+  const navigate = useNavigate(); // 페이지 이동 함수
 
-  // 현재 경로에 맞는 설정값 가져오기
+  // 현재 URL 기준 설정 가져오기
   const config = pageConfig[location.pathname];
+
+  console.log("현재 URL:", location.pathname);
+  console.log("설정값:", config);
 
   // 화면에 보여줄 설문 데이터 상태
   const [data, setData] = useState([]);
 
   useEffect(() => {
-    // API 호출해서 설문 목록 가져오기
-    fetchSurveys(config.surveyType).then((res) => {
-      // 설문 목록에 화면용 번호(rowNo) 추가
-      const surveyListWithNo = res.surveyList.map((item, index) => ({
-        ...item,
-        rowNo: index + 1,
-      }));
+    if (!config?.surveyType) return;
 
-      // 가공된 데이터를 state에 저장
-      setData(surveyListWithNo);
-    });
-  }, [config.surveyType, location.pathname]); // URL이 변경될 때마다 API 호출
+    // API 호출해서 설문 목록 가져오기
+    fetchSurveys(config.surveyType)
+      .then((res) => {
+        const surveyList = res?.surveyList ?? [];
+
+        // 설문 목록에 화면용 번호(rowNo) 추가
+        setData(
+          surveyList.map((item, index) => ({
+            ...item,
+            rowNo: index + 1,
+          })),
+        );
+      })
+      .catch((error) => {
+        console.error("설문 목록 조회 실패", error);
+
+        // 토큰 만료 시 로그인 이동
+        if (error.status === 401) {
+          localStorage.removeItem("accessToken");
+          navigate("/login");
+        }
+      });
+  }, [location.pathname]); // URL이 변경될 때마다 API 호출
 
   return (
     <SurveyListTemplate

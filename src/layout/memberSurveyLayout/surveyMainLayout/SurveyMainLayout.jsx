@@ -11,12 +11,12 @@ const menuList = [
 
   {
     title: "만족도 조사",
-    path: "/survey/satisfaction",
+    path: "/survey/type/satisfaction",
   },
 
   {
     title: "사전 / 사후 설문",
-    path: "/survey/pre-post",
+    path: "/survey/type/pre-post",
   },
 ];
 

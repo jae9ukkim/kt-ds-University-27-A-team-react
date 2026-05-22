@@ -61,22 +61,23 @@ const MainRouter = () => {
             { path: "member-information", element: <MemberInformation /> }, // 회원 정보 페이지
             { path: "change-password", element: <ChangePassword /> }, // 비밀번호 변경 페이지
             { path: "change-password/:token", element: <OTUChangePassword /> }, // 비밀번호 변경 페이지
-          ],
-        },
-        {
-          path: "survey",
-          children: [
-            {
-              element: <SurveyMainLayout />, // 사이드바 있는 영역
-              children: [
-                { index: true, element: <SurveyPage /> }, // 설문 조회
-                { path: ":type", element: <SurveyPage /> }, // 만족도 조사, 사전/사후 설문 (type: satisfaction, pre-post
-              ],
-            },
 
             {
-              path: ":surveyId",
-              element: <SurveyDetailPage />, // 설문 상세
+              path: "survey",
+              children: [
+                {
+                  element: <SurveyMainLayout />, // 사이드바 있는 영역
+                  children: [
+                    { index: true, element: <SurveyPage /> }, // 설문 조회
+                    { path: "type/:type", element: <SurveyPage /> }, // 만족도 조사, 사전/사후 설문 (type: satisfaction, pre-post
+                  ],
+                },
+
+                {
+                  path: ":surveyId",
+                  element: <SurveyDetailPage />, // 설문 상세
+                },
+              ],
             },
           ],
         },
