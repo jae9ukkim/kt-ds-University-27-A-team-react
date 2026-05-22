@@ -5,7 +5,7 @@ import TopVariablePanel from "../../pages/manager/environmentVariable/TopVariabl
 import SubVariablePanel from "../../pages/manager/environmentVariable/SubVariablePanel.jsx";
 import EnvErrorMessage from "../../pages/manager/environmentVariable/EnvErrorMessage.jsx";
 import {
-  fetchChildVariables,
+  fetchSubVariables,
   fetchTopVariables,
 } from "../../store/slices/environmentVariableThunks.js";
 
@@ -37,7 +37,7 @@ const EnvironmentVariableLayout = () => {
       setError(null);
 
       try {
-        await dispatch(fetchChildVariables(selectTopId));
+        await dispatch(fetchSubVariables(selectTopId));
       } catch (e) {
         setError(e.message || "하위 환경 변수 데이터를 불러오지 못했습니다.");
       }
