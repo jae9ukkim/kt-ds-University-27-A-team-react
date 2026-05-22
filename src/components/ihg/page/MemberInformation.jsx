@@ -6,6 +6,7 @@ import Modal from "../../common/Modal/Modal";
 import { useRef } from "react";
 
 const MemberInformation = () => {
+  // 새로고침하면 내용 사라지는 문제 있음 -> 새로고침해도 유지되도록 수정 필요
   const { userInfo } = useSelector((state) => state.user);
   // 조회 겸 수정페이지로 해야함
   const navigate = useNavigate();
@@ -54,7 +55,7 @@ const MemberInformation = () => {
               value={userInfo.user.company}
               onChange={() => {}}
             />
-            <div>가입일: {userInfo.joinedDate}</div>
+            <div>가입일: {userInfo.user.regDt}</div>
           </div>
         </div>
         <div

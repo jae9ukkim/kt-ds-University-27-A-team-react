@@ -20,10 +20,11 @@ const fetchCompanyOptions = async () => {
       "http://localhost:8080/api/company/getcompanyList",
     );
     const data = await response.json();
+    console.log("회사 목록 응답:", data);
     if (Array.isArray(data.company)) {
       companyOptions.company = [
         { name: "직접 입력" },
-        ...data.company.map((company) => ({ name: company.companyName })),
+        ...data.company.map((company) => ({ name: company })),
       ];
     } else {
       console.error("회사 목록 응답이 배열이 아닙니다:", data);

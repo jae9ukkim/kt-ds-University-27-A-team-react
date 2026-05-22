@@ -1,38 +1,57 @@
-import { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { useState } from "react";
 import Message from "../../common/message/Message";
 import InputGroup from "../../common/inputGroup/InputGroup";
 import Button from "../../common/button/Button";
+import { useNavigate } from "react-router-dom";
+import { useDispatch } from "react-redux";
+import { logout } from "../../../store/slices/userSlice";
 
 const CheckPassword = () => {
   const [password, setPassword] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
   const [failCount, setFailCount] = useState(0);
-  const [tempPassword] = useState("1234"); // 임시 비밀번호
+  const dispatch = useDispatch();
   const navigate = useNavigate();
 
-  useEffect(() => {
-    console.log("임시 비밀번호:", tempPassword);
-  }, []);
+  const handleSubmit = async () => {
+    //안의 값이 없으면 그냥 return
+    if (!password.trim()) {
+      setErrorMessage("비밀번호를 입력해주세요.");
+      return;
+    }
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
+    const token = localStorage.getItem("accessToken");
+    console.log("비밀번호 확인 시도:", password);
+    // console.log("저장된 토큰:", token);
+    const response = await fetch(
+      "http://localhost:8080/api/member/verify-password",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: token,
+        },
+        body: JSON.stringify({ pwd: password }),
+      },
+    );
 
-    if (password === tempPassword) {
-      setErrorMessage("");
-      setFailCount(0);
-      navigate("/member-information");
-    } else {
-      const newFailCount = failCount + 1;
-      setFailCount(newFailCount);
-      setErrorMessage("비밀번호가 일치하지 않습니다");
-      setPassword("");
-
-      if (newFailCount >= 5) {
-        setTimeout(() => {
-          navigate("/login");
-        }, 2000);
+    const result = await response.json();
+    console.log("비밀번호 검증 결과:", result);
+    if (result.error) {
+      setErrorMessage("비밀번호가 일치하지 않습니다.");
+      setFailCount((prev) => prev + 1);
+      if (failCount + 1 >= 5) {
+        // 로그아웃 시 로컬 스토리지에서 토큰 제거
+        localStorage.removeItem("accessToken");
+        // Redux 상태 업데이트
+        dispatch(logout());
+        setErrorMessage("로그인이 만료되었습니다. 로그인 페이지로 이동합니다.");
+        navigate("/login", { replace: true });
       }
+    } else {
+      setErrorMessage("");
+      alert("비밀번호가 확인되었습니다. 다음 단계로 이동합니다.");
+      navigate("/member-information");
     }
   };
 
@@ -49,12 +68,6 @@ const CheckPassword = () => {
             onChange={(e) => setPassword(e.target.value)}
           />
           {errorMessage && <Message message={errorMessage} color="red" />}
-          {failCount >= 5 && (
-            <Message
-              message="로그인이 만료되었습니다. 로그인 페이지로 이동합니다."
-              color="red"
-            />
-          )}
         </div>
         <Button text="확인" onClick={handleSubmit} />
       </div>

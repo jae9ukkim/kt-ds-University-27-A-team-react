@@ -1,23 +1,8 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import Message from "../../common/message/Message";
 import InputGroup from "../../common/inputGroup/InputGroup";
 import Button from "../../common/button/Button";
-
-const mockMembers = [
-  {
-    company: "회사A",
-    name: "홍길동",
-    email: "hong@example.com",
-    id: "honggildong",
-  },
-  {
-    company: "회사B",
-    name: "김철수",
-    email: "kim@example.com",
-    id: "kimchulsu",
-  },
-];
 
 const maskId = (id) => {
   if (!id) return "";
@@ -32,18 +17,28 @@ const FindId = () => {
   const [result, setResult] = useState("");
   const navigate = useNavigate();
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async () => {
+    // 아무것도 없으면 패치 보내지 않음
+    if (!company.trim() || !name.trim() || !email.trim()) {
+      setResult("모든 필드를 입력해주세요.");
+      return;
+    }
     console.log("아이디 찾기 시도:", { company, name, email });
-    event.preventDefault();
-    const member = mockMembers.find(
-      (m) =>
-        m.company === company.trim() &&
-        m.name === name.trim() &&
-        m.email === email.trim(),
-    );
 
-    if (member) {
-      setResult(`회원님의 아이디는 ${maskId(member.id)}입니다.`);
+    const response = await fetch("http://localhost:8080/api/member/find-id", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ company, name, email }),
+    });
+
+    const data = await response.json();
+
+    console.log("아이디 찾기 응답:", data);
+
+    if (data.id) {
+      setResult(`회원님의 아이디는 ${maskId(data.id)}입니다.`);
     } else {
       setResult("회원정보를 찾을 수 없습니다");
     }
@@ -88,7 +83,7 @@ const FindId = () => {
           <Button text="찾기" onClick={handleSubmit} />
         </div>
       </div>
-      {result && <Message message={result} color="red" />}
+      {result && <Message message={result} />}
       <div style={{ marginTop: 16, display: "flex", justifyContent: "center" }}>
         <Button text="로그인 하러 가기" onClick={() => navigate("/login")} />
       </div>
