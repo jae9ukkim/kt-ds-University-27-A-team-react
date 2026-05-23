@@ -33,9 +33,9 @@ const SurveyItem = ({ survey, surveyIndex, fieldIndex }) => {
   return (
     <div
       className={
-        survey.category === "select"
+        survey.qitemTypeName === "선택형"
           ? styles["select-type"]
-          : survey.category === "input"
+          : survey.qitemTypeName === "입력형"
             ? styles["input-type"]
             : styles["scale-type"]
       }
@@ -43,7 +43,7 @@ const SurveyItem = ({ survey, surveyIndex, fieldIndex }) => {
       <div className="survey-item">
         <InputGroup
           placeholder="설문을 입력하세요."
-          value={survey.question}
+          value={survey.srvyQitem}
           onChange={(e) =>
             dispatch(
               updateSurvey({ fieldIndex, surveyIndex, value: e.target.value }),
@@ -61,7 +61,7 @@ const SurveyItem = ({ survey, surveyIndex, fieldIndex }) => {
         </Modal>
         {/* TODO : Select Component와 styles 맞추기. */}
         <select
-          value={survey.category}
+          value={survey.qitemTypeName}
           onChange={(e) =>
             dispatch(
               updateSurveyCategory({
@@ -73,13 +73,13 @@ const SurveyItem = ({ survey, surveyIndex, fieldIndex }) => {
           }
         >
           <option value="">유형 선택</option>
-          <option value="scale">척도형</option>
-          <option value="input">입력형</option>
-          <option value="select">선택형</option>
+          <option value="척도형">척도형</option>
+          <option value="입력형">입력형</option>
+          <option value="선택형">선택형</option>
         </select>
 
         <select
-          value={survey.required}
+          value={survey.requiredYn}
           onChange={(e) =>
             dispatch(
               updateSurveyRequired({
@@ -90,18 +90,18 @@ const SurveyItem = ({ survey, surveyIndex, fieldIndex }) => {
             )
           }
         >
-          <option value="required">필수</option>
-          <option value="optional">선택</option>
+          <option value="Y">필수</option>
+          <option value="N">선택</option>
         </select>
 
-        {survey.category === "scale" && (
+        {survey.qitemTypeName === "척도형" && (
           <div className={styles.scaleType}>
             <div className={styles.scaleHeader}>
               <div className={styles.label}>척도수</div>
               <InputGroup
                 type="number"
                 min="1"
-                value={survey.scaleCount.length}
+                value={survey.options.length}
                 onChange={(e) =>
                   dispatch(
                     setScaleCount({
@@ -116,11 +116,11 @@ const SurveyItem = ({ survey, surveyIndex, fieldIndex }) => {
 
             <div className={styles.scaleOptions}>
               <div className={styles.label}>척도 선택안</div>
-              {survey.scaleCount.map((count, optionIndex) => (
+              {survey.options.map((count, optionIndex) => (
                 <InputGroup
                   key={optionIndex}
                   type="text"
-                  value={count}
+                  value={count.srvyOption}
                   onChange={(e) =>
                     dispatch(
                       updateScaleOption({
@@ -137,7 +137,7 @@ const SurveyItem = ({ survey, surveyIndex, fieldIndex }) => {
           </div>
         )}
 
-        {survey.category === "select" && (
+        {survey.qitemTypeName === "선택형" && (
           <div className={styles.selectType}>
             <Button
               text="선택 값 추가"
@@ -145,11 +145,11 @@ const SurveyItem = ({ survey, surveyIndex, fieldIndex }) => {
                 dispatch(addSelectOption({ fieldIndex, surveyIndex }))
               }
             />
-            {survey.selectCount.map((selectValue, optionIndex) => (
+            {survey.options.map((selectValue, optionIndex) => (
               <div key={optionIndex} className={styles.selectOption}>
                 <InputGroup
                   type="text"
-                  value={selectValue}
+                  value={selectValue.srvyOption}
                   onChange={(e) =>
                     dispatch(
                       updateSelectOption({

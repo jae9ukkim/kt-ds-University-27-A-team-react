@@ -1,0 +1,28 @@
+export const registSurvey = async (userInfo, surveyInfo, surveyFields) => {
+  try {
+    const registData = { ...surveyInfo, fields: surveyFields, srvyType: "DMD" };
+
+    const registResult = await fetch(
+      `http://localhost:8080/api/surveys/admin/regist`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${userInfo.token}`,
+        },
+        body: JSON.stringify(registData),
+      },
+    );
+
+    const jsonResult = await registResult.json();
+    return jsonResult;
+  } catch (e) {
+    return {
+      result: {
+        surveys: null,
+        pagination: {},
+      },
+      error: "서비스가 잠시 중단되었습니다. 잠시 후 다시 시도해주세요.",
+    };
+  }
+};

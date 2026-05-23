@@ -11,6 +11,15 @@ import { createSlice } from "@reduxjs/toolkit";
 const initialState = {
   // 현재 화면 모드(기본firstPage)
   viewMode: "firstPage",
+  surveyInfo: {
+    srvyTtl: "",
+    srvySbttl: "",
+    srvyUser: "",
+    estmTime: "",
+    bgngDt: "",
+    endDt: "",
+    srvyOtln: "",
+  },
   // 설문 분야 배열
   surveyFields: [],
 };
@@ -24,15 +33,38 @@ const surveySlice = createSlice({
       state.viewMode = action.payload;
     },
 
+    // 첫번째 페이지
+    setSurveyTitle: (state, action) => {
+      state.surveyInfo.srvyTtl = action.payload;
+    },
+    setSurveySubTitle: (state, action) => {
+      state.surveyInfo.srvySbttl = action.payload;
+    },
+    setSurveyUser: (state, action) => {
+      state.surveyInfo.srvyUser = action.payload;
+    },
+    setEstmTime: (state, action) => {
+      state.surveyInfo.estmTime = action.payload;
+    },
+    setSurveyBeginningDate: (state, action) => {
+      state.surveyInfo.bgngDt = action.payload;
+    },
+    setSurveyEndDate: (state, action) => {
+      state.surveyInfo.endDt = action.payload;
+    },
+    setSurveyOutline: (state, action) => {
+      state.surveyInfo.srvyOtln = action.payload;
+    },
+
     // 설문 분야 추가
     addSurveyField: (state) => {
-      state.surveyFields.push({ fieldName: "", surveys: [] });
+      state.surveyFields.push({ srvyFld: "", questions: [] });
     },
 
     // 설문 분야 이름 수정
     updateSurveyField: (state, action) => {
       const { fieldIndex, value } = action.payload;
-      state.surveyFields[fieldIndex].fieldName = value;
+      state.surveyFields[fieldIndex].srvyFld = value;
     },
 
     // 설문 분야 삭제
@@ -44,11 +76,11 @@ const surveySlice = createSlice({
     // 설문 항목 추가
     addSurvey: (state, action) => {
       const { fieldIndex } = action.payload;
-      state.surveyFields[fieldIndex].surveys.push({
-        question: "", // 질문 내용
-        category: "", // 유형 (scale, input, select)
-        required: "required", // 필수 여부
-        scaleCount: [], // 척도형 옵션 배열
+      state.surveyFields[fieldIndex].questions.push({
+        srvyQitem: "", // 질문 내용
+        qitemTypeName: "", // 유형 (척도형, 입력형, 선택형)
+        requiredYn: "Y", // 필수 여부
+        options: [], // 척도형 옵션 배열
         selectCount: [], // 선택형 옵션 배열
       });
     },
@@ -56,63 +88,73 @@ const surveySlice = createSlice({
     // 설문 질문 수정
     updateSurvey: (state, action) => {
       const { fieldIndex, surveyIndex, value } = action.payload;
-      state.surveyFields[fieldIndex].surveys[surveyIndex].question = value;
+      state.surveyFields[fieldIndex].questions[surveyIndex].srvyQitem = value;
     },
 
     // 설문 항목 삭제
     deleteSurvey: (state, action) => {
       const { fieldIndex, surveyIndex } = action.payload;
-      state.surveyFields[fieldIndex].surveys.splice(surveyIndex, 1);
+      state.surveyFields[fieldIndex].questions.splice(surveyIndex, 1);
     },
 
     // 설문 유형 변경
     updateSurveyCategory: (state, action) => {
       const { fieldIndex, surveyIndex, value } = action.payload;
-      state.surveyFields[fieldIndex].surveys[surveyIndex].category = value;
+      state.surveyFields[fieldIndex].questions[surveyIndex].qitemTypeName =
+        value;
     },
 
     // 설문 필수 여부 변경
     updateSurveyRequired: (state, action) => {
       const { fieldIndex, surveyIndex, value } = action.payload;
-      state.surveyFields[fieldIndex].surveys[surveyIndex].required = value;
+      state.surveyFields[fieldIndex].questions[surveyIndex].requiredYn = value;
     },
 
     // 척도 수 설정 (예: 5 → ["", "", "", "", ""])
     setScaleCount: (state, action) => {
       const { fieldIndex, surveyIndex, count } = action.payload;
-      state.surveyFields[fieldIndex].surveys[surveyIndex].scaleCount =
-        Array(count).fill("");
+      state.surveyFields[fieldIndex].questions[surveyIndex].options = Array(
+        count,
+      ).fill({ srvyOption: "", optionVal: "" });
     },
 
     // 척도 선택안 수정
     updateScaleOption: (state, action) => {
       const { fieldIndex, surveyIndex, optionIndex, value } = action.payload;
-      state.surveyFields[fieldIndex].surveys[surveyIndex].scaleCount[
+      state.surveyFields[fieldIndex].questions[surveyIndex].options[
         optionIndex
-      ] = value;
+      ] = { srvyOption: value, optionVal: optionIndex };
     },
 
     // 선택형 옵션 추가
     addSelectOption: (state, action) => {
       const { fieldIndex, surveyIndex } = action.payload;
-      state.surveyFields[fieldIndex].surveys[surveyIndex].selectCount.push("");
+      state.surveyFields[fieldIndex].questions[surveyIndex].options.push({
+        srvyOption: "",
+        optionVal: "",
+      });
     },
 
     // 선택형 옵션 수정
     updateSelectOption: (state, action) => {
       const { fieldIndex, surveyIndex, optionIndex, value } = action.payload;
-      state.surveyFields[fieldIndex].surveys[surveyIndex].selectCount[
+      state.surveyFields[fieldIndex].questions[surveyIndex].options[
         optionIndex
-      ] = value;
+      ] = { srvyOption: value, optionVal: optionIndex };
     },
 
     // 선택형 옵션 삭제
     deleteSelectOption: (state, action) => {
       const { fieldIndex, surveyIndex, optionIndex } = action.payload;
-      state.surveyFields[fieldIndex].surveys[surveyIndex].selectCount.splice(
+      state.surveyFields[fieldIndex].questions[surveyIndex].options.splice(
         optionIndex,
         1,
       );
+    },
+
+    // 초기화
+    resetSurveyState: () => {
+      return initialState;
     },
   },
 });
@@ -133,6 +175,14 @@ export const {
   addSelectOption,
   updateSelectOption,
   deleteSelectOption,
+  setSurveyTitle,
+  setSurveySubTitle,
+  setSurveyUser,
+  setEstmTime,
+  setSurveyBeginningDate,
+  setSurveyEndDate,
+  setSurveyOutline,
+  resetSurveyState,
 } = surveySlice.actions;
 
 // 리듀서 export

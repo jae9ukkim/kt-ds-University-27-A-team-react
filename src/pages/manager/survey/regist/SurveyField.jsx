@@ -30,7 +30,7 @@ const SurveyField = ({ field, fieldIndex }) => {
       <div className={styles["field-header"]}>
         <InputGroup
           placeholder={`${fieldIndex + 1}. 설문 분야를 입력하세요.`}
-          value={field.fieldName}
+          value={field.srvyFld}
           onChange={(e) =>
             dispatch(updateSurveyField({ fieldIndex, value: e.target.value }))
           }
@@ -47,7 +47,7 @@ const SurveyField = ({ field, fieldIndex }) => {
       </div>
 
       {/* 분야 안의 설문 항목들 렌더링 */}
-      {field.surveys.map((survey, surveyIndex) => (
+      {field.questions.map((survey, surveyIndex) => (
         <SurveyItem
           key={surveyIndex}
           survey={survey}
