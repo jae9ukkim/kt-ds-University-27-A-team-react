@@ -202,7 +202,7 @@ const SurveyView = () => {
         {surveyState === "작성중" && (
           <>
             <div>
-              <Link to={"/survey/regist"}>
+              <Link to={"/manager/survey/regist"}>
                 <Button text={"수정"} />
               </Link>
             </div>

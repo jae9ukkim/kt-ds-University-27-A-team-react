@@ -12,6 +12,7 @@ const initialState = {
   // 현재 화면 모드(기본firstPage)
   viewMode: "firstPage",
   surveyInfo: {
+    srvyId: "",
     srvyTtl: "",
     srvySbttl: "",
     srvyUser: "",
@@ -33,6 +34,9 @@ const surveySlice = createSlice({
       state.viewMode = action.payload;
     },
 
+    setSurveyId: (state, action) => {
+      state.surveyInfo.srvyId = action.payload;
+    },
     // 첫번째 페이지
     setSurveyTitle: (state, action) => {
       state.surveyInfo.srvyTtl = action.payload;
@@ -152,6 +156,13 @@ const surveySlice = createSlice({
       );
     },
 
+    setSurveyInfo: (state, action) => {
+      state.surveyInfo = action.payload;
+    },
+    setSurveyFields: (state, action) => {
+      state.surveyFields = action.payload;
+    },
+
     // 초기화
     resetSurveyState: () => {
       return initialState;
@@ -175,6 +186,7 @@ export const {
   addSelectOption,
   updateSelectOption,
   deleteSelectOption,
+  setSurveyId,
   setSurveyTitle,
   setSurveySubTitle,
   setSurveyUser,
@@ -183,6 +195,8 @@ export const {
   setSurveyEndDate,
   setSurveyOutline,
   resetSurveyState,
+  setSurveyInfo,
+  setSurveyFields,
 } = surveySlice.actions;
 
 // 리듀서 export

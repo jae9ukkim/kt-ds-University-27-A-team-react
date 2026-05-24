@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import surveyListData from "./surveys.json";
 import { useEffect, useRef, useState } from "react";
 import surveyStyles from "./Survey.module.css";
@@ -7,6 +7,8 @@ import Modal from "../common/Modal/Modal";
 import MergeTable from "../common/mergeTable/MergeTable";
 import { fetchSurveyList } from "./fetch/surveyFetch";
 import Pagination from "../common/pagination/Pagination";
+import { useDispatch, useSelector } from "react-redux";
+import { setSurveyId } from "../../store/slices/surveySlice";
 
 const SurveyList = ({ surveyType }) => {
   // const [surveys, setSurveys] = useState(surveyListData.surveys);
@@ -23,6 +25,8 @@ const SurveyList = ({ surveyType }) => {
   const [pagination, setPagination] = useState({});
   const [data, setData] = useState([]);
   const [curPage, setCurPage] = useState(1);
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
 
   const onClickChangeStateHandler = (surveyState) => {
     console.log("상태 변경");
@@ -193,8 +197,15 @@ const SurveyList = ({ surveyType }) => {
     {
       header: "설문 복사",
       key: "",
-      render: () => ({
-        content: <Link to={"/manager/survey/regist"}>복사</Link>,
+      render: (item) => ({
+        content: (
+          <Link
+            to={"/manager/survey/regist"}
+            onClick={(e) => onClickLinkHandler(item.srvyId, e)}
+          >
+            복사
+          </Link>
+        ),
         rowSpan: 2,
       }),
     },
@@ -276,6 +287,12 @@ const SurveyList = ({ surveyType }) => {
 
   const onPageChangeHandler = (pageNo) => {
     setCurPage(pageNo);
+  };
+
+  const onClickLinkHandler = (surveyId, e) => {
+    e.preventDefault();
+    dispatch(setSurveyId(surveyId));
+    navigate("/manager/survey/regist");
   };
 
   return (
