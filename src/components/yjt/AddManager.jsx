@@ -30,6 +30,12 @@ const AddSuperManager = ({ name }) => {
     try {
       const result = await registManager(payload);
       alert("등록 성공: " + JSON.stringify(result));
+      setEmail("");
+      setId("");
+      setPassword("");
+      setUserName("");
+      setIpList([]);
+      setIp("");
     } catch (error) {
       alert("등록 실패: " + error.message);
     }
@@ -59,24 +65,28 @@ const AddSuperManager = ({ name }) => {
       <div className={styles.frame}>
         <h1>{data.title}</h1>
         <InputGroup
+          value={email}
           onChange={(e) => setEmail(e.target.value)}
           label={data.email}
           type="text"
           placeholder={data.email}
         />
         <InputGroup
+          value={userName}
           onChange={(e) => setUserName(e.target.value)}
           label={data.name}
           type="text"
           placeholder={data.name}
         />
         <InputGroup
+          value={id}
           onChange={(e) => setId(e.target.value)}
           label={data.id}
           type="text"
           placeholder={data.id}
         />
         <InputGroup
+          value={password}
           onChange={(e) => setPassword(e.target.value)}
           label={data.password}
           type="password"

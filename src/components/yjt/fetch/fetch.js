@@ -18,9 +18,9 @@ export const fetchManagerList = async (
     };
   }
 };
-export const stateChangeManagers = async (id) => {
+export const stateChangeManagers = async (id, stateComment) => {
   try {
-    console.log(id);
+    console.log(id, stateComment);
 
     const response = await fetch(
       "http://localhost:8080/api/managers/stateChange",
@@ -29,7 +29,10 @@ export const stateChangeManagers = async (id) => {
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(id), // 선택된 id 배열 전달
+        body: JSON.stringify({
+          id: id,
+          stateComment: stateComment,
+        }),
       },
     );
 
@@ -47,10 +50,12 @@ export const stateChangeManagers = async (id) => {
 // src/api/manager.js
 
 export const registManager = async (payload) => {
+  const accessToken = localStorage.getItem("accessToken");
   const response = await fetch("http://localhost:8080/api/manager/regist", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
+      Authorization: accessToken,
     },
     body: JSON.stringify(payload),
   });
@@ -61,4 +66,65 @@ export const registManager = async (payload) => {
   }
 
   return response.json();
+};
+// src/api/manager.js
+
+export const fetchManagerDetail = async (id) => {
+  try {
+    const response = await fetch(
+      `http://localhost:8080/api/managerDetail/${id}`,
+      {
+        method: "GET",
+        headers: {
+          "Content-Type": "application/json",
+        },
+      },
+    );
+
+    if (!response.ok) {
+      throw new Error("매니저 상세 조회 실패");
+    }
+
+    const detailResult = await response.json();
+    return detailResult;
+  } catch (err) {
+    console.error("매니저 상세 조회 중 오류:", err);
+    return {
+      error: "서비스가 잠시 중단되었습니다. 잠시 후 다시 시도해주세요.",
+    };
+  }
+};
+export const updateManagerInfo = async (
+  id,
+  managerId,
+  managerEmail,
+  userName,
+) => {
+  const accessToken = localStorage.getItem("accessToken");
+  try {
+    const response = await fetch(
+      `http://localhost:8080/api/managerDetail/update/${id}`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: accessToken,
+        },
+        body: JSON.stringify({
+          managerId: managerId,
+          managerEmail: managerEmail,
+          name: userName,
+        }),
+      },
+    );
+
+    if (!response.ok) {
+      throw new Error("매니저 정보 수정 실패");
+    }
+
+    return await response.json();
+  } catch (err) {
+    console.error("매니저 정보 수정 중 오류:", err);
+    throw err;
+  }
 };

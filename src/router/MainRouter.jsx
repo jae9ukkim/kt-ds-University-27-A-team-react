@@ -100,7 +100,7 @@ const MainRouter = () => {
           element: <AccountList name="userList" />,
         },
         {
-          path: "managerDetail",
+          path: "managerDetail/:id",
           element: <Detail name="managerDetail" />,
         },
         {

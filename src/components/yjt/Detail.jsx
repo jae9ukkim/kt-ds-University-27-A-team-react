@@ -1,121 +1,232 @@
-import { datas } from "./data/PageData";
 import styles from "./css/Detail.module.css";
 import Button from "../common/button/Button";
 import Table from "../common/table/Table";
-import TableDataDetail from "./data/TableDataDetail";
-import TableDataSurveyList from "./data/TableDataSurveyList";
-const tableHeaders = [
-  {
-    header: "번호",
-    key: "id",
-    width: "50px",
-  },
-  {
-    header: "변경자",
-    key: "managerName",
-    width: "200px",
-  },
-  {
-    header: "변경일",
-    key: "mdfDt",
-    width: "200px",
-  },
-  {
-    header: "변경사유",
-    key: "mdfComment",
-    width: "200px",
-  },
+import {
+  fetchManagerDetail,
+  stateChangeManagers,
+  updateManagerInfo,
+} from "./fetch/fetch";
+import { useEffect, useRef, useState } from "react";
+import { useNavigate, useParams } from "react-router-dom";
+import InputGroup from "../common/inputGroup/InputGroup";
+import Modal from "../common/Modal/Modal";
+
+const tableHeadersManager = [
+  { header: "번호", key: "pchId", width: "50px" },
+  { header: "변경일", key: "pwdModDt", width: "200px" },
+  { header: "변경사유", key: "pwdModRsn", width: "200px" },
 ];
-const tableHeadersSurvey = [
-  {
-    header: "번호",
-    key: "id",
-    width: "50px",
-  },
-  {
-    header: "참여한 설문조사 현황",
-    key: "survey",
-    width: "200px",
-  },
-  {
-    header: "설문일시",
-    key: "date",
-    width: "200px",
-  },
+
+const tableHeadersUser = [
+  { header: "번호", key: "pchId", width: "50px" },
+  { header: "변경일", key: "pwdModDt", width: "200px" },
+  { header: "변경사유", key: "pwdModRsn", width: "200px" },
 ];
+
 const Detail = ({ name }) => {
-  const data = datas[name];
-  if (!data) {
+  const navigate = useNavigate();
+  const dialogRef = useRef();
+  const dialogRef2 = useRef();
+
+  const [modalInputComment, setModalInputComment] = useState("");
+  const { id } = useParams(); // URL에서 id 추출
+  const [detail, setDetail] = useState(null);
+  const [managerId, setManagerId] = useState("");
+  const [managerEmail, setManagerEmail] = useState("");
+  const [userName, setUserName] = useState("");
+  const handleStateChange = () => {
+    dialogRef.current.showModal();
+  };
+  const handleModalChange = () => {
+    dialogRef2.current.showModal();
+  };
+  const modalManagerInfoChange = async () => {
+    try {
+      await updateManagerInfo(id, managerId, managerEmail, userName);
+
+      alert("정보 수정 완료");
+
+      navigate("/managerList");
+    } catch (err) {
+      console.error(err);
+      alert("정보 수정 실패");
+    }
+  };
+  useEffect(() => {
+    const loadDetail = async () => {
+      const result = await fetchManagerDetail(id);
+      console.log(result.data);
+      setDetail(result.data);
+      setManagerId(result.data.id);
+      setManagerEmail(result.data.managerEmail);
+      setUserName(result.data.name);
+    };
+
+    loadDetail();
+  }, [id]);
+  const modalStateChange = async () => {
+    if (!modalInputComment.trim()) {
+      alert("변경 사유를 입력해주세요.");
+      return;
+    }
+
+    try {
+      await stateChangeManagers([id], modalInputComment);
+
+      alert("상태 변경 완료");
+
+      // 상세 재조회
+      const result = await fetchManagerDetail(id);
+
+      setDetail(result.data);
+      setManagerId(result.data.id);
+      setManagerEmail(result.data.managerEmail);
+      setUserName(result.data.name);
+
+      // 입력 초기화
+      setModalInputComment("");
+
+      // 모달 닫기
+      dialogRef.current.close();
+    } catch (err) {
+      console.error(err);
+      alert("상태 변경 실패");
+    }
+  };
+  if (!detail) {
     return <h1>데이터 없음</h1>;
   }
+
+  const isDisabled = detail.state !== "Y";
   return (
     <>
       <div className={styles.wrapper}>
-        <h1 className={styles.alignCenter}>{data.title}</h1>
-        <div className={styles.bframe}>
-          <>
-            {name === "userDetail" ? (
-              <>
-                <div className={styles.frameItem}>
-                  <div className={styles.label}>{data.userid}</div>
-                  <div className={styles.value}>{data.userid}</div>
-                  <div className={styles.label}>{data.companyName}</div>
-                  <div className={styles.value}>{data.companyName}</div>
-                  <div className={styles.label}>{data.companyCrtDt}</div>
-                  <div className={styles.value}>{data.companyCrtDt}</div>
+        <h1 className={styles.alignCenter}>
+          {name === "userDetail" ? "사용자 상세" : "매니저 상세"}
+        </h1>
+        {isDisabled && (
+          <div className={styles.disabledMessage}>비활성화된 계정입니다.</div>
+        )}
+        <div
+          className={`${styles.bframe} ${
+            isDisabled ? styles.disabledFrame : ""
+          }`}
+        >
+          {name === "userDetail" ? (
+            <>
+              <div className={styles.frameItem}>
+                <div className={styles.label}>아이디</div>
+                <div className={styles.value}>{detail.id}</div>
+                <div className={styles.label}>회사명</div>
+                <div className={styles.value}>
+                  {detail.companyName || "없음"}
                 </div>
-                <div className={styles.frameItem}>
-                  <div className={styles.label}>{data.userName}</div>
-                  <div className={styles.value}>{data.userName}</div>
-                  <div className={styles.label}>{data.email}</div>
-                  <div className={styles.value}>{data.email}</div>
-                  <div className={styles.label}>{data.userCrtDt}</div>
-                  <div className={styles.value}>{data.userCrtDt}</div>
+                <div className={styles.label}>회사 생성일</div>
+                <div className={styles.value}>
+                  {detail.companyCrtDt || "없음"}
                 </div>
-                <div className={styles.frameItem}>
-                  <div className={styles.label}>{data.lastMdf}</div>
-                  <div className={styles.value}>{data.lastMdf}</div>
-                  <div className={styles.label}>{data.deleteDate}</div>
-                  <div className={styles.value}>{data.deleteDate}</div>
-                  <div className={styles.label}>{data.deleteComment}</div>
-                  <div className={styles.value}>{data.deleteComment}</div>
+              </div>
+              <div className={styles.frameItem}>
+                <div className={styles.label}>사용자 이름</div>
+                <div className={styles.value}>{detail.userName || "없음"}</div>
+                <div className={styles.label}>이메일</div>
+                <div className={styles.value}>{detail.managerEmail}</div>
+                <div className={styles.label}>생성일</div>
+                <div className={styles.value}>{detail.crtDt}</div>
+              </div>
+              <div className={styles.frameItem}>
+                <div className={styles.label}>마지막 수정일</div>
+                <div className={styles.value}>{detail.modDt || "없음"}</div>
+                <div className={styles.label}>삭제일</div>
+                <div className={styles.value}>
+                  {detail.deleteDate || "없음"}
                 </div>
-              </>
-            ) : (
-              <>
-                <div className={styles.frameItem}>
-                  <div className={styles.label}>{data.manager}</div>
-                  <input
-                    className={styles.value}
-                    placeholder={data.manager}
-                  ></input>
-                  <div className={styles.label}>{data.email}</div>
-                  <input
-                    className={styles.value}
-                    placeholder={data.email}
-                  ></input>
-                  <div className={styles.label}>{data.managerCrtDt}</div>
-                  <div className={styles.value}>{data.managerCrtDt}</div>
+                <div className={styles.label}>삭제 사유</div>
+                <div className={styles.value}>
+                  {detail.deleteComment || "없음"}
                 </div>
-                <div className={styles.frameItem}>
-                  <div className={styles.label}>{data.lastMdf}</div>
-                  <div className={styles.value}>{data.lastMdf}</div>
-                  <div className={styles.label}>{data.unableDate}</div>
-                  <div className={styles.value}>{data.unableDate}</div>
-                  <div className={styles.label}>{data.unableComment}</div>
-                  <div className={styles.value}>{data.unableComment}</div>
+              </div>
+            </>
+          ) : (
+            <>
+              <div className={styles.frameItem}>
+                <>
+                  <div className={styles.label}>아이디</div>
+
+                  {isDisabled ? (
+                    <div className={styles.value}>{managerId}</div>
+                  ) : (
+                    <InputGroup
+                      value={managerId}
+                      onChange={(e) => setManagerId(e.target.value)}
+                    />
+                  )}
+                </>
+                <>
+                  <div className={styles.label}>이메일</div>
+
+                  {isDisabled ? (
+                    <div className={styles.value}>{managerEmail}</div>
+                  ) : (
+                    <InputGroup
+                      value={managerEmail}
+                      onChange={(e) => setManagerEmail(e.target.value)}
+                    />
+                  )}
+                  <div className={styles.label}>이름</div>
+                  {isDisabled ? (
+                    <div className={styles.value}>{name}</div>
+                  ) : (
+                    <InputGroup
+                      value={userName}
+                      onChange={(e) => setUserName(e.target.value)}
+                    />
+                  )}
+                </>
+              </div>
+              <div className={styles.frameItem}>
+                <div className={styles.label}>생성일</div>
+                <div className={styles.value}>{detail.crtDt}</div>
+                <div className={styles.label}>상태 코멘트</div>
+                <div className={styles.value}>{detail.stateComment}</div>
+                <div className={styles.label}>마지막 수정일</div>
+                <div className={styles.value}>{detail.modDt || "없음"}</div>
+                <div className={styles.label}>상태변경일</div>
+                <div className={styles.value}>
+                  {detail.modStateDt || "없음"}
                 </div>
-              </>
-            )}
-          </>
+              </div>
+            </>
+          )}
         </div>
-        <Table columns={tableHeaders} data={TableDataDetail} />
+
+        {/* managerDetail일 때 비밀번호 변경 이력 */}
+        {name === "managerDetail" && (
+          <Table
+            columns={tableHeadersManager}
+            data={(detail.historyVo || []).map((item, index) => ({
+              ...item,
+              pchId: index + 1,
+            }))}
+          />
+        )}
+
         <div className={styles.buttonGroup}>
           {name === "managerDetail" ? (
             <>
-              <Button variant="primary" text="초기화" />
-              <Button variant="outline" text="비활성화" />
-              <Button variant="success" text="저장" />
+              <Button variant="primary" text="초기화" disabled={isDisabled} />
+              <Button
+                variant={isDisabled ? "success" : "danger"}
+                text={isDisabled ? "활성화" : "비활성화"}
+                onClick={handleStateChange}
+              />
+              {!isDisabled && (
+                <Button
+                  variant="success"
+                  text="저장"
+                  onClick={handleModalChange}
+                />
+              )}
             </>
           ) : (
             <>
@@ -125,15 +236,51 @@ const Detail = ({ name }) => {
           )}
         </div>
       </div>
+
+      {/* userDetail일 때 설문 이력 */}
       {name === "userDetail" && (
-        <>
-          <div className={styles.wrapper}>
-            <h1 className={styles.alignCenter}>{data.userName}설문이력</h1>
-            <Table columns={tableHeadersSurvey} data={TableDataSurveyList} />
-          </div>
-        </>
+        <div className={styles.wrapper}>
+          <h1 className={styles.alignCenter}>{detail.userName} 설문이력</h1>
+          <Table columns={tableHeadersUser} data={detail.surveyList || []} />
+        </div>
       )}
+      <Modal
+        dialogRef={dialogRef}
+        title="계정상태변경"
+        onConfirm={modalStateChange}
+        onClose={() => console.log("닫힘")}
+      >
+        {isDisabled
+          ? " 선택한 계정을 활성화하시겠습니까?"
+          : " 선택한 계정을 비활성화하시겠습니까?"}
+        <div className={styles.modalDivWrapper}>
+          <div className={styles.modalSelectedData}>{id}</div>
+        </div>
+        <InputGroup
+          onChange={(e) => setModalInputComment(e.target.value)}
+          label="변경사유"
+          type="text"
+          placeholder="사유를 입력해주세요"
+        />
+      </Modal>
+      <Modal
+        dialogRef={dialogRef2}
+        title="계정 정보를 변경하시겠습니까?"
+        onConfirm={modalManagerInfoChange}
+        onClose={() => console.log("닫힘")}
+      >
+        변경한 정보를 저장하시겠습니까?
+        <div className={styles.modalDivWrapper}>
+          <div className={styles.modalSelectedData}>아이디 : {managerId}</div>
+
+          <div className={styles.modalSelectedData}>
+            이메일 : {managerEmail}
+          </div>
+          <div className={styles.modalSelectedData}>이름 : {userName}</div>
+        </div>
+      </Modal>
     </>
   );
 };
+
 export default Detail;
