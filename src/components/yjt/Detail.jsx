@@ -3,13 +3,14 @@ import Button from "../common/button/Button";
 import Table from "../common/table/Table";
 import {
   fetchManagerDetail,
+  resetManagerPassword,
   stateChangeManagers,
   updateManagerInfo,
 } from "./fetch/fetch";
 import { useEffect, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import InputGroup from "../common/inputGroup/InputGroup";
-import Modal from "../common/Modal/Modal";
+import Modal, { InfoModal } from "../common/Modal/Modal";
 
 const tableHeadersManager = [
   { header: "번호", key: "pchId", width: "50px" },
@@ -34,6 +35,36 @@ const Detail = ({ name }) => {
   const [managerId, setManagerId] = useState("");
   const [managerEmail, setManagerEmail] = useState("");
   const [userName, setUserName] = useState("");
+  const [passwordResetComment, setPasswordResetComment] = useState("");
+  const [resetPasswordData, setResetPasswordData] = useState([]);
+  const passwordModalRef = useRef();
+  const passwordResetModalRef = useRef();
+  const submitPasswordReset = async () => {
+    if (!passwordResetComment.trim()) {
+      alert("변경 사유를 입력해주세요.");
+      return;
+    }
+
+    try {
+      const result = await resetManagerPassword([id], passwordResetComment);
+
+      setResetPasswordData(result);
+      passwordResetModalRef.current.close();
+      passwordModalRef.current.showModal();
+
+      setPasswordResetComment("");
+    } catch (err) {
+      console.error(err);
+      alert("비밀번호 초기화 실패");
+    }
+  };
+  const handleCopyPassword = async (id, password) => {
+    await navigator.clipboard.writeText(password);
+    alert(`${password} 복사 완료`);
+  };
+  const handlePasswordReset = () => {
+    passwordResetModalRef.current.showModal();
+  };
   const handleStateChange = () => {
     dialogRef.current.showModal();
   };
@@ -214,7 +245,12 @@ const Detail = ({ name }) => {
         <div className={styles.buttonGroup}>
           {name === "managerDetail" ? (
             <>
-              <Button variant="primary" text="초기화" disabled={isDisabled} />
+              <Button
+                variant="primary"
+                text="초기화"
+                disabled={isDisabled}
+                onClick={handlePasswordReset}
+              />
               <Button
                 variant={isDisabled ? "success" : "danger"}
                 text={isDisabled ? "활성화" : "비활성화"}
@@ -279,6 +315,46 @@ const Detail = ({ name }) => {
           <div className={styles.modalSelectedData}>이름 : {userName}</div>
         </div>
       </Modal>
+      <Modal
+        dialogRef={passwordResetModalRef}
+        title="비밀번호 초기화"
+        onConfirm={submitPasswordReset}
+      >
+        선택한 계정의 비밀번호를 초기화하시겠습니까?
+        <div className={styles.modalDivWrapper}>
+          <div className={styles.modalSelectedData}>{id}</div>
+        </div>
+        <InputGroup
+          onChange={(e) => setPasswordResetComment(e.target.value)}
+          label="변경사유"
+          type="text"
+          placeholder="사유를 입력해주세요"
+        />
+      </Modal>
+      <InfoModal
+        dialogRef={passwordModalRef}
+        title="초기화 비밀번호"
+        onConfirm={async () => {
+          alert("확인 완료");
+        }}
+      >
+        <div className={styles.warningText}>
+          ⚠ 확인 버튼을 누르면 다시 비밀번호를 확인할 수 없습니다. 반드시 복사
+          후 진행해주세요.
+        </div>
+        {resetPasswordData?.map((item) => (
+          <div className={styles.modalSelectedData} key={item.id}>
+            <div className={styles.modalDivWrapper}>{item.resetPassword}</div>
+
+            <button
+              className={styles.copyButton}
+              onClick={() => handleCopyPassword(item.id, item.resetPassword)}
+            >
+              복사
+            </button>
+          </div>
+        ))}
+      </InfoModal>
     </>
   );
 };

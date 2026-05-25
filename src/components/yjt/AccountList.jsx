@@ -7,9 +7,13 @@ import Select from "../common/Select/Select";
 import Pagination from "../common/pagination/Pagination";
 import { useEffect, useRef, useState } from "react";
 import InputGroup from "../common/inputGroup/InputGroup.jsx";
-import { fetchManagerList, stateChangeManagers } from "./fetch/fetch.js";
+import {
+  fetchManagerList,
+  resetManagerPassword,
+  stateChangeManagers,
+} from "./fetch/fetch.js";
 import SearchInputBox from "./SearchInputBox.jsx";
-import Modal from "../common/Modal/Modal.jsx";
+import Modal, { InfoModal } from "../common/Modal/Modal.jsx";
 const getStatusClass = (status) => {
   switch (status) {
     case "Y":
@@ -46,7 +50,7 @@ const AccountList = ({ name }) => {
   const [pagination, setPagination] = useState({});
   const [error, setError] = useState("");
   const [isEditMode, setIsEditMode] = useState(false);
-  const [selectedIds, setSelectedIds] = useState([]);
+  const [selectedId, setSelectedId] = useState([]);
   const [isAllSelected, setIsAllSelected] = useState(false);
   const [curPage, setCurPage] = useState(1);
   const [currentPage, setCurrentPage] = useState(1);
@@ -54,25 +58,78 @@ const AccountList = ({ name }) => {
   const [searchType, setSearchType] = useState("name"); // 기본값: 이름
   const [searchKeyword, setSearchKeyword] = useState("");
   const [modalInputComment, setModalInputComment] = useState("");
+  const [resetPasswordData, setResetPasswordData] = useState([]);
+  const passwordModalRef = useRef();
 
   const itemPerPage = pagination?.listSize || pageSelectCount; // 한 페이지에 10개씩 보여줌
   // 현재 페이지 데이터 계산
   const startIndex = (currentPage - 1) * itemPerPage;
   const currentData = managers.slice(startIndex, startIndex + itemPerPage);
+  const [passwordResetComment, setPasswordResetComment] = useState("");
   console.log(currentData);
 
   const dialogRef = useRef();
+  const passwordResetModalRef = useRef();
+  const submitPasswordReset = async () => {
+    if (!passwordResetComment.trim()) {
+      alert("변경 사유를 입력해주세요.");
+      return;
+    }
+
+    try {
+      const result = await resetManagerPassword(
+        selectedId,
+        passwordResetComment,
+      );
+      setResetPasswordData(result);
+
+      passwordModalRef.current.showModal();
+
+      setSelectedId([]);
+      setIsAllSelected(false);
+
+      setPasswordResetComment("");
+    } catch (err) {
+      alert("비밀번호 초기화 실패");
+    }
+  };
+
   const handleStateChange = async () => {
-    if (selectedIds.length === 0) {
+    if (selectedId.length === 0) {
       alert("비활성화할 계정을 선택하세요.");
       return;
     }
     // 모달 열기
     dialogRef.current.showModal();
   };
+  const handlePasswordReset = () => {
+    if (selectedId.length === 0) {
+      alert("계정을 선택하세요.");
+      return;
+    }
 
+    passwordResetModalRef.current.showModal();
+  };
+  const handleCopyPassword = async (id, password) => {
+    try {
+      await navigator.clipboard.writeText(password);
+
+      alert(`${id} 비밀번호 복사 완료`);
+    } catch (err) {
+      alert("복사 실패");
+    }
+  };
+  const handleCopyAll = async () => {
+    const text = resetPasswordData
+      .map((item) => `${item.id} : ${item.resetPassword}`)
+      .join("\n");
+
+    await navigator.clipboard.writeText(text);
+
+    alert("전체 복사 완료");
+  };
   const modalStateChange = async () => {
-    if (selectedIds.length === 0) {
+    if (selectedId.length === 0) {
       alert("비활성화할 계정을 선택하세요.");
       return;
     }
@@ -82,10 +139,9 @@ const AccountList = ({ name }) => {
     }
 
     try {
-      const result = await stateChangeManagers(selectedIds, modalInputComment);
+      const result = await stateChangeManagers(selectedId, modalInputComment);
       console.log("상태 결과:", result);
 
-      // 삭제 성공 후 다시 목록 불러오기
       const data = await fetchManagerList(0, 10);
       if (data.error) {
         setError(data.error);
@@ -94,7 +150,7 @@ const AccountList = ({ name }) => {
         setPagination(data.pagination);
       }
 
-      setSelectedIds([]);
+      setSelectedId([]);
     } catch (err) {
       setError("삭제 중 오류 발생");
     }
@@ -104,7 +160,7 @@ const AccountList = ({ name }) => {
     setIsEditMode((prev) => !prev);
 
     if (isEditMode) {
-      setSelectedIds([]);
+      setSelectedId([]);
     }
   };
   const handleChange = (e) => {
@@ -118,23 +174,27 @@ const AccountList = ({ name }) => {
   const onPageChangeHandler = (pageNo) => {
     setCurPage(pageNo);
   };
+  const loadManagers = async () => {
+    const data = await fetchManagerList(
+      curPage - 1,
+      pageSelectCount,
+      searchType,
+      searchKeyword,
+    );
 
+    if (data.error) {
+      setError(data.error);
+    } else {
+      setManagers(data.result.result);
+      setPagination(data.pagination);
+    }
+  };
   useEffect(() => {
-    const loadManagers = async () => {
-      const data = await fetchManagerList(
-        curPage - 1,
-        pageSelectCount,
-        searchType,
-        searchKeyword,
-      );
-      if (data.error) {
-        setError(data.error);
-      } else {
-        setManagers(data.result.result);
-        setPagination(data.pagination);
-      }
+    const fetchData = async () => {
+      await loadManagers();
     };
-    loadManagers();
+
+    fetchData();
   }, [curPage, pageSelectCount]);
 
   const handleStatusChange = (value) => {
@@ -191,10 +251,10 @@ const AccountList = ({ name }) => {
             if (e.target.checked) {
               // 전체 선택은 상태 검사 없이 그냥 가능하게 둠
               setIsAllSelected(true);
-              setSelectedIds(currentData.map((m) => m.id));
+              setSelectedId(currentData.map((m) => m.id));
             } else {
               setIsAllSelected(false);
-              setSelectedIds([]);
+              setSelectedId([]);
             }
           }}
         />
@@ -203,13 +263,13 @@ const AccountList = ({ name }) => {
       render: (item) => (
         <input
           type="checkbox"
-          checked={selectedIds.includes(item.id)}
+          checked={selectedId.includes(item.id)}
           onChange={(e) => {
             if (e.target.checked) {
               // 개별 선택 시 상태 비교
-              if (selectedIds.length > 0) {
+              if (selectedId.length > 0) {
                 const firstSelected = managers.find(
-                  (m) => m.id === selectedIds[0],
+                  (m) => m.id === selectedId[0],
                 );
                 if (firstSelected && firstSelected.state !== item.state) {
                   alert("상태가 같은 계정만 선택할 수 있습니다.");
@@ -217,14 +277,14 @@ const AccountList = ({ name }) => {
                 }
               }
 
-              const newSelected = [...selectedIds, item.id];
-              setSelectedIds(newSelected);
+              const newSelected = [...selectedId, item.id];
+              setSelectedId(newSelected);
               if (newSelected.length === currentData.length) {
                 setIsAllSelected(true);
               }
             } else {
-              const newSelected = selectedIds.filter((id) => id !== item.id);
-              setSelectedIds(newSelected);
+              const newSelected = selectedId.filter((id) => id !== item.id);
+              setSelectedId(newSelected);
               setIsAllSelected(false);
             }
           }}
@@ -394,13 +454,19 @@ const AccountList = ({ name }) => {
                 >
                   활성화/비활성화
                 </button>
+                <button
+                  className={`${styles.btn} ${styles.btnPrimary}`}
+                  onClick={handlePasswordReset}
+                >
+                  초기화
+                </button>
               </>
             ) : (
               <button
                 className={`${styles.btn} ${styles.btnDanger}`}
                 onClick={toggleEditMode}
               >
-                비활성화
+                선택옵션
               </button>
             )}
           </div>
@@ -435,8 +501,8 @@ const AccountList = ({ name }) => {
 
         <div className={styles.buttonGroup}>
           <Button variant="success" text="Excel" />
-          <Button variant="primary" text="초기화" />
-          <Button variant="danger" text="삭제" />
+          {/* <Button variant="primary" text="초기화" />
+          <Button variant="danger" text="삭제" /> */}
         </div>
       </div>
       <Modal
@@ -448,7 +514,7 @@ const AccountList = ({ name }) => {
       >
         선택한 계정을 비활성화하시겠습니까?
         <div className={styles.modalDivWrapper}>
-          {selectedIds.map((id) => (
+          {selectedId.map((id) => (
             <div key={id} className={styles.modalSelectedData}>
               {id}
             </div>
@@ -461,6 +527,64 @@ const AccountList = ({ name }) => {
           placeholder="사유를 입력해주세요"
         />
       </Modal>
+      <Modal
+        dialogRef={passwordResetModalRef}
+        title="비밀번호 초기화"
+        onConfirm={submitPasswordReset}
+        onClose={() => console.log("닫힘")}
+      >
+        선택한 계정의 비밀번호를 초기화하시겠습니까?
+        <div className={styles.modalDivWrapper}>
+          {selectedId.map((id) => (
+            <div key={id} className={styles.modalSelectedData}>
+              {id}
+            </div>
+          ))}
+        </div>
+        <InputGroup
+          onChange={(e) => setPasswordResetComment(e.target.value)}
+          label="변경사유"
+          type="text"
+          placeholder="사유를 입력해주세요"
+        />
+      </Modal>
+      <InfoModal
+        dialogRef={passwordModalRef}
+        title="초기화 비밀번호"
+        onConfirm={async () => {
+          alert("비밀번호 확인이 완료되었습니다.");
+
+          await loadManagers();
+        }}
+      >
+        <div className={styles.warningText}>
+          ⚠ 확인 버튼을 누르면 다시 비밀번호를 확인할 수 없습니다. 반드시 복사
+          후 진행해주세요.
+        </div>
+
+        <button className={styles.copyButton} onClick={handleCopyAll}>
+          전체 복사
+        </button>
+
+        <div className={styles.resetPasswordWrapper}>
+          {resetPasswordData?.map((item) => (
+            <div key={item.id} className={styles.resetPasswordItem}>
+              <div className={styles.resetPasswordInfo}>
+                <div className={styles.resetId}>{item.id}</div>
+
+                <div className={styles.resetPassword}>{item.resetPassword}</div>
+              </div>
+
+              <button
+                className={styles.copyButton}
+                onClick={() => handleCopyPassword(item.id, item.resetPassword)}
+              >
+                복사
+              </button>
+            </div>
+          ))}
+        </div>
+      </InfoModal>
     </>
   );
 };

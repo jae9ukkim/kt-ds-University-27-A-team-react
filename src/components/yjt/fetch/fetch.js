@@ -128,3 +128,29 @@ export const updateManagerInfo = async (
     throw err;
   }
 };
+export const resetManagerPassword = async (id, modRsn) => {
+  try {
+    const response = await fetch(
+      "http://localhost:8080/api/manager/passwordReset",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          id,
+          modRsn,
+        }),
+      },
+    );
+
+    if (!response.ok) {
+      throw new Error("비밀번호 초기화 실패");
+    }
+
+    return await response.json();
+  } catch (err) {
+    console.error(err);
+    throw err;
+  }
+};

@@ -65,3 +65,37 @@
   color: #d32f2f;
   font-weight: 600;
 }
+.copyButton {
+  border: none;
+  background: #007bff;
+  color: white;
+
+  padding: 8px 14px;
+  border-radius: 6px;
+
+  cursor: pointer;
+}
+.modalSelectedData {
+  flex-direction: row;
+  gap: 8px;
+  display: flex;
+  padding: 6px 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background: #f9f9f9;
+  justify-content: center;
+  align-items: center;
+}
+.warningText {
+  margin-bottom: 16px;
+  padding: 12px;
+  border-radius: 8px;
+  background-color: #fff3cd;
+  color: #856404;
+  font-size: 14px;
+}
+.modalDivWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
