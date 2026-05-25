@@ -2,7 +2,14 @@ import { useImperativeHandle, useRef } from "react";
 import styles from "./Modal.module.css";
 import Button from "../button/Button";
 
-const Modal = ({ dialogRef, title, onConfirm, onClose, children }) => {
+const Modal = ({
+  dialogRef,
+  title,
+  onConfirm,
+  onClose,
+  children,
+  isDisabled,
+}) => {
   const modalRef = useRef();
 
   useImperativeHandle(dialogRef, () => ({
@@ -23,7 +30,7 @@ const Modal = ({ dialogRef, title, onConfirm, onClose, children }) => {
     onClose?.();
     modalRef.current.close();
   };
-
+  // console.log("isDisabled", isDisabled);
   return (
     <dialog className={styles.modal} ref={modalRef} onClose={handleClose}>
       <div className={styles.modal_header}>
@@ -31,7 +38,12 @@ const Modal = ({ dialogRef, title, onConfirm, onClose, children }) => {
       </div>
       <div className={styles.modal_body}>{children}</div>
       <div className={styles.modal_footer}>
-        <Button text="확인" onClick={handleConfirm} variant="primary" />
+        <Button
+          text="확인"
+          onClick={handleConfirm}
+          variant="primary"
+          disabled={isDisabled}
+        />
         <Button text="취소" onClick={handleClose} variant="primary" />
       </div>
     </dialog>

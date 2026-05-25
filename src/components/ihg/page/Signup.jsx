@@ -495,7 +495,11 @@ const Signup = () => {
         <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
           <Button
             text="등록하기"
-            onClick={handleRegister}
+            onClick={() => {
+              if (canRegister) {
+                handleRegister();
+              }
+            }}
             disabled={!canRegister}
             variant={canRegister ? "primary" : "disabled"}
           />

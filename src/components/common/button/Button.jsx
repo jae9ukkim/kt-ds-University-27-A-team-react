@@ -7,9 +7,16 @@ const Button = ({
   onClick, // 클릭이벤트
   type = "button",
   variant = "primary", // module.css 적용 결정 - css 이름 확인
+  disabled = false, // 버튼 비활성화 여부
 }) => {
+  // console.log("Button disabled", disabled);
   return (
-    <button type={type} className={styles[variant]} onClick={onClick}>
+    <button
+      type={type}
+      className={styles[variant]}
+      onClick={onClick}
+      disabled={disabled}
+    >
       {text}
     </button>
   );
