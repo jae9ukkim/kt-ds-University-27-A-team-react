@@ -1,7 +1,7 @@
 import { useDispatch, useSelector } from "react-redux";
 import FirstPage from "../../../pages/manager/survey/regist/FirstPage.jsx";
 import SecondPage from "../../../pages/manager/survey/regist/SecondPage.jsx";
-import { useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import { fetchSurveyDetail } from "../../../components/kjg/fetch/surveyFetch.js";
 import {
   resetSurveyState,
@@ -9,6 +9,9 @@ import {
   setSurveyInfo,
   setViewMode,
 } from "../../../store/slices/surveySlice.js";
+import Modal, { InfoModal } from "../../../components/common/Modal/Modal.jsx";
+import { useNavigate } from "react-router-dom";
+import { registSurvey } from "../../../pages/manager/survey/fetch/surveyFetch.js";
 
 /**
  * 설문 등록 메인 컴포넌트
@@ -22,6 +25,15 @@ const SurveyRegistLayout = () => {
   const viewMode = useSelector((state) => state.survey.viewMode);
   const dispatch = useDispatch();
   const surveyInfo = useSelector((state) => state.survey.surveyInfo);
+
+  const navigate = useNavigate();
+  const modalRef = useRef();
+  const infoModalRef = useRef();
+  const [modalTitle, setModalTitle] = useState();
+  const [modalContents, setModalContents] = useState();
+  const [confirmHandler, setConfirmHandler] = useState();
+  const userInfo = useSelector((state) => state.user.userInfo);
+  const surveyFields = useSelector((state) => state.survey.surveyFields);
 
   useEffect(() => {
     if (surveyInfo.srvyId) {
@@ -40,10 +52,55 @@ const SurveyRegistLayout = () => {
     }
   }, [surveyInfo.srvyId, dispatch]);
 
+  const onClickSaveHandler = () => {
+    setModalTitle("설문저장");
+    setModalContents("설문을 저장하시겠습니까?");
+    setConfirmHandler(() => async () => {
+      const registResult = await registSurvey(
+        userInfo,
+        surveyInfo,
+        surveyFields,
+      );
+      if (registResult.error) {
+        alert(registResult.error);
+        return;
+      }
+      setModalTitle("저장결과");
+
+      if (!registResult.result) {
+        setModalContents("저장에 실패했습니다");
+        setConfirmHandler(() => infoModalRef.current.close);
+      } else {
+        setModalContents("저장에 성공했습니다");
+        setConfirmHandler(() => () => {
+          infoModalRef.current.close();
+          // slice 초기화
+          dispatch(resetSurveyState());
+          // navigate(`/admin/survey/${surveyType}/list`);
+          navigate(`/admin/survey/demand/list`);
+        });
+      }
+      infoModalRef.current.showModal();
+    });
+    modalRef.current.showModal();
+  };
+
   return (
     <>
       {viewMode === "firstPage" && <FirstPage />}
-      {viewMode === "secondPage" && <SecondPage />}
+      {viewMode === "secondPage" && <SecondPage onSave={onClickSaveHandler} />}
+
+      <Modal dialogRef={modalRef} title={modalTitle} onConfirm={confirmHandler}>
+        <div>{modalContents}</div>
+      </Modal>
+
+      <InfoModal
+        dialogRef={infoModalRef}
+        title={modalTitle}
+        onConfirm={confirmHandler}
+      >
+        <div>{modalContents}</div>
+      </InfoModal>
     </>
   );
 };

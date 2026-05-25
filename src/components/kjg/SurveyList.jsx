@@ -1,25 +1,23 @@
 import { Link, useNavigate } from "react-router-dom";
-import surveyListData from "./surveys.json";
 import { useEffect, useRef, useState } from "react";
 import surveyStyles from "./Survey.module.css";
 import Button from "../common/button/Button";
 import Modal from "../common/Modal/Modal";
 import MergeTable from "../common/mergeTable/MergeTable";
-import { fetchSurveyList } from "./fetch/surveyFetch";
+import { fetchSurveyList, fetchUpdateSurveyState } from "./fetch/surveyFetch";
 import Pagination from "../common/pagination/Pagination";
-import { useDispatch, useSelector } from "react-redux";
+import { useDispatch } from "react-redux";
 import { setSurveyId } from "../../store/slices/surveySlice";
 
 const SurveyList = ({ surveyType }) => {
   // const [surveys, setSurveys] = useState(surveyListData.surveys);
   const [surveys, setSurveys] = useState([]);
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  // const [isModalOpen, setIsModalOpen] = useState(false);
 
   const modalRef = useRef();
+  const infoModalRef = useRef();
   const [modalTitle, setModalTitle] = useState();
   const [modalContents, setModalContents] = useState();
-  // const [surveyState, setSurveyState] = useState(state);
+  const [surveyState, setSurveyState] = useState();
   const [confirmHandler, setConfirmHandler] = useState();
   const [error, setError] = useState("");
   const [pagination, setPagination] = useState({});
@@ -28,21 +26,39 @@ const SurveyList = ({ surveyType }) => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
-  const onClickChangeStateHandler = (surveyState) => {
-    console.log("상태 변경");
+  const onClickChangeStateHandler = (surveyId, surveyState, e) => {
+    e.preventDefault();
+
     let nextState;
+    const originState = surveyState;
     setModalTitle("작성 상태 변경");
 
-    modalRef.current.close();
-    setConfirmHandler(() => {
-      console.log(surveyState);
-      if (surveyState === "작성중") {
-        nextState = "진행중";
-      } else if (surveyState === "진행중") {
-        nextState = "완료";
+    if (surveyState === "완료") {
+      return;
+    } else if (surveyState === "작성중") {
+      nextState = "진행중";
+    } else if (surveyState === "진행중") {
+      nextState = "완료";
+    }
+    setModalContents(`작성 상태를 ${nextState}(으)로 변경하시겠습니까?`);
+
+    // modalRef.current.close();
+    setConfirmHandler(() => async () => {
+      setSurveyState(nextState);
+      const fetchResult = await fetchUpdateSurveyState(
+        surveyType,
+        surveyId,
+        nextState,
+      );
+
+      if (!fetchResult.result) {
+        setModalContents("변경에 실패했습니다");
+        setConfirmHandler(() => () => {
+          infoModalRef.current.close();
+          setSurveyState(originState);
+        });
+        infoModalRef.current.showModal();
       }
-      setModalContents(`작성 상태를 변경하시겠습니까?`);
-      // setSurveyState(nextState);
     });
     modalRef.current.showModal();
   };
@@ -62,7 +78,7 @@ const SurveyList = ({ surveyType }) => {
       }
     };
     loadSurveyList();
-  }, [curPage]);
+  }, [curPage, surveyState]);
 
   // 데이터 구조 변환
   useEffect(() => {
@@ -186,7 +202,11 @@ const SurveyList = ({ surveyType }) => {
       key: "stateChange",
       render: (item) => ({
         content: (
-          <Link onClick={() => onClickChangeStateHandler(item.surveyState)}>
+          <Link
+            onClick={(e) =>
+              onClickChangeStateHandler(item.srvyId, item.state, e)
+            }
+          >
             {" "}
             {item.state}
           </Link>

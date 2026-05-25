@@ -42,6 +42,7 @@ import UserInquiryListPage from "../components/psj/member/pages/UserInquiryListP
 import UserInquiryContentPage from "../components/psj/member/pages/UserInquiryContentPage.jsx";
 import UserAllInquiryListPage from "../components/psj/member/pages/UserAllInquiryListPage.jsx";
 import UserInquiryFixPage from "../components/psj/member/pages/UserInquiryFixPage.jsx";
+import SurveyUpdateLayout from "../layout/adminSurveyLayout/update/SurveyUpdateLayout.jsx";
 
 const MainRouter = () => {
   const router = createBrowserRouter([
@@ -247,6 +248,10 @@ const MainRouter = () => {
                 {
                   path: "participant",
                   element: <SurveyParticipantsListLayout />, // 설문 참여자 목록 보기
+                },
+                {
+                  path: ":surveyType/update/:surveyId",
+                  element: <SurveyUpdateLayout />, // 설문 수정
                 },
               ],
             },
