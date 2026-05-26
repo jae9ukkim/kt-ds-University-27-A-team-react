@@ -55,7 +55,8 @@ const UserInquiryContentPage = () => {
       </div>
       <div>
         <div>
-          답변 내용: <div>{inquiry.answerId ?? "아직 답변이 없습니다."}</div>
+          답변 내용:{" "}
+          <div>{inquiry.answerVO.answerContent ?? "아직 답변이 없습니다."}</div>
         </div>
         <div>
           첨부파일:

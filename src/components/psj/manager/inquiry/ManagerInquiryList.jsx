@@ -32,9 +32,7 @@ const ManagerInquiryList = () => {
 
   const getWaitDay = (regDt) => {
     const today = new Date();
-    console.log("22222222", today);
     const writeDate = new Date(regDt);
-    console.log("333333333", writeDate);
     return Math.floor((today - writeDate) / (1000 * 60 * 60 * 24));
   };
   useEffect(() => {

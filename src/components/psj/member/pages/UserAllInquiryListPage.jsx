@@ -31,8 +31,8 @@ const UserAllInquiryListPage = () => {
     fetchInquiries();
   }, []);
 
-  const gotoDetailHandler = (id) => {
-    navigate(`/user/inquiry/${id}`);
+  const gotoDetailHandler = (questionBoardId) => {
+    navigate(`/user/inquiry/${questionBoardId}`);
   };
 
   const columns = [
@@ -46,7 +46,10 @@ const UserAllInquiryListPage = () => {
       header: "제목",
       key: "title",
       render: (item) => (
-        <div onClick={gotoDetailHandler} style={{ cursor: "pointer" }}>
+        <div
+          onClick={() => gotoDetailHandler(item.questionBoardId)}
+          style={{ cursor: "pointer" }}
+        >
           {item.isSecret ? item.title : "비밀글입니다."}
         </div>
       ),

@@ -130,7 +130,7 @@ const MainRouter = () => {
               element: <ManagerInquiryList />,
             },
             {
-              path: "inquiry/:id",
+              path: "inquiry/:questionBoardId",
               element: <ManagerInquiryDetailPage />,
             },
             {

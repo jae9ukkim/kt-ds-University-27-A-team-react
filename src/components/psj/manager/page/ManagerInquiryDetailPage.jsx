@@ -1,54 +1,144 @@
-import { useParams } from "react-router-dom";
-import { useState } from "react";
+import { useNavigate, useParams } from "react-router-dom";
+import { useEffect, useState } from "react";
 import Textarea from "../../../common/textarea/Textarea";
 import Button from "../../../common/button/Button";
 import Table from "../../../common/table/Table";
+import Card from "../../../common/card/Card";
 
 const ManagerInquiryDetailPage = () => {
-  const { id } = useParams();
-  const [answer, setAnswer] = useState("대기");
+  const { questionBoardId } = useParams();
+  const navigate = useNavigate();
+  const [inquiries, setInquiries] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
-  const inquiryData = {
-    registrant: "김*당",
-    company: "가나다라마바사아자",
-    registeredAt: "2026-04-26 13:01:24",
-    updatedAt: "2026-04-26 13:01:24",
-    answerDueDay: "3일",
-    answerRegistrant: "관리자 A",
-    answerRegisteredAt: "2026-04-26 13:01:24",
-    answerCount: "n회",
+  const getWaitDay = (regDt) => {
+    const today = new Date();
+    const writeDate = new Date(regDt);
+    return Math.floor((today - writeDate) / (1000 * 60 * 60 * 24));
   };
+  useEffect(() => {
+    const fetchInquiries = async () => {
+      const token = localStorage.getItem("accessToken");
+      try {
+        const response = await fetch(
+          `http://localhost:8080/api/findInquiry/${questionBoardId}`,
+          {
+            headers: { Authorization: token },
+          },
+        );
+
+        if (!response.ok) {
+          throw new Error(`HTTP error! status: ${response.status}`);
+        }
+
+        const data = await response.json();
+        console.log("백엔드에서 넘어온 전체 데이터:", data);
+        setInquiries(data.result?.result ?? []);
+      } catch (err) {
+        console.error("문의 목록 조회 실패:", err);
+        setError("데이터를 불러오는 데 실패했습니다.");
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchInquiries();
+  }, [questionBoardId]);
 
   const columns = [
-    { header: "등록자", key: "registrant" },
-    { header: "회사명", key: "company" },
-    { header: "등록일", key: "registeredAt" },
-    { header: "수정일", key: "updatedAt" },
-    { header: "답변 대기일", key: "answerDueDay" },
-    { header: "답변 등록자", key: "answerRegistrant" },
-    { header: "답변 등록일", key: "answerRegisteredAt" },
+    {
+      header: "등록자",
+      key: "registrant",
+      render: (row) => row.memberVO?.name,
+    },
+    {
+      header: "회사명",
+      key: "company",
+      render: (row) => row.memberVO?.company,
+    },
+    {
+      header: "등록일",
+      key: "registeredAt",
+      render: (row) => row.memberInquiryBoardVO?.regDt,
+    },
+    {
+      header: "수정일",
+      key: "updatedAt",
+      render: (row) => row.memberInquiryBoardVO?.mdfyDt,
+    },
+    {
+      header: "답변 대기일",
+      key: "answerDueDay",
+      render: (row) => `${getWaitDay(row.memberInquiryBoardVO?.regDt)}일`,
+    },
+    {
+      header: "답변 등록자",
+      key: "answerRegistrant",
+      render: (row) => row.managerVO?.name,
+    },
+    {
+      header: "답변 등록일",
+      key: "answerRegisteredAt",
+      render: (row) => row.answerVO?.answerRegistrationDate,
+    },
     { header: "답변 횟수", key: "answerCount" },
   ];
 
-  const onAnswerHandler = () => {
-    setAnswer("완료");
+  const [answerContent, setAnswerContent] = useState("");
+
+  const onAnswerHandler = async () => {
+    const token = localStorage.getItem("accessToken");
+
+    try {
+      const formData = new URLSearchParams();
+      formData.append("answerContent", answerContent);
+
+      const response = await fetch(
+        `http://localhost:8080/api/inquiryAnswerWrite/${questionBoardId}`,
+        {
+          method: "POST",
+          headers: {
+            Authorization: token,
+            "Content-Type": "application/x-www-form-urlencoded",
+          },
+          body: formData.toString(),
+        },
+      );
+
+      const data = await response.json();
+
+      if (data.result) {
+        alert("답변완료");
+        setAnswerContent("");
+      } else {
+        alert(data.message || "답변 등록 실패");
+      }
+    } catch (err) {
+      console.error("등록 실패: ", err);
+    }
   };
+
+  if (loading) return <div>로딩중 ...</div>;
+  if (error) return <div>{error}</div>;
 
   return (
     <>
       <div>
-        <h2>{id}번의 문의 제목</h2>
+        <h2>{questionBoardId}번의 문의 제목</h2>
         <p>
-          상태: <strong>{answer}</strong>
+          상태: <strong>{inquiries[0]?.memberInquiryBoardVO?.status}</strong>
         </p>
 
-        <Table columns={columns} data={[inquiryData]} />
-
-        <p>문의 내용: .....</p>
+        <Table columns={columns} data={inquiries} />
+        <p>문의 내용: {inquiries[0]?.memberInquiryBoardVO?.content}</p>
       </div>
 
       <div>
-        <Textarea placeholder="답변을 등록해주세요!!" />
+        <Textarea
+          placeholder="답변을 등록해주세요!!"
+          value={answerContent}
+          onChange={(e) => setAnswerContent(e.target.value)}
+        />
         <Button text="답변하기" onClick={onAnswerHandler} />
       </div>
     </>
