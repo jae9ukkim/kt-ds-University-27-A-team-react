@@ -1,91 +1,136 @@
 import { datas } from "./data/PageData";
-import TableData from "./data/TableData";
 import styles from "./css/LoginHistory.module.css";
 import Select from "../common/Select/Select";
 import Table from "../common/table/Table";
 import Button from "../common/button/Button";
 import InputGroup from "../common/inputGroup/InputGroup";
-// 상태 스타일 함수
+import { useEffect, useState } from "react";
+import { fetchLoginHistoryList } from "./fetch/fetch";
+const managerAndUserSelectData = [
+  {
+    name: "전체보기",
+    value: "ROLE_SUPER",
+  },
+  {
+    name: "관리자",
+    value: "ROLE_MANAGER",
+  },
+  {
+    name: "일반사용자",
+    value: "ROLE_MEMBER",
+  },
+];
+const stateData = [
+  {
+    value: "전체",
+  },
+  {
+    value: "성공",
+  },
+  {
+    value: "실패",
+  },
+  {
+    value: "잠금",
+  },
+];
+const tableHeaders = [
+  {
+    header: "번호",
+    key: "id",
+  },
+  {
+    header: "권한",
+    key: "role",
+  },
+  {
+    header: "사용자 이름",
+    key: "name",
+  },
+  {
+    header: "회사명",
+    key: "company",
+  },
+  {
+    header: "상태",
+    key: "blockYn",
+
+    render: (item, tableStyles) => (
+      <span
+        className={`${tableStyles.blockYn} ${tableStyles[getStatusClass(item.blockYn)]}`}
+      >
+        {item.blockYn}
+      </span>
+    ),
+  },
+  {
+    header: "로그인시간",
+    key: "loginDt",
+  },
+  {
+    header: "로그인IP",
+    key: "loginIp",
+  },
+  {
+    header: "누적실패횟수",
+    key: "lgnFailCnt",
+  },
+];
 const getStatusClass = (status) => {
   switch (status) {
-    case "일반":
-      return "progress";
+    case "전체":
+      return "";
 
-    case "계정잠금":
-      return "wait";
+    case "성공":
+      return "success";
 
-    case "로그인성공":
-      return "complete";
+    case "실패":
+      return "fail";
+
+    case "잠금":
+      return "lock";
 
     default:
-      return "expired";
+      return "default";
   }
 };
-const LoginHistory = ({ name }) => {
-  const managerAndUserSelectData = [
-    {
-      value: "전체보기",
-    },
-    {
-      value: "관리자",
-    },
-    {
-      value: "사용자",
-    },
-  ];
-  const stateData = [
-    {
-      value: "성공",
-    },
-    {
-      value: "실패",
-    },
-    {
-      value: "잠금",
-    },
-  ];
-  const tableHeaders = [
-    {
-      header: "번호",
-      key: "id",
-    },
-    {
-      header: "권한",
-      key: "role",
-    },
-    {
-      header: "사용자 이름",
-      key: "userName",
-    },
-    {
-      header: "회사명",
-      key: "company",
-    },
-    {
-      header: "상태",
-      key: "status",
 
-      render: (item, tableStyles) => (
-        <span
-          className={`${tableStyles.status} ${tableStyles[getStatusClass(item.status)]}`}
-        >
-          {item.status}
-        </span>
-      ),
-    },
-    {
-      header: "로그인시간",
-      key: "loginTime",
-    },
-    {
-      header: "누적실패횟수",
-      key: "failCount",
-    },
-    {
-      header: "실패사유",
-      key: "failComent",
-    },
-  ];
+const LoginHistory = ({ name }) => {
+  const today = new Date().toISOString().split("T")[0];
+  const [tableData, setTableData] = useState([]);
+  const [search, setSearch] = useState({
+    role: "ROLE_MEMBER",
+    userId: "",
+    userName: "",
+    company: "",
+    loginDt: today,
+    blockYn: "",
+  });
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+
+    setSearch((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+  };
+
+  const loadLoginHistory = async () => {
+    const result = await fetchLoginHistoryList(search);
+
+    console.log(result);
+
+    setTableData(result.result);
+  };
+
+  useEffect(() => {
+    loadLoginHistory();
+  }, []);
+
+  const handleSearch = () => {
+    loadLoginHistory();
+  };
 
   const data = datas[name];
   if (!data) {
@@ -95,40 +140,82 @@ const LoginHistory = ({ name }) => {
     <>
       <div className={styles.wrapper}>
         <h1 className={styles.alignCenter}>{data.title}</h1>
-        <div className={styles.layer}>
-          <div className={styles.frameItem}>
-            <div className={styles.frameItem}>
-              <div className={styles.label}>{data.auth}</div>
-              <Select options={managerAndUserSelectData} variant="cancel" />
+        <div className={styles.searchSection}>
+          <div className={styles.searchGrid}>
+            <div className={styles.searchItem}>
+              <label className={styles.label}>권한</label>
+
+              <Select
+                name="role"
+                value={search.role}
+                onChange={handleChange}
+                options={managerAndUserSelectData}
+                variant="cancel"
+              />
             </div>
-            <div className={styles.frameItemRow}>
-              <div className={styles.frameItem}>
-                <div className={styles.label}>{data.id}</div>
-                <InputGroup placeholder={data.id} />
-              </div>
-              <div className={styles.frameItem}>
-                <div className={styles.label}>{data.company}</div>
-                <InputGroup placeholder={data.company} />
-              </div>
+
+            <div className={styles.searchItem}>
+              <label className={styles.label}>아이디</label>
+
+              <InputGroup
+                name="userId"
+                value={search.userId}
+                onChange={handleChange}
+                placeholder="아이디 입력"
+              />
             </div>
-          </div>
-          <div className={styles.frameItemRow}>
-            <div className={styles.frameItem}>
-              <div className={styles.label}>{data.loginDt}</div>
-              <InputGroup type="date" placeholder={data.loginDt} />
+
+            <div className={styles.searchItem}>
+              <label className={styles.label}>회사명</label>
+
+              <InputGroup
+                name="company"
+                value={search.company}
+                onChange={handleChange}
+                placeholder="회사명 입력"
+              />
             </div>
-            <div className={styles.frameItem}>
-              <div className={styles.label}>상태</div>
-              <Select options={stateData} variant="cancel" />
-              <div className={styles.searchButton}>
-                <Button text="검색" variant="primary" />
-              </div>
+            <div className={styles.searchItem}>
+              <label className={styles.label}>이름</label>
+
+              <InputGroup
+                name="userName"
+                value={search.userName}
+                onChange={handleChange}
+                placeholder="회사명 입력"
+              />
+            </div>
+
+            <div className={styles.searchItem}>
+              <label className={styles.label}>로그인 날짜</label>
+
+              <InputGroup
+                type="date"
+                name="loginDt"
+                value={search.loginDt}
+                onChange={handleChange}
+              />
+            </div>
+
+            <div className={styles.searchItem}>
+              <label className={styles.label}>상태</label>
+
+              <Select
+                name="blockYn"
+                value={search.blockYn}
+                onChange={handleChange}
+                options={stateData}
+                variant="cancel"
+              />
             </div>
           </div>
         </div>
+        <div className={styles.searchButton}>
+          <Button text="검색" variant="primary" onClick={handleSearch} />
+        </div>
 
         <div className={styles.frameItemRowButton}></div>
-        <Table columns={tableHeaders} data={TableData} />
+        <Table columns={tableHeaders} data={tableData} />
         <div className={styles.lbuttonGroup}>
           <Button variant="success" text="EXCEL" />
         </div>

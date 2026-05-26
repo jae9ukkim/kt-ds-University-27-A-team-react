@@ -154,3 +154,32 @@ export const resetManagerPassword = async (id, modRsn) => {
     throw err;
   }
 };
+export const fetchLoginHistoryList = async (search) => {
+  try {
+    const queryParams = new URLSearchParams({
+      role: search.role,
+      id: search.userId,
+      name: search.userName,
+      company: search.company,
+      loginDt: search.loginDt,
+      blockYn: search.blockYn,
+    });
+
+    const response = await fetch(
+      `http://localhost:8080/api/loginHistory?${queryParams}`,
+    );
+
+    if (!response.ok) {
+      throw new Error("로그인 이력 조회 실패");
+    }
+
+    return await response.json();
+  } catch (err) {
+    console.error(err);
+
+    return {
+      result: [],
+      error: "서비스가 잠시 중단되었습니다.",
+    };
+  }
+};
