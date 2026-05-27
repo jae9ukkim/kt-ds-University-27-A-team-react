@@ -1,44 +1,47 @@
-import styles from "./css/Detail.module.css";
-import Button from "../common/button/Button";
-import Table from "../common/table/Table";
-import {
-  fetchManagerDetail,
-  resetManagerPassword,
-  stateChangeManagers,
-  updateManagerInfo,
-} from "./fetch/fetch";
 import { useEffect, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import InputGroup from "../common/inputGroup/InputGroup";
+import {
+  fetchMemberDetail,
+  resetMemberPassword,
+  selectDeleteMember,
+} from "./fetch/fetch";
+import Button from "../common/button/Button";
 import Modal, { InfoModal } from "../common/Modal/Modal";
-
-const tableHeadersManager = [
-  { header: "번호", key: "pchId", width: "50px" },
-  { header: "변경일", key: "pwdModDt", width: "200px" },
-  { header: "변경사유", key: "pwdModRsn", width: "200px" },
-];
-
-const tableHeadersUser = [
-  { header: "번호", key: "pchId", width: "50px" },
-  { header: "변경일", key: "pwdModDt", width: "200px" },
-  { header: "변경사유", key: "pwdModRsn", width: "200px" },
-];
+import InputGroup from "../common/inputGroup/InputGroup";
+import styles from "./css/Detail.module.css";
 
 const MemberDetail = ({ name }) => {
   const navigate = useNavigate();
-  const dialogRef = useRef();
-  const dialogRef2 = useRef();
+  const { id } = useParams();
 
-  const [modalInputComment, setModalInputComment] = useState("");
-  const { id } = useParams(); // URL에서 id 추출
+  const deleteModalRef = useRef();
+  const passwordResetModalRef = useRef();
+  const passwordModalRef = useRef();
+
   const [detail, setDetail] = useState(null);
-  const [managerId, setManagerId] = useState("");
-  const [managerEmail, setManagerEmail] = useState("");
-  const [userName, setUserName] = useState("");
+  const [modalInputComment, setModalInputComment] = useState("");
   const [passwordResetComment, setPasswordResetComment] = useState("");
   const [resetPasswordData, setResetPasswordData] = useState([]);
-  const passwordModalRef = useRef();
-  const passwordResetModalRef = useRef();
+
+  useEffect(() => {
+    const loadDetail = async () => {
+      const result = await fetchMemberDetail(id);
+
+      if (result.error) {
+        alert(result.error);
+        return;
+      }
+
+      setDetail(result.data);
+    };
+
+    loadDetail();
+  }, [id]);
+
+  const handlePasswordReset = () => {
+    passwordResetModalRef.current.showModal();
+  };
+
   const submitPasswordReset = async () => {
     if (!passwordResetComment.trim()) {
       alert("변경 사유를 입력해주세요.");
@@ -46,275 +49,155 @@ const MemberDetail = ({ name }) => {
     }
 
     try {
-      const result = await resetManagerPassword([id], passwordResetComment);
+      const result = await resetMemberPassword([id], passwordResetComment);
+      const resultList = Array.isArray(result) ? result : result.result || [];
 
-      setResetPasswordData(result);
-      passwordResetModalRef.current.close();
-      passwordModalRef.current.showModal();
+      setResetPasswordData(resultList);
 
       setPasswordResetComment("");
+
+      passwordResetModalRef.current.close();
+      passwordModalRef.current.showModal();
     } catch (err) {
       console.error(err);
       alert("비밀번호 초기화 실패");
     }
   };
+
   const handleCopyPassword = async (id, password) => {
-    await navigator.clipboard.writeText(password);
-    alert(`${password} 복사 완료`);
-  };
-  const handlePasswordReset = () => {
-    passwordResetModalRef.current.showModal();
-  };
-  const handleStateChange = () => {
-    dialogRef.current.showModal();
-  };
-  const handleModalChange = () => {
-    dialogRef2.current.showModal();
-  };
-  const modalManagerInfoChange = async () => {
     try {
-      await updateManagerInfo(id, managerId, managerEmail, userName);
-
-      alert("정보 수정 완료");
-
-      navigate("/managerList");
+      await navigator.clipboard.writeText(password);
+      alert(`${id} 비밀번호 복사 완료`);
     } catch (err) {
       console.error(err);
-      alert("정보 수정 실패");
+      alert("복사 실패");
     }
   };
-  useEffect(() => {
-    const loadDetail = async () => {
-      const result = await fetchManagerDetail(id);
-      console.log(result.data);
-      setDetail(result.data);
-      setManagerId(result.data.id);
-      setManagerEmail(result.data.managerEmail);
-      setUserName(result.data.name);
-    };
+  const handleDelete = () => {
+    deleteModalRef.current.showModal();
+  };
 
-    loadDetail();
-  }, [id]);
-  const modalStateChange = async () => {
+  const submitDelete = async () => {
     if (!modalInputComment.trim()) {
-      alert("변경 사유를 입력해주세요.");
+      alert("삭제 사유를 입력해주세요.");
       return;
     }
 
     try {
-      await stateChangeManagers([id], modalInputComment);
+      await selectDeleteMember([id], modalInputComment);
 
-      alert("상태 변경 완료");
+      alert("삭제 처리되었습니다.");
 
-      // 상세 재조회
-      const result = await fetchManagerDetail(id);
-
-      setDetail(result.data);
-      setManagerId(result.data.id);
-      setManagerEmail(result.data.managerEmail);
-      setUserName(result.data.name);
-
-      // 입력 초기화
       setModalInputComment("");
+      deleteModalRef.current.close();
 
-      // 모달 닫기
-      dialogRef.current.close();
+      navigate("/userList");
     } catch (err) {
       console.error(err);
-      alert("상태 변경 실패");
+      alert("삭제 처리 실패");
     }
   };
+
   if (!detail) {
     return <h1>데이터 없음</h1>;
   }
 
-  const isDisabled = detail.state !== "Y";
+  const isDeleted = detail.delYn === "Y";
+
   return (
     <>
       <div className={styles.wrapper}>
-        <h1 className={styles.alignCenter}>
-          {name === "userDetail" ? "사용자 상세" : "매니저 상세"}
-        </h1>
-        {isDisabled && (
-          <div className={styles.disabledMessage}>비활성화된 계정입니다.</div>
+        <h1 className={styles.alignCenter}>사용자 상세</h1>
+
+        {isDeleted && (
+          <div className={styles.disabledMessage}>탈퇴 처리된 회원입니다.</div>
         )}
+
         <div
           className={`${styles.bframe} ${
-            isDisabled ? styles.disabledFrame : ""
+            isDeleted ? styles.disabledFrame : ""
           }`}
         >
-          {name === "userDetail" ? (
-            <>
-              <div className={styles.frameItem}>
-                <div className={styles.label}>아이디</div>
-                <div className={styles.value}>{detail.id}</div>
-                <div className={styles.label}>회사명</div>
-                <div className={styles.value}>
-                  {detail.companyName || "없음"}
-                </div>
-                <div className={styles.label}>회사 생성일</div>
-                <div className={styles.value}>
-                  {detail.companyCrtDt || "없음"}
-                </div>
-              </div>
-              <div className={styles.frameItem}>
-                <div className={styles.label}>사용자 이름</div>
-                <div className={styles.value}>{detail.userName || "없음"}</div>
-                <div className={styles.label}>이메일</div>
-                <div className={styles.value}>{detail.managerEmail}</div>
-                <div className={styles.label}>생성일</div>
-                <div className={styles.value}>{detail.crtDt}</div>
-              </div>
-              <div className={styles.frameItem}>
-                <div className={styles.label}>마지막 수정일</div>
-                <div className={styles.value}>{detail.modDt || "없음"}</div>
-                <div className={styles.label}>삭제일</div>
-                <div className={styles.value}>
-                  {detail.deleteDate || "없음"}
-                </div>
-                <div className={styles.label}>삭제 사유</div>
-                <div className={styles.value}>
-                  {detail.deleteComment || "없음"}
-                </div>
-              </div>
-            </>
-          ) : (
-            <>
-              <div className={styles.frameItem}>
-                <>
-                  <div className={styles.label}>아이디</div>
+          <div className={styles.frameItem}>
+            <div className={styles.label}>아이디</div>
+            <div className={styles.value}>{detail.id || "-"}</div>
 
-                  {isDisabled ? (
-                    <div className={styles.value}>{managerId}</div>
-                  ) : (
-                    <InputGroup
-                      value={managerId}
-                      onChange={(e) => setManagerId(e.target.value)}
-                    />
-                  )}
-                </>
-                <>
-                  <div className={styles.label}>이메일</div>
+            <div className={styles.label}>회사명</div>
+            <div className={styles.value}>{detail.company || "-"}</div>
 
-                  {isDisabled ? (
-                    <div className={styles.value}>{managerEmail}</div>
-                  ) : (
-                    <InputGroup
-                      value={managerEmail}
-                      onChange={(e) => setManagerEmail(e.target.value)}
-                    />
-                  )}
-                  <div className={styles.label}>이름</div>
-                  {isDisabled ? (
-                    <div className={styles.value}>{name}</div>
-                  ) : (
-                    <InputGroup
-                      value={userName}
-                      onChange={(e) => setUserName(e.target.value)}
-                    />
-                  )}
-                </>
-              </div>
-              <div className={styles.frameItem}>
-                <div className={styles.label}>생성일</div>
-                <div className={styles.value}>{detail.crtDt}</div>
-                <div className={styles.label}>상태 코멘트</div>
-                <div className={styles.value}>{detail.stateComment}</div>
-                <div className={styles.label}>마지막 수정일</div>
-                <div className={styles.value}>{detail.modDt || "없음"}</div>
-                <div className={styles.label}>상태변경일</div>
-                <div className={styles.value}>
-                  {detail.modStateDt || "없음"}
-                </div>
-              </div>
-            </>
-          )}
+            <div className={styles.label}>이름</div>
+            <div className={styles.value}>{detail.name || "-"}</div>
+          </div>
+
+          <div className={styles.frameItem}>
+            <div className={styles.label}>이메일</div>
+            <div className={styles.value}>{detail.email || "-"}</div>
+
+            <div className={styles.label}>이메일 인증 여부</div>
+            <div className={styles.value}>{detail.emailAccYn || "-"}</div>
+
+            <div className={styles.label}>가입일</div>
+            <div className={styles.value}>{detail.regDt || "-"}</div>
+          </div>
+
+          <div className={styles.frameItem}>
+            <div className={styles.label}>수정일</div>
+            <div className={styles.value}>{detail.modDt || "-"}</div>
+
+            <div className={styles.label}>삭제일</div>
+            <div className={styles.value}>{detail.delDt || "-"}</div>
+
+            <div className={styles.label}>삭제 사유</div>
+            <div className={styles.value}>{detail.delRsn || "-"}</div>
+          </div>
+
+          <div className={styles.frameItem}>
+            <div className={styles.label}>로그인 실패 횟수</div>
+            <div className={styles.value}>{detail.lgnFailCnt ?? 0}</div>
+
+            <div className={styles.label}>마지막 로그인 실패일</div>
+            <div className={styles.value}>{detail.lgnFailDt || "-"}</div>
+
+            <div className={styles.label}>잠금 여부</div>
+            <div className={styles.value}>{detail.blockYn || "-"}</div>
+          </div>
         </div>
 
-        {/* managerDetail일 때 비밀번호 변경 이력 */}
-        {name === "managerDetail" && (
-          <Table
-            columns={tableHeadersManager}
-            data={(detail.historyVo || []).map((item, index) => ({
-              ...item,
-              pchId: index + 1,
-            }))}
-          />
-        )}
-
         <div className={styles.buttonGroup}>
-          {name === "managerDetail" ? (
-            <>
-              <Button
-                variant="primary"
-                text="초기화"
-                disabled={isDisabled}
-                onClick={handlePasswordReset}
-              />
-              <Button
-                variant={isDisabled ? "success" : "danger"}
-                text={isDisabled ? "활성화" : "비활성화"}
-                onClick={handleStateChange}
-              />
-              {!isDisabled && (
-                <Button
-                  variant="success"
-                  text="저장"
-                  onClick={handleModalChange}
-                />
-              )}
-            </>
-          ) : (
-            <>
-              <Button variant="primary" text="초기화" />
-              <Button variant="danger" text="삭제" />
-            </>
-          )}
+          <Button
+            variant="primary"
+            text="비밀번호 초기화"
+            disabled={isDeleted}
+            onClick={handlePasswordReset}
+          />
+
+          <Button
+            variant="danger"
+            text="계정 삭제"
+            disabled={isDeleted}
+            onClick={handleDelete}
+          />
         </div>
       </div>
 
-      {/* userDetail일 때 설문 이력 */}
-      {name === "userDetail" && (
-        <div className={styles.wrapper}>
-          <h1 className={styles.alignCenter}>{detail.userName} 설문이력</h1>
-          <Table columns={tableHeadersUser} data={detail.surveyList || []} />
-        </div>
-      )}
       <Modal
-        dialogRef={dialogRef}
-        title="계정상태변경"
-        onConfirm={modalStateChange}
-        onClose={() => console.log("닫힘")}
+        dialogRef={deleteModalRef}
+        title="회원 삭제"
+        onConfirm={submitDelete}
       >
-        {isDisabled
-          ? " 선택한 계정을 활성화하시겠습니까?"
-          : " 선택한 계정을 비활성화하시겠습니까?"}
+        선택한 회원을 탈퇴 처리하시겠습니까?
         <div className={styles.modalDivWrapper}>
-          <div className={styles.modalSelectedData}>{id}</div>
+          <div className={styles.modalSelectedData}>{detail.id || id}</div>
         </div>
         <InputGroup
+          value={modalInputComment}
           onChange={(e) => setModalInputComment(e.target.value)}
-          label="변경사유"
+          label="탈퇴 사유"
           type="text"
-          placeholder="사유를 입력해주세요"
+          placeholder="탈퇴 사유를 입력해주세요"
         />
       </Modal>
-      <Modal
-        dialogRef={dialogRef2}
-        title="계정 정보를 변경하시겠습니까?"
-        onConfirm={modalManagerInfoChange}
-        onClose={() => console.log("닫힘")}
-      >
-        변경한 정보를 저장하시겠습니까?
-        <div className={styles.modalDivWrapper}>
-          <div className={styles.modalSelectedData}>아이디 : {managerId}</div>
 
-          <div className={styles.modalSelectedData}>
-            이메일 : {managerEmail}
-          </div>
-          <div className={styles.modalSelectedData}>이름 : {userName}</div>
-        </div>
-      </Modal>
       <Modal
         dialogRef={passwordResetModalRef}
         title="비밀번호 초기화"
@@ -322,29 +205,35 @@ const MemberDetail = ({ name }) => {
       >
         선택한 계정의 비밀번호를 초기화하시겠습니까?
         <div className={styles.modalDivWrapper}>
-          <div className={styles.modalSelectedData}>{id}</div>
+          <div className={styles.modalSelectedData}>{detail.id || id}</div>
         </div>
         <InputGroup
+          value={passwordResetComment}
           onChange={(e) => setPasswordResetComment(e.target.value)}
           label="변경사유"
           type="text"
           placeholder="사유를 입력해주세요"
         />
       </Modal>
+
       <InfoModal
         dialogRef={passwordModalRef}
         title="초기화 비밀번호"
         onConfirm={async () => {
           alert("확인 완료");
+          await fetchMemberDetail(id);
         }}
       >
         <div className={styles.warningText}>
           ⚠ 확인 버튼을 누르면 다시 비밀번호를 확인할 수 없습니다. 반드시 복사
           후 진행해주세요.
         </div>
+
         {resetPasswordData?.map((item) => (
-          <div className={styles.modalSelectedData} key={item.id}>
-            <div className={styles.modalDivWrapper}>{item.resetPassword}</div>
+          <div className={styles.modalSelectedData} key={item.uuid || item.id}>
+            <div className={styles.modalDivWrapper}>
+              {item.id} : {item.resetPassword}
+            </div>
 
             <button
               className={styles.copyButton}
@@ -358,5 +247,4 @@ const MemberDetail = ({ name }) => {
     </>
   );
 };
-
 export default MemberDetail;

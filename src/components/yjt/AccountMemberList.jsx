@@ -9,10 +9,8 @@ import { useEffect, useRef, useState } from "react";
 import InputGroup from "../common/inputGroup/InputGroup.jsx";
 import {
   fetchMemberList,
-  resetManagerPassword,
   resetMemberPassword,
   selectDeleteMember,
-  stateChangeManagers,
 } from "./fetch/fetch.js";
 import Modal, { InfoModal } from "../common/Modal/Modal.jsx";
 
@@ -43,15 +41,13 @@ const AccountMemberList = ({ name }) => {
   const [isAllSelected, setIsAllSelected] = useState(false);
   const [pageSelectCount, setPageSelectCount] = useState(10);
   const [curPage, setCurPage] = useState(1);
-  const [currentPage, setCurrentPage] = useState(1);
 
   const [modalInputComment, setModalInputComment] = useState("");
   const [passwordResetComment, setPasswordResetComment] = useState("");
   const [resetPasswordData, setResetPasswordData] = useState([]);
 
-  const itemPerPage = pagination?.listSize || pageSelectCount; // 한 페이지에 10개씩 보여줌
-  const startIndex = (currentPage - 1) * itemPerPage;
-  const currentData = members.slice(startIndex, startIndex + itemPerPage);
+  const itemPerPage = pagination?.listSize || pageSelectCount;
+  const currentData = members;
   console.log(currentData);
   const dialogRef = useRef();
   const passwordResetModalRef = useRef();
@@ -90,11 +86,15 @@ const AccountMemberList = ({ name }) => {
   }, [curPage, pageSelectCount]);
   const onPageChangeHandler = (pageNo) => {
     setCurPage(pageNo);
+    setSelectedId([]);
+    setIsAllSelected(false);
   };
 
   const handleChange = (e) => {
     setPageSelectCount(Number(e.target.value));
     setCurPage(1);
+    setSelectedId([]);
+    setIsAllSelected(false);
   };
 
   const toggleEditMode = () => {
@@ -269,7 +269,7 @@ const AccountMemberList = ({ name }) => {
     },
     {
       header: "아이디",
-      key: "id",
+      key: "displayId",
     },
     {
       header: "회사명",
@@ -433,7 +433,12 @@ const AccountMemberList = ({ name }) => {
           columns={userTableHeaders}
           data={currentData.map((item, index) => ({
             ...item,
-            count: index + 1,
+
+            displayId: item.id,
+            //id : - 로 초기화해서 페이징 NO가 깨진다..
+            id: item.uuid || `${item.id}-${curPage}-${index}`,
+
+            count: (curPage - 1) * itemPerPage + index + 1,
           }))}
         />
 

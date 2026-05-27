@@ -38,8 +38,8 @@ export const datas = {
     unableDate: "비활성화일자",
     unableComment: "비활성화 사유",
   },
-  userDetail: {
-    title: "userDetail",
+  memberDetail: {
+    title: "memberDetail",
     userid: "회원아이디",
     companyName: "회사명",
     companyCrtDt: "등록일자",

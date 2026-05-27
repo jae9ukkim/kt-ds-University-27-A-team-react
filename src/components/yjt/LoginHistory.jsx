@@ -6,6 +6,8 @@ import Button from "../common/button/Button";
 import InputGroup from "../common/inputGroup/InputGroup";
 import { useEffect, useState } from "react";
 import { fetchLoginHistoryList } from "./fetch/fetch";
+import { useSelector } from "react-redux";
+
 const managerAndUserSelectData = [
   {
     name: "전체보기",
@@ -15,6 +17,12 @@ const managerAndUserSelectData = [
     name: "관리자",
     value: "ROLE_MANAGER",
   },
+  {
+    name: "일반사용자",
+    value: "ROLE_MEMBER",
+  },
+];
+const memberOnlySelectData = [
   {
     name: "일반사용자",
     value: "ROLE_MEMBER",
@@ -96,16 +104,34 @@ const getStatusClass = (status) => {
 };
 
 const LoginHistory = ({ name }) => {
+  const { userInfo } = useSelector((state) => state.user);
   const today = new Date().toISOString().split("T")[0];
   const [tableData, setTableData] = useState([]);
+
+  const defaultRole =
+    userInfo?.role === "ROLE_SUPER" ? "ROLE_SUPER" : "ROLE_MEMBER";
   const [search, setSearch] = useState({
-    role: "ROLE_MEMBER",
+    role: defaultRole,
     userId: "",
     userName: "",
     company: "",
     loginDt: today,
     blockYn: "",
   });
+  useEffect(() => {
+    if (!userInfo?.role) {
+      return;
+    }
+
+    setSearch((prev) => ({
+      ...prev,
+      role: userInfo.role === "ROLE_SUPER" ? "ROLE_SUPER" : "ROLE_MEMBER",
+    }));
+  }, [userInfo?.role]);
+  const roleSelectOptions =
+    userInfo?.role === "ROLE_SUPER"
+      ? managerAndUserSelectData
+      : memberOnlySelectData;
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -120,8 +146,13 @@ const LoginHistory = ({ name }) => {
     const result = await fetchLoginHistoryList(search);
 
     console.log(result);
-
+    const numberedData = result.result.map((item, index) => ({
+      ...item,
+      id: index + 1,
+    }));
     setTableData(result.result);
+
+    setTableData(numberedData);
   };
 
   useEffect(() => {
@@ -149,7 +180,7 @@ const LoginHistory = ({ name }) => {
                 name="role"
                 value={search.role}
                 onChange={handleChange}
-                options={managerAndUserSelectData}
+                options={roleSelectOptions}
                 variant="cancel"
               />
             </div>

@@ -27,14 +27,17 @@ const Header = () => {
         <nav className="nav">
           {userInfo?.role === "ROLE_SUPER" && (
             <>
-              <NavLink className="nav-link" to="/addSuperManager">
+              {/* <NavLink className="nav-link" to="/addSuperManager">
                 슈퍼관리자추가
-              </NavLink>
+              </NavLink> */}
               <NavLink className="nav-link" to="/addManager">
                 관리자추가
               </NavLink>
               <NavLink className="nav-link" to="/managerList">
                 관리자리스트
+              </NavLink>
+              <NavLink className="nav-link" to="/loginHistory">
+                로그인 기록
               </NavLink>
               {/* <NavLink className="nav-link" to="/managerDetail">
                 관리자 상세정보

@@ -45,6 +45,7 @@ import UserInquiryFixPage from "../components/psj/member/pages/UserInquiryFixPag
 import SurveyUpdateLayout from "../layout/adminSurveyLayout/update/SurveyUpdateLayout.jsx";
 import AccountMemberList from "../components/yjt/AccountMemberList.jsx";
 import MemberDetail from "../components/yjt/MemberDetail.jsx";
+import IsSuperManager from "../components/yjt/IsSuperManager.jsx";
 import MembetMypage from "../layout/memberMypageLayout/MembetMypage.jsx";
 import SurveyViewPage from "../components/ihg/page/mypage/SurveyViewPage.jsx";
 
@@ -104,7 +105,7 @@ const MainRouter = () => {
         { path: "find-password", element: <FindPassword /> }, // 비밀번호 찾기 페이지
         {
           path: "addSuperManager",
-          element: <AddManager name="addSuperManager" />,
+          element: <IsSuperManager />,
         },
         {
           path: "addManager",
@@ -123,8 +124,8 @@ const MainRouter = () => {
           element: <Detail name="managerDetail" />,
         },
         {
-          path: "userDetail/:id",
-          element: <MemberDetail name="userDetail" />,
+          path: "memberDetail/:id",
+          element: <MemberDetail name="memberDetail" />,
         },
         {
           path: "loginHistory",

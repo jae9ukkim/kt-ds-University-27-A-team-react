@@ -150,6 +150,9 @@ const AccountList = ({ name }) => {
       }
 
       setSelectedId([]);
+      setIsAllSelected(false);
+      setModalInputComment("");
+      dialogRef.current.close();
     } catch (err) {
       setError("삭제 중 오류 발생");
     }
@@ -414,7 +417,7 @@ const AccountList = ({ name }) => {
           columns={managertTableHeaders}
           data={currentData.map((item, index) => ({
             ...item,
-            count: index + 1, // 번호를 1부터 시작
+            count: (curPage - 1) * itemPerPage + index + 1,
           }))}
         />
         <div className={styles.pagination}>
@@ -446,6 +449,7 @@ const AccountList = ({ name }) => {
           ))}
         </div>
         <InputGroup
+          value={modalInputComment}
           onChange={(e) => setModalInputComment(e.target.value)}
           label="변경사유"
           type="text"
@@ -467,6 +471,7 @@ const AccountList = ({ name }) => {
           ))}
         </div>
         <InputGroup
+          value={passwordResetComment}
           onChange={(e) => setPasswordResetComment(e.target.value)}
           label="변경사유"
           type="text"
