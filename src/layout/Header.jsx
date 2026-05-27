@@ -36,9 +36,9 @@ const Header = () => {
               <NavLink className="nav-link" to="/managerList">
                 관리자리스트
               </NavLink>
-              <NavLink className="nav-link" to="/managerDetail">
+              {/* <NavLink className="nav-link" to="/managerDetail">
                 관리자 상세정보
-              </NavLink>
+              </NavLink> */}
               <NavLink className="nav-link" to="/superManagerMyPage">
                 슈퍼관리자 내정보보기
               </NavLink>
@@ -52,9 +52,9 @@ const Header = () => {
               {/* <NavLink className="nav-link" to="/managerDetail">
                 관리자 상세정보
               </NavLink> */}
-              <NavLink className="nav-link" to="/userDetail">
+              {/* <NavLink className="nav-link" to="/userDetail">
                 유저 상세정보
-              </NavLink>
+              </NavLink> */}
               <NavLink className="nav-link" to="/loginHistory">
                 로그인내역
               </NavLink>
@@ -135,7 +135,7 @@ const Header = () => {
           {isAuthenticated ? (
             <>
               <span className="welcome-text">
-                {userInfo?.user?.name || "사용자"}님 환영합니다!
+                {userInfo?.name || "사용자"}님 환영합니다!
               </span>
               <button className="btn btn-primary" onClick={logoutHandler}>
                 로그아웃
