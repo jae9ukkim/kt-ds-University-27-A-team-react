@@ -8,8 +8,11 @@ const UserInquiryMainPage = () => {
 
   useEffect(() => {
     const fetchFaqs = async () => {
+      const token = localStorage.getItem("accessToken");
       try {
-        const response = await fetch("http://localhost:8080/api/findAllFaq");
+        const response = await fetch("http://localhost:8080/api/findAllFaq", {
+          headers: { Authorization: token },
+        });
         if (!response.ok)
           throw new Error(`HTTP error! status: ${response.status}`);
         const data = await response.json();

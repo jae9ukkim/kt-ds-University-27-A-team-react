@@ -193,9 +193,11 @@ const ManagerFAQList = () => {
 
   //분야 삭제 모달
   const onDeleteCategoryClickHandler = async () => {
+    const token = localStorage.getItem("accessToken");
     try {
       const response = await fetch(
         "http://localhost:8080/api/manager/prnt-env/200/chld-env",
+        { headers: { Authorization: token } },
       );
       const data = await response.json();
       setDeleteCategoryState((prev) => ({
@@ -214,9 +216,9 @@ const ManagerFAQList = () => {
   };
 
   const onDeleteCategoryConfirmHandler = async () => {
+    const token = localStorage.getItem("accessToken");
     if (!deleteCategoryState.selectedId)
       return alert("삭제할 분야를 선택해주세요.");
-    const token = localStorage.getItem("accessToken");
     try {
       const res = await fetch(
         `http://localhost:8080/api/manager/prnt-env/200/chld-env/${deleteCategoryState.selectedId}`,

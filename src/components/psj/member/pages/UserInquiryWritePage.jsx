@@ -10,9 +10,11 @@ const UserInquiryWritePage = () => {
 
   useEffect(() => {
     const fetchCategories = async () => {
+      const token = localStorage.getItem("accessToken");
       try {
         const response = await fetch(
           "http://localhost:8080/api/manager/prnt-env/200/chld-env",
+          { headers: { Authorization: token } },
         );
         const data = await response.json();
         const categories = data.result?.result ?? [];

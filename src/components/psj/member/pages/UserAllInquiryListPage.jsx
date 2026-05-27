@@ -9,9 +9,11 @@ const UserAllInquiryListPage = () => {
   const [error, setError] = useState(null);
   useEffect(() => {
     const fetchInquiries = async () => {
+      const token = localStorage.getItem("accessToken");
       try {
         const response = await fetch(
           "http://localhost:8080/api/inquiryViewPage",
+          { headers: { Authorization: token } },
         );
 
         if (!response.ok) {
