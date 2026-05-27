@@ -31,7 +31,6 @@ const ListandDelete = ({ title, description, columns, data }) => {
     return surveyData.filter((item) => {
       const statusMatch =
         status === "all" || item.status.trim() === status.trim();
-
       const keywordMatch = item.title
         .trim()
         .toLowerCase()
@@ -43,9 +42,7 @@ const ListandDelete = ({ title, description, columns, data }) => {
 
   // 페이지 데이터
   const startIndex = (currentPage - 1) * itemPerPage;
-
   const currentData = filteredData.slice(startIndex, startIndex + itemPerPage);
-
   // 검색시 페이지 초기화
   const handleStatusChange = (value) => {
     setStatus(value);

@@ -1,5 +1,5 @@
 // API의 기본 주소 (서버 공통 URL)
-const BASE_URL = "http://192.168.0.50:8080/api";
+const BASE_URL = "http://localhost:8080/api";
 
 /**
  * 공통 request 함수
