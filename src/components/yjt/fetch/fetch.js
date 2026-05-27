@@ -183,3 +183,87 @@ export const fetchLoginHistoryList = async (search) => {
     };
   }
 };
+export const fetchMemberList = async (pageNo, listSize, search = {}) => {
+  try {
+    const params = new URLSearchParams();
+
+    params.append("pageNo", pageNo);
+    params.append("listSize", listSize ?? 10);
+
+    // 검색조건 여러 개 자동 추가
+    Object.entries(search).forEach(([key, value]) => {
+      if (value) {
+        params.append(key, value);
+      }
+    });
+
+    const fetchResult = await fetch(
+      `http://localhost:8080/api/members?${params.toString()}`,
+      {
+        method: "GET",
+      },
+    );
+
+    const listResult = await fetchResult.json();
+
+    return listResult;
+  } catch (e) {
+    return {
+      result: { count: 0, result: [] },
+      pagination: {},
+      error: "서비스가 잠시 중단되었습니다. 잠시 후 다시 시도해주세요.",
+    };
+  }
+};
+export const resetMemberPassword = async (uuid, modRsn) => {
+  try {
+    const response = await fetch(
+      "http://localhost:8080/api/member/passwordReset",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          uuid,
+          modRsn,
+        }),
+      },
+    );
+
+    if (!response.ok) {
+      throw new Error("비밀번호 초기화 실패");
+    }
+
+    return await response.json();
+  } catch (err) {
+    console.error(err);
+    throw err;
+  }
+};
+
+export const selectDeleteMember = async (id, deleteComment) => {
+  try {
+    console.log(id, deleteComment);
+
+    const response = await fetch("http://localhost:8080/api/members/delete", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        uuid: id,
+        delRsn: deleteComment,
+      }),
+    });
+
+    if (!response.ok) {
+      throw new Error("비활성화 요청 실패");
+    }
+
+    return await response.json(); // 서버 응답 반환
+  } catch (err) {
+    console.error("비활성화 중 오류:", err);
+    throw err;
+  }
+};

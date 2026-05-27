@@ -62,7 +62,6 @@ const AccountList = ({ name }) => {
   const passwordModalRef = useRef();
 
   const itemPerPage = pagination?.listSize || pageSelectCount; // 한 페이지에 10개씩 보여줌
-  // 현재 페이지 데이터 계산
   const startIndex = (currentPage - 1) * itemPerPage;
   const currentData = managers.slice(startIndex, startIndex + itemPerPage);
   const [passwordResetComment, setPasswordResetComment] = useState("");
@@ -352,81 +351,11 @@ const AccountList = ({ name }) => {
       ),
     },
   ];
-  const userTableHeaders = [
-    {
-      header: "번호",
-      key: "id",
-    },
-    {
-      header: "아이디",
-      key: "loginId",
-    },
-    {
-      header: "회사명",
-      key: "company",
-    },
-    {
-      header: "이름",
-      key: "name",
-
-      render: (item, tableStyles) => (
-        <Link to={`/${item.url}`} className={tableStyles.titleLink}>
-          {item.name}
-        </Link>
-      ),
-    },
-  ];
 
   return (
     <>
       <div className={styles.wrapper}>
         <h1 className={styles.alignCenter}>{data.title}</h1>
-        <div className={styles.bframe}>
-          <>
-            {name === "userList" ? (
-              <>
-                <div className={styles.frameItem}>
-                  <div className={styles.frameItemRow}>
-                    <div className={styles.frameItem}>
-                      <div className={styles.label}>{data.companyId}</div>
-                      <InputGroup placeholder={data.companyId} />
-                    </div>
-
-                    <div className={styles.frameItem}>
-                      <div className={styles.label}>{data.crtDt}</div>
-                      <InputGroup type="date" placeholder={data.managerEmail} />
-                    </div>
-                  </div>
-                  <div className={styles.frameItemRow}>
-                    <div className={styles.frameItem}>
-                      <div className={styles.label}>{data.companyName}</div>
-                      <InputGroup placeholder={data.companyName} />
-                    </div>
-
-                    <div className={styles.frameItemWidth100}>
-                      <InputGroup type="date" placeholder={data.managerEmail} />
-                    </div>
-                  </div>
-                  <div className={styles.frameItemRow}>
-                    <div className={styles.frameItem}>
-                      <div className={styles.label}>{data.userName}</div>
-                      <InputGroup placeholder={data.userName} />
-                    </div>
-                    <div className={styles.frameItem}>
-                      <div className={styles.label}>{data.userEmail}</div>
-                      <InputGroup placeholder={data.userEmail} />
-                    </div>
-                  </div>
-                </div>
-                <div className={styles.frameItemRowButton}>
-                  <Button text="검색" variant="primary" />
-                </div>
-              </>
-            ) : (
-              <></>
-            )}
-          </>
-        </div>
 
         <div className={styles.selectBox}>
           <Select
@@ -435,9 +364,7 @@ const AccountList = ({ name }) => {
             onChange={handleChange}
           />
         </div>
-        {/* <Table columns={managertTableHeaders} data={currentData} /> */}
         <div className={styles.searchBoxs}>
-          {/* 왼쪽: 삭제 버튼 */}
           <div className={styles.leftArea}>
             {isEditMode ? (
               <>
@@ -449,7 +376,7 @@ const AccountList = ({ name }) => {
                 </button>
 
                 <button
-                  className={`${styles.btn} ${styles.btnDanger}`}
+                  className={`${styles.btn} ${styles.btnSuccess}`}
                   onClick={handleStateChange}
                 >
                   활성화/비활성화
@@ -463,7 +390,7 @@ const AccountList = ({ name }) => {
               </>
             ) : (
               <button
-                className={`${styles.btn} ${styles.btnDanger}`}
+                className={`${styles.btn} ${styles.btnSuccess}`}
                 onClick={toggleEditMode}
               >
                 선택옵션
@@ -501,8 +428,6 @@ const AccountList = ({ name }) => {
 
         <div className={styles.buttonGroup}>
           <Button variant="success" text="Excel" />
-          {/* <Button variant="primary" text="초기화" />
-          <Button variant="danger" text="삭제" /> */}
         </div>
       </div>
       <Modal

@@ -43,6 +43,8 @@ import UserInquiryContentPage from "../components/psj/member/pages/UserInquiryCo
 import UserAllInquiryListPage from "../components/psj/member/pages/UserAllInquiryListPage.jsx";
 import UserInquiryFixPage from "../components/psj/member/pages/UserInquiryFixPage.jsx";
 import SurveyUpdateLayout from "../layout/adminSurveyLayout/update/SurveyUpdateLayout.jsx";
+import AccountMemberList from "../components/yjt/AccountMemberList.jsx";
+import MemberDetail from "../components/yjt/MemberDetail.jsx";
 
 const MainRouter = () => {
   const router = createBrowserRouter([
@@ -98,15 +100,15 @@ const MainRouter = () => {
         },
         {
           path: "userList",
-          element: <AccountList name="userList" />,
+          element: <AccountMemberList name="userList" />,
         },
         {
           path: "managerDetail/:id",
           element: <Detail name="managerDetail" />,
         },
         {
-          path: "userDetail",
-          element: <Detail name="userDetail" />,
+          path: "userDetail/:id",
+          element: <MemberDetail name="userDetail" />,
         },
         {
           path: "loginHistory",
