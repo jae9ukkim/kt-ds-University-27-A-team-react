@@ -1,6 +1,8 @@
+import { useState } from "react";
 import Button from "../common/button/Button";
 import InputGroup from "../common/inputGroup/InputGroup";
 import { useParams } from 'react-router-dom';
+import Message from "../common/message/Message";
 
 const OTUChangePassword = () => {
     // Local Storage에   accessToken 값만 있으면 인증이 되었다 보니까
@@ -9,37 +11,61 @@ const OTUChangePassword = () => {
     // 아님 ProtectedRoute에서 뺴거나
 
     const { token } = useParams();
+    const [curpwd, setCurPwd] = useState("");
+    const [chgpwd, setChgPwd] = useState("");
+    const [error, setError] = useState("");
 
-    // 1. 일단 오자마자 토큰을 이용해서 fecth를 통해 유효한 사용자인지 확인해야할 것 같다
-    // 
+    // 1. 일단 오자마자 토큰을 이용해서 fecth를 통해 유효한 사용자인지 확인해야할 것 같다 
+    const tickValidationCheck = async () => {
+        console.log("tickValidationCheck");
+        const fetchResult = await fetch(`http://localhost:8080/api/manager/ticketvalidation/${token}`);
 
+        console.log(fetchResult);
+        const fetchValue = await fetchResult.json();
+        console.log(fetchValue);
+        if (fetchValue.result === "true") {
+            console.log(fetchValue.result);
+        }
+    }
+    tickValidationCheck();
+
+    const changePwdHandler = () => {
+
+    };
 
     console.log("OTUChangePassword");
     console.log(token);
 
     return (
-        <div style={{ padding: "24px", maxWidth: "720px", margin: "0 auto" }}>
-            <h1 style={{ marginBottom: "16px" }}> 비밀번호 변경</h1>
-            <h3 style={{ marginBottom: "16px" }}> | {token} | </h3>
-            {/* 임시로 token 값 출력임 수정할 예정 */}
-            <div>
-
-                <InputGroup
-                    label="새 비밀번호"
-                    type="password"
-                    placeholder="새 비밀번호를 입력하세요"
-                />
-                <InputGroup
-                    label="새 비밀번호 확인"
-                    type="password"
-                    placeholder="새 비밀번호를 다시 입력하세요"
+        <>
+            <div style={{ padding: "24px", maxWidth: "720px", margin: "0 auto" }}>
+                <h1 style={{ marginBottom: "16px" }}> 비밀번호 변경</h1>
+                {/* <h3 style={{ marginBottom: "16px" }}> | {token} | </h3> */}
+                {/* 임시로 token 값 출력임 수정할 예정 */}
+                <div>
+                    <InputGroup
+                        label="새 비밀번호"
+                        type="password"
+                        value={curpwd}
+                        onChange={(e) => setCurPwd(e.target.value)}
+                        placeholder="새 비밀번호를 입력하세요"
+                    />
+                    <InputGroup
+                        label="새 비밀번호 확인"
+                        type="password"
+                        value={chgpwd}
+                        onChange={(e) => setChgPwd(e.target.value)}
+                        placeholder="새 비밀번호를 다시 입력하세요"
+                    />
+                </div>
+                {curpwd === chgpwd || <Message message="비밀번호가 일치하지 않습니다." color="red" />}
+                {error && <Message message={error} color="red" />}
+                <Button
+                    text="비밀번호 변경"
+                    onClick={() => alert("비밀번호가 변경되었습니다")}
                 />
             </div>
-            <Button
-                text="비밀번호 변경"
-                onClick={() => alert("비밀번호가 변경되었습니다")}
-            />
-        </div>
+        </>
     );
 };
 

@@ -1,10 +1,11 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { loginSuccess } from "../../store/slices/userSlice";
 import { useDispatch } from "react-redux";
 
 import InputGroup from "../common/inputGroup/InputGroup";
 import Button from "../common/button/Button";
+import Message from "../common/message/Message";
 
 /**
  * 
@@ -25,23 +26,32 @@ const AdminLoginPage = () => {
     const [adminId, setAdminId] = useState("");
     const [adminPassword, setAdminPassword] = useState("");
 
+    const [pageLoad, setPageLoad] = useState(false);
     const [loading, setLoading] = useState(false);
+    const [resError, setResError] = useState("");
+    const [error, setError] = useState("");
     const navigate = useNavigate();
     const dispatch = useDispatch();
 
     // 1. IP 가져와서 확인하기 
-    const initIpCheck = async () => {
-        const ipData = await fetch('https://geolocation-db.com/json/');
-        const locationIp = await ipData.json();
-        console.log(locationIp.IPv4);
-    }
+    useEffect(() => {
+        const initIpCheck = async () => {
+            const ipData = await fetch('http://localhost:8080/api/manager/checkIp');
+            const ipCheckResult = await ipData.json();
 
-    initIpCheck();
+            if (ipCheckResult.result === "true") {
+                setPageLoad(true);
+            }
+        }
+        initIpCheck();
+    }, [])
 
     // fetch 로그인
     const loginButtonClickHandler = async () => {
         setLoading(true);
         if (!adminId || !adminPassword) {
+            setError("이메일과 비밀번호를 모두 입력해주세요.")
+            setLoading(false);
             return;
         }
 
@@ -56,51 +66,71 @@ const AdminLoginPage = () => {
         const userResult = await response.json();
         console.log("로그인 성공:", userResult);
         if (userResult.error) {
+            console.log("구라임 ", userResult.error);
+            setResError(userResult.error);
+            setLoading(false);
             return;
+        }
+
+        if (!userResult.url) {
+            console.log(userResult.url);
         }
 
         localStorage.setItem("accessToken", userResult.token);
         setLoading(false);
 
 
+
         dispatch(loginSuccess(userResult));
         navigate("/");
 
     };
+    return (
+        pageLoad
+            ?
+            // 관리자 로그인 가능 IP 가 아닐 떄
+            <>
+                <div style={{ maxWidth: 420, margin: "0 auto", padding: 24 }}>
+                    <h1 style={{ textAlign: "center", marginBottom: 24 }}>관리자 로그인 페이지</h1>
+                    <div>
+                        <InputGroup
+                            label="아이디"
+                            type="text"
+                            value={adminId}
+                            onChange={(e) => setAdminId(e.target.value)}
+                            placeholder="아이디를 입력하세요"
+                        />
+                        <InputGroup
+                            label="비밀번호"
+                            type="password"
+                            value={adminPassword}
+                            onChange={(e) => setAdminPassword(e.target.value)}
+                            placeholder="비밀번호를 입력하세요"
+                        />
+                        <div>
+                            {resError && <Message message={resError} color="red" />}
+                            {error && <Message message={error} color="red" />}
+                        </div>
+                        <div style={{ textAlign: "right" }}>
+                            <Button
+                                text={loading ? "로그인 중..." : "로그인"}
+                                onClick={loginButtonClickHandler}
+                                disabled={loading}
+                            />
+                        </div>
+                    </div>
+                </div>
+            </>
+            :
+            // 관리자 로그인 가능 IP 일 때
 
-    return (<>
-
-        <div style={{ maxWidth: 420, margin: "0 auto", padding: 24 }}>
-            <h1 style={{ textAlign: "center", marginBottom: 24 }}>관리자 로그인 페이지</h1>
-            <div>
-                <InputGroup
-                    label="아이디"
-                    type="text"
-                    value={adminId}
-                    onChange={(e) => setAdminId(e.target.value)}
-                    placeholder="아이디를 입력하세요"
-                />
-                <InputGroup
-                    label="비밀번호"
-                    type="password"
-                    value={adminPassword}
-                    onChange={(e) => setAdminPassword(e.target.value)}
-                    placeholder="비밀번호를 입력하세요"
-                />
+            <>
                 <div>
-                    {/* 여기 Valid Check */}
+                    <h1>IP 확인 </h1>
                 </div>
-                <div style={{ textAlign: "right" }}>
-                    <Button
-                        text={loading ? "로그인 중..." : "로그인"}
-                        onClick={loginButtonClickHandler}
-                        disabled={loading}
-                    />
-                </div>
+            </>
 
-            </div>
-        </div>
-    </>);
+    );
 };
 
 export default AdminLoginPage; 
