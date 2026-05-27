@@ -11,6 +11,8 @@ import Button from "../../../../components/common/button/Button.jsx";
 import Select from "../../../../components/common/Select/Select.jsx";
 import Pagination from "../../../../components/common/pagination/Pagination.jsx";
 import selectData from "../../../../dummyData/manager/survey/pagination/participantsListSelectData.json";
+import Message from "../../../../components/common/message/Message.jsx";
+import { useState } from "react";
 
 /**
  * Header 안에 들어갈 내용
@@ -26,6 +28,12 @@ const ParticipantsListHeader = () => {
   const { members, filter, searchResults } = useSelector(
     (state) => state.participants,
   );
+  const [clicked, setClicked] = useState(false);
+
+  const handleSearchClick = () => {
+    setClicked(true);
+    dispatch(runSearch());
+  };
 
   const totalCount = members.length;
   const participatedCount = members.filter((m) => m.participation).length;
@@ -68,7 +76,12 @@ const ParticipantsListHeader = () => {
           />
         </div>
         <div>
-          <Button text="검색" onClick={() => dispatch(runSearch())} />
+          <Button text="검색" onClick={handleSearchClick} />
+          {clicked && (
+            <Message
+              message={`${searchResults.length > 0 ? searchResults.length : 0}명이 검색되었습니다.`}
+            />
+          )}
         </div>
       </div>
       <div className="pagination">
@@ -80,7 +93,7 @@ const ParticipantsListHeader = () => {
         />
         <Pagination
           totalItems={
-            searchResults.length > 0 ? searchResults.length : members.length
+            searchResults.length >= 0 ? searchResults.length : members.length
           }
           itemPerPage={filter.pageSize}
           currentPage={filter.currentPage}
