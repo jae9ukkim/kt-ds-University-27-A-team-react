@@ -6,13 +6,28 @@ import Textarea from "../../../common/textarea/Textarea";
 import { useNavigate, useParams } from "react-router-dom";
 
 const ManagerFAQmodifyForm = () => {
-  const categorySelectData = [
-    { value: "201", name: "계정 및 인증" },
-    { value: "202", name: "설문 설계 및 기능" },
-    { value: "203", name: "배포 및 수집" },
-    { value: "204", name: "데이터 및 분석" },
-    { value: "299", name: "기타" },
-  ];
+  const [categorySelectData, setCategorySelectData] = useState([]);
+
+  useEffect(() => {
+    const fetchCategories = async () => {
+      try {
+        const response = await fetch(
+          "http://localhost:8080/api/manager/prnt-env/200/chld-env",
+        );
+        const data = await response.json();
+        const categories = data.result?.result ?? [];
+        setCategorySelectData(
+          categories.map((cat) => ({
+            value: cat.envVarId,
+            name: cat.envVarName,
+          })),
+        );
+      } catch (err) {
+        console.error("분야 목록 조회 실패:", err);
+      }
+    };
+    fetchCategories();
+  }, []);
 
   const { id } = useParams();
   const navigate = useNavigate();

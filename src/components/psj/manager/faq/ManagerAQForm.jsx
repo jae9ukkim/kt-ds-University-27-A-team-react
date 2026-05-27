@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Button from "../../../common/button/Button";
 import InputGroup from "../../../common/inputGroup/InputGroup";
 import Select from "../../../common/Select/Select";
@@ -14,13 +14,28 @@ const ManagerFAQForm = () => {
     content: "",
   });
 
-  const categorySelectData = [
-    { value: "201", name: "계정 및 인증" },
-    { value: "202", name: "설문 설계 및 기능" },
-    { value: "203", name: "배포 및 수집" },
-    { value: "204", name: "데이터 및 분석" },
-    { value: "299", name: "기타" },
-  ];
+  const [categorySelectData, setCategorySelectData] = useState([]);
+
+  useEffect(() => {
+    const fetchCategories = async () => {
+      try {
+        const response = await fetch(
+          "http://localhost:8080/api/manager/prnt-env/200/chld-env",
+        );
+        const data = await response.json();
+        const categories = data.result?.result ?? [];
+        setCategorySelectData(
+          categories.map((cat) => ({
+            value: cat.envVarId,
+            name: cat.envVarName,
+          })),
+        );
+      } catch (err) {
+        console.error("분야 목록 조회 실패:", err);
+      }
+    };
+    fetchCategories();
+  }, []);
 
   const onSubmitHandler = async () => {
     const token = localStorage.getItem("accessToken");
@@ -50,8 +65,8 @@ const ManagerFAQForm = () => {
       const data = await res.json();
 
       if (data.result) {
-        alert("문의가 등록되었습니다.");
-        navigate("/user/inquiry/list");
+        alert("자주 받는 질문 등록에 성공했습니다.");
+        navigate("/manager/faq/list");
       } else {
         alert(data.message || "등록에 실패했습니다.");
       }

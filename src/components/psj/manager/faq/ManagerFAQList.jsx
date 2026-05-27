@@ -3,16 +3,43 @@ import Table from "../../../common/table/Table";
 import Button from "../../../common/button/Button";
 import Modal from "../../../common/modal/Modal";
 import { useState, useRef, useEffect } from "react";
+import InputGroup from "../../../common/inputGroup/InputGroup";
+import Select from "../../../common/Select/Select";
 
 const ManagerFAQList = () => {
   const navigate = useNavigate();
-  const [selectedFaq, setSelectedFaq] = useState(null);
-  const [selectedCategory, setSelectedCategory] = useState("");
-  const dialogRef = useRef();
-  const [faqList, setFaqList] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
 
+  //refs
+  const dialogRef = useRef();
+  const addCategoryDialogRef = useRef();
+  const deleteCategoryDialogRef = useRef();
+
+  //FAQ 목록
+  const [faqState, setFaqState] = useState({
+    list: [],
+    loading: true,
+    error: null,
+  });
+
+  //FAQ 공개여부/삭제 모달
+  const [faqModalState, setFaqModalState] = useState({
+    selectedFaq: null,
+    mode: null, // "disclosure" | "delete"
+  });
+
+  //분야 추가 모달
+  const [newCategory, setNewCategory] = useState({
+    envVarId: "",
+    envVarName: "",
+  });
+
+  //분야 삭제 모달
+  const [deleteCategoryState, setDeleteCategoryState] = useState({
+    list: [],
+    selectedId: null,
+  });
+
+  //FAQ 목록 조회
   useEffect(() => {
     const fetchFaqs = async () => {
       try {
@@ -20,49 +47,78 @@ const ManagerFAQList = () => {
         if (!response.ok)
           throw new Error(`HTTP error! status: ${response.status}`);
         const data = await response.json();
-        setFaqList(data.result?.result ?? []);
+        setFaqState((prev) => ({
+          ...prev,
+          list: (data.result?.result ?? []).map((item, index) => ({
+            ...item,
+            rnum: index + 1,
+          })),
+        }));
       } catch (err) {
         console.error("FAQ 목록 조회 실패:", err);
-        setError("데이터를 불러오는 데 실패했습니다.");
+        setFaqState((prev) => ({
+          ...prev,
+          error: "데이터를 불러오는 데 실패했습니다.",
+        }));
       } finally {
-        setLoading(false);
+        setFaqState((prev) => ({ ...prev, loading: false }));
       }
     };
     fetchFaqs();
   }, []);
 
+  //페이지 이동
   const gotoWriteHandler = () => navigate("/manager/faq/write");
   const gotoModifyFormHandler = (id) => navigate(`/manager/faq/Modify/${id}`);
 
+  //FAQ 공개여부/삭제 모달
   const onQuestionClickHandler = (item) => {
-    setSelectedFaq(item);
+    setFaqModalState({ selectedFaq: item, mode: "disclosure" });
     dialogRef.current.showModal();
   };
 
-  const onConfirmHandler = async () => {
+  const onDeleteClickHandler = (item) => {
+    setFaqModalState({ selectedFaq: item, mode: "delete" });
+    dialogRef.current.showModal();
+  };
+
+  const onFaqModalCloseHandler = () => {
+    dialogRef.current.close();
+    setFaqModalState({ selectedFaq: null, mode: null });
+  };
+
+  const onFaqModalConfirmHandler = async () => {
+    if (faqModalState.mode === "delete") {
+      await deleteFaqHandler(faqModalState.selectedFaq.faqId);
+    } else {
+      await disclosureHandler();
+    }
+  };
+
+  const disclosureHandler = async () => {
     const token = localStorage.getItem("accessToken");
     try {
       const res = await fetch(
-        `http://localhost:8080/api/faqDisclosure/${selectedFaq.faqId}`,
+        `http://localhost:8080/api/faqDisclosure/${faqModalState.selectedFaq.faqId}`,
         {
           method: "PUT",
-          headers: { Authorization: `Bearer ${token}` },
+          headers: { Authorization: token },
         },
       );
       const data = await res.json();
       if (data.result) {
-        setFaqList((prev) =>
-          prev.map((faq) =>
-            faq.faqId === selectedFaq.faqId
+        setFaqState((prev) => ({
+          ...prev,
+          list: prev.list.map((faq) =>
+            faq.faqId === faqModalState.selectedFaq.faqId
               ? {
                   ...faq,
                   disclosure: faq.disclosure === "비공개" ? "공개" : "비공개",
                 }
               : faq,
           ),
-        );
-        dialogRef.current.close();
-        setSelectedFaq(null);
+        }));
+        onFaqModalCloseHandler();
       } else {
         alert("변경에 실패했습니다.");
       }
@@ -71,38 +127,137 @@ const ManagerFAQList = () => {
     }
   };
 
-  const onCloseHandler = () => {
-    dialogRef.current.close();
-    setSelectedFaq(null);
+  const deleteFaqHandler = async (faqId) => {
+    try {
+      const response = await fetch(
+        `http://localhost:8080/api/faqDeletePage/${faqId}`,
+        { method: "DELETE" },
+      );
+      if (!response.ok)
+        throw new Error(`HTTP error! status: ${response.status}`);
+      const data = await response.json();
+      if (data.result) {
+        setFaqState((prev) => ({
+          ...prev,
+          list: prev.list.filter((item) => item.faqId !== faqId),
+        }));
+        onFaqModalCloseHandler();
+      } else {
+        alert("삭제에 실패했습니다.");
+      }
+    } catch (err) {
+      console.error(err);
+      alert("오류가 발생했습니다.");
+    }
   };
 
-  const categories = [
-    ...new Set(faqList.map((faq) => faq.envVO?.envVarName).filter(Boolean)),
-  ];
+  //분야 추가 모달
+  const onAddCategoryClickHandler = () => {
+    addCategoryDialogRef.current.showModal();
+  };
 
-  const filteredFaqs = selectedCategory
-    ? faqList.filter((faq) => faq.envVO?.envVarName === selectedCategory)
-    : [];
+  const onAddCategoryCloseHandler = () => {
+    setNewCategory({ envVarId: "", envVarName: "" });
+    addCategoryDialogRef.current.close();
+  };
+
+  const onAddCategoryConfirmHandler = async () => {
+    const token = localStorage.getItem("accessToken");
+    try {
+      const res = await fetch(
+        "http://localhost:8080/api/manager/prnt-env/200/chld-env",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: token,
+          },
+          body: JSON.stringify({
+            envVarId: newCategory.envVarId,
+            envVarName: newCategory.envVarName,
+          }),
+        },
+      );
+      const data = await res.json();
+      if (data.result) {
+        alert("분야가 추가되었습니다.");
+        onAddCategoryCloseHandler();
+      } else {
+        alert("추가에 실패했습니다.");
+      }
+    } catch (err) {
+      console.error("분야 추가 실패:", err);
+      alert("오류가 발생했습니다.");
+    }
+  };
+
+  //분야 삭제 모달
+  const onDeleteCategoryClickHandler = async () => {
+    try {
+      const response = await fetch(
+        "http://localhost:8080/api/manager/prnt-env/200/chld-env",
+      );
+      const data = await response.json();
+      setDeleteCategoryState((prev) => ({
+        ...prev,
+        list: data.result?.result ?? [],
+      }));
+    } catch (err) {
+      console.error("분야 목록 조회 실패:", err);
+    }
+    deleteCategoryDialogRef.current.showModal();
+  };
+
+  const onDeleteCategoryCloseHandler = () => {
+    setDeleteCategoryState({ list: [], selectedId: null });
+    deleteCategoryDialogRef.current.close();
+  };
+
+  const onDeleteCategoryConfirmHandler = async () => {
+    if (!deleteCategoryState.selectedId)
+      return alert("삭제할 분야를 선택해주세요.");
+    const token = localStorage.getItem("accessToken");
+    try {
+      const res = await fetch(
+        `http://localhost:8080/api/manager/prnt-env/200/chld-env/${deleteCategoryState.selectedId}`,
+        {
+          method: "DELETE",
+          headers: { Authorization: token },
+        },
+      );
+      const data = await res.json();
+      if (data.result) {
+        alert("분야가 삭제되었습니다.");
+        onDeleteCategoryCloseHandler();
+      } else {
+        alert("삭제에 실패했습니다.");
+      }
+    } catch (err) {
+      console.error("분야 삭제 실패:", err);
+      alert("오류가 발생했습니다.");
+    }
+  };
 
   const columns = [
-    { header: "번호", key: "id", render: (row) => row.faqId },
-    { header: "분야", key: "category", render: (row) => row.envVO?.envVarName },
     {
-      header: "질문",
-      key: "question",
+      header: "번호",
+      key: "id",
+      render: (row) => row.rnum,
+    },
+
+    { header: "분야", key: "category", render: (row) => row.envVO?.envVarName },
+    { header: "질문", key: "question", render: (row) => row.title },
+    {
+      header: "공개 여부",
+      key: "isPublic",
       render: (row) => (
         <span
           style={{ cursor: "pointer", textDecoration: "underline" }}
           onClick={() => onQuestionClickHandler(row)}
         >
-          {row.title}
+          {row.disclosure ?? "비공개"}
         </span>
       ),
-    },
-    {
-      header: "공개 여부",
-      key: "isPublic",
-      render: (item) => item.disclosure ?? "비공개", // ✅ disclosure로 수정
     },
     {
       header: "수정",
@@ -117,100 +272,106 @@ const ManagerFAQList = () => {
     {
       header: "삭제",
       key: "delete",
-      render: () => <Button text="삭제" />,
+      render: (item) => (
+        <Button text="삭제" onClick={() => onDeleteClickHandler(item)} />
+      ),
     },
   ];
 
-  if (loading) return <p>불러오는 중...</p>;
-  if (error) return <p style={{ color: "red" }}>{error}</p>;
+  if (faqState.loading) return <p>불러오는 중...</p>;
+  if (faqState.error) return <p style={{ color: "red" }}>{faqState.error}</p>;
 
   return (
     <div style={{ display: "flex", gap: "24px", alignItems: "flex-start" }}>
       <div style={{ flex: 1 }}>
-        <h2>자주 묻는 질문 대상목록</h2>
-        <Table columns={columns} data={faqList} />
+        <Table columns={columns} data={faqState.list} />
         <div style={{ marginTop: "12px" }}>
           <Button
             text="등록하기"
             onClick={gotoWriteHandler}
             variant="primary"
           />
-        </div>
-      </div>
-
-      <div style={{ flex: 1 }}>
-        <h2>자주 묻는 질문 분야 선택</h2>
-        <div
-          style={{
-            display: "flex",
-            gap: "8px",
-            alignItems: "center",
-            marginBottom: "16px",
-          }}
-        >
-          <select
-            value={selectedCategory}
-            onChange={(e) => setSelectedCategory(e.target.value)}
-            style={{ padding: "6px 12px", fontSize: "14px" }}
-          >
-            <option value="">분야 선택</option>
-            {categories.map((cat) => (
-              <option key={cat} value={cat}>
-                {cat}
-              </option>
-            ))}
-          </select>
           <Button
-            text="삭제"
-            onClick={() => {
-              if (!selectedCategory) return;
-              setFaqList((prev) =>
-                prev.filter(
-                  (faq) => faq.envVO?.envVarName !== selectedCategory,
-                ),
-              );
-              setSelectedCategory("");
-            }}
+            text="문의 분야 추가하기"
+            variant="primary"
+            onClick={onAddCategoryClickHandler}
+          />
+          <Button
+            text="문의 분야 삭제하기"
+            variant="primary"
+            onClick={onDeleteCategoryClickHandler}
           />
         </div>
-
-        {selectedCategory && (
-          <div>
-            <h3 style={{ marginBottom: "8px" }}>{selectedCategory} 항목</h3>
-            {filteredFaqs.length > 0 ? (
-              <ul style={{ paddingLeft: "16px" }}>
-                {filteredFaqs.map((faq) => (
-                  <li key={faq.faqId} style={{ marginBottom: "6px" }}>
-                    {faq.title}{" "}
-                    <span
-                      style={{
-                        color: faq.disclosure === "공개" ? "green" : "gray",
-                        fontSize: "12px",
-                      }}
-                    >
-                      ({faq.disclosure ?? "비공개"})
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p style={{ color: "#888" }}>해당 분야의 FAQ가 없습니다.</p>
-            )}
-          </div>
-        )}
       </div>
 
+      {/* FAQ 공개여부 / 삭제 모달 */}
       <Modal
         dialogRef={dialogRef}
-        title="공개 여부 변경"
-        onConfirm={onConfirmHandler}
-        onClose={onCloseHandler}
+        title={faqModalState.mode === "delete" ? "FAQ 삭제" : "공개 여부 변경"}
+        onConfirm={onFaqModalConfirmHandler}
+        onClose={onFaqModalCloseHandler}
       >
-        <div>{selectedFaq?.title}</div>
-        <p>
-          해당 FAQ를 {selectedFaq?.disclosure === "공개" ? "비공개" : "공개"}로
-          변경하시겠습니까?
-        </p>
+        <div>{faqModalState.selectedFaq?.title}</div>
+        {faqModalState.mode === "delete" ? (
+          <p>해당 FAQ를 삭제하시겠습니까?</p>
+        ) : (
+          <p>
+            해당 FAQ를{" "}
+            {faqModalState.selectedFaq?.disclosure === "공개"
+              ? "비공개"
+              : "공개"}
+            로 변경하시겠습니까?
+          </p>
+        )}
+      </Modal>
+
+      {/* 분야 추가 모달 */}
+      <Modal
+        dialogRef={addCategoryDialogRef}
+        title="문의 분야 추가"
+        onConfirm={onAddCategoryConfirmHandler}
+        onClose={onAddCategoryCloseHandler}
+      >
+        <p>추가할 분야명을 입력하세요.</p>
+        <InputGroup
+          type="number"
+          placeholder="환경변수 아이디를 입력해주세요."
+          value={newCategory.envVarId}
+          onChange={(e) =>
+            setNewCategory((prev) => ({ ...prev, envVarId: e.target.value }))
+          }
+        />
+        <InputGroup
+          type="text"
+          placeholder="문의 분야의 이름을 입력해주세요."
+          value={newCategory.envVarName}
+          onChange={(e) =>
+            setNewCategory((prev) => ({ ...prev, envVarName: e.target.value }))
+          }
+        />
+      </Modal>
+
+      {/* 분야 삭제 모달 */}
+      <Modal
+        dialogRef={deleteCategoryDialogRef}
+        title="문의 분야 삭제"
+        onConfirm={onDeleteCategoryConfirmHandler}
+        onClose={onDeleteCategoryCloseHandler}
+      >
+        <p>삭제할 분야를 선택하세요.</p>
+        <Select
+          options={deleteCategoryState.list.map((cat) => ({
+            value: cat.envVarId,
+            name: cat.envVarName,
+          }))}
+          value={deleteCategoryState.selectedId ?? ""}
+          onChange={(e) =>
+            setDeleteCategoryState((prev) => ({
+              ...prev,
+              selectedId: e.target.value,
+            }))
+          }
+        />
       </Modal>
     </div>
   );

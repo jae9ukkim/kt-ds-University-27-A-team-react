@@ -14,9 +14,12 @@ const UserInquiryMainPage = () => {
           throw new Error(`HTTP error! status: ${response.status}`);
         const data = await response.json();
         console.log("받아온 데이터", data);
-        const filtered = (data.result?.result ?? []).filter(
-          (item) => item.disclosure !== "비공개",
-        );
+        const filtered = (data.result?.result ?? [])
+          .filter((item) => item.disclosure !== "비공개")
+          .map((item, index) => ({
+            ...item,
+            rnum: index + 1,
+          }));
         setFaqList(filtered);
       } catch (err) {
         console.error("FAQ 목록 조회 실패:", err);
@@ -29,7 +32,7 @@ const UserInquiryMainPage = () => {
   }, []);
 
   const columns = [
-    { header: "번호", key: "id", render: (row) => row.faqId },
+    { header: "번호", key: "id", render: (row) => row.rnum },
     {
       header: "문의 유형",
       key: "category",

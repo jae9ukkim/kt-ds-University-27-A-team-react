@@ -15,14 +15,28 @@ const ManagerInquiryList = () => {
   const [titleKeyword, setTitleKeyword] = useState("");
   const [userKeyword, setUserKeyword] = useState("");
 
-  const categoryOption = [
-    { value: "", name: "전체 유형" },
-    { value: "201", name: "계정 및 인증" },
-    { value: "202", name: "설문 설계 및 기능" },
-    { value: "203", name: "배포 및 수집" },
-    { value: "204", name: "데이터 및 분석" },
-    { value: "299", name: "기타" },
-  ];
+  const [categorySelectData, setCategorySelectData] = useState([]);
+
+  useEffect(() => {
+    const fetchCategories = async () => {
+      try {
+        const response = await fetch(
+          "http://localhost:8080/api/manager/prnt-env/200/chld-env",
+        );
+        const data = await response.json();
+        const categories = data.result?.result ?? [];
+        setCategorySelectData(
+          categories.map((cat) => ({
+            value: cat.envVarId,
+            name: cat.envVarName,
+          })),
+        );
+      } catch (err) {
+        console.error("분야 목록 조회 실패:", err);
+      }
+    };
+    fetchCategories();
+  }, []);
 
   const responseOption = [
     { value: "", name: "전체 상태" },
@@ -53,7 +67,12 @@ const ManagerInquiryList = () => {
         const data = await response.json();
         console.log("백엔드에서 넘어온 전체 데이터:", data);
         console.log("첫번째 항목 envVO 확인:", data.result?.result?.[0]?.envVO);
-        setInquiries(data.result?.result ?? []);
+        setInquiries(
+          (data.result?.result ?? []).map((item, index) => ({
+            ...item,
+            rnum: index + 1,
+          })),
+        );
       } catch (err) {
         console.error("문의 목록 조회 실패:", err);
         setError("데이터를 불러오는 데 실패했습니다.");
@@ -93,7 +112,7 @@ const ManagerInquiryList = () => {
     {
       header: "번호",
       key: "id",
-      render: (row) => row.memberInquiryBoardVO.questionBoardId,
+      render: (row) => row.rnum,
     },
     { header: "문의유형", key: "type", render: (row) => row.envVO?.envVarName },
     {
@@ -114,7 +133,23 @@ const ManagerInquiryList = () => {
     {
       header: "대기일",
       key: "waitDay",
-      render: (row) => `${getWaitDay(row.memberInquiryBoardVO?.regDt)}일`,
+      render: (row) => {
+        const regDtStr = row.memberInquiryBoardVO?.regDt;
+        if (!regDtStr) return "-";
+        const waitDay = getWaitDay(regDtStr);
+        const isCompleted = row.memberInquiryBoardVO?.status === "답변완료";
+        const isOver5DaysAndNotCompleted = !isCompleted && waitDay >= 5;
+        return (
+          <span
+            style={{
+              color: isOver5DaysAndNotCompleted ? "red" : "inherit",
+              fontWeight: isOver5DaysAndNotCompleted ? "bold" : "normal",
+            }}
+          >
+            {waitDay}일
+          </span>
+        );
+      },
     },
     {
       header: "회사",
@@ -151,7 +186,7 @@ const ManagerInquiryList = () => {
     <div>
       <div style={{ display: "flex", gap: "5px" }}>
         <Select
-          options={categoryOption}
+          options={categorySelectData}
           variant="primary"
           style={{ width: "20%" }}
           value={selectedCategory}

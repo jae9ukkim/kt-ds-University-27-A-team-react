@@ -19,7 +19,11 @@ const UserAllInquiryListPage = () => {
         }
 
         const data = await response.json();
-        setInquiries(data.result?.result ?? []);
+        console.log("보낸 데이터", data);
+        const filtered = (data.result?.result ?? []).filter(
+          (item) => item.status !== "미응답",
+        );
+        setInquiries(filtered);
       } catch (err) {
         console.error("문의 목록 조회 실패:", err);
         setError("데이터를 불러오는 데 실패했습니다.");
@@ -50,17 +54,16 @@ const UserAllInquiryListPage = () => {
           onClick={() => gotoDetailHandler(item.questionBoardId)}
           style={{ cursor: "pointer" }}
         >
-          {item.isSecret ? item.title : "비밀글입니다."}
+          {item.title}
         </div>
       ),
     },
-    { header: "작성자", key: "author" },
-    { header: "작성일", key: "createdAt" },
+    { header: "작성자", key: "author", render: (item) => item.memberVO?.name },
+    { header: "작성일", key: "createdAt", render: (item) => item.regDt },
     { header: "상태", key: "status" },
     {
       header: "공개 여부",
       key: "isSecret",
-      render: (item) => (item.isSecret ? "공개" : "비공개"),
     },
   ];
 
