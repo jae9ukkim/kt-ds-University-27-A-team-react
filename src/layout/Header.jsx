@@ -7,11 +7,6 @@ const Header = () => {
   const { isAuthenticated, userInfo } = useSelector((state) => state.user);
   const dispatch = useDispatch();
   const navigate = useNavigate();
-  const localToken = localStorage.getItem("accessToken"); // 로컬 스토리지에서 토큰 확인
-  // console.log("Header: localToken =", localToken); // 디버그 로그
-  if (localToken) {
-    // 토큰이 존재할 때 사용자 이름을 userInfo에서 가져옵니다
-  }
 
   const logoutHandler = () => {
     // 로그아웃 시 로컬 스토리지에서 토큰 제거
@@ -21,16 +16,75 @@ const Header = () => {
     // 4. 로그인 페이지로 강제 이동
     navigate("/login", { replace: true });
   };
-
+  console.log("user", userInfo);
+  console.log("roles : " + userInfo?.role);
   return (
     <header className="headerContainer">
       <div className="header">
         <Link className="logo" to="/">
           로고(메인)
         </Link>
-
         <nav className="nav">
-          <NavLink className="nav-link" to="/addSuperManager">
+          {userInfo?.role === "ROLE_SUPER" && (
+            <>
+              <NavLink className="nav-link" to="/addSuperManager">
+                슈퍼관리자추가
+              </NavLink>
+              <NavLink className="nav-link" to="/addManager">
+                관리자추가
+              </NavLink>
+              <NavLink className="nav-link" to="/managerList">
+                관리자리스트
+              </NavLink>
+              <NavLink className="nav-link" to="/managerDetail">
+                관리자 상세정보
+              </NavLink>
+              <NavLink className="nav-link" to="/superManagerMyPage">
+                슈퍼관리자 내정보보기
+              </NavLink>
+            </>
+          )}
+          {userInfo?.role === "ROLE_MANAGER" && (
+            <>
+              <NavLink className="nav-link" to="/userList">
+                유저리스트
+              </NavLink>
+              {/* <NavLink className="nav-link" to="/managerDetail">
+                관리자 상세정보
+              </NavLink> */}
+              <NavLink className="nav-link" to="/userDetail">
+                유저 상세정보
+              </NavLink>
+              <NavLink className="nav-link" to="/loginHistory">
+                로그인내역
+              </NavLink>
+              <NavLink className="nav-link" to="/managerMyPage">
+                관리자 내정보보기
+              </NavLink>
+              <NavLink className="nav-link" to="/admin/survey/demand/list">
+                관리자-설문조회
+              </NavLink>
+              <NavLink className="nav-link" to="/manager/dashboard">
+                고객센터-관리자
+              </NavLink>
+              <NavLink className="nav-link" to="/manager/env">
+                관리자-환경 변수 관리
+              </NavLink>
+            </>
+          )}
+          {userInfo?.role === "ROLE_MEMBER" && (
+            <>
+              <NavLink className="nav-link" to="/survey">
+                사용자-설문조회
+              </NavLink>
+
+              <NavLink className="nav-link" to="/user/inquiry/mainpage">
+                고객센터-사용자
+              </NavLink>
+            </>
+          )}
+
+          {/* <NavLink className="nav-link" to="/addSuperManager">
             슈퍼관리자추가
           </NavLink>
           <NavLink className="nav-link" to="/addManager">
@@ -38,8 +92,8 @@ const Header = () => {
           </NavLink>
           <NavLink className="nav-link" to="/managerList">
             관리자리스트
-          </NavLink>
-          <NavLink className="nav-link" to="/userList">
+          </NavLink> */}
+          {/* <NavLink className="nav-link" to="/userList">
             유저리스트
           </NavLink>
           <NavLink className="nav-link" to="/managerDetail">
@@ -50,19 +104,19 @@ const Header = () => {
           </NavLink>
           <NavLink className="nav-link" to="/loginHistory">
             로그인내역
-          </NavLink>
-          <NavLink className="nav-link" to="/superManagerMyPage">
+          </NavLink> */}
+          {/* <NavLink className="nav-link" to="/superManagerMyPage">
             슈퍼관리자 내정보보기
           </NavLink>
           <NavLink className="nav-link" to="/managerMyPage">
             관리자 내정보보기
-          </NavLink>
-
+          </NavLink> */}
+          {/* 
           <NavLink className="nav-link" to="/admin/survey/demand/list">
             관리자-설문조회
-          </NavLink>
+          </NavLink> */}
 
-          <NavLink className="nav-link" to="/survey">
+          {/* <NavLink className="nav-link" to="/survey">
             사용자-설문조회
           </NavLink>
 
@@ -76,7 +130,7 @@ const Header = () => {
 
           <NavLink className="nav-link" to="/manager/env">
             관리자-환경 변수 관리
-          </NavLink>
+          </NavLink> */}
 
           {isAuthenticated ? (
             <>
@@ -99,7 +153,7 @@ const Header = () => {
             </>
           )}
 
-          {isAuthenticated && (
+          {userInfo?.role === "ROLE_USER" && (
             <NavLink className="nav-link-btn" to="/mypage">
               마이페이지
             </NavLink>
