@@ -100,6 +100,19 @@ const SurveyDetailPage = () => {
         const data = await fetchSurveyById(surveyId);
         console.log("설문 상세 데이터", data);
 
+        console.log("========== STATE SNAPSHOT ==========");
+        console.log("survey:", survey);
+        console.log("srvyRspId:", srvyRspId);
+        console.log("currentStep:", currentStep);
+        console.log("answers:", answers);
+        console.log("isSubmitting:", isSubmitting);
+        console.log("isExpired:", isExpired);
+        console.log("isViewMode:", isViewMode);
+        console.log("currentField:", currentField);
+        console.log("survey.status:", survey?.status);
+        console.log("survey.fields.length:", survey?.fields?.length);
+        console.log("====================================");
+
         // 서버 데이터 기준으로 바로 계산
         const expired = isSurveyExpired(data?.endDt);
 
@@ -173,9 +186,6 @@ const SurveyDetailPage = () => {
     // 이미 응답 ID 있으면 실행 X
     if (srvyRspId) return;
 
-    // 서버 상태도 체크 (중요)
-    if (survey.status !== "IN_PROGRESS") return;
-
     const saved = localStorage.getItem(STORAGE_KEYS.RESPONSE);
     if (saved) {
       setSrvyRspId(saved);
@@ -185,6 +195,10 @@ const SurveyDetailPage = () => {
     const run = async () => {
       try {
         const response = await startSurvey(surveyId);
+
+        console.log("🚀 startSurvey response:", response);
+        console.log("🚀 srvyRspId:", response?.srvyRspId);
+        console.log("🚀 accessToken:", response?.accessToken);
 
         if (!response?.srvyRspId) {
           throw new Error("srvyRspId 없음");

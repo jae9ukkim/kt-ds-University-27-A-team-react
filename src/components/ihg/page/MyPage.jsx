@@ -30,7 +30,7 @@ const MyPage = () => {
   }, []);
 
   return (
-    <div style={{ padding: "24px", maxWidth: "80%", margin: "0 auto" }}>
+    <div>
       <h1 style={{ marginBottom: "16px" }}>마이페이지</h1>
       <div
         style={{
