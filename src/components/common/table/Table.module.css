@@ -36,7 +36,7 @@
 
 /* 본문 */
 .table td {
-  padding: 16px 12px;
+  padding: 14px 12px;
   border-bottom: 1px solid var(--color-gray-200);
 
   font-size: var(--font-size-sm);

@@ -59,3 +59,11 @@ export const cancelSurvey = async (surveyId) => {
     method: "POST",
   });
 };
+
+/**
+ * 설문 마이페이지 API
+ * GET surveys/mypage
+ */
+export const fetchMySurveys = async () => {
+  return await request(`/surveys/mypage`);
+};

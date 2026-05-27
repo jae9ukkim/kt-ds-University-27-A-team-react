@@ -1,6 +1,6 @@
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import AddManager from "../components/yjt/AddManager.jsx";
-import MyPage from "../components/ihg/page/MyPage";
+import MyPage from "../components/ihg/page/mypage/MyPage.jsx";
 import MemberInformation from "../components/ihg/page/MemberInformation";
 import FindId from "../components/ihg/page/FindId";
 import FindPassword from "../components/ihg/page/FindPassword";
@@ -45,6 +45,8 @@ import UserInquiryFixPage from "../components/psj/member/pages/UserInquiryFixPag
 import SurveyUpdateLayout from "../layout/adminSurveyLayout/update/SurveyUpdateLayout.jsx";
 import AccountMemberList from "../components/yjt/AccountMemberList.jsx";
 import MemberDetail from "../components/yjt/MemberDetail.jsx";
+import MembetMypage from "../layout/memberMypageLayout/MembetMypage.jsx";
+import SurveyViewPage from "../components/ihg/page/mypage/SurveyViewPage.jsx";
 
 const MainRouter = () => {
   const router = createBrowserRouter([
@@ -59,7 +61,21 @@ const MainRouter = () => {
         {
           element: <ProtectedRoute />, // 인증이 필요한 페이지들을 감싸는 보호막
           children: [
-            { path: "mypage", element: <MyPage /> }, // 마이페이지
+            {
+              path: "mypage",
+              children: [
+                {
+                  element: <MembetMypage />, // 사이드바 있는 영역
+                  children: [
+                    { index: true, element: <MyPage /> }, // 마이페이지 메인
+                  ],
+                },
+                {
+                  path: "view/:surveyId",
+                  element: <SurveyViewPage />, // 마이페이지에서 설문 상세 보기
+                },
+              ],
+            }, // 마이페이지
             { path: "check-password", element: <CheckPassword /> }, // 비밀번호 확인 페이지
             { path: "member-information", element: <MemberInformation /> }, // 회원 정보 페이지
             { path: "change-password", element: <ChangePassword /> }, // 비밀번호 변경 페이지

@@ -52,6 +52,7 @@
   --layout-width-lg: 1400px;
   --layout-width-md: 1200px;
   --header-height: 72px;
+  --header-height-lg: 121px;
   --footer-height: 80px;
 
   /* ===== Spacing - 여백 시스템 (Padding/Margin) ===== */
@@ -99,7 +100,6 @@ body {
 /* 내부 여백 / 배경 / 높이 */
 .main-layout {
   padding: var(--spacing-lg);
-  min-height: calc(100vh - var(--header-height));
 }
 
 .card {
@@ -250,7 +250,7 @@ body {
   display: flex;
   align-items: center;
   padding: 0 16px;
-  height: 100%;
+  height: var(--header-height);
 
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-medium);
