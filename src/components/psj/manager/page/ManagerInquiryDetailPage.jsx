@@ -3,7 +3,6 @@ import { useEffect, useState } from "react";
 import Textarea from "../../../common/textarea/Textarea";
 import Button from "../../../common/button/Button";
 import Table from "../../../common/table/Table";
-import Card from "../../../common/card/Card";
 
 const ManagerInquiryDetailPage = () => {
   const { questionBoardId } = useParams();
@@ -20,6 +19,12 @@ const ManagerInquiryDetailPage = () => {
   useEffect(() => {
     const fetchInquiries = async () => {
       const token = localStorage.getItem("accessToken");
+
+      if (!token) {
+        alert("로그인이 필요한 서비스입니다. 다시 로그인해주세요.");
+        navigate("/login");
+        return;
+      }
       try {
         const response = await fetch(
           `http://localhost:8080/api/findInquiry/${questionBoardId}`,
@@ -89,6 +94,12 @@ const ManagerInquiryDetailPage = () => {
   const onAnswerHandler = async () => {
     const token = localStorage.getItem("accessToken");
 
+    if (!token) {
+      alert("로그인이 필요한 서비스입니다. 다시 로그인해주세요.");
+      navigate("/login");
+      return;
+    }
+
     try {
       const formData = new URLSearchParams();
       formData.append("answerContent", answerContent);
@@ -110,6 +121,7 @@ const ManagerInquiryDetailPage = () => {
       if (data.result) {
         alert("답변완료");
         setAnswerContent("");
+        navigate("/manager/inquiry/listpage");
       } else {
         alert(data.message || "답변 등록 실패");
       }
