@@ -31,17 +31,9 @@ const MainLayout = () => {
         return;
       }
 
-      const decoded = token ? JSON.parse(atob(token.split(".")[1])) : null;
-
-      const role = decoded?.role;
-      const url =
-        role === "ROLE_MANAGER"
-          ? "http://localhost:8080/api/manager/findMe"
-          : "http://localhost:8080/api/member/findMe";
-
       try {
         const response = await fetch(
-          url,
+          "http://localhost:8080/api/member/findMe",
           //일단 사용자만 접근 가능한 API로 만듬
           {
             method: "GET",

@@ -12,9 +12,8 @@ const MyPage = () => {
         const res = await fetchMySurveys();
         const list = res?.surveyList ?? [];
 
-        const processed = list.map((item, index) => ({
+        const processed = list.map((item) => ({
           ...item,
-          rowNo: index + 1,
         }));
 
         setData(processed);

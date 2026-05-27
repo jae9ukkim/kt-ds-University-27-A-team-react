@@ -98,20 +98,6 @@ const SurveyDetailPage = () => {
     const fetchSurvey = async () => {
       try {
         const data = await fetchSurveyById(surveyId);
-        console.log("설문 상세 데이터", data);
-
-        console.log("========== STATE SNAPSHOT ==========");
-        console.log("survey:", survey);
-        console.log("srvyRspId:", srvyRspId);
-        console.log("currentStep:", currentStep);
-        console.log("answers:", answers);
-        console.log("isSubmitting:", isSubmitting);
-        console.log("isExpired:", isExpired);
-        console.log("isViewMode:", isViewMode);
-        console.log("currentField:", currentField);
-        console.log("survey.status:", survey?.status);
-        console.log("survey.fields.length:", survey?.fields?.length);
-        console.log("====================================");
 
         // 서버 데이터 기준으로 바로 계산
         const expired = isSurveyExpired(data?.endDt);
@@ -168,6 +154,14 @@ const SurveyDetailPage = () => {
     }
   }, [surveyId, survey?.fields?.length]);
 
+  // currentStep 변경 시 스크롤 맨 위로 이동
+  useEffect(() => {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
+  }, [currentStep]);
+
   /*
    * 설문 시작 API 호출
    * - SRVY_RSP 생성
@@ -195,11 +189,6 @@ const SurveyDetailPage = () => {
     const run = async () => {
       try {
         const response = await startSurvey(surveyId);
-
-        console.log("🚀 startSurvey response:", response);
-        console.log("🚀 srvyRspId:", response?.srvyRspId);
-        console.log("🚀 accessToken:", response?.accessToken);
-
         if (!response?.srvyRspId) {
           throw new Error("srvyRspId 없음");
         }

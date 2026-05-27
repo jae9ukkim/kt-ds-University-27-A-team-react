@@ -4,10 +4,9 @@ import styles from "./SearchBox.module.css";
 // Select 옵션 데이터
 const surveyStatusOptions = [
   { value: "all", name: "전체" },
-  { value: "응답 중", name: "응답 중" },
-  { value: "미응답", name: "미응답" },
-  { value: "제출 완료", name: "제출 완료" },
-  { value: "기간 종료", name: "기간 종료" },
+  { value: "IN_PROGRESS", name: "작성 중" },
+  { value: "SUBMITTED", name: "제출 완료" },
+  { value: "CANCELED", name: "작성 취소" },
 ];
 
 // 검색

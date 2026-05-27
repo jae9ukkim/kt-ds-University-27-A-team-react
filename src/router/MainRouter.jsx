@@ -46,8 +46,8 @@ import SurveyUpdateLayout from "../layout/adminSurveyLayout/update/SurveyUpdateL
 import AccountMemberList from "../components/yjt/AccountMemberList.jsx";
 import MemberDetail from "../components/yjt/MemberDetail.jsx";
 import IsSuperManager from "../components/yjt/IsSuperManager.jsx";
-import MembetMypage from "../layout/memberMypageLayout/MembetMypage.jsx";
 import SurveyViewPage from "../components/ihg/page/mypage/SurveyViewPage.jsx";
+import MemberMypage from "../layout/memberMypageLayout/MemberMypage.jsx";
 
 const MainRouter = () => {
   const router = createBrowserRouter([
@@ -66,7 +66,7 @@ const MainRouter = () => {
               path: "mypage",
               children: [
                 {
-                  element: <MembetMypage />, // 사이드바 있는 영역
+                  element: <MemberMypage />, // 사이드바 있는 영역
                   children: [
                     { index: true, element: <MyPage /> }, // 마이페이지 메인
                   ],

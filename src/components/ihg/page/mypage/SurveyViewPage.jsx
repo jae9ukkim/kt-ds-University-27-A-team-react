@@ -36,10 +36,10 @@ const SurveyViewPage = () => {
       title={data.title}
       statusMessage={
         data.status === "SUBMITTED"
-          ? "제출 완료"
+          ? "제출 완료되었습니다."
           : data.status === "CANCELED"
-            ? "취소됨"
-            : "진행 중"
+            ? "취소되었습니다."
+            : "진행 중입니다."
       }
       statusMessageClass={
         data.status === "SUBMITTED"

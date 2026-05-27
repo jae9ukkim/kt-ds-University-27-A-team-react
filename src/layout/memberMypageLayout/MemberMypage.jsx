@@ -1,5 +1,5 @@
 import Sidebar from "../../components/common/sidebar/Sidebar";
-import styles from "./MembetMypage.module.css";
+import styles from "./MemberMypage.module.css";
 import { Outlet } from "react-router-dom";
 
 // 경로
@@ -10,12 +10,12 @@ const menuList = [
   },
   {
     title: "회원 정보 조회/수정",
-    path: "/member-information",
+    path: "/check-password",
   },
 ];
 
 // 설문 메인 페이지
-const MembetMypage = () => {
+const MemberMypage = () => {
   return (
     <div className={styles.mainLayout}>
       {/* 왼쪽 사이드바 */}
@@ -29,4 +29,4 @@ const MembetMypage = () => {
   );
 };
 
-export default MembetMypage;
+export default MemberMypage;
