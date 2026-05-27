@@ -17,10 +17,11 @@ const SurveyListTemplate = ({ title, description, columns, data }) => {
   // 필터링
   const filteredData = useMemo(() => {
     return data.filter((item) => {
+      // 상태 일치 여부 (all이면 전체, 아니면 정확히 일치)
       const statusMatch =
-        status === "all" || item.status.trim() === status.trim();
+        status === "all" || (item.status ?? "").trim() === status.trim();
 
-      const keywordMatch = item.title
+      const keywordMatch = (item.title ?? "")
         .trim()
         .toLowerCase()
         .includes(keyword.trim().toLowerCase());

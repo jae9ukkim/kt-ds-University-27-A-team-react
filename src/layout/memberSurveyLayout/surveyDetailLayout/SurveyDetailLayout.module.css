@@ -2,17 +2,47 @@
 .surveyHeader {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-start;
 
   margin-bottom: var(--spacing-xl);
 }
 
 /* 설문 제목 */
 .surveyTitle {
-  font-size: 32px;
-  font-weight: 700;
-
   margin: 0;
+
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+
+  color: var(--color-gray-900);
+}
+
+/* 상태 메시지 */
+.statusMessage {
+  margin-top: 6px;
+
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+/* 제출 완료 */
+.complete {
+  color: var(--color-success);
+}
+
+/* 취소됨 */
+.canceled {
+  color: var(--color-warning);
+}
+
+/* 기간 종료 */
+.expired {
+  color: var(--color-danger);
+}
+
+/* 진행 중 */
+.progress {
+  color: var(--color-primary);
 }
 
 /* 우측 버튼 영역 */
@@ -25,5 +55,5 @@
 .surveyContent {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: var(--spacing-lg);
 }

@@ -19,7 +19,7 @@ const Card = ({ survey }) => {
   return (
     <div className={styles.surveyCard}>
       <div className={styles.cardTop}>
-        <span className={styles.status}>{status}</span>
+        {status && <span className={styles.status}>{status}</span>}
         <h3>{title}</h3>
       </div>
 

@@ -2,15 +2,15 @@ import { useEffect, useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 
 import SurveyListTemplate from "./SurveyListTemplate";
-import surveyColumns from "../../data/surveyColumns";
+import surveyColumns, { getDisplayStatus } from "../../data/surveyColumns";
 import { fetchSurveys } from "../../fetch/fetchSurveys";
 
 // 페이지별 설정값
 // URL에 따라 화면 제목, 설명, 설문 타입이 달라짐
 const pageConfig = {
   "/survey": {
-    title: "진행 중인 설문",
-    description: "현재 참여 가능한 설문 목록입니다.",
+    title: "수요 조사 설문",
+    description: "수요 조사 설문 목록입니다.",
     surveyType: "DMD",
   },
   "/survey/type/satisfaction": {
@@ -51,6 +51,7 @@ const SurveyPage = () => {
           surveyList.map((item, index) => ({
             ...item,
             rowNo: index + 1,
+            displayStatus: getDisplayStatus(item), // 상태 계산해서 추가
           })),
         );
       })
@@ -63,7 +64,7 @@ const SurveyPage = () => {
           navigate("/login");
         }
       });
-  }, [location.pathname]); // URL이 변경될 때마다 API 호출
+  }, [location.pathname, config?.surveyType, navigate]); // URL이 변경될 때마다 API 호출
 
   return (
     <SurveyListTemplate

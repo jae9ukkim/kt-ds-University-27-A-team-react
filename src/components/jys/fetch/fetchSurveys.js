@@ -40,22 +40,22 @@ export const createSurvey = async (surveyId, data) => {
 };
 
 /**
- * 설문 수정 API
- * PUT /surveys/{id}
+ * 설문 임시 저장 API
+ * POST /surveys/${surveyId}/draft
  */
-export const updateSurvey = async (surveyId, data) => {
-  return await request(`/surveys/${surveyId}`, {
-    method: "PUT",
+export const saveSurveyDraft = async (surveyId, data) => {
+  return await request(`/surveys/${surveyId}/draft`, {
+    method: "POST",
     body: JSON.stringify(data),
   });
 };
 
 /**
- * 설문 삭제 API
- * DELETE /surveys/{id}
+ * 설문 취소 API
+ * POST surveys/${surveyId}/cancel
  */
-export const deleteSurvey = async (surveyId) => {
-  return await request(`/surveys/${surveyId}`, {
-    method: "DELETE",
+export const cancelSurvey = async (surveyId) => {
+  return await request(`/surveys/${surveyId}/cancel`, {
+    method: "POST",
   });
 };

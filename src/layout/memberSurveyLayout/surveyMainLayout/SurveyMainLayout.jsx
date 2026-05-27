@@ -5,7 +5,7 @@ import { Outlet } from "react-router-dom";
 // 경로
 const menuList = [
   {
-    title: "설문 조회",
+    title: "수요 조사",
     path: "/survey",
   },
 
