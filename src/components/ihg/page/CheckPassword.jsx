@@ -51,7 +51,8 @@ const CheckPassword = () => {
     } else {
       setErrorMessage("");
       alert("비밀번호가 확인되었습니다. 다음 단계로 이동합니다.");
-      navigate("/member-information");
+      // navigate("/member-information");
+      navigate("/mypage/member-information");
     }
   };
 

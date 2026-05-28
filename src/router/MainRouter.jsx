@@ -69,6 +69,11 @@ const MainRouter = () => {
                   element: <MemberMypage />, // 사이드바 있는 영역
                   children: [
                     { index: true, element: <MyPage /> }, // 마이페이지 메인
+                    { path: "check-password", element: <CheckPassword /> }, // 비밀번호 확인 페이지
+                    {
+                      path: "member-information",
+                      element: <MemberInformation />,
+                    }, // 회원 정보 페이지
                   ],
                 },
                 {
@@ -77,8 +82,6 @@ const MainRouter = () => {
                 },
               ],
             }, // 마이페이지
-            { path: "check-password", element: <CheckPassword /> }, // 비밀번호 확인 페이지
-            { path: "member-information", element: <MemberInformation /> }, // 회원 정보 페이지
             { path: "change-password", element: <ChangePassword /> }, // 비밀번호 변경 페이지
             { path: "change-password/:token", element: <OTUChangePassword /> }, // 비밀번호 변경 페이지
 

@@ -226,6 +226,7 @@ const MergeTable = ({
                       // 추가 클래스 + 정렬 클래스 적용
                       className={`
                         ${cellData.className || ""}
+                        ${column.className || ""}
                         ${column.align ? styles[column.align] : ""}
                       `}
                     >

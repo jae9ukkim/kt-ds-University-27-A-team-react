@@ -1,29 +1,25 @@
-@import "../common/table/Table.module.css";
-
-/* SurveyList - 버튼 영역 */
-.wideWrapper {
-  position: relative;
-  left: 50%;
-  width: 90vw; /* 원하는 폭 */
-  transform: translateX(-50%);
+.wrap {
+  white-space: normal;
+  word-break: keep-all;
 }
 
 /* SurveyList - 버튼 영역 */
 .surveyButtons {
+  display: flex;
+  gap: var(--spacing-md);
   justify-content: flex-end;
-  padding: var(--spacing-xs);
-  margin: var(--spacing-xs);
+  margin-bottom: 12px;
 }
 
-.surveyButtons > div {
-  padding: var(--spacing-xs);
-  margin: var(--spacing-xs);
+/* SurveyView */
+.surveyView {
+  display: flex;
+  gap: var(--spacing-xs);
 }
 
 .surveyView > div {
   font-size: var(--font-size-md);
   padding: var(--spacing-xs);
-  margin: var(--spacing-xs);
 }
 
 /* 좌측 제목 영역 */
@@ -46,13 +42,13 @@
 .preview {
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: 16px;
 
   font-size: var(--font-size-md);
 
   padding: var(--spacing-xs);
   margin: var(--spacing-xs);
-
-  justify-content: space-evenly;
 }
 
 .previewHeaders {
@@ -69,6 +65,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
+
   margin: 24px 0 16px;
   padding: 14px 18px;
 
@@ -78,6 +75,7 @@
 
   font-size: var(--font-size-lg);
   font-weight: var(--font-weight-bold);
+
   box-shadow: var(--shadow-sm);
 }
 
@@ -91,35 +89,41 @@
   color: var(--color-gray-900);
 }
 
-/* MergeTable / Table 간격*/
+/* MergeTable / Table 간격 */
 .tableSection {
   margin-bottom: 32px;
 }
 
-/* 기존 일반 테이블 스타일 */
-.surveyListTable {
-  width: 100%;
+/* 액션 링크 */
+.actionLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 
-  border-collapse: collapse;
+  min-height: 24px;
+  padding: 4px 8px;
 
-  background-color: white;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-gray-100);
+  color: var(--color-primary);
+  font-size: 12px;
+  font-weight: var(--font-weight-medium);
+  line-height: 1;
+
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    opacity 0.2s ease;
 }
 
-.surveyListTable th {
-  background-color: #f3f4f6;
-
-  padding: 16px 0;
-
-  border-top: 2px solid #333;
-  border-bottom: 1px solid #ddd;
-
-  font-size: 15px;
+.actionLink:hover {
+  background-color: #eef4ff;
+  color: var(--color-primary-dark);
+  text-decoration: none;
 }
 
-.surveyListTable td {
-  padding: 18px 16px;
-
-  border-bottom: 1px solid #eee;
-
-  text-align: center;
+.actionLink:active {
+  opacity: 0.8;
 }

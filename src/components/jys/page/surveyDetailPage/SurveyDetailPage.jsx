@@ -38,9 +38,10 @@ const SurveyDetailPage = () => {
   const navigate = useNavigate();
 
   const QUESTION_TYPE = {
-    INPUT: "입력형",
-    RADIO: "선택형",
-    CHECKBOX: "다중선택형",
+    INPUT: "입력형", // 주관식
+    RADIO: "선택형", // 객관식 - 단일  선택
+    CHECKBOX: "다중선택형", // 객관식 - 복수 선택
+    SCALE: "척도형",
   };
 
   const goBack = () => {
@@ -70,6 +71,12 @@ const SurveyDetailPage = () => {
    * {
    *   "SQ-0001": { answerText: "좋았습니다." },
    *   "SQ-0002": { choiceId: "SO-0001" }
+   * }
+   * 다중 선택:
+   * {
+   *    "SQ-0003": {
+   *    choiceIds: ["SO-0001", "SO-0002"]
+   *    }
    * }
    *
    * answers 초기값을 localStorage에서 바로 복구
@@ -119,11 +126,35 @@ const SurveyDetailPage = () => {
           const parsedAnswers = {};
 
           data.answers?.forEach((answer) => {
-            parsedAnswers[answer.srvyQitemId] = {
-              answerText: answer.answerText ?? "",
-              choiceId: answer.choiceId ?? "",
-              choiceIds: answer.choiceIds ?? [],
-            };
+            const question = data.fields
+              ?.flatMap((field) => field.questions)
+              ?.find((q) => q.srvyQitemId === answer.srvyQitemId);
+
+            const isCheckbox =
+              question?.qitemTypeName === QUESTION_TYPE.CHECKBOX;
+
+            // 체크박스
+            if (isCheckbox) {
+              if (!parsedAnswers[answer.srvyQitemId]) {
+                parsedAnswers[answer.srvyQitemId] = {
+                  choiceIds: [],
+                };
+              }
+
+              const ids = parsedAnswers[answer.srvyQitemId].choiceIds;
+
+              // 중복 방지
+              if (answer.choiceId && !ids.includes(answer.choiceId)) {
+                ids.push(answer.choiceId);
+              }
+            }
+            // 나머지
+            else {
+              parsedAnswers[answer.srvyQitemId] = {
+                answerText: answer.answerText ?? "",
+                choiceId: answer.choiceId ?? "",
+              };
+            }
           });
 
           setAnswers(parsedAnswers);
@@ -260,18 +291,29 @@ const SurveyDetailPage = () => {
   };
 
   // 체크박스 처리- 현재는 choiceId 단일 구조
-  const handleCheckboxChange = (questionId, value) => {
-    // VIEW MODE에서는 절대 수정 불가
+  const handleCheckboxChange = (questionId, value, checked) => {
     if (isViewMode) {
       return;
     }
 
-    setAnswers((prev) => ({
-      ...prev,
-      [questionId]: {
-        choiceId: value, // 단일 선택
-      },
-    }));
+    setAnswers((prev) => {
+      const current = prev[questionId]?.choiceIds || [];
+
+      let updated = [];
+
+      if (checked) {
+        updated = current.includes(value) ? current : [...current, value];
+      } else {
+        updated = current.filter((id) => id !== value);
+      }
+
+      return {
+        ...prev,
+        [questionId]: {
+          choiceIds: updated,
+        },
+      };
+    });
   };
 
   // 현재 step 유효성 검사만 담당
@@ -301,7 +343,7 @@ const SurveyDetailPage = () => {
       }
 
       // 체크박스
-      if (isCheckbox && !answer?.choiceId) {
+      if (isCheckbox && (!answer?.choiceIds || answer.choiceIds.length === 0)) {
         alert(`${question.srvyQitem} 문항은 필수입니다.`);
         return false;
       }
@@ -322,11 +364,27 @@ const SurveyDetailPage = () => {
     lastPositionStep: currentStep,
     lastPositionId: currentField?.questions?.at(-1)?.srvyQitemId ?? null,
 
-    answers: Object.entries(answers).map(([questionId, answer]) => ({
-      srvyQitemId: questionId,
-      answerText: answer?.answerText ?? null,
-      choiceId: answer?.choiceId ?? null,
-    })),
+    answers: Object.entries(answers).flatMap(([questionId, answer]) => {
+      // 체크박스
+      if (answer?.choiceIds && Array.isArray(answer.choiceIds)) {
+        // 빈 배열이면 skip
+        if (answer.choiceIds.length === 0) {
+          return [];
+        }
+        return answer.choiceIds.map((choiceId) => ({
+          srvyQitemId: questionId,
+          answerText: null,
+          choiceId,
+        }));
+      }
+
+      // 나머지
+      return {
+        srvyQitemId: questionId,
+        answerText: answer?.answerText ?? null,
+        choiceId: answer?.choiceId ?? null,
+      };
+    }),
   });
 
   // 설문 제출
@@ -501,33 +559,39 @@ const SurveyDetailPage = () => {
               />
             )}
 
-            {/* 객관식 */}
-            {question.qitemTypeName !== QUESTION_TYPE.INPUT && (
+            {/* 라디오 / 척도형 - 선택형, 척도형 */}
+            {(question.qitemTypeName === QUESTION_TYPE.RADIO ||
+              question.qitemTypeName === QUESTION_TYPE.SCALE) && (
               <InputGroup
-                type={
-                  question.qitemTypeName === QUESTION_TYPE.CHECKBOX
-                    ? "checkbox"
-                    : "radio"
-                }
+                type="radio"
                 disabled={isViewMode}
                 name={`question-${question.srvyQitemId}`}
                 value={answers[question.srvyQitemId]?.choiceId || ""}
+                onChange={(e) =>
+                  handleChange(
+                    question.srvyQitemId,
+                    e.target.value,
+                    question.qitemTypeName,
+                  )
+                }
+                options={question.options.map((option) => ({
+                  label: option.label,
+                  value: option.srvyOptionId,
+                }))}
+              />
+            )}
+
+            {/* 체크박스 객관식 - 복수 선택 */}
+            {question.qitemTypeName === QUESTION_TYPE.CHECKBOX && (
+              <InputGroup
+                type="checkbox"
+                disabled={isViewMode}
+                name={`question-${question.srvyQitemId}`}
+                value={answers[question.srvyQitemId]?.choiceIds || []}
                 onChange={(e) => {
                   const { value, checked } = e.target;
 
-                  // 체크박스
-                  if (question.qitemTypeName === QUESTION_TYPE.CHECKBOX) {
-                    handleCheckboxChange(question.srvyQitemId, value, checked);
-                  }
-
-                  // 라디오
-                  else {
-                    handleChange(
-                      question.srvyQitemId,
-                      value,
-                      question.qitemTypeName,
-                    );
-                  }
+                  handleCheckboxChange(question.srvyQitemId, value, checked);
                 }}
                 options={question.options.map((option) => ({
                   label: option.label,

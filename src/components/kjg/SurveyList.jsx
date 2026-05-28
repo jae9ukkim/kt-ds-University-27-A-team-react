@@ -130,7 +130,10 @@ const SurveyList = ({ surveyType }) => {
         if (!item.isFirstRow) return null; // 하단행은 위에서 병합되므로 그리지 않음
         return {
           content: (
-            <Link to={`/admin/survey/${surveyType}/surveyView/${item.srvyId}`}>
+            <Link
+              to={`/admin/survey/${surveyType}/surveyView/${item.srvyId}`}
+              className={surveyStyles.actionLink}
+            >
               {item.srvyTtl}
             </Link>
           ),
@@ -203,6 +206,7 @@ const SurveyList = ({ surveyType }) => {
       render: (item) => ({
         content: (
           <Link
+            className={surveyStyles.actionLink}
             onClick={(e) =>
               onClickChangeStateHandler(item.srvyId, item.state, e)
             }
@@ -220,6 +224,7 @@ const SurveyList = ({ surveyType }) => {
       render: (item) => ({
         content: (
           <Link
+            className={surveyStyles.actionLink}
             to={"/manager/survey/regist"}
             onClick={(e) => onClickLinkHandler(item.srvyId, e)}
           >
@@ -234,7 +239,12 @@ const SurveyList = ({ surveyType }) => {
       key: "",
       render: () => ({
         content: (
-          <Link to={`/admin/survey/${surveyType}/reportPreview`}>미리보기</Link>
+          <Link
+            to={`/admin/survey/${surveyType}/reportPreview`}
+            className={surveyStyles.actionLink}
+          >
+            미리보기
+          </Link>
         ),
         rowSpan: 2,
       }),
@@ -244,7 +254,12 @@ const SurveyList = ({ surveyType }) => {
       key: "",
       render: () => ({
         content: (
-          <Link to={`/admin/survey/${surveyType}/response`}>답변보기</Link>
+          <Link
+            to={`/admin/survey/${surveyType}/response`}
+            className={surveyStyles.actionLink}
+          >
+            답변보기
+          </Link>
         ),
         rowSpan: 2,
       }),
@@ -279,14 +294,14 @@ const SurveyList = ({ surveyType }) => {
   ];
   const headerRows = [
     [
-      { content: "수요 설문 번호", rowSpan: 2, width: "130px" },
+      { content: "수요 설문 번호", rowSpan: 2, width: "100px" },
       { content: "수요 설문 명", rowSpan: 2, width: "280px" },
       { content: "설문 문항 수", rowSpan: 2 },
       { content: "예상 완료 시간", rowSpan: 2 },
       { content: "진행 여부", rowSpan: 2 },
       { content: "참여율(%)", colSpan: 2 },
       { content: "설문 기간", colSpan: 2 },
-      { content: "상태변경", rowSpan: 2 },
+      { content: "상태변경", rowSpan: 2, width: "90px" },
       { content: "설문 복사", rowSpan: 2 },
       { content: "보고서 미리보기", rowSpan: 2 },
       { content: "답변보기", rowSpan: 2 },
@@ -298,9 +313,9 @@ const SurveyList = ({ surveyType }) => {
       { content: "참여자 수" },
       { content: "설문 시작일" },
       { content: "설문 종료일" },
-      { content: "등록일", width: "180px" },
+      { content: "등록일", width: "160px" },
       { content: "등록자", width: "70px" },
-      { content: "수정일", width: "180px" },
+      { content: "수정일", width: "160px" },
       { content: "수정자", width: "70px" },
     ],
   ];

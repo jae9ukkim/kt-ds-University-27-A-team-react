@@ -66,8 +66,7 @@ const MemberInformation = () => {
     return <div>회원 정보를 불러오는 중입니다...</div>;
   }
   return (
-    <div style={{ padding: "24px", maxWidth: "720px", margin: "0 auto" }}>
-      <h1 style={{ marginBottom: "16px" }}>마이페이지</h1>
+    <>
       <div
         style={{
           border: "1px solid #ddd",
@@ -226,7 +225,7 @@ const MemberInformation = () => {
           />
         </Modal>
       </div>
-    </div>
+    </>
   );
 };
 
