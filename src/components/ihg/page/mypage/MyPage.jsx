@@ -10,6 +10,9 @@ const MyPage = () => {
     const getSurveys = async () => {
       try {
         const res = await fetchMySurveys();
+        console.log(res);
+        console.log(res?.surveyList);
+
         const list = res?.surveyList ?? [];
 
         const processed = list.map((item) => ({

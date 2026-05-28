@@ -37,6 +37,12 @@ const SurveyDetailPage = () => {
   // 페이지 이동
   const navigate = useNavigate();
 
+  const QUESTION_TYPE = {
+    INPUT: "입력형",
+    RADIO: "선택형",
+    CHECKBOX: "다중선택형",
+  };
+
   const goBack = () => {
     if (window.history.length > 1) {
       navigate(-1);
@@ -238,7 +244,7 @@ const SurveyDetailPage = () => {
    * 객관식:
    * { choiceId: "SO-0001" }
    */
-  const handleChange = (questionId, value, qitemType) => {
+  const handleChange = (questionId, value, qitemTypeName) => {
     // VIEW MODE에서는 절대 수정 불가
     if (isViewMode) {
       return;
@@ -247,7 +253,9 @@ const SurveyDetailPage = () => {
     setAnswers((prev) => ({
       ...prev,
       [questionId]:
-        qitemType === 102 ? { answerText: value } : { choiceId: value },
+        qitemTypeName === QUESTION_TYPE.INPUT
+          ? { answerText: value }
+          : { choiceId: value },
     }));
   };
 
@@ -282,9 +290,9 @@ const SurveyDetailPage = () => {
 
     for (const question of requiredQuestions) {
       const answer = answers[question.srvyQitemId];
-      const isSubjective = question.qitemType === 102;
+      const isSubjective = question.qitemTypeName === QUESTION_TYPE.INPUT;
 
-      const isCheckbox = question.qitemType === 103;
+      const isCheckbox = question.qitemTypeName === QUESTION_TYPE.CHECKBOX;
 
       // 주관식
       if (isSubjective && !answer?.answerText?.trim()) {
@@ -477,7 +485,7 @@ const SurveyDetailPage = () => {
             required={question.requiredYn === "Y"}
           >
             {/* 주관식 */}
-            {question.qitemType === 102 && (
+            {question.qitemTypeName === QUESTION_TYPE.INPUT && (
               <InputGroup
                 type="textarea"
                 disabled={isViewMode}
@@ -487,16 +495,20 @@ const SurveyDetailPage = () => {
                   handleChange(
                     question.srvyQitemId,
                     e.target.value,
-                    question.qitemType,
+                    question.qitemTypeName,
                   )
                 }
               />
             )}
 
             {/* 객관식 */}
-            {question.qitemType !== 102 && (
+            {question.qitemTypeName !== QUESTION_TYPE.INPUT && (
               <InputGroup
-                type={question.qitemType === 103 ? "checkbox" : "radio"}
+                type={
+                  question.qitemTypeName === QUESTION_TYPE.CHECKBOX
+                    ? "checkbox"
+                    : "radio"
+                }
                 disabled={isViewMode}
                 name={`question-${question.srvyQitemId}`}
                 value={answers[question.srvyQitemId]?.choiceId || ""}
@@ -504,7 +516,7 @@ const SurveyDetailPage = () => {
                   const { value, checked } = e.target;
 
                   // 체크박스
-                  if (question.qitemType === 103) {
+                  if (question.qitemTypeName === QUESTION_TYPE.CHECKBOX) {
                     handleCheckboxChange(question.srvyQitemId, value, checked);
                   }
 
@@ -513,7 +525,7 @@ const SurveyDetailPage = () => {
                     handleChange(
                       question.srvyQitemId,
                       value,
-                      question.qitemType,
+                      question.qitemTypeName,
                     );
                   }
                 }}

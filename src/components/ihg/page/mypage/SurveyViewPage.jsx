@@ -33,7 +33,7 @@ const SurveyViewPage = () => {
 
   return (
     <SurveyDetailLayout
-      title={data.title}
+      title={data.srvyTtl}
       statusMessage={
         data.status === "SUBMITTED"
           ? "제출 완료되었습니다."
@@ -91,7 +91,11 @@ const SurveyViewPage = () => {
                   </div>
 
                   <div className={styles.answerBox}>
-                    {q.answer?.answerText || q.answer?.choiceId || "응답 없음"}
+                    {q.answer?.answerText ||
+                      q.options?.find(
+                        (opt) => opt.srvyOptionId === q.answer?.choiceId,
+                      )?.srvyOption ||
+                      "응답 없음"}
                   </div>
                 </div>
               ))}
