@@ -156,7 +156,7 @@ const Header = () => {
             </>
           )}
 
-          {userInfo?.role === "ROLE_USER" && (
+          {userInfo?.role === "ROLE_MEMBER" && (
             <NavLink className="nav-link-btn" to="/mypage">
               마이페이지
             </NavLink>

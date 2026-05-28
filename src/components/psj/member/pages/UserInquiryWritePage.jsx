@@ -19,11 +19,16 @@ const UserInquiryWritePage = () => {
         const data = await response.json();
         const categories = data.result?.result ?? [];
         setCategorySelectData(
-          categories.map((cat) => ({
-            value: cat.envVarId,
-            name: cat.envVarName,
-          })),
+          // 기본데이터 값을 입력해주세요 추가
+          [
+            { name: "문의 분야를 선택해주세요" },
+            ...categories.map((cat) => ({
+              value: cat.envVarId,
+              name: cat.envVarName,
+            })),
+          ],
         );
+        console.log("카테고리 조회 성공:", categories);
       } catch (err) {
         console.error("분야 목록 조회 실패:", err);
       }
@@ -55,6 +60,11 @@ const UserInquiryWritePage = () => {
     if (!token) {
       alert("로그인이 필요한 서비스입니다. 다시 로그인해주세요.");
       navigate("/login");
+      return;
+    }
+
+    if (formData.envVarId === "") {
+      alert("문의 분야를 선택해주세요.");
       return;
     }
 
