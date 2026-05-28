@@ -268,6 +268,7 @@ export const selectDeleteMember = async (id, deleteComment) => {
   }
 };
 export const fetchMemberDetail = async (uuid) => {
+  const accessToken = localStorage.getItem("accessToken");
   try {
     const response = await fetch(
       `http://localhost:8080/api/memberDetail/${uuid}`,
@@ -275,6 +276,8 @@ export const fetchMemberDetail = async (uuid) => {
         method: "GET",
         headers: {
           "Content-Type": "application/json",
+
+          Authorization: accessToken,
         },
       },
     );
@@ -283,11 +286,13 @@ export const fetchMemberDetail = async (uuid) => {
       throw new Error("회원 상세 조회 실패");
     }
 
-    const detailResult = await response.json();
-    return detailResult;
+    return await response.json();
   } catch (err) {
     console.error("회원 상세 조회 중 오류:", err);
     return {
+      data: null,
+      surveyList: [],
+      status: "fail",
       error: "서비스가 잠시 중단되었습니다. 잠시 후 다시 시도해주세요.",
     };
   }

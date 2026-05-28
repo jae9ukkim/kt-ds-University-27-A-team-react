@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
+
 import {
   fetchMemberDetail,
   resetMemberPassword,
@@ -9,6 +10,8 @@ import Button from "../common/button/Button";
 import Modal, { InfoModal } from "../common/Modal/Modal";
 import InputGroup from "../common/inputGroup/InputGroup";
 import styles from "./css/Detail.module.css";
+import surveyMemberColumns from "../ihg/data/surveyMemberColumns";
+import MemberSurveyList from "../ihg/page/surveyList/MemberSurveyList";
 
 const MemberDetail = ({ name }) => {
   const navigate = useNavigate();
@@ -22,6 +25,7 @@ const MemberDetail = ({ name }) => {
   const [modalInputComment, setModalInputComment] = useState("");
   const [passwordResetComment, setPasswordResetComment] = useState("");
   const [resetPasswordData, setResetPasswordData] = useState([]);
+  const [surveyData, setSurveyData] = useState([]);
 
   useEffect(() => {
     const loadDetail = async () => {
@@ -33,6 +37,15 @@ const MemberDetail = ({ name }) => {
       }
 
       setDetail(result.data);
+
+      const list = result?.surveyList ?? [];
+
+      const processed = list.map((item, index) => ({
+        ...item,
+        rowNo: index + 1,
+      }));
+
+      setSurveyData(processed);
     };
 
     loadDetail();
@@ -178,6 +191,14 @@ const MemberDetail = ({ name }) => {
             onClick={handleDelete}
           />
         </div>
+      </div>
+      <div className={styles.wrapper}>
+        <MemberSurveyList
+          title="회원 설문 목록"
+          description="해당 회원이 응답한 설문 리스트"
+          data={surveyData}
+          columns={surveyMemberColumns}
+        />
       </div>
 
       <Modal
