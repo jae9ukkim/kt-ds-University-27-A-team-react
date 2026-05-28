@@ -1,10 +1,13 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Table from "../../../common/table/Table";
+import { InfoModal } from "../../../common/modal/Modal";
 
 const UserInquiryMainPage = () => {
   const [faqList, setFaqList] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [selectedFaq, setSelectedFaq] = useState(null);
+  const modalRef = useRef();
 
   useEffect(() => {
     const fetchFaqs = async () => {
@@ -16,13 +19,9 @@ const UserInquiryMainPage = () => {
         if (!response.ok)
           throw new Error(`HTTP error! status: ${response.status}`);
         const data = await response.json();
-        console.log("받아온 데이터", data);
         const filtered = (data.result?.result ?? [])
           .filter((item) => item.disclosure !== "비공개")
-          .map((item, index) => ({
-            ...item,
-            rnum: index + 1,
-          }));
+          .map((item, index) => ({ ...item, rnum: index + 1 }));
         setFaqList(filtered);
       } catch (err) {
         console.error("FAQ 목록 조회 실패:", err);
@@ -34,6 +33,11 @@ const UserInquiryMainPage = () => {
     fetchFaqs();
   }, []);
 
+  const openAnswerHandler = (row) => {
+    setSelectedFaq(row);
+    modalRef.current.showModal();
+  };
+
   const columns = [
     { header: "번호", key: "id", render: (row) => row.rnum },
     {
@@ -41,8 +45,18 @@ const UserInquiryMainPage = () => {
       key: "category",
       render: (row) => row.envVO?.envVarName,
     },
-    { header: "질문", key: "question", render: (row) => row.title },
-    { header: "답변", key: "answer", render: (row) => row.content },
+    {
+      header: "질문",
+      key: "question",
+      render: (row) => (
+        <div
+          onClick={() => openAnswerHandler(row)}
+          style={{ cursor: "pointer" }}
+        >
+          {row.title}
+        </div>
+      ),
+    },
   ];
 
   if (loading) return <p>불러오는 중...</p>;
@@ -51,6 +65,9 @@ const UserInquiryMainPage = () => {
   return (
     <>
       <Table columns={columns} data={faqList} />
+      <InfoModal dialogRef={modalRef} title="답변">
+        <p>{selectedFaq?.content}</p>
+      </InfoModal>
     </>
   );
 };
