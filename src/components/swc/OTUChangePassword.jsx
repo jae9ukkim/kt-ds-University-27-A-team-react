@@ -29,9 +29,23 @@ const OTUChangePassword = () => {
     }
     tickValidationCheck();
 
-    const changePwdHandler = () => {
+    const changePwdHandler = async () => {
+        const response = await fetch("http://localhost:8080/api/manager/changepwd", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify({ token, pwd: chgpwd }),
+        });
+        const result = response.json();
+        console.log(result);
+        if (result.error) {
+            console.log("비번 변경 에러");
+            return;
+        }
 
-    };
+        alert("비밀번호가 변경되었습니다 ");
+    }
 
     console.log("OTUChangePassword");
     console.log(token);
@@ -40,8 +54,6 @@ const OTUChangePassword = () => {
         <>
             <div style={{ padding: "24px", maxWidth: "720px", margin: "0 auto" }}>
                 <h1 style={{ marginBottom: "16px" }}> 비밀번호 변경</h1>
-                {/* <h3 style={{ marginBottom: "16px" }}> | {token} | </h3> */}
-                {/* 임시로 token 값 출력임 수정할 예정 */}
                 <div>
                     <InputGroup
                         label="새 비밀번호"
@@ -58,11 +70,11 @@ const OTUChangePassword = () => {
                         placeholder="새 비밀번호를 다시 입력하세요"
                     />
                 </div>
-                {curpwd === chgpwd || <Message message="비밀번호가 일치하지 않습니다." color="red" />}
+                {curpwd.length > 10 && (curpwd === chgpwd ? <Message message="비밀번호가 일치합니다." color="green" /> : <Message message="비밀번호가 일치하지 않습니다." color="red" />)}
                 {error && <Message message={error} color="red" />}
                 <Button
                     text="비밀번호 변경"
-                    onClick={() => alert("비밀번호가 변경되었습니다")}
+                    onClick={changePwdHandler}
                 />
             </div>
         </>

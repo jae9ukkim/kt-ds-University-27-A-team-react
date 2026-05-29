@@ -110,7 +110,7 @@ const AdminLoginPage = () => {
                         <div>
                             {resError && <Message message={resError} color="red" />}
                             {error && <Message message={error} color="red" />}
-                        </div>
+                        </div >
                         <div style={{ textAlign: "right" }}>
                             <Button
                                 text={loading ? "로그인 중..." : "로그인"}
@@ -118,8 +118,8 @@ const AdminLoginPage = () => {
                                 disabled={loading}
                             />
                         </div>
-                    </div>
-                </div>
+                    </div >
+                </div >
             </>
             :
             // 관리자 로그인 가능 IP 일 때
