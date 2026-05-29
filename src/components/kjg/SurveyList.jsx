@@ -8,6 +8,7 @@ import { fetchSurveyList, fetchUpdateSurveyState } from "./fetch/surveyFetch";
 import Pagination from "../common/pagination/Pagination";
 import { useDispatch } from "react-redux";
 import { setSurveyId } from "../../store/slices/surveySlice";
+import Table from "../common/table/Table";
 
 const SurveyList = () => {
   // const [surveys, setSurveys] = useState(surveyListData.surveys);
@@ -81,165 +82,58 @@ const SurveyList = () => {
     loadSurveyList();
   }, [curPage, surveyState]);
 
-  // 데이터 구조 변환
-  useEffect(() => {
-    const dataTransform = () => {
-      if (surveys.length > 0) {
-        setData(
-          surveys.flatMap(
-            ({ rownum, totalCnt, participantCnt, bgngDt, endDt, ...rest }) => [
-              { ...rest, rownum, id: `${rownum}-top`, isFirstRow: true },
-              {
-                id: `${rownum}-bottom`,
-                totalCnt,
-                participantCnt,
-                bgngDt,
-                endDt,
-                isFirstRow: false,
-              },
-            ],
-          ),
-        );
-      }
-    };
-    dataTransform();
-  }, [surveys]);
+  const headerColumns = [
+    { header: "번호", key: "rownum", width: "100px" },
+    { header: "설문명", key: "srvyTtl", width: "280px" },
+    { header: "참여율(%)", key: "participationRate" },
+    { header: "상태", key: "state", width: "90px" },
+    { header: "보고서", key: "reportPreview" },
+    { header: "답변보기", key: "answer" },
+    { header: "설문 복사", key: "srvyCopy" },
+    { header: "등록일", key: "regDt", width: "160px" },
+    { header: "등록자", key: "regUser", width: "70px" },
+    { header: "수정일", key: "mdfDt", width: "160px" },
+    { header: "수정자", key: "mdfUser", width: "70px" },
+  ];
 
-  const rowSpanRender = (key) => (item) => {
-    if (!item.isFirstRow) {
-      return null;
-    }
+  console.log(surveys);
 
-    return {
-      content: item[key] || "",
-      rowSpan: 2,
-    };
-  };
-
-  const columns = [
-    {
-      header: "수요 설문 번호",
-      key: "rownum",
-      width: "90px",
-      render: rowSpanRender("rownum"),
-    },
-    {
-      header: "수요 설문 명",
-      key: "surveyTitle",
-      width: "300px",
-      render: (item) => {
-        if (!item.isFirstRow) return null; // 하단행은 위에서 병합되므로 그리지 않음
-        return {
-          content: (
-            <Link
-              to={`/manager/survey/${surveyType}/surveyView/${item.srvyId}`}
-              className={surveyStyles.actionLink}
-            >
-              {item.srvyTtl}
-            </Link>
-          ),
-          rowSpan: 2,
-        };
-      },
-    },
-    {
-      header: "설문 문항 수",
-      key: "surveyItemCount",
-      width: "90px",
-      render: rowSpanRender("questionCnt"),
-    },
-    {
-      header: "예상 완료 시간",
-      key: "expectedTime",
-      width: "120px",
-      render: rowSpanRender("estmTime"),
-    },
-    {
-      header: "진행 여부",
-      key: "surveyState",
-      width: "100px",
-      render: rowSpanRender("state"),
-    },
-
-    // 참여율(첫 줄) / 전체 대상자 수, 참여자 수(둘째 줄)
-    {
-      header: "참여율(%)",
-      key: "participationRate",
-      render: (item) =>
-        item.isFirstRow
-          ? { content: item.participationRate, colSpan: 2 }
-          : { content: item.totalCnt }, // 둘째 줄 첫 칸
-    },
-    {
-      header: "참여자 수",
-      key: "participantCount",
-      render: (item) =>
-        item.isFirstRow
-          ? null // 첫 줄은 위에서 colSpan
-          : {
-              content: (
-                <Link to={"/manager/survey/participant"}>
-                  {" "}
-                  {item.participantCnt}
-                </Link>
-              ),
-            }, // 둘째 줄 두 번째 칸
-    },
-
-    // 설문 기간(첫 줄) / 시작일, 종료일(둘째 줄)
-    {
-      header: "설문 기간",
-      key: "periodDays",
-      render: (item) =>
-        item.isFirstRow
-          ? { content: item.surveyPeriod, colSpan: 2 }
-          : { content: item.bgngDt },
-    },
-    {
-      header: "설문 시작일",
-      key: "endDate",
-      render: (item) => (item.isFirstRow ? null : { content: item.endDt }),
-    },
-
-    {
-      header: "상태변경",
-      key: "stateChange",
-      render: (item) => ({
-        content: (
+  const tableData = surveys?.map(
+    ({
+      rownum,
+      srvyId,
+      srvyType,
+      srvyTtl,
+      participationRate,
+      totalCnt,
+      participantCnt,
+      state,
+      regDt,
+      regUser,
+      mdfDt,
+      mdfUser,
+    }) => {
+      return {
+        rownum,
+        srvyTtl: (
+          <Link
+            to={`/manager/survey/${surveyType}/surveyView/${srvyId}`}
+            className={surveyStyles.actionLink}
+          >
+            {srvyTtl}
+          </Link>
+        ),
+        participationRate: `${participationRate}% (${participantCnt}명/${totalCnt}명)`,
+        state: (
           <Link
             className={surveyStyles.actionLink}
-            onClick={(e) =>
-              onClickChangeStateHandler(item.srvyId, item.state, e)
-            }
+            onClick={(e) => onClickChangeStateHandler(srvyId, state, e)}
           >
             {" "}
-            {item.state}
+            {state}
           </Link>
         ),
-        rowSpan: 2,
-      }),
-    },
-    {
-      header: "설문 복사",
-      key: "",
-      render: (item) => ({
-        content: (
-          <Link
-            className={surveyStyles.actionLink}
-            to={"/manager/survey/regist"}
-            onClick={(e) => onClickLinkHandler(item.srvyId, e)}
-          >
-            복사
-          </Link>
-        ),
-        rowSpan: 2,
-      }),
-    },
-    {
-      header: "보고서 미리보기",
-      key: "",
-      render: () => ({
-        content: (
+        reportPreview: (
           <Link
             to={`/manager/survey/${surveyType}/reportPreview`}
             className={surveyStyles.actionLink}
@@ -247,79 +141,32 @@ const SurveyList = () => {
             미리보기
           </Link>
         ),
-        rowSpan: 2,
-      }),
-    },
-    {
-      header: "답변보기",
-      key: "",
-      render: (item) => ({
-        content: (
+        answer: (
           <Link
-            to={`/manager/survey/${surveyType}/response/${item.srvyId}`}
+            to={`/manager/survey/${surveyType}/response/${srvyId}`}
             className={surveyStyles.actionLink}
           >
             답변보기
           </Link>
         ),
-        rowSpan: 2,
-      }),
+        srvyCopy: (
+          <Link
+            className={surveyStyles.actionLink}
+            to={"/manager/survey/regist"}
+            onClick={(e) => onClickLinkHandler(srvyId, e)}
+          >
+            복사
+          </Link>
+        ),
+        regDt,
+        regUser,
+        mdfDt,
+        mdfUser,
+      };
     },
-
-    // 등록/수정 정보 (2단 구조)
-    {
-      header: "등록일",
-      key: "registDate",
-      width: "120px",
-      render: (item) =>
-        item.isFirstRow ? { content: item.regDt, rowSpan: 2 } : null,
-    },
-    {
-      header: "등록자",
-      key: "register",
-      render: (item) =>
-        item.isFirstRow ? { content: item.regUser, rowSpan: 2 } : null,
-    },
-    {
-      header: "수정일",
-      key: "updateDate",
-      render: (item) =>
-        item.isFirstRow ? { content: item.mdfDt, rowSpan: 2 } : null,
-    },
-    {
-      header: "수정자",
-      key: "updater",
-      render: (item) =>
-        item.isFirstRow ? { content: item.mdfUser, rowSpan: 2 } : null,
-    },
-  ];
-  const headerRows = [
-    [
-      { content: "수요 설문 번호", rowSpan: 2, width: "100px" },
-      { content: "수요 설문 명", rowSpan: 2, width: "280px" },
-      { content: "설문 문항 수", rowSpan: 2 },
-      { content: "예상 완료 시간", rowSpan: 2 },
-      { content: "진행 여부", rowSpan: 2 },
-      { content: "참여율(%)", colSpan: 2 },
-      { content: "설문 기간", colSpan: 2 },
-      { content: "상태변경", rowSpan: 2, width: "90px" },
-      { content: "설문 복사", rowSpan: 2 },
-      { content: "보고서 미리보기", rowSpan: 2 },
-      { content: "답변보기", rowSpan: 2 },
-      { content: "등록", colSpan: 2 },
-      { content: "수정", colSpan: 2 },
-    ],
-    [
-      { content: "전체 대상자 수" },
-      { content: "참여자 수" },
-      { content: "설문 시작일" },
-      { content: "설문 종료일" },
-      { content: "등록일", width: "160px" },
-      { content: "등록자", width: "70px" },
-      { content: "수정일", width: "160px" },
-      { content: "수정자", width: "70px" },
-    ],
-  ];
+  );
+  console.log(tableData);
+  // const data;
 
   const onPageChangeHandler = (pageNo) => {
     setCurPage(pageNo);
@@ -348,12 +195,7 @@ const SurveyList = () => {
         </div>
       </div>
 
-      <MergeTable
-        columns={columns}
-        data={data}
-        headerRows={headerRows}
-        emptyText="등록된 설문이 없습니다."
-      ></MergeTable>
+      <Table columns={headerColumns} data={tableData} />
 
       <Pagination
         totalItems={pagination?.pageCount * pagination.pageCountInGroup}
