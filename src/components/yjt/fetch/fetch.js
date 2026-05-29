@@ -5,8 +5,16 @@ export const fetchManagerList = async (
   searchKeyword,
 ) => {
   try {
+    const accessToken = localStorage.getItem("accessToken");
     const fetchResult = await fetch(
       `http://localhost:8080/api/managers?pageNo=${pageNo}&listSize=${listSize ?? 10}&searchType=${searchType}&searchKeyword=${searchKeyword}`,
+      {
+        method: "GET",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: accessToken,
+        },
+      },
     );
     const listResult = await fetchResult.json();
     return listResult;
@@ -19,6 +27,7 @@ export const fetchManagerList = async (
   }
 };
 export const stateChangeManagers = async (id, stateComment) => {
+  const accessToken = localStorage.getItem("accessToken");
   try {
     console.log(id, stateComment);
 
@@ -28,6 +37,8 @@ export const stateChangeManagers = async (id, stateComment) => {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
+
+          Authorization: accessToken,
         },
         body: JSON.stringify({
           id: id,
@@ -70,6 +81,7 @@ export const registManager = async (payload) => {
 // src/api/manager.js
 
 export const fetchManagerDetail = async (id) => {
+  const accessToken = localStorage.getItem("accessToken");
   try {
     const response = await fetch(
       `http://localhost:8080/api/managerDetail/${id}`,
@@ -77,6 +89,8 @@ export const fetchManagerDetail = async (id) => {
         method: "GET",
         headers: {
           "Content-Type": "application/json",
+
+          Authorization: accessToken,
         },
       },
     );
@@ -130,12 +144,15 @@ export const updateManagerInfo = async (
 };
 export const resetManagerPassword = async (id, modRsn) => {
   try {
+    const accessToken = localStorage.getItem("accessToken");
     const response = await fetch(
       "http://localhost:8080/api/manager/passwordReset",
       {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
+
+          Authorization: accessToken,
         },
         body: JSON.stringify({
           id,
@@ -165,8 +182,16 @@ export const fetchLoginHistoryList = async (search) => {
       blockYn: search.blockYn,
     });
 
+    const accessToken = localStorage.getItem("accessToken");
     const response = await fetch(
       `http://localhost:8080/api/loginHistory?${queryParams}`,
+      {
+        method: "GET",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: accessToken,
+        },
+      },
     );
 
     if (!response.ok) {
@@ -185,6 +210,7 @@ export const fetchLoginHistoryList = async (search) => {
 };
 export const fetchMemberList = async (pageNo, listSize, search = {}) => {
   try {
+    const accessToken = localStorage.getItem("accessToken");
     const params = new URLSearchParams();
 
     params.append("pageNo", pageNo);
@@ -201,6 +227,10 @@ export const fetchMemberList = async (pageNo, listSize, search = {}) => {
       `http://localhost:8080/api/members?${params.toString()}`,
       {
         method: "GET",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: accessToken,
+        },
       },
     );
 
@@ -217,12 +247,14 @@ export const fetchMemberList = async (pageNo, listSize, search = {}) => {
 };
 export const resetMemberPassword = async (uuid, modRsn) => {
   try {
+    const accessToken = localStorage.getItem("accessToken");
     const response = await fetch(
       "http://localhost:8080/api/member/passwordReset",
       {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
+          Authorization: accessToken,
         },
         body: JSON.stringify({
           uuid,
@@ -244,12 +276,13 @@ export const resetMemberPassword = async (uuid, modRsn) => {
 
 export const selectDeleteMember = async (id, deleteComment) => {
   try {
-    console.log(id, deleteComment);
+    const accessToken = localStorage.getItem("accessToken");
 
     const response = await fetch("http://localhost:8080/api/members/delete", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
+        Authorization: accessToken,
       },
       body: JSON.stringify({
         uuid: id,
