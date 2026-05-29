@@ -55,3 +55,26 @@ export const updateSurvey = async (userInfo, surveyInfo, surveyFields) => {
     };
   }
 };
+
+export const fetchSurveyAnswerStat = async (surveyType, surveyId) => {
+  const typeMap = {
+    demand: "DMD",
+    satisfaction: "STFC",
+    "pre-post": "BFAF",
+  };
+
+  const sType = typeMap[surveyType] || "";
+
+  try {
+    const fetchResult = await fetch(
+      `http://localhost:8080/api/surveys/admin/answer/${surveyId}?surveyType=${sType}`,
+    );
+    const jsonResult = await fetchResult.json();
+    return jsonResult;
+  } catch (e) {
+    return {
+      result: {},
+      error: "서비스가 잠시 중단되었습니다. 잠시 후 다시 시도해주세요.",
+    };
+  }
+};

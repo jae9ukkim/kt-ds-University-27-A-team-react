@@ -248,15 +248,10 @@ const MainRouter = () => {
           path: "/admin/survey/pre-post/reportPreview", // 사전/사후조사 결과 미리보기
           element: <SurveyReportPreview />,
         },
-        { path: "/admin/survey/demand/response", element: <SurveyResponse /> }, // 수요 설문 답변보기
         {
-          path: "/admin/survey/satisfaction/response", // 만족도 설문 답변보기
+          path: "/admin/survey/:surveyType/response/:surveyId",
           element: <SurveyResponse />,
-        },
-        {
-          path: "/admin/survey/pre-post/response", // 사전/사후 설문 답변보기
-          element: <SurveyResponse />,
-        },
+        }, // 설문 답변보기
         {
           path: "manager",
           children: [

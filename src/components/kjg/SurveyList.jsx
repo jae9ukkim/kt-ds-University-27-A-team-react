@@ -252,10 +252,10 @@ const SurveyList = ({ surveyType }) => {
     {
       header: "답변보기",
       key: "",
-      render: () => ({
+      render: (item) => ({
         content: (
           <Link
-            to={`/admin/survey/${surveyType}/response`}
+            to={`/admin/survey/${surveyType}/response/${item.srvyId}`}
             className={surveyStyles.actionLink}
           >
             답변보기
