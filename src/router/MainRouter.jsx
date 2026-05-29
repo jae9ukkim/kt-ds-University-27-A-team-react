@@ -48,6 +48,7 @@ import MemberDetail from "../components/yjt/MemberDetail.jsx";
 import IsSuperManager from "../components/yjt/IsSuperManager.jsx";
 import SurveyViewPage from "../components/ihg/page/mypage/SurveyViewPage.jsx";
 import MemberMypage from "../layout/memberMypageLayout/MemberMypage.jsx";
+import ManagerProtectedRoute from "./ManagerProtectedRoute.jsx";
 
 const MainRouter = () => {
   const router = createBrowserRouter([
@@ -173,7 +174,6 @@ const MainRouter = () => {
             },
           ],
         },
-
         // 사용자 페이지
         {
           path: "user",
@@ -210,54 +210,20 @@ const MainRouter = () => {
           element: <AdminLoginPage />, // 관리자 로그인 페이지
         },
         {
-          path: "/admin/survey/demand/list",
-          element: <SurveyList surveyType={"demand"} />,
-        }, // 수요조사 목록
-        {
-          path: "/admin/survey/satisfaction/list",
-          element: <SurveyList surveyType={"satisfaction"} />,
-        }, // 만족도조사 목록
-        {
-          path: "/admin/survey/pre-post/list",
-          element: <SurveyList surveyType={"pre-post"} />,
-        }, // 사전/사후조사 목록
-        // 수요설문 내용 조회
-        {
-          path: "/admin/survey/:surveyType/surveyView/:surveyId",
-          element: <SurveyView />,
-        },
-        // 만족도설문 내용 조회
-        {
-          path: "/admin/survey/satisfaction/surveyView/:surveyId",
-          element: <SurveyView />,
-        },
-        // 사전사후설문 내용 조회
-        {
-          path: "/admin/survey/pre-post/surveyView/:surveyId",
-          element: <SurveyView />,
-        },
-        {
-          path: "/admin/survey/demand/reportPreview", // 수요조사 결과 미리보기
-          element: <SurveyReportPreview />,
-        },
-        {
-          path: "/admin/survey/satisfaction/reportPreview", // 만족도조사 결과 미리보기
-          element: <SurveyReportPreview />,
-        },
-        {
-          path: "/admin/survey/pre-post/reportPreview", // 사전/사후조사 결과 미리보기
-          element: <SurveyReportPreview />,
-        },
-        {
-          path: "/admin/survey/:surveyType/response/:surveyId",
-          element: <SurveyResponse />,
-        }, // 설문 답변보기
-        {
           path: "manager",
+          element: <ManagerProtectedRoute />,
           children: [
             {
               path: "survey",
               children: [
+                {
+                  path: ":surveyType/list",
+                  element: <SurveyList />, // 설문 목록
+                },
+                {
+                  path: ":surveyType/surveyView/:surveyId",
+                  element: <SurveyView />, // 설문 내용 조회
+                },
                 {
                   path: "regist",
                   element: <SurveyRegistLayout />, // 새 설문 등록 페이지
@@ -269,6 +235,14 @@ const MainRouter = () => {
                 {
                   path: ":surveyType/update/:surveyId",
                   element: <SurveyUpdateLayout />, // 설문 수정
+                },
+                {
+                  path: ":surveyType/response/:surveyId",
+                  element: <SurveyResponse />, // 설문 답변보기
+                },
+                {
+                  path: ":surveyType/reportPreview",
+                  element: <SurveyReportPreview />, // 결과 미리보기
                 },
               ],
             },

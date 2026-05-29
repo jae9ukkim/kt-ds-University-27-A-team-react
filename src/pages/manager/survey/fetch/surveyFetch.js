@@ -1,14 +1,14 @@
-export const registSurvey = async (userInfo, surveyInfo, surveyFields) => {
+export const registSurvey = async (surveyInfo, surveyFields) => {
+  const accessToken = localStorage.getItem("accessToken");
   try {
     const registData = { ...surveyInfo, fields: surveyFields, srvyType: "DMD" };
-
     const registResult = await fetch(
       `http://localhost:8080/api/surveys/admin/regist`,
       {
         method: "POST",
         headers: {
+          Authorization: accessToken,
           "Content-Type": "application/json",
-          Authorization: `Bearer ${userInfo.token}`,
         },
         body: JSON.stringify(registData),
       },
@@ -28,6 +28,7 @@ export const registSurvey = async (userInfo, surveyInfo, surveyFields) => {
 };
 
 export const updateSurvey = async (userInfo, surveyInfo, surveyFields) => {
+  const accessToken = localStorage.getItem("accessToken");
   try {
     const updateData = { ...surveyInfo, fields: surveyFields };
 
@@ -37,7 +38,7 @@ export const updateSurvey = async (userInfo, surveyInfo, surveyFields) => {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",
-          Authorization: `Bearer ${userInfo.token}`,
+          Authorization: accessToken,
         },
         body: JSON.stringify(updateData),
       },
@@ -57,6 +58,7 @@ export const updateSurvey = async (userInfo, surveyInfo, surveyFields) => {
 };
 
 export const fetchSurveyAnswerStat = async (surveyType, surveyId) => {
+  const accessToken = localStorage.getItem("accessToken");
   const typeMap = {
     demand: "DMD",
     satisfaction: "STFC",
@@ -68,6 +70,7 @@ export const fetchSurveyAnswerStat = async (surveyType, surveyId) => {
   try {
     const fetchResult = await fetch(
       `http://localhost:8080/api/surveys/admin/answer/${surveyId}?surveyType=${sType}`,
+      { method: "GET", headers: { Authorization: accessToken } },
     );
     const jsonResult = await fetchResult.json();
     return jsonResult;

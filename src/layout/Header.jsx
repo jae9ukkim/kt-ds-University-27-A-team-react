@@ -64,7 +64,7 @@ const Header = () => {
               <NavLink className="nav-link" to="/managerMyPage">
                 관리자 내정보보기
               </NavLink>
-              <NavLink className="nav-link" to="/admin/survey/demand/list">
+              <NavLink className="nav-link" to="/manager/survey/demand/list">
                 관리자-설문조회
               </NavLink>
               <NavLink className="nav-link" to="/manager/dashboard">

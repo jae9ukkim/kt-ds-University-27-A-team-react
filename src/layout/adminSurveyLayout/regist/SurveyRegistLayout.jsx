@@ -32,7 +32,6 @@ const SurveyRegistLayout = () => {
   const [modalTitle, setModalTitle] = useState();
   const [modalContents, setModalContents] = useState();
   const [confirmHandler, setConfirmHandler] = useState();
-  const userInfo = useSelector((state) => state.user.userInfo);
   const surveyFields = useSelector((state) => state.survey.surveyFields);
 
   useEffect(() => {
@@ -56,11 +55,7 @@ const SurveyRegistLayout = () => {
     setModalTitle("설문저장");
     setModalContents("설문을 저장하시겠습니까?");
     setConfirmHandler(() => async () => {
-      const registResult = await registSurvey(
-        userInfo,
-        surveyInfo,
-        surveyFields,
-      );
+      const registResult = await registSurvey(surveyInfo, surveyFields);
       if (registResult.error) {
         alert(registResult.error);
         return;

@@ -1,4 +1,5 @@
 export const fetchSurveyList = async (surveyType, pageNo = 0) => {
+  const accessToken = localStorage.getItem("accessToken");
   const typeMap = {
     demand: "DMD",
     satisfaction: "STFC",
@@ -10,6 +11,12 @@ export const fetchSurveyList = async (surveyType, pageNo = 0) => {
   try {
     const fetchResult = await fetch(
       `http://localhost:8080/api/surveys/admin/list?surveyType=${sType}&pageNo=${pageNo}`,
+      {
+        method: "GET",
+        headers: {
+          Authorization: accessToken,
+        },
+      },
     );
     const jsonResult = await fetchResult.json();
     return jsonResult;
@@ -25,6 +32,7 @@ export const fetchSurveyList = async (surveyType, pageNo = 0) => {
 };
 
 export const fetchSurveyDetail = async (surveyType, surveyId) => {
+  const accessToken = localStorage.getItem("accessToken");
   const typeMap = {
     demand: "DMD",
     satisfaction: "STFC",
@@ -36,6 +44,12 @@ export const fetchSurveyDetail = async (surveyType, surveyId) => {
   try {
     const fetchResult = await fetch(
       `http://localhost:8080/api/surveys/admin/${surveyId}?surveyType=${sType}`,
+      {
+        method: "GET",
+        headers: {
+          Authorization: accessToken,
+        },
+      },
     );
     const jsonResult = await fetchResult.json();
     return jsonResult;
@@ -48,6 +62,7 @@ export const fetchSurveyDetail = async (surveyType, surveyId) => {
 };
 
 export const fetchDeleteSurvey = async (surveyType, surveyId) => {
+  const accessToken = localStorage.getItem("accessToken");
   const typeMap = {
     demand: "DMD",
     satisfaction: "STFC",
@@ -59,7 +74,7 @@ export const fetchDeleteSurvey = async (surveyType, surveyId) => {
   try {
     const fetchResult = await fetch(
       `http://localhost:8080/api/surveys/admin/${surveyId}?surveyType=${sType}`,
-      { method: "DELETE" },
+      { method: "DELETE", headers: { Authorization: accessToken } },
     );
     const jsonResult = await fetchResult.json();
 
@@ -73,6 +88,7 @@ export const fetchDeleteSurvey = async (surveyType, surveyId) => {
 };
 
 export const fetchUpdateSurveyState = async (surveyType, surveyId, state) => {
+  const accessToken = localStorage.getItem("accessToken");
   const typeMap = {
     demand: "DMD",
     satisfaction: "STFC",
@@ -86,7 +102,10 @@ export const fetchUpdateSurveyState = async (surveyType, surveyId, state) => {
       `http://localhost:8080/api/surveys/admin/${surveyId}/state`,
       {
         method: "PUT",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: accessToken,
+        },
         body: JSON.stringify({ surveyType: sType, state }),
       },
     );

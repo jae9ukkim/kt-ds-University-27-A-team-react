@@ -1,4 +1,4 @@
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import { useEffect, useRef, useState } from "react";
 import surveyStyles from "./Survey.module.css";
 import Button from "../common/button/Button";
@@ -9,7 +9,7 @@ import Pagination from "../common/pagination/Pagination";
 import { useDispatch } from "react-redux";
 import { setSurveyId } from "../../store/slices/surveySlice";
 
-const SurveyList = ({ surveyType }) => {
+const SurveyList = () => {
   // const [surveys, setSurveys] = useState(surveyListData.surveys);
   const [surveys, setSurveys] = useState([]);
 
@@ -25,6 +25,7 @@ const SurveyList = ({ surveyType }) => {
   const [curPage, setCurPage] = useState(1);
   const dispatch = useDispatch();
   const navigate = useNavigate();
+  const { surveyType } = useParams();
 
   const onClickChangeStateHandler = (surveyId, surveyState, e) => {
     e.preventDefault();
@@ -131,7 +132,7 @@ const SurveyList = ({ surveyType }) => {
         return {
           content: (
             <Link
-              to={`/admin/survey/${surveyType}/surveyView/${item.srvyId}`}
+              to={`/manager/survey/${surveyType}/surveyView/${item.srvyId}`}
               className={surveyStyles.actionLink}
             >
               {item.srvyTtl}
@@ -240,7 +241,7 @@ const SurveyList = ({ surveyType }) => {
       render: () => ({
         content: (
           <Link
-            to={`/admin/survey/${surveyType}/reportPreview`}
+            to={`/manager/survey/${surveyType}/reportPreview`}
             className={surveyStyles.actionLink}
           >
             미리보기
@@ -255,7 +256,7 @@ const SurveyList = ({ surveyType }) => {
       render: (item) => ({
         content: (
           <Link
-            to={`/admin/survey/${surveyType}/response/${item.srvyId}`}
+            to={`/manager/survey/${surveyType}/response/${item.srvyId}`}
             className={surveyStyles.actionLink}
           >
             답변보기
