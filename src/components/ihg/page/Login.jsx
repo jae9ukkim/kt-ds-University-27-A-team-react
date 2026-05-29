@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { loginSuccess } from "../../../store/slices/userSlice";
 import { useDispatch } from "react-redux";
@@ -13,6 +13,15 @@ const Login = () => {
   const [loading, setLoading] = useState(false);
   const dispatch = useDispatch();
   const [resError, setResError] = useState("");
+  const navigate = useNavigate();
+  const token = localStorage.getItem("accessToken");
+
+  useEffect(() => {
+    if (token) {
+      // 이미 로그인된 상태이므로 메인 페이지로 이동
+      navigate("/");
+    }
+  }, [navigate, token]);
 
   const handleSubmit = async (event) => {
     event.preventDefault();
@@ -25,16 +34,16 @@ const Login = () => {
       console.log("로그인 시도:", { id, password });
       // 로그인 후 이동이나 상태 갱신을 처리
     } catch (e) {
+      setResError("");
       setError("로그인 중 오류가 발생했습니다. 다시 시도해주세요.", e);
     } finally {
       setLoading(false);
     }
   };
 
-  const navigate = useNavigate();
-
   const handleLogin = async () => {
     if (!id.trim() || !password.trim()) {
+      setResError("");
       setError("이메일과 비밀번호를 모두 입력해주세요.");
       return;
     }
@@ -52,9 +61,14 @@ const Login = () => {
 
     const mockUser = await response.json();
     // console.log("로그인 성공:", mockUser);
-
+    console.log("로그인 API 응답:", mockUser);
     if (mockUser.error) {
+      setError("");
       console.log("백엔드에서 던져준 로그인 실패:", mockUser.error);
+      if (mockUser.error === "Internal Server Error") {
+        setResError("아이디 또는 비밀번호가 일치하지 않습니다.");
+        return;
+      }
       setResError(mockUser.error);
       return;
     }
