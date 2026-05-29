@@ -51,11 +51,27 @@
     border-color var(--transition-fast),
     box-shadow var(--transition-fast);
 }
+.value2 {
+  gap: var(--spacing-sm);
+  width: 100%;
+  height: 3rem;
+  padding: 12px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-gray-200);
+  font-size: var(--font-size-md);
+  color: var(--color-gray-900);
+  margin-right: 0.625rem;
+  outline: none;
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
 .frameItem {
   display: flex;
   flex-direction: row;
   white-space: nowrap;
-
+  justify-content: center;
   width: 100%;
 }
 .alignCenter {

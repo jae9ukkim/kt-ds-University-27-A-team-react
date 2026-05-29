@@ -297,3 +297,94 @@ export const fetchMemberDetail = async (uuid) => {
     };
   }
 };
+export const fetchManagerMyPage = async () => {
+  const accessToken = localStorage.getItem("accessToken");
+
+  try {
+    const response = await fetch("http://localhost:8080/api/manager/mypage", {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: accessToken,
+      },
+    });
+
+    if (!response.ok) {
+      throw new Error("관리자 마이페이지 조회 실패");
+    }
+
+    return await response.json();
+  } catch (err) {
+    console.error("관리자 마이페이지 조회 중 오류:", err);
+    return {
+      uuid: "",
+      id: "",
+      managerEmail: "",
+      ip: [],
+      error: "서비스가 잠시 중단되었습니다. 잠시 후 다시 시도해주세요.",
+    };
+  }
+};
+export const addManagerMyPageIp = async (ip) => {
+  const accessToken = localStorage.getItem("accessToken");
+
+  const response = await fetch("http://localhost:8080/api/manager/mypage/ip", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: accessToken,
+    },
+    body: JSON.stringify({
+      ip,
+    }),
+  });
+
+  if (!response.ok) {
+    throw new Error("IP 추가 실패");
+  }
+
+  return await response.json();
+};
+
+export const deleteManagerMyPageIp = async (ipId) => {
+  const accessToken = localStorage.getItem("accessToken");
+
+  const response = await fetch(
+    `http://localhost:8080/api/manager/mypage/ip/${ipId}`,
+    {
+      method: "DELETE",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: accessToken,
+      },
+    },
+  );
+
+  if (!response.ok) {
+    throw new Error("IP 삭제 실패");
+  }
+
+  return await response.json();
+};
+export const updateManagerMyPageInfo = async (id, email, name) => {
+  const accessToken = localStorage.getItem("accessToken");
+
+  const response = await fetch("http://localhost:8080/api/manager/mypage", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: accessToken,
+    },
+    body: JSON.stringify({
+      id: id,
+      managerEmail: email,
+      name: name,
+    }),
+  });
+
+  if (!response.ok) {
+    throw new Error("마이페이지 정보 수정 실패");
+  }
+
+  return await response.json();
+};
