@@ -22,7 +22,7 @@ const Header = () => {
     <header className="headerContainer">
       <div className="header">
         <Link className="logo" to="/">
-          로고(메인)
+          <img src="/KTDSLogo.svg.png" alt="logo" width="90" />
         </Link>
         <nav className="nav">
           {userInfo?.role === "ROLE_SUPER" && (

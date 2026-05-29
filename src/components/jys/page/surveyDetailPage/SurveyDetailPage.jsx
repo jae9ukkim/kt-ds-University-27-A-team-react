@@ -98,9 +98,9 @@ const SurveyDetailPage = () => {
 
   // 설문 상태가 제출/취소/기간 종료 중 하나면 읽기 전용 모드
   const isViewMode =
-    survey?.status === "SUBMITTED" ||
-    survey?.status === "CANCELED" ||
-    survey?.status === "EXPIRED" ||
+    survey?.srvyRspStatus === "SUBMITTED" ||
+    survey?.srvyRspStatus === "CANCELED" ||
+    survey?.srvyRspStatus === "EXPIRED" ||
     isExpired;
 
   // 현재 단계의 분야
@@ -119,42 +119,42 @@ const SurveyDetailPage = () => {
 
         // 제출/취소 상태면 서버 답변으로 덮어쓰기
         if (
-          data?.status === "SUBMITTED" ||
-          data?.status === "CANCELED" ||
+          data?.srvyRspStatus === "SUBMITTED" ||
+          data?.srvyRspStatus === "CANCELED" ||
           expired
         ) {
           const parsedAnswers = {};
 
-          data.answers?.forEach((answer) => {
-            const question = data.fields
-              ?.flatMap((field) => field.questions)
-              ?.find((q) => q.srvyQitemId === answer.srvyQitemId);
+          data.fields?.forEach((field) => {
+            field.questions?.forEach((question) => {
+              const questionAnswers = question.answers || [];
 
-            const isCheckbox =
-              question?.qitemTypeName === QUESTION_TYPE.CHECKBOX;
+              if (!questionAnswers.length) {
+                return;
+              }
 
-            // 체크박스
-            if (isCheckbox) {
-              if (!parsedAnswers[answer.srvyQitemId]) {
-                parsedAnswers[answer.srvyQitemId] = {
-                  choiceIds: [],
+              const isCheckbox =
+                question.qitemTypeName === QUESTION_TYPE.CHECKBOX;
+
+              // 체크박스
+              if (isCheckbox) {
+                parsedAnswers[question.srvyQitemId] = {
+                  choiceIds: questionAnswers
+                    .map((answer) => answer.choiceId)
+                    .filter(Boolean),
                 };
               }
 
-              const ids = parsedAnswers[answer.srvyQitemId].choiceIds;
+              // 주관식 / 라디오
+              else {
+                const answer = questionAnswers[0];
 
-              // 중복 방지
-              if (answer.choiceId && !ids.includes(answer.choiceId)) {
-                ids.push(answer.choiceId);
+                parsedAnswers[question.srvyQitemId] = {
+                  answerText: answer?.answerText ?? "",
+                  choiceId: answer?.choiceId ?? "",
+                };
               }
-            }
-            // 나머지
-            else {
-              parsedAnswers[answer.srvyQitemId] = {
-                answerText: answer.answerText ?? "",
-                choiceId: answer.choiceId ?? "",
-              };
-            }
+            });
           });
 
           setAnswers(parsedAnswers);
@@ -244,7 +244,7 @@ const SurveyDetailPage = () => {
     run();
   }, [survey, surveyId, isViewMode, srvyRspId]);
 
-  console.log("status:", survey?.status);
+  console.log("srvyRspStatus:", survey?.srvyRspStatus);
   console.log("expired:", isExpired);
   console.log("viewMode:", isViewMode);
 
@@ -318,10 +318,6 @@ const SurveyDetailPage = () => {
 
   // 현재 step 유효성 검사만 담당
   const validateCurrentStep = () => {
-    if (isViewMode) {
-      return false;
-    }
-
     if (!currentField) {
       return false;
     }
@@ -466,7 +462,7 @@ const SurveyDetailPage = () => {
 
       await saveSurveyDraft(surveyId, payload);
 
-      alert("임시 저장 완료 (DB)");
+      alert("임시 저장 완료되었습니다.");
     } catch (error) {
       console.error("임시 저장 실패", error);
       alert("임시 저장 실패");
@@ -477,11 +473,11 @@ const SurveyDetailPage = () => {
 
   // 상태 메시지 클래스 계산
   const statusMessageClass =
-    survey?.status === "SUBMITTED"
+    survey?.srvyRspStatus === "SUBMITTED"
       ? "complete"
-      : survey?.status === "CANCELED"
+      : survey?.srvyRspStatus === "CANCELED"
         ? "canceled"
-        : survey?.status === "EXPIRED"
+        : survey?.srvyRspStatus === "EXPIRED" || isExpired
           ? "expired"
           : "progress";
 
@@ -496,11 +492,11 @@ const SurveyDetailPage = () => {
         title={currentField?.srvyFld || "설문 상세"}
         statusMessageClass={statusMessageClass}
         statusMessage={
-          survey?.status === "SUBMITTED"
+          survey?.srvyRspStatus === "SUBMITTED"
             ? "제출 완료된 설문입니다."
-            : survey?.status === "CANCELED"
+            : survey?.srvyRspStatus === "CANCELED"
               ? "취소된 설문입니다."
-              : survey?.status === "EXPIRED" || isExpired
+              : survey?.srvyRspStatus === "EXPIRED" || isExpired
                 ? "기간 종료된 설문입니다."
                 : ""
         }
@@ -629,41 +625,42 @@ const SurveyDetailPage = () => {
           />
 
           {/* 다음 / 제출 버튼 */}
-          {survey?.status !== "SUBMITTED" && survey?.status !== "CANCELED" && (
-            <Button
-              text={
-                currentStep === (survey?.fields?.length || 0) - 1
-                  ? isExpired
-                    ? "닫기"
-                    : "제출"
-                  : "다음"
-              }
-              disabled={isSubmitting} // 제출 중에는 버튼 비활성화
-              onClick={async () => {
-                // 기간 종료 상태면 마지막 페이지에서 그냥 나가기
-                if (
-                  isExpired &&
+          {survey?.srvyRspStatus !== "SUBMITTED" &&
+            survey?.srvyRspStatus !== "CANCELED" && (
+              <Button
+                text={
                   currentStep === (survey?.fields?.length || 0) - 1
-                ) {
-                  goBack();
-                  return;
+                    ? isExpired
+                      ? "닫기"
+                      : "제출"
+                    : "다음"
                 }
+                disabled={isSubmitting} // 제출 중에는 버튼 비활성화
+                onClick={async () => {
+                  // 기간 종료 상태면 마지막 페이지에서 그냥 나가기
+                  if (
+                    isExpired &&
+                    currentStep === (survey?.fields?.length || 0) - 1
+                  ) {
+                    goBack();
+                    return;
+                  }
 
-                // 읽기 전용 아닐 때만 검증
-                if (!isViewMode) {
-                  const isValid = validateCurrentStep();
-                  if (!isValid) return;
-                }
+                  // 읽기 전용 아닐 때만 검증
+                  if (!isViewMode) {
+                    const isValid = validateCurrentStep();
+                    if (!isValid) return;
+                  }
 
-                // 마지막 단계
-                if (currentStep === (survey?.fields?.length || 0) - 1) {
-                  await submitSurvey();
-                } else {
-                  setCurrentStep((prev) => prev + 1);
-                }
-              }}
-            />
-          )}
+                  // 마지막 단계
+                  if (currentStep === (survey?.fields?.length || 0) - 1) {
+                    await submitSurvey();
+                  } else {
+                    setCurrentStep((prev) => prev + 1);
+                  }
+                }}
+              />
+            )}
         </div>
       </SurveyDetailLayout>
 
