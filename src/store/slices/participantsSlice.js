@@ -1,7 +1,10 @@
 import { createSlice } from "@reduxjs/toolkit";
-import members from "../../dummyData/manager/survey/participantsList/participantsList.json";
+// import members from "../../dummyData/manager/survey/participantsList/participantsList.json";
 const initialState = {
-  members: members,
+  members: [],
+  totalCount: 0,
+  participatedCount: 0,
+  notParticipatedCount: 0,
   filter: {
     participation: "all",
     company: "",
@@ -18,6 +21,14 @@ const participantsSlice = createSlice({
   name: "participants",
   initialState,
   reducers: {
+    setMembers: (state, action) => {
+      state.members = action.payload;
+    },
+    setCounts: (state, action) => {
+      state.totalCount = action.payload.total;
+      state.participatedCount = action.payload.participated;
+      state.notParticipatedCount = action.payload.notParticipated;
+    },
     // 참가 인원 수 필터
     setParticipationFilter: (state, action) => {
       state.filter.participation = action.payload;
@@ -80,6 +91,8 @@ const participantsSlice = createSlice({
 });
 
 export const {
+  setCounts,
+  setMembers,
   setParticipationFilter,
   setCompanyFilter,
   setPageSize,

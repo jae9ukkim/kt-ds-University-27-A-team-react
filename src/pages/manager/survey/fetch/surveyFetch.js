@@ -81,3 +81,25 @@ export const fetchSurveyAnswerStat = async (surveyType, surveyId) => {
     };
   }
 };
+const BASE_URL = "http://localhost:8080";
+const token = localStorage.getItem("accessToken");
+
+const apiFetch = async (url, options = {}) => {
+  const response = await fetch(`${BASE_URL}${url}`, {
+    ...options,
+    headers: {
+      Authorization: token,
+      "Content-Type": "application/json",
+      ...options.headers,
+    },
+  });
+
+  if (!response.ok) throw new Error("API 호출 실패");
+  return response.json();
+};
+
+// 설문 참여자 목록 조회
+export const getSurveyParticipants = (surveyId) =>
+  apiFetch(`/api/surveys/admin/${encodeURIComponent(surveyId)}/participant`, {
+    method: "GET",
+  });

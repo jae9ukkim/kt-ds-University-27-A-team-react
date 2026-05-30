@@ -229,7 +229,7 @@ const MainRouter = () => {
                   element: <SurveyRegistLayout />, // 새 설문 등록 페이지
                 },
                 {
-                  path: "participant",
+                  path: ":surveyId/participants",
                   element: <SurveyParticipantsListLayout />, // 설문 참여자 목록 보기
                 },
                 {

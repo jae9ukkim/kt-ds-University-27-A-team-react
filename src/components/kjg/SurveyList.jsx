@@ -9,6 +9,7 @@ import Pagination from "../common/pagination/Pagination";
 import { useDispatch } from "react-redux";
 import { setSurveyId } from "../../store/slices/surveySlice";
 import Table from "../common/table/Table";
+import { getSurveyParticipants } from "../../pages/manager/survey/fetch/surveyFetch";
 
 const SurveyList = () => {
   // const [surveys, setSurveys] = useState(surveyListData.surveys);
@@ -75,12 +76,34 @@ const SurveyList = () => {
       if (fetchResult.error) {
         setError(fetchResult.error);
       } else {
-        setSurveys(fetchResult.result.surveys);
+        const surveysWithRate = await Promise.all(
+          fetchResult.result.surveys.map(async (s) => {
+            try {
+              const participantData = await getSurveyParticipants(s.srvyId);
+              const result = participantData.result;
+              return {
+                ...s,
+                totalCount: result.totalCount,
+                participatedCount: result.participatedCount,
+                notParticipatedCount: result.notParticipatedCount,
+              };
+            } catch {
+              return {
+                ...s,
+                totalCount: 0,
+                participatedCount: 0,
+                notParticipatedCount: 0,
+              };
+            }
+          }),
+        );
+        // setSurveys(fetchResult.result.surveys);
+        setSurveys(surveysWithRate);
         setPagination(fetchResult.pagination);
       }
     };
     loadSurveyList();
-  }, [curPage, surveyState]);
+  }, [curPage, surveyState, surveyType]);
 
   const headerColumns = [
     { header: "번호", key: "rownum", width: "100px" },
@@ -96,17 +119,14 @@ const SurveyList = () => {
     { header: "수정자", key: "mdfUser", width: "70px" },
   ];
 
-  console.log(surveys);
-
   const tableData = surveys?.map(
     ({
       rownum,
       srvyId,
       srvyType,
       srvyTtl,
-      participationRate,
-      totalCnt,
-      participantCnt,
+      totalCount,
+      participatedCount,
       state,
       regDt,
       regUser,
@@ -123,7 +143,16 @@ const SurveyList = () => {
             {srvyTtl}
           </Link>
         ),
-        participationRate: `${participationRate}% (${participantCnt}명/${totalCnt}명)`,
+        participationRate: (
+          <Link
+            to={`/manager/survey/${srvyId}/participants`}
+            className={surveyStyles.actionLink}
+          >
+            {totalCount
+              ? `${Math.round((participatedCount / totalCount) * 100)}% (${participatedCount}명/${totalCount}명)`
+              : "-"}
+          </Link>
+        ),
         state: (
           <Link
             className={surveyStyles.actionLink}
@@ -165,8 +194,6 @@ const SurveyList = () => {
       };
     },
   );
-  console.log(tableData);
-  // const data;
 
   const onPageChangeHandler = (pageNo) => {
     setCurPage(pageNo);

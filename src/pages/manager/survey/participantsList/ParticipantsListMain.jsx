@@ -54,6 +54,7 @@ const ParticipantsListMain = () => {
     return sortOrder === "asc" ? "▲" : "▼"; // 정렬 중인 컬럼
   };
 
+  console.log("meemba", members);
   // Table column
   const columns = [
     {
@@ -106,18 +107,18 @@ const ParticipantsListMain = () => {
       render: (item) => (item.participation ? "참여" : "미참여"),
     },
     {
-      key: "date",
+      key: "rspDate",
       header: (
         <>
           날짜
           <Button
             variant="calcel"
-            onClick={() => dispatch(setSort({ key: "date" }))}
-            text={getSortIcon("date", filter.sortKey, filter.sortOrder)}
+            onClick={() => dispatch(setSort({ key: "rspDate" }))}
+            text={getSortIcon("rspDate", filter.sortKey, filter.sortOrder)}
           />
         </>
       ),
-      render: (item) => (item.date ? item.date : "-"),
+      render: (item) => (item.rspDate ? item.rspDate : "-"),
     },
   ];
 

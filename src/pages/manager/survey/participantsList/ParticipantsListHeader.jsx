@@ -25,23 +25,20 @@ import { useState } from "react";
  */
 const ParticipantsListHeader = () => {
   const dispatch = useDispatch();
-  const { members, filter, searchResults } = useSelector(
-    (state) => state.participants,
-  );
+  const {
+    members,
+    filter,
+    searchResults,
+    totalCount,
+    participatedCount,
+    notParticipatedCount,
+  } = useSelector((state) => state.participants);
   const [clicked, setClicked] = useState(false);
 
   const handleSearchClick = () => {
     setClicked(true);
     dispatch(runSearch());
   };
-
-  const totalCount = members.length;
-  const participatedCount = members.filter((m) => m.participation).length;
-  const notParticipatedCount = members.filter((m) => !m.participation).length;
-
-  console.log("filter:", filter);
-  console.log("searchResults:", searchResults);
-  console.log("members:", members);
 
   return (
     <>
@@ -93,7 +90,7 @@ const ParticipantsListHeader = () => {
         />
         <Pagination
           totalItems={
-            searchResults.length >= 0 ? searchResults.length : members.length
+            searchResults.length > 0 ? searchResults.length : members.length
           }
           itemPerPage={filter.pageSize}
           currentPage={filter.currentPage}
