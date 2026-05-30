@@ -1,5 +1,5 @@
 import { datas } from "./data/PageData.js";
-import styles from "./css/List.module.css";
+import styles from "./css/ListMember.module.css";
 import { Link } from "react-router-dom";
 import Button from "../common/button/Button.jsx";
 import Table from "../common/table/Table.jsx";
@@ -31,6 +31,20 @@ const selectOptionData = [
   { name: "50개씩보기", value: "50" },
   { name: "100개씩보기", value: "100" },
 ];
+const selectOptionData2 = [
+  {
+    name: "계정상태 전체보기",
+    value: "",
+  },
+  {
+    name: "사용중인 계정만 보기",
+    value: "N",
+  },
+  {
+    name: "잠긴계정만 보기",
+    value: "Y",
+  },
+];
 
 const AccountMemberList = ({ name }) => {
   const [members, setMembers] = useState([]);
@@ -60,6 +74,7 @@ const AccountMemberList = ({ name }) => {
     email: "",
     startDt: "",
     endDt: "",
+    blockYn: "",
   });
 
   const handleChange2 = (e) => {
@@ -83,7 +98,7 @@ const AccountMemberList = ({ name }) => {
 
   useEffect(() => {
     loadMembers();
-  }, [curPage, pageSelectCount]);
+  }, [curPage, pageSelectCount, search.blockYn]);
   const onPageChangeHandler = (pageNo) => {
     setCurPage(pageNo);
     setSelectedId([]);
@@ -391,44 +406,56 @@ const AccountMemberList = ({ name }) => {
             variant="cancel"
             onChange={handleChange}
           />
-        </div>
+          <Select
+            options={selectOptionData2}
+            variant="cancel"
+            onChange={(e) => {
+              setSearch((prev) => ({
+                ...prev,
+                blockYn: e.target.value,
+              }));
+              setCurPage(1);
+              setSelectedId([]);
+              setIsAllSelected(false);
+            }}
+          />
 
-        <div className={styles.searchBoxs}>
-          <div className={styles.leftArea}>
-            {isEditMode ? (
-              <>
+          <div className={styles.searchBoxs}>
+            <div className={styles.leftArea}>
+              {isEditMode ? (
+                <>
+                  <button
+                    className={`${styles.btn} ${styles.btnSecondary}`}
+                    onClick={toggleEditMode}
+                  >
+                    취소
+                  </button>
+
+                  <button
+                    className={`${styles.btn} ${styles.btnPrimary}`}
+                    onClick={handlePasswordReset}
+                  >
+                    비밀번호 초기화
+                  </button>
+
+                  <button
+                    className={`${styles.btn} ${styles.btnDanger}`}
+                    onClick={handleStateChange}
+                  >
+                    삭제
+                  </button>
+                </>
+              ) : (
                 <button
-                  className={`${styles.btn} ${styles.btnSecondary}`}
+                  className={`${styles.btn} ${styles.btnSuccess}`}
                   onClick={toggleEditMode}
                 >
-                  취소
+                  선택옵션
                 </button>
-
-                <button
-                  className={`${styles.btn} ${styles.btnPrimary}`}
-                  onClick={handlePasswordReset}
-                >
-                  비밀번호 초기화
-                </button>
-
-                <button
-                  className={`${styles.btn} ${styles.btnDanger}`}
-                  onClick={handleStateChange}
-                >
-                  삭제
-                </button>
-              </>
-            ) : (
-              <button
-                className={`${styles.btn} ${styles.btnSuccess}`}
-                onClick={toggleEditMode}
-              >
-                선택옵션
-              </button>
-            )}
+              )}
+            </div>
           </div>
         </div>
-
         <Table
           columns={userTableHeaders}
           data={currentData.map((item, index) => ({

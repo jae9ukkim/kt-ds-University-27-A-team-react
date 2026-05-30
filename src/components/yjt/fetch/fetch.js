@@ -3,11 +3,12 @@ export const fetchManagerList = async (
   listSize,
   searchType,
   searchKeyword,
+  state,
 ) => {
   try {
     const accessToken = localStorage.getItem("accessToken");
     const fetchResult = await fetch(
-      `http://localhost:8080/api/managers?pageNo=${pageNo}&listSize=${listSize ?? 10}&searchType=${searchType}&searchKeyword=${searchKeyword}`,
+      `http://localhost:8080/api/managers?pageNo=${pageNo}&listSize=${listSize ?? 10}&searchType=${searchType}&searchKeyword=${searchKeyword}&state=${state}`,
       {
         method: "GET",
         headers: {

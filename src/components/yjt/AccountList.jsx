@@ -44,6 +44,20 @@ const selectOptionData = [
     value: "100",
   },
 ];
+const selectOptionData2 = [
+  {
+    name: "계정상태 전체보기",
+    value: "",
+  },
+  {
+    name: "사용중인 계정만 보기",
+    value: "Y",
+  },
+  {
+    name: "잠긴계정만 보기",
+    value: "N",
+  },
+];
 
 const AccountList = ({ name }) => {
   const [managers, setManagers] = useState([]);
@@ -59,6 +73,7 @@ const AccountList = ({ name }) => {
   const [searchKeyword, setSearchKeyword] = useState("");
   const [modalInputComment, setModalInputComment] = useState("");
   const [resetPasswordData, setResetPasswordData] = useState([]);
+  const [state, setState] = useState("");
   const passwordModalRef = useRef();
 
   const itemPerPage = pagination?.listSize || pageSelectCount; // 한 페이지에 10개씩 보여줌
@@ -182,6 +197,7 @@ const AccountList = ({ name }) => {
       pageSelectCount,
       searchType,
       searchKeyword,
+      state,
     );
 
     if (data.error) {
@@ -197,7 +213,7 @@ const AccountList = ({ name }) => {
     };
 
     fetchData();
-  }, [curPage, pageSelectCount]);
+  }, [curPage, pageSelectCount, state]);
 
   const handleStatusChange = (value) => {
     setSearchType(value);
@@ -215,6 +231,7 @@ const AccountList = ({ name }) => {
       pageSelectCount,
       searchType,
       searchKeyword,
+      state,
     );
 
     if (data.error) {
@@ -228,7 +245,13 @@ const AccountList = ({ name }) => {
         "검색 결과가 없습니다. 전체 리스트를 다시 불러올까요?",
       );
       if (confirmed) {
-        const defaultData = await fetchManagerList(0, pageSelectCount, "", "");
+        const defaultData = await fetchManagerList(
+          0,
+          pageSelectCount,
+          "",
+          "",
+          "",
+        );
         setManagers(defaultData.result.result);
         setPagination(defaultData.pagination);
       }
@@ -360,57 +383,66 @@ const AccountList = ({ name }) => {
       <div className={styles.wrapper}>
         <h1 className={styles.alignCenter}>{data.title}</h1>
 
-        <div className={styles.selectBox}>
-          <Select
-            options={selectOptionData}
-            variant="cancel"
-            onChange={handleChange}
-          />
-        </div>
-        <div className={styles.searchBoxs}>
-          <div className={styles.leftArea}>
-            {isEditMode ? (
-              <>
-                <button
-                  className={`${styles.btn} ${styles.btnSecondary}`}
-                  onClick={toggleEditMode}
-                >
-                  취소
-                </button>
-
-                <button
-                  className={`${styles.btn} ${styles.btnSuccess}`}
-                  onClick={handleStateChange}
-                >
-                  활성화/비활성화
-                </button>
-                <button
-                  className={`${styles.btn} ${styles.btnPrimary}`}
-                  onClick={handlePasswordReset}
-                >
-                  초기화
-                </button>
-              </>
-            ) : (
+        <div className={styles.leftArea}>
+          {isEditMode ? (
+            <>
               <button
-                className={`${styles.btn} ${styles.btnSuccess}`}
+                className={`${styles.btn} ${styles.btnSecondary}`}
                 onClick={toggleEditMode}
               >
-                선택옵션
+                취소
               </button>
-            )}
-          </div>
 
-          {/* 오른쪽: 검색 */}
-          <div className={styles.rightArea}>
-            {/* 검색 */}
-            <SearchInputBox
-              handleSearch={handleSearch}
-              status={searchType}
-              keyword={searchKeyword}
-              onStatusChange={handleStatusChange}
-              onKeywordChange={handleKeywordChange}
-            />
+              <button
+                className={`${styles.btn} ${styles.btnSuccess}`}
+                onClick={handleStateChange}
+              >
+                활성화/비활성화
+              </button>
+              <button
+                className={`${styles.btn} ${styles.btnPrimary}`}
+                onClick={handlePasswordReset}
+              >
+                초기화
+              </button>
+            </>
+          ) : (
+            <button
+              className={`${styles.btn} ${styles.btnSuccess}`}
+              onClick={toggleEditMode}
+            >
+              선택옵션
+            </button>
+          )}
+          <div className={styles.searchBoxs}>
+            <div className={styles.selectBox}>
+              <Select
+                options={selectOptionData}
+                variant="cancel"
+                onChange={handleChange}
+              />
+            </div>
+            <div className={styles.selectBox}>
+              <Select
+                options={selectOptionData2}
+                variant="cancel"
+                onChange={(e) => {
+                  setState(e.target.value);
+                  setCurPage(1);
+                }}
+              />
+            </div>
+            {/* 오른쪽: 검색 */}
+            <div className={styles.rightArea}>
+              {/* 검색 */}
+              <SearchInputBox
+                handleSearch={handleSearch}
+                status={searchType}
+                keyword={searchKeyword}
+                onStatusChange={handleStatusChange}
+                onKeywordChange={handleKeywordChange}
+              />
+            </div>
           </div>
         </div>
         <Table

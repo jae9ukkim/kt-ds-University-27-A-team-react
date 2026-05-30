@@ -111,13 +111,14 @@
   align-items: end;
   justify-content: space-between;
   gap: var(--spacing-md);
-
+  justify-content: center;
   margin-bottom: var(--spacing-sm);
 }
 
 .leftArea {
   display: flex;
   align-items: center;
+  justify-content: space-between;
 }
 
 .rightArea {
