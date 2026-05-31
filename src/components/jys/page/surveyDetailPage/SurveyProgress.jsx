@@ -1,26 +1,44 @@
 import styles from "./SurveyProgress.module.css";
 
+// 답변 여부 체크
+const isAnswered = (question, answer) => {
+  // 필수 아니면 자동 완료 처리
+  if (question.requiredYn !== "Y") {
+    return true;
+  }
+
+  // 답변 없음
+  if (!answer) {
+    return false;
+  }
+
+  // 주관식
+  if (question.qitemType === 102) {
+    return !!answer?.answerText?.trim();
+  }
+
+  // 체크박스
+  if (question.qitemTypeName === "다중선택형") {
+    return Array.isArray(answer?.choiceIds) && answer.choiceIds.length > 0;
+  }
+
+  // 라디오/척도형
+  return !!answer?.choiceId;
+};
+
 // 설문 진행 현황
 const SurveyProgress = ({ survey, answers, currentStep, onStepChange }) => {
-  // 전체 문항 수
-  const totalQuestions = survey.fields.flatMap(
-    (field) => field.questions,
-  ).length;
+  // 전체 필수 문항 수
+  const totalQuestions = survey.fields
+    .flatMap((field) => field.questions)
+    .filter((question) => question.requiredYn === "Y").length;
 
-  // 응답 완료 문항 수
+  // 완료된 필수 문항 수
   const answeredQuestions = survey.fields
     .flatMap((field) => field.questions)
-    .filter((question) => {
-      const answer = answers[question.srvyQitemId];
-
-      // 주관식
-      if (question.qitemType === 102) {
-        return answer?.answerText?.trim();
-      }
-
-      // 객관식
-      return answer?.choiceId;
-    }).length;
+    .filter((question) =>
+      isAnswered(question, answers[question.srvyQitemId]),
+    ).length;
 
   const progress =
     totalQuestions === 0
@@ -45,15 +63,9 @@ const SurveyProgress = ({ survey, answers, currentStep, onStepChange }) => {
       {/* 분야 이동 */}
       <div className={styles.stepList}>
         {survey.fields.map((field, index) => {
-          const isCompleted = field.questions.every((question) => {
-            const answer = answers[question.srvyQitemId];
-
-            if (question.qitemType === 102) {
-              return answer?.answerText?.trim();
-            }
-
-            return answer?.choiceId;
-          });
+          const isCompleted = field.questions.every((question) =>
+            isAnswered(question, answers[question.srvyQitemId]),
+          );
 
           const isCurrent = currentStep === index;
 

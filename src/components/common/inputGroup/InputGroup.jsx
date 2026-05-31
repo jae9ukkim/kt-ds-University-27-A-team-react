@@ -11,6 +11,7 @@ const InputGroup = ({
   onChange, // 값 변경 이벤트
   placeholder, // placeholder 문구
   options = [], // radio, checkbox 선택지 목록
+  disabled = false, // 비활성화 여부
 }) => {
   // RADIO / CHECKBOX 처리 영역
   if (type === "radio" || type === "checkbox") {
@@ -37,6 +38,7 @@ const InputGroup = ({
                   value={option.value}
                   checked={checked}
                   onChange={onChange}
+                  disabled={disabled}
                 />
 
                 {/* 옵션 텍스트 */}
@@ -62,6 +64,7 @@ const InputGroup = ({
         value={value}
         placeholder={placeholder}
         onChange={onChange}
+        disabled={disabled}
       />
     </div>
   );

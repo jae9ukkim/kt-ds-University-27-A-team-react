@@ -1,10 +1,36 @@
-/* 상단 영역 */
+.container {
+  display: flex;
+  flex-direction: column;
+}
+
+.stickyHeader {
+  position: sticky;
+  top: 73px;
+  margin-bottom: var(--spacing-lg);
+  padding: 12px 0 16px;
+
+  background: rgba(245, 247, 250, 0.709);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition:
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
 .surveyHeader {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
 
-  margin-bottom: var(--spacing-xl);
+  gap: 16px;
+}
+
+.surveyInfo {
+  display: flex;
+  flex-direction: row;
+  gap: var(--spacing-sm);
+
+  margin-bottom: var(--spacing-lg);
 }
 
 /* 설문 제목 */
@@ -13,13 +39,20 @@
 
   font-size: var(--font-size-xl);
   font-weight: var(--font-weight-bold);
+  letter-spacing: -0.02em;
 
   color: var(--color-gray-900);
 }
 
 /* 상태 메시지 */
 .statusMessage {
-  margin-top: 6px;
+  display: inline-flex;
+  align-items: center;
+
+  margin-left: 10px;
+  padding: 6px 12px;
+
+  border-radius: 999px;
 
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-medium);
@@ -28,21 +61,25 @@
 /* 제출 완료 */
 .complete {
   color: var(--color-success);
+  background: rgba(22, 163, 74, 0.1);
 }
 
 /* 취소됨 */
 .canceled {
   color: var(--color-warning);
+  background: rgba(245, 158, 11, 0.12);
 }
 
 /* 기간 종료 */
 .expired {
   color: var(--color-danger);
+  background: rgba(220, 38, 38, 0.1);
 }
 
 /* 진행 중 */
 .progress {
   color: var(--color-primary);
+  background: rgba(29, 78, 216, 0.1);
 }
 
 /* 우측 버튼 영역 */

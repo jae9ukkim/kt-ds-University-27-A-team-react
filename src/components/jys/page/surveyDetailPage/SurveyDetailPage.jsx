@@ -14,6 +14,7 @@ import {
 } from "../../fetch/fetchSurveys";
 import { isSurveyExpired } from "../../data/surveyColumns";
 import SurveyProgress from "./SurveyProgress";
+import Textarea from "../../../common/textarea/Textarea";
 
 // 설문 상세 페이지
 const SurveyDetailPage = () => {
@@ -283,10 +284,12 @@ const SurveyDetailPage = () => {
 
     setAnswers((prev) => ({
       ...prev,
-      [questionId]:
-        qitemTypeName === QUESTION_TYPE.INPUT
+      [questionId]: {
+        ...prev[questionId],
+        ...(qitemTypeName === QUESTION_TYPE.INPUT
           ? { answerText: value }
-          : { choiceId: value },
+          : { choiceId: value }),
+      },
     }));
   };
 
@@ -375,11 +378,13 @@ const SurveyDetailPage = () => {
       }
 
       // 나머지
-      return {
-        srvyQitemId: questionId,
-        answerText: answer?.answerText ?? null,
-        choiceId: answer?.choiceId ?? null,
-      };
+      return [
+        {
+          srvyQitemId: questionId,
+          answerText: answer?.answerText ?? null,
+          choiceId: answer?.choiceId ?? null,
+        },
+      ];
     }),
   });
 
@@ -486,10 +491,26 @@ const SurveyDetailPage = () => {
     return <div>로딩중...</div>;
   }
 
+  const moveStep = (nextStep) => {
+    // 미래 단계 강제 점프 방지
+    if (nextStep > currentStep + 1) {
+      return;
+    }
+
+    if (nextStep > currentStep) {
+      const isValid = validateCurrentStep();
+      if (!isValid) {
+        return;
+      }
+    }
+
+    setCurrentStep(nextStep);
+  };
+
   return (
     <>
       <SurveyDetailLayout
-        title={currentField?.srvyFld || "설문 상세"}
+        title={survey?.srvyTtl || "설문 상세"}
         statusMessageClass={statusMessageClass}
         statusMessage={
           survey?.srvyRspStatus === "SUBMITTED"
@@ -521,15 +542,15 @@ const SurveyDetailPage = () => {
             </>
           )
         }
+        stickyContent={
+          <SurveyProgress
+            survey={survey}
+            answers={answers}
+            currentStep={currentStep}
+            onStepChange={moveStep}
+          />
+        }
       >
-        {/* 진행률 */}
-        <SurveyProgress
-          survey={survey}
-          answers={answers}
-          currentStep={currentStep}
-          onStepChange={setCurrentStep}
-        />
-
         {/* 질문 목록 */}
         {currentField?.questions?.map((question, index) => (
           <SurveyQuestionLayout
@@ -540,10 +561,8 @@ const SurveyDetailPage = () => {
           >
             {/* 주관식 */}
             {question.qitemTypeName === QUESTION_TYPE.INPUT && (
-              <InputGroup
-                type="textarea"
+              <Textarea
                 disabled={isViewMode}
-                name={`question-${question.srvyQitemId}`}
                 value={answers[question.srvyQitemId]?.answerText || ""}
                 onChange={(e) =>
                   handleChange(

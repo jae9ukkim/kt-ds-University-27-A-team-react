@@ -46,7 +46,6 @@ import SurveyUpdateLayout from "../layout/adminSurveyLayout/update/SurveyUpdateL
 import AccountMemberList from "../components/yjt/AccountMemberList.jsx";
 import MemberDetail from "../components/yjt/MemberDetail.jsx";
 import IsSuperManager from "../components/yjt/IsSuperManager.jsx";
-import SurveyViewPage from "../components/ihg/page/mypage/SurveyViewPage.jsx";
 import MemberMypage from "../layout/memberMypageLayout/MemberMypage.jsx";
 import ManagerProtectedRoute from "./ManagerProtectedRoute.jsx";
 import ManagerChangePassword from "../components/yjt/ManagerChangePassword.jsx";
@@ -80,7 +79,7 @@ const MainRouter = () => {
                 },
                 {
                   path: "view/:surveyId",
-                  element: <SurveyViewPage />, // 마이페이지에서 설문 상세 보기
+                  element: <SurveyDetailPage />, // 마이페이지에서 설문 상세 보기
                 },
               ],
             }, // 마이페이지

@@ -70,16 +70,26 @@
   color: var(--color-gray-700);
 }
 
-/* hover */
-.optionLabel:hover {
-  border-color: var(--color-primary);
-  background-color: var(--color-gray-50);
-}
-
 /* radio / checkbox */
 .optionLabel input {
   accent-color: var(--color-primary);
   width: 16px;
   height: 16px;
   cursor: pointer;
+}
+
+/* 비활성화된 옵션 */
+/* 활성 상태만 hover 효과 적용 */
+.optionLabel:has(input:not(:disabled)):hover {
+  border-color: var(--color-primary);
+  background-color: var(--color-gray-50);
+}
+
+.optionLabel:has(input:disabled) {
+  cursor: default;
+}
+
+.optionLabel input:disabled {
+  pointer-events: none;
+  cursor: default;
 }

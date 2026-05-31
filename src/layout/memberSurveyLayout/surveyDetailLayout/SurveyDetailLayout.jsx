@@ -5,28 +5,32 @@ const SurveyDetailLayout = ({
   title,
   actions,
   children,
+  stickyContent,
   statusMessage,
   statusMessageClass,
 }) => {
   return (
-    <div>
+    <div className={styles.container}>
       {/* 상단 영역 */}
-      <div className={styles.surveyHeader}>
-        <div>
-          <h1 className={styles.surveyTitle}>{title}</h1>
+      <div className={styles.stickyHeader}>
+        <div className={styles.surveyHeader}>
+          <div className={styles.surveyInfo}>
+            <h1 className={styles.surveyTitle}>{title}</h1>
 
-          {/* 상태 메시지 */}
-          {statusMessage && (
-            <p
-              className={`${styles.statusMessage} ${styles[statusMessageClass] || ""}`}
-            >
-              {statusMessage}
-            </p>
-          )}
+            {statusMessage && (
+              <p
+                className={`${styles.statusMessage} ${styles[statusMessageClass] || ""}`}
+              >
+                {statusMessage}
+              </p>
+            )}
+          </div>
+
+          <div className={styles.actions}>{actions}</div>
         </div>
 
-        {/* 우측 액션 버튼 */}
-        <div className={styles.actions}>{actions}</div>
+        {/* 진행률 */}
+        {stickyContent}
       </div>
 
       {/* 설문 내용 */}
