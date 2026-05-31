@@ -11,6 +11,7 @@ import {
   fetchMemberList,
   resetMemberPassword,
   selectDeleteMember,
+  downloadMemberExcel,
 } from "./fetch/fetch.js";
 import Modal, { InfoModal } from "../common/Modal/Modal.jsx";
 
@@ -147,7 +148,13 @@ const AccountMemberList = ({ name }) => {
       setPagination(data.pagination);
     }
   };
-
+  const handleExcelDownload = async () => {
+    await downloadMemberExcel({
+      pageNo: curPage - 1,
+      listSize: pageSelectCount,
+      search,
+    });
+  };
   const handleStateChange = () => {
     if (selectedId.length === 0) {
       alert("계정을 선택하세요.");
@@ -479,7 +486,11 @@ const AccountMemberList = ({ name }) => {
         </div>
 
         <div className={styles.buttonGroup}>
-          <Button variant="success" text="Excel" />
+          <Button
+            variant="success"
+            text="Excel"
+            onClick={handleExcelDownload}
+          />
         </div>
       </div>
 

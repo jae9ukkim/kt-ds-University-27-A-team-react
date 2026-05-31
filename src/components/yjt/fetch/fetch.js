@@ -453,3 +453,157 @@ export const changeMyManagerPassword = async ({
 
   return result;
 };
+export const downloadManagerExcel = async ({
+  pageNo,
+  listSize,
+  searchType,
+  searchKeyword,
+  state,
+}) => {
+  try {
+    const accessToken = localStorage.getItem("accessToken");
+
+    const params = new URLSearchParams();
+
+    params.append("pageNo", pageNo);
+    params.append("listSize", listSize ?? 10);
+
+    if (searchType) {
+      params.append("searchType", searchType);
+    }
+
+    if (searchKeyword) {
+      params.append("searchKeyword", searchKeyword);
+    }
+
+    if (state) {
+      params.append("state", state);
+    }
+
+    const response = await fetch(
+      `http://localhost:8080/api/managers/excel?${params.toString()}`,
+      {
+        method: "GET",
+        headers: {
+          Authorization: accessToken,
+        },
+      },
+    );
+
+    if (!response.ok) {
+      alert("엑셀 다운로드에 실패했습니다.");
+      return;
+    }
+
+    const blob = await response.blob();
+
+    const url = window.URL.createObjectURL(blob);
+    const a = document.createElement("a");
+
+    a.href = url;
+    a.download = "관리자_목록.xlsx";
+
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+
+    window.URL.revokeObjectURL(url);
+  } catch (e) {
+    console.error("엑셀 다운로드 실패:", e);
+    alert("엑셀 다운로드 중 오류가 발생했습니다.");
+  }
+};
+export const downloadLoginHistoryExcel = async (search) => {
+  try {
+    const accessToken = localStorage.getItem("accessToken");
+
+    const queryParams = new URLSearchParams({
+      role: search.role,
+      id: search.userId,
+      name: search.userName,
+      company: search.company,
+      loginDt: search.loginDt,
+      blockYn: search.blockYn,
+    });
+
+    const response = await fetch(
+      `http://localhost:8080/api/loginHistory/excel?${queryParams.toString()}`,
+      {
+        method: "GET",
+        headers: {
+          Authorization: accessToken,
+        },
+      },
+    );
+
+    if (!response.ok) {
+      alert("엑셀 다운로드에 실패했습니다.");
+      return;
+    }
+
+    const blob = await response.blob();
+
+    const url = window.URL.createObjectURL(blob);
+    const a = document.createElement("a");
+
+    a.href = url;
+    a.download = "로그인_이력.xlsx";
+
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+
+    window.URL.revokeObjectURL(url);
+  } catch (err) {
+    console.error("로그인 이력 엑셀 다운로드 실패:", err);
+    alert("엑셀 다운로드 중 오류가 발생했습니다.");
+  }
+};
+export const downloadMemberExcel = async ({ pageNo, listSize, search }) => {
+  try {
+    const accessToken = localStorage.getItem("accessToken");
+
+    const params = new URLSearchParams();
+
+    params.append("pageNo", pageNo);
+    params.append("listSize", listSize ?? 10);
+
+    Object.entries(search || {}).forEach(([key, value]) => {
+      if (value) {
+        params.append(key, value);
+      }
+    });
+
+    const response = await fetch(
+      `http://localhost:8080/api/members/excel?${params.toString()}`,
+      {
+        method: "GET",
+        headers: {
+          Authorization: accessToken,
+        },
+      },
+    );
+
+    if (!response.ok) {
+      alert("엑셀 다운로드에 실패했습니다.");
+      return;
+    }
+
+    const blob = await response.blob();
+
+    const url = window.URL.createObjectURL(blob);
+    const a = document.createElement("a");
+
+    a.href = url;
+    a.download = "회원_목록.xlsx";
+
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+
+    window.URL.revokeObjectURL(url);
+  } catch (err) {
+    console.error("회원 목록 엑셀 다운로드 실패:", err);
+    alert("엑셀 다운로드 중 오류가 발생했습니다.");
+  }
+};

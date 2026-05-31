@@ -5,7 +5,10 @@ import Table from "../common/table/Table";
 import Button from "../common/button/Button";
 import InputGroup from "../common/inputGroup/InputGroup";
 import { useEffect, useState } from "react";
-import { fetchLoginHistoryList } from "./fetch/fetch";
+import {
+  fetchLoginHistoryList,
+  downloadLoginHistoryExcel,
+} from "./fetch/fetch";
 import { useSelector } from "react-redux";
 
 const managerAndUserSelectData = [
@@ -162,7 +165,9 @@ const LoginHistory = ({ name }) => {
   const handleSearch = () => {
     loadLoginHistory();
   };
-
+  const handleExcelDownload = async () => {
+    await downloadLoginHistoryExcel(search);
+  };
   const data = datas[name];
   if (!data) {
     return <h1>데이터 없음</h1>;
@@ -248,7 +253,11 @@ const LoginHistory = ({ name }) => {
         <div className={styles.frameItemRowButton}></div>
         <Table columns={tableHeaders} data={tableData} />
         <div className={styles.lbuttonGroup}>
-          <Button variant="success" text="EXCEL" />
+          <Button
+            variant="success"
+            text="EXCEL"
+            onClick={handleExcelDownload}
+          />
         </div>
       </div>
     </>

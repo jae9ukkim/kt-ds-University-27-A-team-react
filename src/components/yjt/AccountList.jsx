@@ -11,6 +11,7 @@ import {
   fetchManagerList,
   resetManagerPassword,
   stateChangeManagers,
+  downloadManagerExcel,
 } from "./fetch/fetch.js";
 import SearchInputBox from "./SearchInputBox.jsx";
 import Modal, { InfoModal } from "../common/Modal/Modal.jsx";
@@ -215,6 +216,15 @@ const AccountList = ({ name }) => {
     fetchData();
   }, [curPage, pageSelectCount, state]);
 
+  const handleExcelDownload = async () => {
+    await downloadManagerExcel({
+      pageNo: curPage - 1,
+      listSize: pageSelectCount,
+      searchType,
+      searchKeyword,
+      state,
+    });
+  };
   const handleStatusChange = (value) => {
     setSearchType(value);
   };
@@ -334,7 +344,7 @@ const AccountList = ({ name }) => {
 
       render: (item, tableStyles) => (
         <Link
-          to={`/managerDetail/${item.id}`}
+          to={`/managerDetail/${item.uuid}`}
           className={tableStyles.titleLink}
         >
           {item.name}
@@ -462,7 +472,11 @@ const AccountList = ({ name }) => {
         </div>
 
         <div className={styles.buttonGroup}>
-          <Button variant="success" text="Excel" />
+          <Button
+            variant="success"
+            text="Excel"
+            onClick={handleExcelDownload}
+          />
         </div>
       </div>
       <Modal
