@@ -3,14 +3,143 @@ import { useNavigate } from "react-router-dom";
 import Button from "../../common/button/Button";
 import InputGroup from "../../common/inputGroup/InputGroup";
 import Modal from "../../common/Modal/Modal";
-import { useRef, useState } from "react";
+import Select from "../../common/Select/Select";
+import { useRef, useState, useMemo, useEffect } from "react";
+
+const companyOptions = {
+  company: [{ name: "직접 입력" }],
+};
+
+const fetchCompanyOptions = async () => {
+  try {
+    const response = await fetch(
+      "http://localhost:8080/api/company/getcompanyList",
+    );
+    const data = await response.json();
+    if (Array.isArray(data.company)) {
+      companyOptions.company = [
+        { name: "직접 입력" },
+        ...data.company.map((company) => ({ name: company })),
+      ];
+    } else {
+      console.error("회사 목록 응답이 배열이 아닙니다:", data);
+    }
+  } catch (error) {
+    console.error("회사 목록을 가져오는 중 오류가 발생했습니다:", error);
+  }
+};
 
 const MemberInformation = () => {
-  // 새로고침하면 내용 사라지는 문제 있음 -> 새로고침해도 유지되도록 수정 필요
   const { userInfo } = useSelector((state) => state.user);
-  // 조회 겸 수정페이지로 해야함
   const navigate = useNavigate();
   const modalRef = useRef();
+
+  const token = localStorage.getItem("accessToken");
+
+  const [company, setCompany] = useState("직접 입력");
+  const [customCompany, setCustomCompany] = useState(
+    userInfo?.user?.company || "",
+  );
+  const [formData, setFormData] = useState({
+    name: userInfo?.user?.name || "",
+    email: userInfo?.user?.email || "",
+  });
+
+  useEffect(() => {
+    const initCompanyAndFetch = async () => {
+      await fetchCompanyOptions();
+
+      const userCompany = userInfo?.user?.company;
+      if (userCompany) {
+        const isExist = companyOptions.company.some(
+          (item) => item.name !== "직접 입력" && item.name === userCompany,
+        );
+
+        if (isExist) {
+          setCompany(userCompany);
+          setCustomCompany("");
+        } else {
+          setCompany("직접 입력");
+          setCustomCompany(userCompany);
+        }
+      }
+    };
+
+    initCompanyAndFetch();
+  }, [userInfo]);
+
+  // 이메일 형식 정규식 검증
+  const isEmailFormatValid = useMemo(() => {
+    if (formData.email.trim() === "") return false;
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email);
+  }, [formData.email]);
+
+  const selectedCompany = useMemo(() => {
+    return company === "직접 입력" ? customCompany.trim() : company;
+  }, [company, customCompany]);
+
+  const filteredCompanies = useMemo(() => {
+    return customCompany.trim() !== ""
+      ? companyOptions.company.filter((item) => {
+          if (!item || !item.name) return false;
+          const companyName = String(item.name);
+          return (
+            companyName !== "직접 입력" &&
+            companyName.toLowerCase().includes(customCompany.toLowerCase())
+          );
+        })
+      : [];
+  }, [customCompany]);
+
+  const handleInputChange = (e) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleSuggestionClick = (selectedCompanyName) => {
+    setCompany(selectedCompanyName);
+    setCustomCompany("");
+  };
+
+  // 정보 수정 API 연동
+  const handleUpdateProfile = async () => {
+    if (!isEmailFormatValid) {
+      alert("올바른 이메일 형식이 아닙니다. 이메일을 다시 확인해 주세요.");
+      return;
+    }
+
+    const payload = {
+      ...formData,
+      company: selectedCompany,
+    };
+    console.log("업데이트 요청 페이로드:", payload);
+
+    try {
+      const response = await fetch(
+        "http://localhost:8080/api/member/update-profile",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: token,
+          },
+          body: JSON.stringify(payload),
+        },
+      );
+
+      const result = await response.json();
+
+      if (response.ok && !result.error) {
+        alert(result.message || "정보가 성공적으로 수정되었습니다.");
+        window.location.reload();
+      } else {
+        alert(result.error || "수정에 실패했습니다.");
+      }
+    } catch (error) {
+      console.error("수정 중 오류 발생:", error);
+      alert("서버 통신 오류가 발생했습니다.");
+    }
+  };
 
   const [checkboxes, setCheckboxes] = useState({
     confirm1: false,
@@ -18,8 +147,7 @@ const MemberInformation = () => {
     confirm3: false,
   });
   const [textbox, setTextbox] = useState("");
-  // 2. secretChecked를 useState가 아닌 일반 변수로 선언하여 실시간으로 계산합니다.
-  // 체크박스 3개가 모두 true이고, textbox의 공백을 제거(trim)한 길이가 0보다 커야 true가 됩니다.
+
   const secretChecked =
     checkboxes.confirm1 &&
     checkboxes.confirm2 &&
@@ -30,7 +158,6 @@ const MemberInformation = () => {
     modalRef.current.showModal();
   };
 
-  // 3. secretChecked 상태를 여기서 직접 업데이트할 필요가 없어졌으므로 체크박스 상태만 변경합니다.
   const handleCheckboxChange = (checkboxName) => {
     setCheckboxes((prev) => ({
       ...prev,
@@ -38,33 +165,34 @@ const MemberInformation = () => {
     }));
   };
 
-  const token = localStorage.getItem("accessToken");
-  // api 연동
   const handleDeleteAccount = async () => {
-    // 실제 탈퇴 로직 추가 필요 (API 호출 등)
-    const response = await fetch("http://localhost:8080/api/member/withdraw", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: token,
-      },
-      body: JSON.stringify({ delRsn: textbox }), // 탈퇴 사유를 서버로 전송
-    });
-    const result = await response.json();
+    try {
+      const response = await fetch(
+        "http://localhost:8080/api/member/withdraw",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: token,
+          },
+          body: JSON.stringify({ delRsn: textbox }),
+        },
+      );
+      const result = await response.json();
 
-    if (result.message) {
-      alert("탈퇴되었습니다");
-      navigate("/login");
-      localStorage.removeItem("accessToken");
-      window.location.reload();
-    } else {
-      alert("탈퇴에 실패했습니다. 다시 시도해주세요.");
+      if (result.message) {
+        alert("탈퇴되었습니다");
+        localStorage.removeItem("accessToken");
+        navigate("/login");
+        window.location.reload();
+      } else {
+        alert(result.error || "탈퇴에 실패했습니다.");
+      }
+    } catch (error) {
+      alert("서버 통신 오류가 발생했습니다.");
     }
   };
 
-  if (!userInfo) {
-    return <div>회원 정보를 불러오는 중입니다...</div>;
-  }
   return (
     <>
       <div
@@ -82,32 +210,123 @@ const MemberInformation = () => {
             내 정보
           </div>
           <div style={{ lineHeight: "1.75" }}>
-            <div>아이디: {userInfo.user.id}</div>
+            <InputGroup
+              label="아이디"
+              type="text"
+              value={userInfo.user.id}
+              readOnly={true}
+              style={{ backgroundColor: "#f5f5f5", cursor: "not-allowed" }}
+            />
             <InputGroup
               label="이름"
               type="text"
-              value={userInfo.user.name}
-              onChange={() => {}}
+              name="name"
+              value={formData.name}
+              onChange={handleInputChange}
             />
+
             <InputGroup
               label="이메일"
               type="email"
-              value={userInfo.user.email}
-              onChange={() => {}}
+              name="email"
+              value={formData.email}
+              onChange={handleInputChange}
             />
-            <div>
-              이메일 변경시 이메일 인증하는 코드 추가 - Signup.jsx에 있음 해당
-              기능 컴포넌트로 분리 후 재사용하는 방향으로 수정 필요
+            {!isEmailFormatValid && formData.email.length > 0 && (
+              <div style={{ color: "red", fontSize: "13px", marginTop: "4px" }}>
+                올바른 이메일 형식이 아닙니다. (예: user@example.com)
+              </div>
+            )}
+            <div style={{ margin: "12px 0 16px 0", position: "relative" }}>
+              <label style={{ display: "block", marginBottom: "6px" }}>
+                회사명
+              </label>
+              <div
+                style={{
+                  display: "flex",
+                  flexDirection: "column",
+                  paddingBottom: 8,
+                }}
+              >
+                <Select
+                  options={companyOptions.company}
+                  value={company}
+                  onChange={(e) => {
+                    const val = e.target ? e.target.value : e;
+                    setCompany(val);
+                    if (val !== "직접 입력") setCustomCompany("");
+                  }}
+                  variant="cancel"
+                />
+              </div>
+
+              {company === "직접 입력" && (
+                <div style={{ position: "relative" }}>
+                  <input
+                    type="text"
+                    value={customCompany}
+                    onChange={(e) => setCustomCompany(e.target.value)}
+                    placeholder="회사명을 직접 입력하세요"
+                    style={{
+                      width: "100%",
+                      padding: "10px 12px",
+                      border: "1px solid #ddd",
+                      borderRadius: "6px",
+                      fontSize: "14px",
+                      outline: "none",
+                    }}
+                  />
+
+                  {filteredCompanies.length > 0 && (
+                    <ul
+                      style={{
+                        position: "absolute",
+                        top: "100%",
+                        left: 0,
+                        right: 0,
+                        zIndex: 10,
+                        backgroundColor: "#fff",
+                        border: "1px solid #ddd",
+                        borderRadius: "6px",
+                        listStyle: "none",
+                        padding: 0,
+                        margin: "4px 0 0 0",
+                        boxShadow: "0 4px 6px rgba(0, 0, 0, 0.1)",
+                        maxHeight: "150px",
+                        overflowY: "auto",
+                      }}
+                    >
+                      {filteredCompanies.map((item) => (
+                        <li
+                          key={item.name}
+                          onClick={() => handleSuggestionClick(item.name)}
+                          style={{
+                            padding: "10px 14px",
+                            cursor: "pointer",
+                            borderBottom: "1px solid #f5f5f5",
+                            fontSize: "14px",
+                            color: "#333",
+                          }}
+                          onMouseEnter={(e) =>
+                            (e.target.style.backgroundColor = "#f5f5f5")
+                          }
+                          onMouseLeave={(e) =>
+                            (e.target.style.backgroundColor = "transparent")
+                          }
+                        >
+                          {item.name}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              )}
             </div>
-            <InputGroup
-              label="회사명"
-              type="text"
-              value={userInfo.user.company}
-              onChange={() => {}}
-            />
+
             <div>가입일: {userInfo.user.regDt}</div>
           </div>
         </div>
+
         <div
           style={{
             display: "flex",
@@ -119,13 +338,16 @@ const MemberInformation = () => {
         >
           <Button
             text="정보 수정"
-            onClick={() => alert("정보가 수정되었습니다")}
+            onClick={handleUpdateProfile}
+            disabled={!isEmailFormatValid}
+            variant={isEmailFormatValid ? "primary" : "disabled"}
           />
           <Button
             text="비밀번호변경으로 이동"
             onClick={() => navigate("/change-password")}
           />
         </div>
+
         <div
           style={{
             marginTop: 16,
@@ -141,34 +363,15 @@ const MemberInformation = () => {
             variant="danger"
           />
         </div>
+
         <Modal
           dialogRef={modalRef}
           title="정말 탈퇴하시겠습니까?"
           confirmText="탈퇴하기"
           isDisabled={!secretChecked}
-          onConfirm={() => {
-            handleDeleteAccount();
-          }}
+          onConfirm={handleDeleteAccount}
         >
           <div style={{ margin: "16px 0" }}>
-            {/* <InputGroup
-              type="checkbox"
-              name="confirm1"
-              label="설문에 참여한 정보들은 제거되지 않으며 회원의 이름과 아이디,
-            이메일만 제거됩니다."
-              value="radio"
-              onChange={() => {}}
-              options={[{ value: "확인", label: "확인" }]}
-            />
-            <InputGroup
-              type="checkbox"
-              name="confirm2"
-              label="탈퇴 후 동일한 아이디와 이메일로 재 가입하더라도 설문 참여 정보는
-            조회할 수 없습니다."
-              value="radio"
-              // onChange={() => {}}
-              options={[{ value: "확인", label: "확인" }]}
-            /> */}
             <label
               style={{
                 display: "flex",
@@ -187,7 +390,6 @@ const MemberInformation = () => {
                 이메일만 제거됩니다.
               </span>
             </label>
-
             <label
               style={{
                 display: "flex",
@@ -206,7 +408,6 @@ const MemberInformation = () => {
                 정보는 조회할 수 없습니다.
               </span>
             </label>
-
             <label style={{ display: "flex", alignItems: "center" }}>
               <input
                 type="checkbox"
