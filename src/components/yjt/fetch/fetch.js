@@ -422,3 +422,34 @@ export const updateManagerMyPageInfo = async (id, email, name) => {
 
   return await response.json();
 };
+export const changeMyManagerPassword = async ({
+  currentPassword,
+  newPassword,
+  newPasswordConfirm,
+}) => {
+  const accessToken = localStorage.getItem("accessToken");
+
+  const response = await fetch(
+    "http://localhost:8080/api/manager/mypage/password",
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: accessToken,
+      },
+      body: JSON.stringify({
+        currentPassword,
+        newPassword,
+        newPasswordConfirm,
+      }),
+    },
+  );
+
+  const result = await response.json();
+
+  if (!response.ok) {
+    return result;
+  }
+
+  return result;
+};

@@ -10,10 +10,11 @@ import {
 } from "./fetch/fetch";
 import Modal from "../common/Modal/Modal";
 import InputGroup from "../common/inputGroup/InputGroup";
+import { useNavigate } from "react-router-dom";
 
 const ManagerMyPage = ({ name }) => {
   const data = datas[name];
-
+  const navigate = useNavigate();
   const [uuid, setUuid] = useState("");
   const [managerName, setManagerName] = useState("");
   const [managerId, setManagerId] = useState("");
@@ -158,17 +159,22 @@ const ManagerMyPage = ({ name }) => {
               )}
             </div>
           </div>
-          {isSuperManager ? (
-            <div className={styles.buttonGroup}>
+          <div className={styles.buttonGroup}>
+            <Button
+              onClick={() => navigate("/managerChangePassword")}
+              variant="primary"
+              text="비밀번호 변경"
+            />
+            {isSuperManager ? (
               <Button
                 variant="primary"
                 text="저장"
                 onClick={() => updateConfirmModalRef.current.showModal()}
               />
-            </div>
-          ) : (
-            <></>
-          )}
+            ) : (
+              <></>
+            )}
+          </div>
         </div>
       </div>
 

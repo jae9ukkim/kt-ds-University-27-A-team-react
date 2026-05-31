@@ -49,6 +49,7 @@ import IsSuperManager from "../components/yjt/IsSuperManager.jsx";
 import SurveyViewPage from "../components/ihg/page/mypage/SurveyViewPage.jsx";
 import MemberMypage from "../layout/memberMypageLayout/MemberMypage.jsx";
 import ManagerProtectedRoute from "./ManagerProtectedRoute.jsx";
+import ManagerChangePassword from "../components/yjt/ManagerChangePassword.jsx";
 
 const MainRouter = () => {
   const router = createBrowserRouter([
@@ -110,6 +111,10 @@ const MainRouter = () => {
         {
           path: "addSuperManager",
           element: <IsSuperManager />,
+        },
+        {
+          path: "managerChangePassword",
+          element: <ManagerChangePassword />,
         },
         {
           path: "addManager",
