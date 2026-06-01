@@ -1,11 +1,13 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { loginSuccess } from "../../store/slices/userSlice";
 import { useDispatch } from "react-redux";
+import { loginSuccess } from "../../../store/slices/userSlice";
 
-import InputGroup from "../common/inputGroup/InputGroup";
-import Button from "../common/button/Button";
-import Message from "../common/message/Message";
+import InputGroup from "../../../components/common/inputGroup/InputGroup";
+import Message from "../../../components/common/message/Message";
+import Button from "../../../components/common/button/Button";
+import NotFoundPage from "../../../components/common/error/NotFoundPage";
+
 
 /**
  * 
@@ -40,6 +42,7 @@ const AdminLoginPage = () => {
             const ipCheckResult = await ipData.json();
 
             if (ipCheckResult.result === "true") {
+                console.log(ipCheckResult);
                 setPageLoad(true);
             }
         }
@@ -88,7 +91,7 @@ const AdminLoginPage = () => {
     return (
         pageLoad
             ?
-            // 관리자 로그인 가능 IP 가 아닐 떄
+            // 관리자 로그인 가능 IP 일 때 
             <>
                 <div style={{ maxWidth: 420, margin: "0 auto", padding: 24 }}>
                     <h1 style={{ textAlign: "center", marginBottom: 24 }}>관리자 로그인 페이지</h1>
@@ -122,12 +125,10 @@ const AdminLoginPage = () => {
                 </div >
             </>
             :
-            // 관리자 로그인 가능 IP 일 때
+            // 관리자 로그인 가능 IP 가 아닐 떄
 
             <>
-                <div>
-                    <h1>IP 확인 </h1>
-                </div>
+                <NotFoundPage />
             </>
 
     );

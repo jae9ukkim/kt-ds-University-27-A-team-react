@@ -5,8 +5,6 @@ import MainLayout from "../layout/MainLayout";
 import AccountList from "../components/yjt/AccountList";
 import Detail from "../components/yjt/Detail";
 import LoginHistory from "../components/yjt/LoginHistory";
-import AdminLoginPage from "../components/swc/AdminLoginPage.jsx";
-import OTUChangePassword from "../components/swc/OTUChangePassword.jsx";
 import SurveyRegistLayout from "../layout/adminSurveyLayout/regist/SurveyRegistLayout.jsx";
 import SurveyResponse from "../components/kjg/SurveyResponse";
 import SurveyReportPreview from "../components/kjg/SurveyReportPreview";
@@ -50,6 +48,8 @@ import UserInquiryFixPage from "../pages/member/inquiry/UserInquiryFixPage.jsx";
 import SurveyDetailPage from "../pages/member/survey/surveyDetailPage/SurveyDetailPage.jsx";
 import SurveyMainLayout from "../layout/memberSurveyLayout/surveyMainLayout/SurveyMainLayout.jsx";
 import SurveyPage from "../pages/member/survey/survey/SurveyPage.jsx";
+import OTUChangePassword from "../pages/manager/login/OTUChangePassword.jsx";
+import AdminLoginPage from "../pages/manager/login/AdminLoginPage.jsx";
 
 const MainRouter = () => {
   const router = createBrowserRouter([
@@ -61,6 +61,7 @@ const MainRouter = () => {
         { index: true, element: <Main /> }, // 메인 페이지
         { path: "login", element: <Login /> }, // 로그인 페이지
         { path: "signup", element: <Signup /> }, // 회원가입 페이지
+        { path: "change-password/:token", element: <OTUChangePassword /> }, // 비밀번호 변경 페이지
         {
           element: <ProtectedRoute />, // 인증이 필요한 페이지들을 감싸는 보호막
           children: [
@@ -85,7 +86,7 @@ const MainRouter = () => {
               ],
             }, // 마이페이지
             { path: "change-password", element: <ChangePassword /> }, // 비밀번호 변경 페이지
-            { path: "change-password/:token", element: <OTUChangePassword /> }, // 비밀번호 변경 페이지
+
 
             {
               path: "survey",
