@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import Table from "../../../common/table/Table";
-import { InfoModal } from "../../../common/modal/Modal";
+import Table from "../../../components/common/table/Table";
+import { InfoModal } from "../../../components/common/Modal/Modal";
 
 const UserInquiryMainPage = () => {
   const [faqList, setFaqList] = useState([]);

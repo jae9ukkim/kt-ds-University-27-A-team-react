@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router-dom";
-import Table from "../../../common/table/Table";
 import { useEffect, useState } from "react";
+import Table from "../../../components/common/table/Table";
 
 const UserAllInquiryListPage = () => {
   const navigate = useNavigate();

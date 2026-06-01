@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import Table from "../../../common/table/Table";
-import Modal from "../../../common/modal/Modal";
+import Table from "../../../components/common/table/Table";
+import Modal from "../../../components/common/Modal/Modal";
 
 const UserInquiryListPage = () => {
   const navigate = useNavigate();

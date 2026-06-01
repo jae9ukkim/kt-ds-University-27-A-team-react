@@ -1,6 +1,6 @@
 import { useNavigate, useParams } from "react-router-dom";
-import Button from "../../../common/button/Button";
 import { useEffect, useRef, useState } from "react";
+import Button from "../../../components/common/button/Button";
 
 const box = {
   border: "1px solid #dde1e7",

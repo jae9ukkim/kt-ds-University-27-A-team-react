@@ -1,8 +1,8 @@
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { useState } from "react";
-import Button from "../../../common/button/Button";
-import Textarea from "../../../common/textarea/Textarea";
-import InputGroup from "../../../common/inputGroup/InputGroup";
+import InputGroup from "../../../components/common/inputGroup/InputGroup";
+import Textarea from "../../../components/common/textarea/Textarea";
+import Button from "../../../components/common/button/Button";
 
 const UserInquiryFixPage = () => {
   const { questionBoardId } = useParams();

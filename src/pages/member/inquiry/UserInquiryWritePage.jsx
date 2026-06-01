@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
-import Select from "../../../common/Select/Select";
-import InputGroup from "../../../common/inputGroup/InputGroup";
-import Textarea from "../../../common/textarea/Textarea";
-import Button from "../../../common/button/Button";
 import { useNavigate } from "react-router-dom";
+import InputGroup from "../../../components/common/inputGroup/InputGroup";
+import Select from "../../../components/common/Select/Select";
+import Textarea from "../../../components/common/textarea/Textarea";
+import Button from "../../../components/common/button/Button";
 
 const UserInquiryWritePage = () => {
   const [categorySelectData, setCategorySelectData] = useState([]);
