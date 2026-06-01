@@ -47,7 +47,6 @@ const ParticipantsListHeader = () => {
         <div>참여 : {participatedCount}</div>
         <div>미 참여 : {notParticipatedCount}</div>
       </div>
-      {/* 나중에 DB에서 해당 설문의 title을 받아와 작성 예정 */}
       <div className="subject">설문 제목</div>
       <div className="filter">
         검색 필터
