@@ -26,7 +26,7 @@ const MainLayout = () => {
       // 토큰 자체가 없다면 로그인 안 한 상태이므로 로그인 페이지로 보냄
       if (!token) {
         dispatch(logout());
-        navigate("/login");
+        // navigate("/login");
         setIsLoading(false);
         return;
       }
