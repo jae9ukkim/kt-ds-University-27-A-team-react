@@ -1,20 +1,20 @@
 import { useNavigate, useParams } from "react-router-dom";
 import { useEffect, useRef, useState } from "react";
-import Button from "../../../common/button/Button";
-import InputGroup from "../../../common/inputGroup/InputGroup";
-import Modal from "../../../common/Modal/Modal";
 import SurveyQuestionLayout from "../../../../layout/memberSurveyLayout/surveyQuestionLayout/SurveyQuestionLayout";
 import SurveyDetailLayout from "../../../../layout/memberSurveyLayout/surveyDetailLayout/SurveyDetailLayout";
+import SurveyProgress from "./SurveyProgress";
+import Button from "../../../../components/common/button/Button";
+import InputGroup from "../../../../components/common/inputGroup/InputGroup";
+import Modal from "../../../../components/common/Modal/Modal";
 import {
   cancelSurvey,
   createSurvey,
   fetchSurveyById,
   saveSurveyDraft,
   startSurvey,
-} from "../../fetch/fetchSurveys";
-import { isSurveyExpired } from "../../data/surveyColumns";
-import SurveyProgress from "./SurveyProgress";
-import Textarea from "../../../common/textarea/Textarea";
+} from "../fetch/fetchSurveys";
+import { isSurveyExpired } from "../data/surveyColumns";
+import Textarea from "../../../../components/common/textarea/Textarea";
 
 // 설문 상세 페이지
 const SurveyDetailPage = () => {

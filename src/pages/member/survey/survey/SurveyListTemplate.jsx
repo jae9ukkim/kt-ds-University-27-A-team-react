@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
-import Pagination from "../../../common/pagination/Pagination";
-import Table from "../../../common/table/Table";
+import Pagination from "../../../../components/common/pagination/Pagination";
+import Table from "../../../../components/common/table/Table";
 import styles from "./SurveyListTemplate.module.css";
 import SearchBox from "../searchBox/SearchBox";
 

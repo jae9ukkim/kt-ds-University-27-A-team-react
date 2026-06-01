@@ -1,9 +1,8 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
-
 import SurveyListTemplate from "./SurveyListTemplate";
-import surveyColumns, { getDisplayStatus } from "../../data/surveyColumns";
-import { fetchSurveys } from "../../fetch/fetchSurveys";
+import { fetchSurveys } from "../fetch/fetchSurveys";
+import { getDisplayStatus } from "../data/surveyColumns";
 
 // 페이지별 설정값
 // URL에 따라 화면 제목, 설명, 설문 타입이 달라짐

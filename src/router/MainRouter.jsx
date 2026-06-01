@@ -8,12 +8,9 @@ import LoginHistory from "../components/yjt/LoginHistory";
 import AdminLoginPage from "../components/swc/AdminLoginPage.jsx";
 import OTUChangePassword from "../components/swc/OTUChangePassword.jsx";
 import SurveyRegistLayout from "../layout/adminSurveyLayout/regist/SurveyRegistLayout.jsx";
-import SurveyDetailPage from "../components/jys/page/surveyDetailPage/SurveyDetailPage";
 import SurveyResponse from "../components/kjg/SurveyResponse";
 import SurveyReportPreview from "../components/kjg/SurveyReportPreview";
 import SurveyList from "../components/kjg/SurveyList";
-import SurveyMainLayout from "../layout/memberSurveyLayout/surveyMainLayout/SurveyMainLayout.jsx";
-import SurveyPage from "../components/jys/page/survey/SurveyPage.jsx";
 import SurveyParticipantsListLayout from "../layout/adminSurveyLayout/participantsMember/SurveyParticipantsListLayout.jsx";
 import SurveyView from "../components/kjg/SurveyView.jsx";
 import EnvironmentVariableLayout from "../layout/environmentVariable/environmentVariableLayout.jsx";
@@ -50,6 +47,9 @@ import MemberInformation from "../pages/member/mypage/MemberInformation.jsx";
 import FindPassword from "../pages/member/find/FindPassword.jsx";
 import FindId from "../pages/member/find/FindId.jsx";
 import ChangePassword from "../pages/member/mypage/ChangePassword.jsx";
+import SurveyDetailPage from "../pages/member/survey/surveyDetailPage/SurveyDetailPage.jsx";
+import SurveyMainLayout from "../layout/memberSurveyLayout/surveyMainLayout/SurveyMainLayout.jsx";
+import SurveyPage from "../pages/member/survey/survey/SurveyPage.jsx";
 
 const MainRouter = () => {
   const router = createBrowserRouter([
