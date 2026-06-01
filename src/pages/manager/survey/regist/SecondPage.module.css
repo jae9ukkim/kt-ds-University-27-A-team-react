@@ -1,7 +1,9 @@
 .secondPage {
-  width: 600px;
+  /* width: 600px; */
+  background-color: white;
   margin: 0 auto;
-  border: 1px solid #000;
+  border: 1px solid #ddd;
+  border-radius: 12px;
   padding: 16px;
   box-sizing: border-box;
   display: flex;

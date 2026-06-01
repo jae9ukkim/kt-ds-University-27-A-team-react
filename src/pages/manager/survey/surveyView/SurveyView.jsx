@@ -1,15 +1,15 @@
 import { Link, useNavigate, useParams } from "react-router-dom";
-import Button from "../common/button/Button";
-import surveyStyles from "./Survey.module.css";
-import SurveyQuestionLayout from "../../layout/memberSurveyLayout/surveyQuestionLayout/SurveyQuestionLayout";
-import InputGroup from "../common/inputGroup/InputGroup";
-import Modal, { InfoModal } from "../common/Modal/Modal";
+import Button from "../../../../components/common/button/Button";
+import surveyStyles from "../Survey.module.css";
+import SurveyQuestionLayout from "../../../../layout/memberSurveyLayout/surveyQuestionLayout/SurveyQuestionLayout";
+import InputGroup from "../../../../components/common/inputGroup/InputGroup";
+import Modal, { InfoModal } from "../../../../components/common/Modal/Modal";
 import { Fragment, useEffect, useRef, useState } from "react";
 import {
   fetchSurveyDetail,
   fetchDeleteSurvey,
   fetchUpdateSurveyState,
-} from "./fetch/surveyFetch";
+} from "../fetch/surveyFetch";
 
 const SurveyView = () => {
   const { surveyType, surveyId } = useParams();
@@ -74,7 +74,7 @@ const SurveyView = () => {
         setModalContents("삭제에 성공했습니다");
         setConfirmHandler(() => () => {
           infoModalRef.current.close();
-          navigate(`/admin/survey/${surveyType}/list`);
+          navigate(`/manager/survey/${surveyType}/list`);
         });
       }
       infoModalRef.current.showModal();

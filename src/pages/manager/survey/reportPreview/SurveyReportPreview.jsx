@@ -1,9 +1,9 @@
 import { useState } from "react";
-import surveyStyles from "./Survey.module.css";
+import surveyStyles from "../Survey.module.css";
 import reportData from "./reportData.json";
 import { category, questions } from "./chartData.json";
-import BarChart from "../common/chart/BarChart";
-import Table from "../common/table/Table";
+import BarChart from "../../../../components/common/chart/BarChart";
+import Table from "../../../../components/common/table/Table";
 
 const SurveyReportPreview = () => {
   const [

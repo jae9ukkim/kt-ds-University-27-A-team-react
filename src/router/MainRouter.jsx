@@ -6,11 +6,7 @@ import AccountList from "../components/yjt/AccountList";
 import Detail from "../components/yjt/Detail";
 import LoginHistory from "../components/yjt/LoginHistory";
 import SurveyRegistLayout from "../layout/adminSurveyLayout/regist/SurveyRegistLayout.jsx";
-import SurveyResponse from "../components/kjg/SurveyResponse";
-import SurveyReportPreview from "../components/kjg/SurveyReportPreview";
-import SurveyList from "../components/kjg/SurveyList";
 import SurveyParticipantsListLayout from "../layout/adminSurveyLayout/participantsMember/SurveyParticipantsListLayout.jsx";
-import SurveyView from "../components/kjg/SurveyView.jsx";
 import EnvironmentVariableLayout from "../layout/environmentVariable/environmentVariableLayout.jsx";
 import ManagerMyPage from "../components/yjt/ManagerMyPage.jsx";
 import ManagerLayout from "../layout/InquiryLayout/ManagerLayout.jsx";
@@ -50,6 +46,10 @@ import SurveyMainLayout from "../layout/memberSurveyLayout/surveyMainLayout/Surv
 import SurveyPage from "../pages/member/survey/survey/SurveyPage.jsx";
 import OTUChangePassword from "../pages/manager/login/OTUChangePassword.jsx";
 import AdminLoginPage from "../pages/manager/login/AdminLoginPage.jsx";
+import SurveyList from "../pages/manager/survey/surveyList/SurveyList.jsx";
+import SurveyView from "../pages/manager/survey/surveyView/SurveyView.jsx";
+import SurveyResponse from "../pages/manager/survey/surveyResponse/SurveyResponse.jsx";
+import SurveyReportPreview from "../pages/manager/survey/reportPreview/SurveyReportPreview.jsx";
 
 const MainRouter = () => {
   const router = createBrowserRouter([
@@ -86,7 +86,6 @@ const MainRouter = () => {
               ],
             }, // 마이페이지
             { path: "change-password", element: <ChangePassword /> }, // 비밀번호 변경 페이지
-
 
             {
               path: "survey",
@@ -235,7 +234,7 @@ const MainRouter = () => {
                   element: <SurveyView />, // 설문 내용 조회
                 },
                 {
-                  path: "regist",
+                  path: ":surveyType/regist",
                   element: <SurveyRegistLayout />, // 새 설문 등록 페이지
                 },
                 {

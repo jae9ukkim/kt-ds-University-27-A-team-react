@@ -2,7 +2,6 @@ import { useDispatch, useSelector } from "react-redux";
 import FirstPage from "../../../pages/manager/survey/regist/FirstPage.jsx";
 import SecondPage from "../../../pages/manager/survey/regist/SecondPage.jsx";
 import { useEffect, useRef, useState } from "react";
-import { fetchSurveyDetail } from "../../../components/kjg/fetch/surveyFetch.js";
 import {
   resetSurveyState,
   setSurveyFields,
@@ -10,8 +9,11 @@ import {
   setViewMode,
 } from "../../../store/slices/surveySlice.js";
 import Modal, { InfoModal } from "../../../components/common/Modal/Modal.jsx";
-import { useNavigate } from "react-router-dom";
-import { registSurvey } from "../../../pages/manager/survey/fetch/surveyFetch.js";
+import { useNavigate, useParams } from "react-router-dom";
+import {
+  fetchSurveyDetail,
+  registSurvey,
+} from "../../../pages/manager/survey/fetch/surveyFetch.js";
 
 /**
  * 설문 등록 메인 컴포넌트
@@ -33,6 +35,7 @@ const SurveyRegistLayout = () => {
   const [modalContents, setModalContents] = useState();
   const [confirmHandler, setConfirmHandler] = useState();
   const surveyFields = useSelector((state) => state.survey.surveyFields);
+  const { surveyType } = useParams();
 
   useEffect(() => {
     if (surveyInfo.srvyId) {
@@ -71,8 +74,9 @@ const SurveyRegistLayout = () => {
           infoModalRef.current.close();
           // slice 초기화
           dispatch(resetSurveyState());
-          // navigate(`/admin/survey/${surveyType}/list`);
-          navigate(`/admin/survey/demand/list`);
+          console.log(surveyType);
+          navigate(`/manager/survey/${surveyType}/list`);
+          // navigate(`/manager/survey/demand/list`);
         });
       }
       infoModalRef.current.showModal();

@@ -38,12 +38,11 @@ const SecondPage = ({ onSave }) => {
           + 설문 추가
         </button> */}
 
-        <button
+        <Button
           className={styles.addFieldButton}
+          text={"+ 설문 분야 추가"}
           onClick={() => dispatch(addSurveyField())}
-        >
-          + 설문 분야 추가
-        </button>
+        ></Button>
       </div>
 
       <div className={styles.bottomButtons}>
