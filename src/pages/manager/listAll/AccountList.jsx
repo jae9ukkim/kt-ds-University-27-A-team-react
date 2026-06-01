@@ -1,20 +1,19 @@
-import { datas } from "./data/PageData";
-import styles from "./css/List.module.css";
+import styles from "../listAll/List.module.css";
 import { Link } from "react-router-dom";
-import Button from "../common/button/Button";
-import Table from "../common/table/Table";
-import Select from "../common/Select/Select";
-import Pagination from "../common/pagination/Pagination";
+import Button from "../../../components/common/button/Button.jsx";
+import Table from "../../../components/common/table/Table.jsx";
+import Select from "../../../components/common/Select/Select.jsx";
+import Pagination from "../../../components/common/pagination/Pagination.jsx";
 import { useEffect, useRef, useState } from "react";
-import InputGroup from "../common/inputGroup/InputGroup.jsx";
+import InputGroup from "../../../components/common/inputGroup/InputGroup.jsx";
 import {
   fetchManagerList,
   resetManagerPassword,
   stateChangeManagers,
   downloadManagerExcel,
-} from "./fetch/fetch.js";
+} from "../fetch/fetch.js";
 import SearchInputBox from "./SearchInputBox.jsx";
-import Modal, { InfoModal } from "../common/Modal/Modal.jsx";
+import Modal, { InfoModal } from "../../../components/common/Modal/Modal.jsx";
 const getStatusClass = (status) => {
   switch (status) {
     case "Y":
@@ -60,7 +59,7 @@ const selectOptionData2 = [
   },
 ];
 
-const AccountList = ({ name }) => {
+const AccountList = () => {
   const [managers, setManagers] = useState([]);
   const [pagination, setPagination] = useState({});
   const [error, setError] = useState("");
@@ -271,10 +270,10 @@ const AccountList = ({ name }) => {
       setPagination(data.pagination);
     }
   };
-  const data = datas[name];
-  if (!data) {
-    return <h1>데이터 없음</h1>;
-  }
+  // const data = datas[name];
+  // if (!data) {
+  //   return <h1>데이터 없음</h1>;
+  // }
 
   const managertTableHeaders = [
     {
@@ -391,7 +390,7 @@ const AccountList = ({ name }) => {
   return (
     <>
       <div className={styles.wrapper}>
-        <h1 className={styles.alignCenter}>{data.title}</h1>
+        <h1 className={styles.alignCenter}>매니저계정 목록</h1>
 
         <div className={styles.leftArea}>
           {isEditMode ? (

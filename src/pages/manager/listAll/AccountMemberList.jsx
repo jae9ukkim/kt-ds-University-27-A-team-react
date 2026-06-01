@@ -1,19 +1,18 @@
-import { datas } from "./data/PageData.js";
-import styles from "./css/ListMember.module.css";
+import styles from "../listAll/ListMember.module.css";
 import { Link } from "react-router-dom";
-import Button from "../common/button/Button.jsx";
-import Table from "../common/table/Table.jsx";
-import Select from "../common/Select/Select.jsx";
-import Pagination from "../common/pagination/Pagination.jsx";
+import Button from "../../../components/common/button/Button.jsx";
+import Table from "../../../components/common/table/Table.jsx";
+import Select from "../../../components/common/Select/Select.jsx";
+import Pagination from "../../../components/common/pagination/Pagination.jsx";
 import { useEffect, useRef, useState } from "react";
-import InputGroup from "../common/inputGroup/InputGroup.jsx";
+import InputGroup from "../../../components/common/inputGroup/InputGroup.jsx";
 import {
   fetchMemberList,
   resetMemberPassword,
   selectDeleteMember,
   downloadMemberExcel,
-} from "./fetch/fetch.js";
-import Modal, { InfoModal } from "../common/Modal/Modal.jsx";
+} from "../fetch/fetch.js";
+import Modal, { InfoModal } from "../../../components/common/Modal/Modal.jsx";
 
 const getStatusClass = (status) => {
   switch (status) {
@@ -47,7 +46,7 @@ const selectOptionData2 = [
   },
 ];
 
-const AccountMemberList = ({ name }) => {
+const AccountMemberList = () => {
   const [members, setMembers] = useState([]);
   const [pagination, setPagination] = useState({});
   const [error, setError] = useState("");
@@ -242,11 +241,11 @@ const AccountMemberList = ({ name }) => {
     const member = members.find((m) => m.uuid === uuid);
     return member ? member.id : uuid;
   };
-  const data = datas[name];
+  // const data = datas[name];
 
-  if (!data) {
-    return <h1>데이터 없음</h1>;
-  }
+  // if (!data) {
+  //   return <h1>데이터 없음</h1>;
+  // }
 
   const userTableHeaders = [
     {
@@ -341,7 +340,7 @@ const AccountMemberList = ({ name }) => {
   return (
     <>
       <div className={styles.wrapper}>
-        <h1 className={styles.alignCenter}>{data.title}</h1>
+        <h1 className={styles.alignCenter}>사용자계정 목록</h1>
         <div className={styles.frameItem}>
           <div className={styles.frameItemRow}>
             <div className={styles.frameItem}>

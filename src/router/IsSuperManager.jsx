@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Navigate } from "react-router-dom";
-import AddManager from "./AddManager";
+import AddManager from "../pages/manager/regist/AddManager";
 
 const IsSuperManager = () => {
   const [loading, setLoading] = useState(true);

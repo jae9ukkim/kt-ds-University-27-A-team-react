@@ -1,12 +1,12 @@
 import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
-import { logout } from "../../store/slices/userSlice";
-import InputGroup from "../common/inputGroup/InputGroup";
-import Message from "../common/message/Message";
-import Button from "../common/button/Button";
-import { verifyManagerPassword } from "./fetch/fetch";
-import styles from "./css/CheckPwd.module.css";
+import { logout } from "../../../store/slices/userSlice";
+import InputGroup from "../../../components/common/inputGroup/InputGroup";
+import Message from "../../../components/common/message/Message";
+import Button from "../../../components/common/button/Button";
+import { verifyManagerPassword } from "../fetch/fetch.js";
+import styles from "../mypage/CheckPwd.module.css";
 const CheckPwd = () => {
   const [password, setPassword] = useState("");
   const [errorMessage, setErrorMessage] = useState("");

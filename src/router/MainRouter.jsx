@@ -1,30 +1,20 @@
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
-import AddManager from "../components/yjt/AddManager.jsx";
 import NotFoundPage from "../components/common/error/NotFoundPage";
 import MainLayout from "../layout/MainLayout";
-import AccountList from "../components/yjt/AccountList";
-import Detail from "../components/yjt/Detail";
-import LoginHistory from "../components/yjt/LoginHistory";
 import SurveyRegistLayout from "../layout/adminSurveyLayout/regist/SurveyRegistLayout.jsx";
 import SurveyParticipantsListLayout from "../layout/adminSurveyLayout/participantsMember/SurveyParticipantsListLayout.jsx";
 import EnvironmentVariableLayout from "../layout/environmentVariable/environmentVariableLayout.jsx";
-import ManagerMyPage from "../components/yjt/ManagerMyPage.jsx";
 import ManagerLayout from "../layout/InquiryLayout/ManagerLayout.jsx";
 import UserLayout from "../layout/InquiryLayout/UserLayout.jsx";
 import SurveyUpdateLayout from "../layout/adminSurveyLayout/update/SurveyUpdateLayout.jsx";
-import AccountMemberList from "../components/yjt/AccountMemberList.jsx";
-import MemberDetail from "../components/yjt/MemberDetail.jsx";
-import IsSuperManager from "../components/yjt/IsSuperManager.jsx";
 import MemberMypage from "../layout/memberMypageLayout/MemberMypage.jsx";
 import ManagerProtectedRoute from "./ManagerProtectedRoute.jsx";
-import ManagerChangePassword from "../components/yjt/ManagerChangePassword.jsx";
 import ManagerInquiryList from "../pages/manager/inquiry/inquiry/ManagerInquiryList.jsx";
 import ManagerInquiryDetailPage from "../pages/manager/inquiry/page/ManagerInquiryDetailPage.jsx";
 import ManagerFAQList from "../pages/manager/inquiry/faq/ManagerFAQList.jsx";
 import ManagerFAQForm from "../pages/manager/inquiry/faq/ManagerAQForm.jsx";
 import ManagerFAQmodifyForm from "../pages/manager/inquiry/faq/ManagerFAQmodifyForm.jsx";
 import ManagerDashboard from "../pages/manager/inquiry/page/ManagerDashboard.jsx";
-import CheckPwd from "../components/yjt/CheckPwd.jsx";
 import Main from "../pages/member/Main.jsx";
 import Login from "../pages/member/login/Login.jsx";
 import Signup from "../pages/member/signup/Signup.jsx";
@@ -50,6 +40,16 @@ import SurveyList from "../pages/manager/survey/surveyList/SurveyList.jsx";
 import SurveyView from "../pages/manager/survey/surveyView/SurveyView.jsx";
 import SurveyResponse from "../pages/manager/survey/surveyResponse/SurveyResponse.jsx";
 import SurveyReportPreview from "../pages/manager/survey/reportPreview/SurveyReportPreview.jsx";
+import IsSuperManager from "./IsSuperManager.jsx";
+import ManagerChangePassword from "../pages/manager/mypage/ManagerChangePassword.jsx";
+import AddManager from "../pages/manager/regist/AddManager.jsx";
+import AccountList from "../pages/manager/listAll/AccountList.jsx";
+import AccountMemberList from "../pages/manager/listAll/AccountMemberList.jsx";
+import Detail from "../pages/manager/detail/Detail.jsx";
+import MemberDetail from "../pages/manager/detail/MemberDetail.jsx";
+import LoginHistory from "../pages/manager/history/LoginHistory.jsx";
+import CheckPwd from "../pages/manager/mypage/CheckPwd.jsx";
+import ManagerMyPage from "../pages/manager/mypage/ManagerMyPage.jsx";
 
 const MainRouter = () => {
   const router = createBrowserRouter([

@@ -5,15 +5,14 @@ import {
   fetchMemberDetail,
   resetMemberPassword,
   selectDeleteMember,
-} from "./fetch/fetch";
-import Button from "../common/button/Button";
-import Modal, { InfoModal } from "../common/Modal/Modal";
-import InputGroup from "../common/inputGroup/InputGroup";
-import styles from "./css/Detail.module.css";
-import surveyMemberColumns from "../../pages/member/data/surveyMemberColumns";
+} from "../fetch/fetch.js";
+import Button from "../../../components/common/button/Button";
+import InputGroup from "../../../components/common/inputGroup/InputGroup";
+import styles from "../detail/Detail.module.css";
+import surveyMemberColumns from "../../member/data/surveyMemberColumns";
 // import MemberSurveyList from "../ihg/page/surveyList/MemberSurveyList";
 
-const MemberDetail = ({ name }) => {
+const MemberDetail = () => {
   const navigate = useNavigate();
   const { id } = useParams();
 

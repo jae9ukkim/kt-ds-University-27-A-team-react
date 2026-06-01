@@ -1,14 +1,13 @@
-import { datas } from "./data/PageData";
-import styles from "./css/LoginHistory.module.css";
-import Select from "../common/Select/Select";
-import Table from "../common/table/Table";
-import Button from "../common/button/Button";
-import InputGroup from "../common/inputGroup/InputGroup";
+import styles from "../history/LoginHistory.module.css";
+import Select from "../../../components/common/Select/Select";
+import Table from "../../../components/common/table/Table";
+import Button from "../../../components/common/button/Button";
+import InputGroup from "../../../components/common/inputGroup/InputGroup";
 import { useEffect, useState } from "react";
 import {
   fetchLoginHistoryList,
   downloadLoginHistoryExcel,
-} from "./fetch/fetch";
+} from "../fetch/fetch.js";
 import { useSelector } from "react-redux";
 
 const managerAndUserSelectData = [
@@ -106,7 +105,7 @@ const getStatusClass = (status) => {
   }
 };
 
-const LoginHistory = ({ name }) => {
+const LoginHistory = () => {
   const { userInfo } = useSelector((state) => state.user);
   const today = new Date().toISOString().split("T")[0];
   const [tableData, setTableData] = useState([]);
@@ -168,14 +167,14 @@ const LoginHistory = ({ name }) => {
   const handleExcelDownload = async () => {
     await downloadLoginHistoryExcel(search);
   };
-  const data = datas[name];
-  if (!data) {
-    return <h1>데이터 없음</h1>;
-  }
+  // const data = datas[name];
+  // if (!data) {
+  //   return <h1>데이터 없음</h1>;
+  // }
   return (
     <>
       <div className={styles.wrapper}>
-        <h1 className={styles.alignCenter}>{data.title}</h1>
+        <h1 className={styles.alignCenter}>로그인 내역</h1>
         <div className={styles.searchSection}>
           <div className={styles.searchGrid}>
             <div className={styles.searchItem}>

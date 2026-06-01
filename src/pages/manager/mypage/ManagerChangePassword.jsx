@@ -1,11 +1,11 @@
 import { useRef, useState } from "react";
-import Button from "../common/button/Button";
-import InputGroup from "../common/inputGroup/InputGroup";
-import styles from "./css/ManagerChangePassword.module.css";
-import { changeMyManagerPassword } from "./fetch/fetch";
-import Message from "../common/message/Message";
+import styles from "../mypage/ManagerChangePassword.module.css";
+import { changeMyManagerPassword } from "../fetch/fetch.js";
 import { useNavigate } from "react-router-dom";
-import { InfoModal } from "../common/Modal/Modal";
+import InputGroup from "../../../components/common/inputGroup/InputGroup";
+import Message from "../../../components/common/message/Message";
+import Button from "../../../components/common/button/Button";
+import { InfoModal } from "../../../components/common/Modal/Modal";
 
 const ManagerChangePassword = () => {
   const navigate = useNavigate();

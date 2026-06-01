@@ -1,15 +1,15 @@
 import { useEffect, useRef, useState } from "react";
-import Button from "../common/button/Button";
-import styles from "./css/ManagerMyPage.module.css";
-import { datas } from "./data/PageData";
+import Button from "../../../components/common/button/Button";
+import styles from "../mypage/ManagerMyPage.module.css";
+import { datas } from "../data/PageData";
 import {
   fetchManagerMyPage,
   addManagerMyPageIp,
   deleteManagerMyPageIp,
   updateManagerMyPageInfo,
-} from "./fetch/fetch";
-import Modal from "../common/Modal/Modal";
-import InputGroup from "../common/inputGroup/InputGroup";
+} from "../fetch/fetch.js";
+import Modal from "../../../components/common/Modal/Modal";
+import InputGroup from "../../../components/common/inputGroup/InputGroup";
 import { useNavigate } from "react-router-dom";
 
 const ManagerMyPage = ({ name }) => {
@@ -105,11 +105,11 @@ const ManagerMyPage = ({ name }) => {
     <>
       <div className={styles.wrapper}>
         <div className={styles.ipWrapper}>
-          <h1 className={styles.alignCenter}>{data.title}</h1>
+          <h1 className={styles.alignCenter}>Mypage</h1>
 
           <div className={styles.bframe}>
             <div className={styles.frameItem}>
-              <div className={styles.label}>{data.id}</div>
+              <div className={styles.label}>아이디</div>
               {isSuperManager ? (
                 <InputGroup
                   className={styles.value}
@@ -179,7 +179,7 @@ const ManagerMyPage = ({ name }) => {
       </div>
 
       <div className={styles.wrapper}>
-        <h1 className={styles.alignCenter}>{data.title2}</h1>
+        {/* <h1 className={styles.alignCenter}>{data.title2}</h1> */}
 
         <div className={styles.ipWrapper}>
           <div className={styles.searchGroup}>
