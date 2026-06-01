@@ -24,13 +24,14 @@ const isActiveSurveyToday = (item) => {
 const MemberSurveyList = ({ title, description, data = [], columns = [] }) => {
   const [status, setStatus] = useState("all");
   const [keyword, setKeyword] = useState("");
+  const [searchKeyword, setSearchKeyword] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
 
   const itemPerPage = 10;
 
   const filteredData = useMemo(() => {
     return (data || []).filter((item) => {
-      const statusMatch = status === "all" || item.status === status;
+      const statusMatch = status === "all" || item.displayStatus === status;
 
       const title = item.title || "";
       const keywordMatch = title.toLowerCase().includes(keyword.toLowerCase());
@@ -49,24 +50,30 @@ const MemberSurveyList = ({ title, description, data = [], columns = [] }) => {
       rowNo: startIndex + index + 1,
     }));
 
+  // 검색시 페이지 초기화
+  const handleSearch = () => {
+    setKeyword(searchKeyword);
+    setCurrentPage(1);
+  };
+
+  const handleStatusChange = (value) => {
+    setStatus(value);
+    setCurrentPage(1);
+  };
+
   return (
     <div className={styles.content}>
       <div className={styles.pageHeader}>
-        <h1>{title}</h1>
-        <p>{description}</p>
+        <h1 className={styles.title}>{title}</h1>
+        <p className={styles.description}>{description}</p>
       </div>
 
       <MemberSearchBox
         status={status}
-        keyword={keyword}
-        onStatusChange={(v) => {
-          setStatus(v);
-          setCurrentPage(1);
-        }}
-        onKeywordChange={(v) => {
-          setKeyword(v);
-          setCurrentPage(1);
-        }}
+        searchKeyword={searchKeyword}
+        onStatusChange={handleStatusChange}
+        onSearchKeywordChange={setSearchKeyword}
+        onSearch={handleSearch}
       />
 
       <Table columns={columns} data={currentData} />
