@@ -2,58 +2,85 @@ import { useNavigate } from "react-router-dom";
 import Table from "../../../common/table/Table";
 import Button from "../../../common/button/Button";
 import Modal from "../../../common/modal/Modal";
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, useMemo } from "react";
 import InputGroup from "../../../common/inputGroup/InputGroup";
 import Select from "../../../common/Select/Select";
 
 const ManagerFAQList = () => {
   const navigate = useNavigate();
 
-  //refs
-  const dialogRef = useRef();
-  const addCategoryDialogRef = useRef();
-  const deleteCategoryDialogRef = useRef();
+  const [selectedCategory, setSelectedCategory] = useState("");
+  const [categoryOptions, setCategoryOptions] = useState([]);
 
-  //FAQ 목록
   const [faqState, setFaqState] = useState({
     list: [],
     loading: true,
     error: null,
   });
 
-  //FAQ 공개여부/삭제 모달
+  const filteredFaqList = useMemo(() => {
+    const filtered =
+      selectedCategory === ""
+        ? faqState.list
+        : faqState.list.filter(
+            (row) => String(row.envVO?.envVarId) === selectedCategory,
+          );
+    return filtered.map((item, index) => ({ ...item, rnum: index + 1 }));
+  }, [faqState.list, selectedCategory]);
+
+  const dialogRef = useRef();
+  const addCategoryDialogRef = useRef();
+  const deleteCategoryDialogRef = useRef();
+
   const [faqModalState, setFaqModalState] = useState({
     selectedFaq: null,
-    mode: null, // "disclosure" | "delete"
+    mode: null,
   });
 
-  //분야 추가 모달
   const [newCategory, setNewCategory] = useState({
     envVarId: "",
     envVarName: "",
   });
 
-  //분야 삭제 모달
   const [deleteCategoryState, setDeleteCategoryState] = useState({
     list: [],
     selectedId: null,
   });
 
-  //FAQ 목록 조회
+  // FAQ + 카테고리 동시 조회
   useEffect(() => {
     const fetchFaqs = async () => {
+      const token = localStorage.getItem("accessToken");
       try {
-        const response = await fetch("http://localhost:8080/api/findAllFaq");
-        if (!response.ok)
-          throw new Error(`HTTP error! status: ${response.status}`);
-        const data = await response.json();
-        setFaqState((prev) => ({
-          ...prev,
-          list: (data.result?.result ?? []).map((item, index) => ({
+        const [faqRes, catRes] = await Promise.all([
+          fetch("http://localhost:8080/api/findAllFaq"),
+          fetch("http://localhost:8080/api/manager/prnt-env/200/chld-env", {
+            headers: { Authorization: token },
+          }),
+        ]);
+
+        if (!faqRes.ok) throw new Error(`HTTP error! status: ${faqRes.status}`);
+
+        const faqData = await faqRes.json();
+        const catData = await catRes.json();
+        const categories = catData.result?.result ?? [];
+
+        const list = (faqData.result?.result ?? []).map((item, index) => {
+          const matchedCat = categories.find(
+            (cat) => cat.envVarName === item.envVO?.envVarName,
+          );
+          return {
             ...item,
             rnum: index + 1,
-          })),
-        }));
+            envVO: {
+              ...item.envVO,
+              envVarId: matchedCat?.envVarId ?? item.envVO?.envVarId,
+            },
+          };
+        });
+
+        setFaqState((prev) => ({ ...prev, list }));
+        setCategoryOptions(categories);
       } catch (err) {
         console.error("FAQ 목록 조회 실패:", err);
         setFaqState((prev) => ({
@@ -67,11 +94,9 @@ const ManagerFAQList = () => {
     fetchFaqs();
   }, []);
 
-  //페이지 이동
   const gotoWriteHandler = () => navigate("/manager/faq/write");
   const gotoModifyFormHandler = (id) => navigate(`/manager/faq/Modify/${id}`);
 
-  //FAQ 공개여부/삭제 모달
   const onQuestionClickHandler = (item) => {
     setFaqModalState({ selectedFaq: item, mode: "disclosure" });
     dialogRef.current.showModal();
@@ -151,7 +176,6 @@ const ManagerFAQList = () => {
     }
   };
 
-  //분야 추가 모달
   const onAddCategoryClickHandler = () => {
     addCategoryDialogRef.current.showModal();
   };
@@ -182,6 +206,13 @@ const ManagerFAQList = () => {
       if (data.result) {
         alert("분야가 추가되었습니다.");
         onAddCategoryCloseHandler();
+        setCategoryOptions((prev) => [
+          ...prev,
+          {
+            envVarId: newCategory.envVarId,
+            envVarName: newCategory.envVarName,
+          },
+        ]);
       } else {
         alert("추가에 실패했습니다.");
       }
@@ -191,7 +222,6 @@ const ManagerFAQList = () => {
     }
   };
 
-  //분야 삭제 모달
   const onDeleteCategoryClickHandler = async () => {
     const token = localStorage.getItem("accessToken");
     try {
@@ -230,6 +260,14 @@ const ManagerFAQList = () => {
       const data = await res.json();
       if (data.result) {
         alert("분야가 삭제되었습니다.");
+        setCategoryOptions((prev) =>
+          prev.filter(
+            (cat) => String(cat.envVarId) !== deleteCategoryState.selectedId,
+          ),
+        );
+        if (selectedCategory === deleteCategoryState.selectedId) {
+          setSelectedCategory("");
+        }
         onDeleteCategoryCloseHandler();
       } else {
         alert("삭제에 실패했습니다.");
@@ -246,7 +284,6 @@ const ManagerFAQList = () => {
       key: "id",
       render: (row) => row.rnum,
     },
-
     { header: "분야", key: "category", render: (row) => row.envVO?.envVarName },
     { header: "질문", key: "question", render: (row) => row.title },
     {
@@ -286,7 +323,21 @@ const ManagerFAQList = () => {
   return (
     <div style={{ display: "flex", gap: "24px", alignItems: "flex-start" }}>
       <div style={{ flex: 1 }}>
-        <Table columns={columns} data={faqState.list} />
+        <div style={{ marginBottom: "12px" }}>
+          <Select
+            options={[
+              { value: "", name: "전체" },
+              ...categoryOptions.map((cat) => ({
+                value: String(cat.envVarId),
+                name: cat.envVarName,
+              })),
+            ]}
+            value={selectedCategory}
+            onChange={(e) => setSelectedCategory(e.target.value)}
+          />
+        </div>
+
+        <Table columns={columns} data={filteredFaqList} />
         <div style={{ marginTop: "12px" }}>
           <Button
             text="등록하기"
