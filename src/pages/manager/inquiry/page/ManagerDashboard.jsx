@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import Table from "../../../common/table/Table";
 import styles from "./Dashboard.module.css";
+import Table from "../../../../components/common/table/Table";
 
 const ManagerDashboard = () => {
   const [inquiries, setInquiries] = useState([]);

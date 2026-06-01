@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
-import Button from "../../../common/button/Button";
-import InputGroup from "../../../common/inputGroup/InputGroup";
-import Select from "../../../common/Select/Select";
-import Textarea from "../../../common/textarea/Textarea";
 import { useNavigate, useParams } from "react-router-dom";
+import Select from "../../../../components/common/Select/Select";
+import InputGroup from "../../../../components/common/inputGroup/InputGroup";
+import Textarea from "../../../../components/common/textarea/Textarea";
+import Button from "../../../../components/common/button/Button";
 
 const ManagerFAQmodifyForm = () => {
   const [categorySelectData, setCategorySelectData] = useState([]);

@@ -1,11 +1,10 @@
 import { useNavigate } from "react-router-dom";
-import Table from "../../../common/table/Table";
-import Button from "../../../common/button/Button";
-import Modal from "../../../common/modal/Modal";
 import { useState, useRef, useEffect, useMemo } from "react";
-import InputGroup from "../../../common/inputGroup/InputGroup";
-import Select from "../../../common/Select/Select";
-
+import Button from "../../../../components/common/button/Button";
+import Select from "../../../../components/common/Select/Select";
+import Table from "../../../../components/common/table/Table";
+import Modal from "../../../../components/common/Modal/Modal";
+import InputGroup from "../../../../components/common/inputGroup/InputGroup";
 const ManagerFAQList = () => {
   const navigate = useNavigate();
 
@@ -249,6 +248,19 @@ const ManagerFAQList = () => {
     const token = localStorage.getItem("accessToken");
     if (!deleteCategoryState.selectedId)
       return alert("삭제할 분야를 선택해주세요.");
+
+    if (categoryOptions.length <= 1)
+      return alert("문의 분야는 최소 1개 이상 존재해야 합니다.");
+
+    const isUsed = faqState.list.some(
+      (faq) => String(faq.envVO?.envVarId) === deleteCategoryState.selectedId,
+    );
+
+    if (isUsed) {
+      return alert(
+        "해당 분야를 사용 중인 FAQ가 존재합니다. 먼저 FAQ를 수정하거나 삭제해주세요.",
+      );
+    }
     try {
       const res = await fetch(
         `http://localhost:8080/api/manager/prnt-env/200/chld-env/${deleteCategoryState.selectedId}`,

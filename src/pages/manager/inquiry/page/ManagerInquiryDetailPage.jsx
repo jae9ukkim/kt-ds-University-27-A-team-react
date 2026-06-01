@@ -1,9 +1,8 @@
 import { useNavigate, useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
-import Textarea from "../../../common/textarea/Textarea";
-import Button from "../../../common/button/Button";
-import Table from "../../../common/table/Table";
-
+import Table from "../../../../components/common/table/Table";
+import Textarea from "../../../../components/common/textarea/Textarea";
+import Button from "../../../../components/common/button/Button";
 const box = {
   border: "1px solid #dde1e7",
   borderRadius: "8px",
@@ -252,7 +251,7 @@ const ManagerInquiryDetailPage = () => {
         }}
       >
         <Textarea
-          placeholder="답변을 등록해주세요!!"
+          placeholder="답변을 등록해주세요!!!!!"
           value={answerContent}
           onChange={(e) => setAnswerContent(e.target.value)}
         />
