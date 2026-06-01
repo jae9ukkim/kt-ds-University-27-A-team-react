@@ -1,9 +1,8 @@
 import { useState, useMemo } from "react";
-import { useNavigate } from "react-router-dom";
-import Button from "../../common/button/Button";
-import InputGroup from "../../common/inputGroup/InputGroup";
 import { useDispatch } from "react-redux";
 import { logout } from "../../../store/slices/userSlice";
+import InputGroup from "../../../components/common/inputGroup/InputGroup";
+import Button from "../../../components/common/button/Button";
 
 const validatePassword = (password) => {
   const lengthCheck = password.length >= 8;
@@ -15,7 +14,6 @@ const validatePassword = (password) => {
 };
 
 const ChangePassword = () => {
-  const navigate = useNavigate();
   const dispatch = useDispatch();
   const token = localStorage.getItem("accessToken");
 

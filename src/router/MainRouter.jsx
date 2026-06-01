@@ -1,13 +1,5 @@
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import AddManager from "../components/yjt/AddManager.jsx";
-import MyPage from "../components/ihg/page/mypage/MyPage.jsx";
-import MemberInformation from "../components/ihg/page/MemberInformation";
-import FindId from "../components/ihg/page/FindId";
-import FindPassword from "../components/ihg/page/FindPassword";
-import ProtectedRoute from "./ProtectedRoute";
-import Signup from "../components/ihg/page/Signup";
-import Login from "../components/ihg/page/Login";
-import Main from "../components/ihg/page/Main";
 import NotFoundPage from "../components/common/error/NotFoundPage";
 import MainLayout from "../layout/MainLayout";
 import AccountList from "../components/yjt/AccountList";
@@ -16,12 +8,10 @@ import LoginHistory from "../components/yjt/LoginHistory";
 import AdminLoginPage from "../components/swc/AdminLoginPage.jsx";
 import OTUChangePassword from "../components/swc/OTUChangePassword.jsx";
 import SurveyRegistLayout from "../layout/adminSurveyLayout/regist/SurveyRegistLayout.jsx";
-import CheckPassword from "../components/ihg/page/CheckPassword";
 import SurveyDetailPage from "../components/jys/page/surveyDetailPage/SurveyDetailPage";
 import SurveyResponse from "../components/kjg/SurveyResponse";
 import SurveyReportPreview from "../components/kjg/SurveyReportPreview";
 import SurveyList from "../components/kjg/SurveyList";
-import ChangePassword from "../components/ihg/page/ChangePassword";
 import SurveyMainLayout from "../layout/memberSurveyLayout/surveyMainLayout/SurveyMainLayout.jsx";
 import SurveyPage from "../components/jys/page/survey/SurveyPage.jsx";
 import SurveyParticipantsListLayout from "../layout/adminSurveyLayout/participantsMember/SurveyParticipantsListLayout.jsx";
@@ -50,6 +40,16 @@ import MemberMypage from "../layout/memberMypageLayout/MemberMypage.jsx";
 import ManagerProtectedRoute from "./ManagerProtectedRoute.jsx";
 import ManagerChangePassword from "../components/yjt/ManagerChangePassword.jsx";
 import CheckPwd from "../components/yjt/CheckPwd.jsx";
+import Main from "../pages/member/Main.jsx";
+import Login from "../pages/member/login/Login.jsx";
+import Signup from "../pages/member/signup/Signup.jsx";
+import ProtectedRoute from "./ProtectedRoute.jsx";
+import MyPage from "../pages/member/mypage/MyPage.jsx";
+import CheckPassword from "../pages/member/mypage/CheckPassword.jsx";
+import MemberInformation from "../pages/member/mypage/MemberInformation.jsx";
+import FindPassword from "../pages/member/find/FindPassword.jsx";
+import FindId from "../pages/member/find/FindId.jsx";
+import ChangePassword from "../pages/member/mypage/ChangePassword.jsx";
 
 const MainRouter = () => {
   const router = createBrowserRouter([

@@ -1,10 +1,10 @@
 import { useState } from "react";
-import Message from "../../common/message/Message";
-import InputGroup from "../../common/inputGroup/InputGroup";
-import Button from "../../common/button/Button";
 import { useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import { logout } from "../../../store/slices/userSlice";
+import InputGroup from "../../../components/common/inputGroup/InputGroup";
+import Message from "../../../components/common/message/Message";
+import Button from "../../../components/common/button/Button";
 
 const CheckPassword = () => {
   const [password, setPassword] = useState("");

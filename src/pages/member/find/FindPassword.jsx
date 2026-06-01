@@ -1,7 +1,7 @@
 import { useState } from "react";
-import Message from "../../common/message/Message";
-import InputGroup from "../../common/inputGroup/InputGroup";
-import Button from "../../common/button/Button";
+import InputGroup from "../../../components/common/inputGroup/InputGroup";
+import Button from "../../../components/common/button/Button";
+import Message from "../../../components/common/message/Message";
 
 const FindPassword = () => {
   const [id, setId] = useState("");

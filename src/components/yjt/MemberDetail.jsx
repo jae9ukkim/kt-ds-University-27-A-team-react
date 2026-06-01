@@ -10,8 +10,8 @@ import Button from "../common/button/Button";
 import Modal, { InfoModal } from "../common/Modal/Modal";
 import InputGroup from "../common/inputGroup/InputGroup";
 import styles from "./css/Detail.module.css";
-import surveyMemberColumns from "../ihg/data/surveyMemberColumns";
-import MemberSurveyList from "../ihg/page/surveyList/MemberSurveyList";
+import surveyMemberColumns from "../../pages/member/data/surveyMemberColumns";
+// import MemberSurveyList from "../ihg/page/surveyList/MemberSurveyList";
 
 const MemberDetail = ({ name }) => {
   const navigate = useNavigate();

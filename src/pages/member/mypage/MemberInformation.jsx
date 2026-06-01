@@ -1,10 +1,10 @@
 import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
-import Button from "../../common/button/Button";
-import InputGroup from "../../common/inputGroup/InputGroup";
-import Modal from "../../common/Modal/Modal";
-import Select from "../../common/Select/Select";
 import { useRef, useState, useMemo, useEffect } from "react";
+import InputGroup from "../../../components/common/inputGroup/InputGroup";
+import Select from "../../../components/common/Select/Select";
+import Button from "../../../components/common/button/Button";
+import Modal from "../../../components/common/Modal/Modal";
 
 const companyOptions = {
   company: [{ name: "직접 입력" }],

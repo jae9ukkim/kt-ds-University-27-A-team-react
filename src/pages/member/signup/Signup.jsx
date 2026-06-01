@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import Message from "../../common/message/Message";
-import InputGroup from "../../common/inputGroup/InputGroup";
-import Button from "../../common/button/Button";
-import Select from "../../common/Select/Select";
+import InputGroup from "../../../components/common/inputGroup/InputGroup";
+import Message from "../../../components/common/message/Message";
+import Select from "../../../components/common/Select/Select";
+import Button from "../../../components/common/button/Button";
 
 const companyOptions = {
   company: [{ name: "직접 입력" }],
