@@ -9,7 +9,10 @@ import Pagination from "../common/pagination/Pagination";
 import { useDispatch } from "react-redux";
 import { setSurveyId } from "../../store/slices/surveySlice";
 import Table from "../common/table/Table";
-import { getSurveyParticipants } from "../../pages/manager/survey/fetch/surveyFetch";
+import {
+  getSurveyParticipants,
+  surveyListExcelDownload,
+} from "../../pages/manager/survey/fetch/surveyFetch";
 
 const SurveyList = () => {
   // const [surveys, setSurveys] = useState(surveyListData.surveys);
@@ -66,8 +69,8 @@ const SurveyList = () => {
     modalRef.current.showModal();
   };
 
-  const surveyListExcelDownloadHandler = (surveyType) => {
-    console.log("엑셀다운로드");
+  const surveyListExcelDownloadHandler = async () => {
+    await surveyListExcelDownload(surveyType);
   };
 
   useEffect(() => {

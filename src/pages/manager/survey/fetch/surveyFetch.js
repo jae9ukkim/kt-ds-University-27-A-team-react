@@ -103,3 +103,52 @@ export const getSurveyParticipants = (surveyId) =>
   apiFetch(`/api/surveys/admin/${encodeURIComponent(surveyId)}/participant`, {
     method: "GET",
   });
+
+export const surveyListExcelDownload = async (surveyType) => {
+  console.log("ExcelDown");
+  const typeMap = {
+    demand: "DMD",
+    satisfaction: "STFC",
+    "pre-post": "BFAF",
+  };
+
+  const sType = typeMap[surveyType] || "";
+
+  try {
+    const accessToken = localStorage.getItem("accessToken");
+
+    const response = await fetch(
+      `http://localhost:8080/api/surveys/amdin/exceldown?surveyType=${sType}`,
+      {
+        method: "GET",
+        headers: {
+          Authorization: accessToken,
+        },
+      },
+    );
+
+    if (!response.ok) {
+      alert("엑셀 다운로드에 실패했습니다.");
+      return;
+    }
+
+    const blob = await response.blob();
+    console.log(blob);
+
+    const url = window.URL.createObjectURL(blob);
+
+    const fileDownLink = document.createElement("a");
+
+    fileDownLink.href = url;
+    fileDownLink.download = "설문목록.xlsx";
+
+    document.body.appendChild(fileDownLink);
+    fileDownLink.click();
+    fileDownLink.remove();
+
+    window.URL.revokeObjectURL(url);
+  } catch (e) {
+    console.error("엑셀 다운로드 실패:", e);
+    alert("엑셀 다운로드 중 오류가 발생했습니다.");
+  }
+};
