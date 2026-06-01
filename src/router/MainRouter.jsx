@@ -49,6 +49,7 @@ import IsSuperManager from "../components/yjt/IsSuperManager.jsx";
 import MemberMypage from "../layout/memberMypageLayout/MemberMypage.jsx";
 import ManagerProtectedRoute from "./ManagerProtectedRoute.jsx";
 import ManagerChangePassword from "../components/yjt/ManagerChangePassword.jsx";
+import CheckPwd from "../components/yjt/CheckPwd.jsx";
 
 const MainRouter = () => {
   const router = createBrowserRouter([
@@ -138,6 +139,10 @@ const MainRouter = () => {
         {
           path: "loginHistory",
           element: <LoginHistory name="loginHistory" />,
+        },
+        {
+          path: "checkPwd",
+          element: <CheckPwd name="CheckPwd" />,
         },
         {
           path: "superManagerMyPage",

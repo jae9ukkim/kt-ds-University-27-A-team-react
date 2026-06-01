@@ -607,3 +607,36 @@ export const downloadMemberExcel = async ({ pageNo, listSize, search }) => {
     alert("엑셀 다운로드 중 오류가 발생했습니다.");
   }
 };
+export const verifyManagerPassword = async (password) => {
+  const accessToken = localStorage.getItem("accessToken");
+
+  try {
+    const response = await fetch(
+      "http://localhost:8080/api/manager/verify-password",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: accessToken,
+        },
+        body: JSON.stringify({
+          pwd: password,
+        }),
+      },
+    );
+
+    const result = await response.json();
+
+    return {
+      ok: response.ok,
+      ...result,
+    };
+  } catch (err) {
+    console.error("비밀번호 확인 중 오류:", err);
+
+    return {
+      ok: false,
+      error: "서비스가 잠시 중단되었습니다. 잠시 후 다시 시도해주세요.",
+    };
+  }
+};

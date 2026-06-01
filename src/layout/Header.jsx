@@ -42,9 +42,6 @@ const Header = () => {
               {/* <NavLink className="nav-link" to="/managerDetail">
                 관리자 상세정보
               </NavLink> */}
-              <NavLink className="nav-link" to="/superManagerMyPage">
-                슈퍼관리자 내정보보기
-              </NavLink>
             </>
           )}
           {userInfo?.role === "ROLE_MANAGER" && (
@@ -60,9 +57,6 @@ const Header = () => {
               </NavLink> */}
               <NavLink className="nav-link" to="/loginHistory">
                 로그인내역
-              </NavLink>
-              <NavLink className="nav-link" to="/managerMyPage">
-                관리자 내정보보기
               </NavLink>
               <NavLink className="nav-link" to="/manager/survey/demand/list">
                 관리자-설문조회
@@ -158,6 +152,16 @@ const Header = () => {
 
           {userInfo?.role === "ROLE_MEMBER" && (
             <NavLink className="nav-link-btn" to="/mypage">
+              마이페이지
+            </NavLink>
+          )}
+          {userInfo?.role === "ROLE_SUPER" && (
+            <NavLink className="nav-link-btn" to="/checkPwd">
+              마이페이지
+            </NavLink>
+          )}
+          {userInfo?.role === "ROLE_MANAGER" && (
+            <NavLink className="nav-link-btn" to="/checkPwd">
               마이페이지
             </NavLink>
           )}
