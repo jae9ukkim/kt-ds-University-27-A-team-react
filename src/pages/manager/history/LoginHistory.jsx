@@ -32,15 +32,19 @@ const memberOnlySelectData = [
 ];
 const stateData = [
   {
-    value: "전체",
+    name: "전체",
+    value: "",
   },
   {
+    name: "성공",
     value: "성공",
   },
   {
+    name: "실패",
     value: "실패",
   },
   {
+    name: "잠금",
     value: "잠금",
   },
 ];

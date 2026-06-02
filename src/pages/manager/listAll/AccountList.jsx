@@ -156,13 +156,7 @@ const AccountList = () => {
       const result = await stateChangeManagers(selectedId, modalInputComment);
       console.log("상태 결과:", result);
 
-      const data = await fetchManagerList(0, 10);
-      if (data.error) {
-        setError(data.error);
-      } else {
-        setManagers(data.result.result);
-        setPagination(data.pagination);
-      }
+      await loadManagers();
 
       setSelectedId([]);
       setIsAllSelected(false);
@@ -191,6 +185,7 @@ const AccountList = () => {
   const onPageChangeHandler = (pageNo) => {
     setCurPage(pageNo);
   };
+
   const loadManagers = async () => {
     const data = await fetchManagerList(
       curPage - 1,
