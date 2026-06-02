@@ -17,6 +17,7 @@ import { useSurveySubmit } from "../../../../hooks/useSurveySubmit";
 import { createStorageKeys } from "../../../../utils/surveyStorage";
 import { validateStep } from "../../../../utils/surveyValidator";
 import { QUESTION_TYPE } from "../../../../utils/surveyConstants";
+import { useEffect } from "react";
 
 const SurveyDetailPage = () => {
   const { surveyId } = useParams();
@@ -47,16 +48,21 @@ const SurveyDetailPage = () => {
     isViewMode,
   );
 
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, [currentStep]);
+
   const currentField = survey?.fields?.[currentStep];
 
   /* 제출 / 저장 / 취소 */
   const {
-    submit,
-    tempSave,
-    cancel,
-    isSubmitting,
     dialogRef,
-    openTempSaveModal,
+    modalType,
+    isSubmitting,
+    openSaveModal,
+    openSubmitModal,
+    openCancelModal,
+    confirmAction,
   } = useSurveySubmit({
     surveyId,
     srvyRspId,
@@ -74,6 +80,22 @@ const SurveyDetailPage = () => {
   if (!survey?.fields?.length) {
     return <div>로딩중...</div>;
   }
+
+  const getModalTitle = () => {
+    switch (modalType) {
+      case "SAVE":
+        return "임시저장 하시겠습니까?";
+
+      case "SUBMIT":
+        return "설문을 제출하시겠습니까?";
+
+      case "CANCEL":
+        return "설문을 취소하시겠습니까?";
+
+      default:
+        return "";
+    }
+  };
 
   return (
     <>
@@ -98,13 +120,13 @@ const SurveyDetailPage = () => {
                 text="임시 저장"
                 variant="outline"
                 disabled={isSubmitting}
-                onClick={openTempSaveModal}
+                onClick={openSaveModal}
               />
               <Button
                 text="취소"
                 variant="cancel"
                 disabled={isSubmitting}
-                onClick={cancel}
+                onClick={openCancelModal}
               />
             </>
           )
@@ -114,7 +136,17 @@ const SurveyDetailPage = () => {
             survey={survey}
             answers={answers}
             currentStep={currentStep}
-            onStepChange={moveStep}
+            onStepChange={(nextStep) => {
+              if (nextStep > currentStep) {
+                const isValid = validateCurrentStep();
+
+                if (!isValid) {
+                  return;
+                }
+              }
+
+              moveStep(nextStep);
+            }}
           />
         }
       >
@@ -221,7 +253,7 @@ const SurveyDetailPage = () => {
                   }
 
                   if (currentStep === survey.fields.length - 1) {
-                    await submit();
+                    openSubmitModal();
                   } else {
                     setCurrentStep((prev) => prev + 1);
                   }
@@ -234,10 +266,10 @@ const SurveyDetailPage = () => {
       {/* 임시 저장 모달 */}
       <Modal
         dialogRef={dialogRef}
-        title="임시 저장하시겠습니까?"
-        onConfirm={tempSave}
+        title={getModalTitle()}
+        onConfirm={confirmAction}
       >
-        작성 중인 설문 내용을 저장합니다.
+        <p>확인을 누르면 진행됩니다.</p>
       </Modal>
     </>
   );
