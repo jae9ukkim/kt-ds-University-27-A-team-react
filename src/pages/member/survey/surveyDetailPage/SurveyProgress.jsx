@@ -1,7 +1,7 @@
 import styles from "./SurveyProgress.module.css";
 import { useMemo } from "react";
-import { isAnswered } from "../../utils/surveyProgress";
-import { calculateProgress } from "../../utils/progressCalculator";
+import { isAnswered } from "../../../../utils/surveyProgress";
+import { calculateProgress } from "../../../../utils/progressCalculator";
 
 const SurveyProgress = ({ survey, answers, currentStep, onStepChange }) => {
   const { progress, answeredCount, total } = useMemo(
