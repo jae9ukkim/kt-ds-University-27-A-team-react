@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import NotFoundPage from "@common/error/NotFoundPage";
 import Message from "@common/message/Message";
 import Button from "@common/button/Button";
@@ -10,7 +10,7 @@ const OTUChangePassword = () => {
     // URL 은 Hash 값(빠르고 짧은거 암거나), Token 에 로그인 후 발급되는 Token과는 다른 값을 넣어주기
 
     // 아님 ProtectedRoute에서 뺴거나
-
+    const navigate = useNavigate();
     const { token } = useParams();
     const [curpwd, setCurPwd] = useState("");
     const [chgpwd, setChgPwd] = useState("");
@@ -26,7 +26,7 @@ const OTUChangePassword = () => {
             console.log(fetchResult);
             const fetchValue = await fetchResult.json();
             console.log(fetchValue);
-            if (fetchValue.result === "true") {
+            if (fetchValue.result === "Variable") {
                 setPageLoad(true);
             }
         }
@@ -49,6 +49,7 @@ const OTUChangePassword = () => {
         }
 
         alert("비밀번호가 변경되었습니다 ");
+        navigate("/");
     }
 
     return (
