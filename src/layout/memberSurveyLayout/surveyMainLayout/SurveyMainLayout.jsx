@@ -1,5 +1,5 @@
 import styles from "./SurveyMainLayout.module.css";
-import Sidebar from "../../../components/common/sidebar/Sidebar";
+import Sidebar from "@common/sidebar/Sidebar";
 import { Outlet } from "react-router-dom";
 
 // 경로

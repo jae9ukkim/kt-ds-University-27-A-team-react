@@ -1,9 +1,9 @@
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
-import NotFoundPage from "../components/common/error/NotFoundPage";
+import NotFoundPage from "@common/error/NotFoundPage";
 import MainLayout from "../layout/MainLayout";
 import SurveyRegistLayout from "../layout/adminSurveyLayout/regist/SurveyRegistLayout.jsx";
 import SurveyParticipantsListLayout from "../layout/adminSurveyLayout/participantsMember/SurveyParticipantsListLayout.jsx";
-import EnvironmentVariableLayout from "../layout/environmentVariable/environmentVariableLayout.jsx";
+import EnvironmentVariableLayout from "../layout/environmentVariable/EnvironmentVariableLayout.jsx";
 import ManagerLayout from "../layout/InquiryLayout/ManagerLayout.jsx";
 import UserLayout from "../layout/InquiryLayout/UserLayout.jsx";
 import SurveyUpdateLayout from "../layout/adminSurveyLayout/update/SurveyUpdateLayout.jsx";
@@ -12,8 +12,8 @@ import ManagerProtectedRoute from "./ManagerProtectedRoute.jsx";
 import ManagerInquiryList from "../pages/manager/inquiry/inquiry/ManagerInquiryList.jsx";
 import ManagerInquiryDetailPage from "../pages/manager/inquiry/page/ManagerInquiryDetailPage.jsx";
 import ManagerFAQList from "../pages/manager/inquiry/faq/ManagerFAQList.jsx";
-import ManagerFAQForm from "../pages/manager/inquiry/faq/ManagerAQForm.jsx";
-import ManagerFAQmodifyForm from "../pages/manager/inquiry/faq/ManagerFAQmodifyForm.jsx";
+import ManagerFAQForm from "../pages/manager/inquiry/faq/ManagerFAQForm.jsx";
+import ManagerFAQModifyForm from "../pages/manager/inquiry/faq/ManagerFAQModifyForm.jsx";
 import ManagerDashboard from "../pages/manager/inquiry/page/ManagerDashboard.jsx";
 import Main from "../pages/member/Main.jsx";
 import Login from "../pages/member/login/Login.jsx";
@@ -31,9 +31,9 @@ import UserInquiryListPage from "../pages/member/inquiry/UserInquiryListPage.jsx
 import UserInquiryContentPage from "../pages/member/inquiry/UserInquiryContentPage.jsx";
 import UserAllInquiryListPage from "../pages/member/inquiry/UserAllInquiryListPage.jsx";
 import UserInquiryFixPage from "../pages/member/inquiry/UserInquiryFixPage.jsx";
-import SurveyDetailPage from "../pages/member/survey/surveyDetailPage/SurveyDetailPage.jsx";
+import SurveyDetailPage from "../pages/member/survey/detail/SurveyDetailPage.jsx";
 import SurveyMainLayout from "../layout/memberSurveyLayout/surveyMainLayout/SurveyMainLayout.jsx";
-import SurveyPage from "../pages/member/survey/survey/SurveyPage.jsx";
+import SurveyListPage from "../pages/member/survey/list/SurveyListPage.jsx";
 import OTUChangePassword from "../pages/manager/login/OTUChangePassword.jsx";
 import AdminLoginPage from "../pages/manager/login/AdminLoginPage.jsx";
 import SurveyList from "../pages/manager/survey/surveyList/SurveyList.jsx";
@@ -58,212 +58,146 @@ const MainRouter = () => {
       element: <MainLayout />,
       errorElement: <NotFoundPage />,
       children: [
-        { index: true, element: <Main /> }, // 메인 페이지
-        { path: "login", element: <Login /> }, // 로그인 페이지
-        { path: "signup", element: <Signup /> }, // 회원가입 페이지
-        { path: "change-password/:token", element: <OTUChangePassword /> }, // 비밀번호 변경 페이지
+        { index: true, element: <Main /> },
+        { path: "login", element: <Login /> },
+        { path: "signup", element: <Signup /> },
+        { path: "change-password/:token", element: <OTUChangePassword /> },
         {
-          element: <ProtectedRoute />, // 인증이 필요한 페이지들을 감싸는 보호막
+          element: <ProtectedRoute />,
           children: [
             {
               path: "mypage",
+              element: <MemberMypage />,
               children: [
-                {
-                  element: <MemberMypage />, // 사이드바 있는 영역
-                  children: [
-                    { index: true, element: <MyPage /> }, // 마이페이지 메인
-                    { path: "check-password", element: <CheckPassword /> }, // 비밀번호 확인 페이지
-                    {
-                      path: "member-information",
-                      element: <MemberInformation />,
-                    }, // 회원 정보 페이지
-                  ],
-                },
-                {
-                  path: "view/:surveyId",
-                  element: <SurveyDetailPage />, // 마이페이지에서 설문 상세 보기
-                },
+                { index: true, element: <MyPage /> },
+                { path: "check-password", element: <CheckPassword /> },
+                { path: "member-information", element: <MemberInformation /> },
               ],
-            }, // 마이페이지
-            { path: "change-password", element: <ChangePassword /> }, // 비밀번호 변경 페이지
-
+            },
+            { path: "mypage/view/:surveyId", element: <SurveyDetailPage /> },
+            { path: "change-password", element: <ChangePassword /> },
             {
               path: "survey",
+              element: <SurveyMainLayout />,
               children: [
+                { index: true, element: <SurveyListPage /> },
+                { path: "type/:type", element: <SurveyListPage /> },
+              ],
+            },
+            { path: "survey/:surveyId", element: <SurveyDetailPage /> },
+          ],
+        },
+        { path: "find-id", element: <FindId /> },
+        { path: "find-password", element: <FindPassword /> },
+        { path: "addSuperManager", element: <IsSuperManager /> },
+        {
+          element: <ManagerProtectedRoute />,
+          children: [
+            {
+              path: "managerChangePassword",
+              element: <ManagerChangePassword />,
+            },
+            { path: "addManager", element: <AddManager name="addManager" /> },
+            {
+              path: "managerList",
+              element: <AccountList name="managerList" />,
+            },
+            {
+              path: "userList",
+              element: <AccountMemberList name="userList" />,
+            },
+            {
+              path: "managerDetail/:id",
+              element: <Detail name="managerDetail" />,
+            },
+            {
+              path: "memberDetail/:id",
+              element: <MemberDetail name="memberDetail" />,
+            },
+            {
+              path: "loginHistory",
+              element: <LoginHistory name="loginHistory" />,
+            },
+            { path: "checkPwd", element: <CheckPwd name="CheckPwd" /> },
+            {
+              path: "superManagerMyPage",
+              element: <ManagerMyPage name="superManagerMyPage" />,
+            },
+            {
+              path: "managerMyPage",
+              element: <ManagerMyPage name="managerMyPage" />,
+            },
+            {
+              path: "manager",
+              element: <ManagerLayout />,
+              children: [
+                { path: "inquiry/listpage", element: <ManagerInquiryList /> },
                 {
-                  element: <SurveyMainLayout />, // 사이드바 있는 영역
+                  path: "inquiry/:questionBoardId",
+                  element: <ManagerInquiryDetailPage />,
+                },
+                { path: "faq/list", element: <ManagerFAQList /> },
+                { path: "faq/write", element: <ManagerFAQForm /> },
+                { path: "faq/modify/:id", element: <ManagerFAQModifyForm /> },
+                { path: "dashboard", element: <ManagerDashboard /> },
+                {
+                  path: "survey",
                   children: [
-                    { index: true, element: <SurveyPage /> }, // 설문 조회
-                    { path: "type/:type", element: <SurveyPage /> }, // 만족도 조사, 사전/사후 설문 (type: satisfaction, pre-post
+                    { path: ":surveyType/list", element: <SurveyList /> },
+                    {
+                      path: ":surveyType/surveyView/:surveyId",
+                      element: <SurveyView />,
+                    },
+                    {
+                      path: ":surveyType/regist",
+                      element: <SurveyRegistLayout />,
+                    },
+                    {
+                      path: ":surveyId/participants",
+                      element: <SurveyParticipantsListLayout />,
+                    },
+                    {
+                      path: ":surveyType/update/:surveyId",
+                      element: <SurveyUpdateLayout />,
+                    },
+                    {
+                      path: ":surveyType/response/:surveyId",
+                      element: <SurveyResponse />,
+                    },
+                    {
+                      path: ":surveyType/reportPreview",
+                      element: <SurveyReportPreview />,
+                    },
                   ],
                 },
-
-                {
-                  path: ":surveyId",
-                  element: <SurveyDetailPage />, // 설문 상세
-                },
+                { path: "env", element: <EnvironmentVariableLayout /> },
               ],
             },
           ],
         },
-        { path: "find-id", element: <FindId /> }, // 아이디 찾기 페이지
-        { path: "find-password", element: <FindPassword /> }, // 비밀번호 찾기 페이지
-        {
-          path: "addSuperManager",
-          element: <IsSuperManager />,
-        },
-        {
-          path: "managerChangePassword",
-          element: <ManagerChangePassword />,
-        },
-        {
-          path: "addManager",
-          element: <AddManager name="addManager" />,
-        },
-        {
-          path: "managerList",
-          element: <AccountList name="managerList" />,
-        },
-        {
-          path: "userList",
-          element: <AccountMemberList name="userList" />,
-        },
-        {
-          path: "managerDetail/:id",
-          element: <Detail name="managerDetail" />,
-        },
-        {
-          path: "memberDetail/:id",
-          element: <MemberDetail name="memberDetail" />,
-        },
-        {
-          path: "loginHistory",
-          element: <LoginHistory name="loginHistory" />,
-        },
-        {
-          path: "checkPwd",
-          element: <CheckPwd name="CheckPwd" />,
-        },
-        {
-          path: "superManagerMyPage",
-          element: <ManagerMyPage name="superManagerMyPage" />,
-        },
-        {
-          path: "managerMyPage",
-          element: <ManagerMyPage name="managerMyPage" />,
-        },
-        // 관리자 페이지
-        {
-          path: "manager",
-          element: <ManagerLayout />,
-          children: [
-            {
-              path: "inquiry/listpage",
-              element: <ManagerInquiryList />,
-            },
-            {
-              path: "inquiry/:questionBoardId",
-              element: <ManagerInquiryDetailPage />,
-            },
-            {
-              path: "faq/list",
-              element: <ManagerFAQList />,
-            },
-            {
-              path: "faq/write",
-              element: <ManagerFAQForm />,
-            },
-            {
-              path: "faq/Modify/:id",
-              element: <ManagerFAQmodifyForm />,
-            },
-            {
-              path: "dashboard",
-              element: <ManagerDashboard />,
-            },
-          ],
-        },
-        // 사용자 페이지
         {
           path: "user",
           element: <UserLayout />,
           children: [
-            {
-              path: "inquiry/mainpage",
-              element: <UserInquiryMainPage />,
-            },
-            {
-              path: "inquiry/write",
-              element: <UserInquiryWritePage />,
-            },
-            {
-              path: "inquiry/list",
-              element: <UserInquiryListPage />,
-            },
+            { path: "inquiry/mainpage", element: <UserInquiryMainPage /> },
+            { path: "inquiry/write", element: <UserInquiryWritePage /> },
+            { path: "inquiry/list", element: <UserInquiryListPage /> },
             {
               path: "inquiry/:questionBoardId",
               element: <UserInquiryContentPage />,
             },
+            { path: "allinquiry/list", element: <UserAllInquiryListPage /> },
             {
-              path: "allinquiry/List",
-              element: <UserAllInquiryListPage />,
-            },
-            {
-              path: "/user/inquiry/fix/:questionBoardId",
+              path: "inquiry/fix/:questionBoardId",
               element: <UserInquiryFixPage />,
             },
           ],
         },
-        {
-          path: "admin/login",
-          element: <AdminLoginPage />, // 관리자 로그인 페이지
-        },
-        {
-          path: "manager",
-          element: <ManagerProtectedRoute />,
-          children: [
-            {
-              path: "survey",
-              children: [
-                {
-                  path: ":surveyType/list",
-                  element: <SurveyList />, // 설문 목록
-                },
-                {
-                  path: ":surveyType/surveyView/:surveyId",
-                  element: <SurveyView />, // 설문 내용 조회
-                },
-                {
-                  path: ":surveyType/regist",
-                  element: <SurveyRegistLayout />, // 새 설문 등록 페이지
-                },
-                {
-                  path: ":surveyId/participants",
-                  element: <SurveyParticipantsListLayout />, // 설문 참여자 목록 보기
-                },
-                {
-                  path: ":surveyType/update/:surveyId",
-                  element: <SurveyUpdateLayout />, // 설문 수정
-                },
-                {
-                  path: ":surveyType/response/:surveyId",
-                  element: <SurveyResponse />, // 설문 답변보기
-                },
-                {
-                  path: ":surveyType/reportPreview",
-                  element: <SurveyReportPreview />, // 결과 미리보기
-                },
-              ],
-            },
-            {
-              path: "env",
-              element: <EnvironmentVariableLayout />, // 환경 변수 목록
-            },
-          ],
-        },
+        { path: "admin/login", element: <AdminLoginPage /> },
       ],
     },
   ]);
+
   return <RouterProvider router={router} />;
 };
 

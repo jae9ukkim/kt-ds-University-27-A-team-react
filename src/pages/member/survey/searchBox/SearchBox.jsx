@@ -1,5 +1,5 @@
-import Select from "../../../../components/common/Select/Select";
-import styles from "./SearchBox.module.css";
+import Select from "@common/Select/Select";
+import styles from "../../../../components/member/survey/SearchBox.module.css";
 
 // Select 옵션 데이터
 const surveyStatusOptions = [

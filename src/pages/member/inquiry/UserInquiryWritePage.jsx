@@ -1,22 +1,18 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import InputGroup from "../../../components/common/inputGroup/InputGroup";
-import Select from "../../../components/common/Select/Select";
-import Textarea from "../../../components/common/textarea/Textarea";
-import Button from "../../../components/common/button/Button";
+import InputGroup from "@common/inputGroup/InputGroup";
+import Select from "@common/Select/Select";
+import Textarea from "@common/textarea/Textarea";
+import Button from "@common/button/Button";
+import { getCategories, createInquiry } from "../../../services/memberApi";
 
 const UserInquiryWritePage = () => {
   const [categorySelectData, setCategorySelectData] = useState([]);
 
   useEffect(() => {
     const fetchCategories = async () => {
-      const token = localStorage.getItem("accessToken");
       try {
-        const response = await fetch(
-          "http://localhost:8080/api/manager/prnt-env/200/chld-env",
-          { headers: { Authorization: token } },
-        );
-        const data = await response.json();
+        const data = await getCategories();
         const categories = data.result?.result ?? [];
         setCategorySelectData(
           // 기본데이터 값을 입력해주세요 추가
@@ -55,15 +51,7 @@ const UserInquiryWritePage = () => {
   };
 
   const submitHandler = async () => {
-    const token = localStorage.getItem("accessToken");
-
-    if (!token) {
-      alert("로그인이 필요한 서비스입니다. 다시 로그인해주세요.");
-      navigate("/login");
-      return;
-    }
-
-    if (formData.envVarId === "") {
+    if (!formData.envVarId === "") {
       alert("문의 분야를 선택해주세요.");
       return;
     }
@@ -77,15 +65,7 @@ const UserInquiryWritePage = () => {
     console.log(result);
 
     try {
-      const res = await fetch("http://localhost:8080/api/inquiryWrite", {
-        method: "POST",
-        headers: {
-          Authorization: token,
-        },
-        body: result,
-      });
-
-      const data = await res.json();
+      const data = await createInquiry(result);
 
       if (data.result) {
         alert("문의가 등록되었습니다.");
@@ -95,6 +75,7 @@ const UserInquiryWritePage = () => {
       }
     } catch (err) {
       console.error("등록 실패:", err);
+      alert("문의 등록 중 오류가 발생했습니다.");
     }
   };
 

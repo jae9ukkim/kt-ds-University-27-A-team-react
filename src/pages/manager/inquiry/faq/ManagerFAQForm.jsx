@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import Select from "../../../../components/common/Select/Select";
-import InputGroup from "../../../../components/common/inputGroup/InputGroup";
-import Textarea from "../../../../components/common/textarea/Textarea";
-import Button from "../../../../components/common/button/Button";
+import Select from "@common/Select/Select";
+import InputGroup from "@common/inputGroup/InputGroup";
+import Textarea from "@common/textarea/Textarea";
+import Button from "@common/button/Button";
+import { createFaq, fetchFaqCategories } from "../../../../services/faqApi";
 
 const ManagerFAQForm = () => {
   const navigate = useNavigate();
@@ -17,15 +18,9 @@ const ManagerFAQForm = () => {
   const [categorySelectData, setCategorySelectData] = useState([]);
 
   useEffect(() => {
-    const fetchCategories = async () => {
-      const token = localStorage.getItem("accessToken");
+    const loadCategories = async () => {
       try {
-        const response = await fetch(
-          "http://localhost:8080/api/manager/prnt-env/200/chld-env",
-          { headers: { Authorization: token } },
-        );
-        const data = await response.json();
-        const categories = data.result?.result ?? [];
+        const categories = await fetchFaqCategories();
         setCategorySelectData(
           categories.map((cat) => ({
             value: cat.envVarId,
@@ -36,44 +31,17 @@ const ManagerFAQForm = () => {
         console.error("분야 목록 조회 실패:", err);
       }
     };
-    fetchCategories();
+    loadCategories();
   }, []);
 
   const onSubmitHandler = async () => {
-    const token = localStorage.getItem("accessToken");
-
-    if (!token) {
-      alert("로그인이 필요한 서비스입니다. 다시 로그인해주세요.");
-      navigate("/login");
-      return;
-    }
-
-    const result = new FormData();
-    result.append("envVarId", formData.envVarId);
-    result.append("title", formData.title);
-    result.append("content", formData.content);
-
-    console.log(result);
-
     try {
-      const res = await fetch("http://localhost:8080/api/faqWrite", {
-        method: "POST",
-        headers: {
-          Authorization: token,
-        },
-        body: result,
-      });
-
-      const data = await res.json();
-
-      if (data.result) {
-        alert("자주 받는 질문 등록에 성공했습니다.");
-        navigate("/manager/faq/list");
-      } else {
-        alert(data.message || "등록에 실패했습니다.");
-      }
+      await createFaq(formData);
+      alert("자주 받는 질문 등록에 성공했습니다.");
+      navigate("/manager/faq/list");
     } catch (err) {
       console.error("등록 실패:", err);
+      alert(err.message || "등록에 실패했습니다.");
     }
   };
 

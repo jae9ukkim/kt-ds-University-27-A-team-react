@@ -1,11 +1,11 @@
 import { Outlet, useLocation } from "react-router-dom";
 import styles from "./Layout.module.css";
-import Sidebar from "../../components/common/sidebar/Sidebar";
+import Sidebar from "@common/sidebar/Sidebar";
 
 const UserLayout = () => {
   const location = useLocation();
   const titleMap = {
-    "/user/allinquiry/List": "Q&A 전체 보기",
+    "/user/allinquiry/list": "Q&A 전체 보기",
     "/user/inquiry/list": "문의 내역",
     "/user/inquiry/write": "1:1 문의",
     "/user/inquiry/mainpage": "자주 묻는 질문 게시판",
@@ -16,7 +16,7 @@ const UserLayout = () => {
   const menuList = [
     {
       title: "Q&A 전체보기",
-      path: "/user/allinquiry/List",
+      path: "/user/allinquiry/list",
     },
     {
       title: "문의 내역",

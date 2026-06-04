@@ -1,19 +1,21 @@
 import styles from "../listAll/List.module.css";
 import { Link } from "react-router-dom";
-import Button from "../../../components/common/button/Button.jsx";
-import Table from "../../../components/common/table/Table.jsx";
-import Select from "../../../components/common/Select/Select.jsx";
-import Pagination from "../../../components/common/pagination/Pagination.jsx";
+import Button from "@common/button/Button.jsx";
+import Table from "@common/table/Table.jsx";
+import Select from "@common/Select/Select.jsx";
+import Pagination from "@common/pagination/Pagination.jsx";
 import { useEffect, useRef, useState } from "react";
-import InputGroup from "../../../components/common/inputGroup/InputGroup.jsx";
+import InputGroup from "@common/inputGroup/InputGroup.jsx";
 import {
   fetchManagerList,
   resetManagerPassword,
   stateChangeManagers,
   downloadManagerExcel,
-} from "../fetch/fetch.js";
-import SearchInputBox from "./SearchInputBox.jsx";
-import Modal, { InfoModal } from "../../../components/common/Modal/Modal.jsx";
+} from "../../../services/managerApi.js";
+
+import Modal from "@common/Modal/Modal.jsx";
+import SearchInputBox from "../../../components/manager/SearchInputBox";
+import InfoModal from "@common/Modal/InfoModal";
 const getStatusClass = (status) => {
   switch (status) {
     case "Y":

@@ -7,9 +7,9 @@ import {
   updateEditingSubVariable,
   updateNewSubVariable,
 } from "../../../store/slices/environmentVariableSlice.js";
-import Table from "../../../components/common/table/Table.jsx";
-import KeyValueTable from "../../../components/common/table/KeyValueTable.jsx";
-import InputGroup from "../../../components/common/inputGroup/InputGroup.jsx";
+import Table from "@common/table/Table";
+import KeyValueTable from "@common/table/KeyValueTable";
+import InputGroup from "@common/inputGroup/InputGroup";
 import {
   createSubVariable,
   saveSubVariable,

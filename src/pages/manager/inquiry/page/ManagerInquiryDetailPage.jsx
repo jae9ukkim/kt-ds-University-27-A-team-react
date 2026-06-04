@@ -1,8 +1,8 @@
 import { useNavigate, useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
-import Table from "../../../../components/common/table/Table";
-import Textarea from "../../../../components/common/textarea/Textarea";
-import Button from "../../../../components/common/button/Button";
+import Table from "@common/table/Table";
+import Textarea from "@common/textarea/Textarea";
+import Button from "@common/button/Button";
 const box = {
   border: "1px solid #dde1e7",
   borderRadius: "8px",

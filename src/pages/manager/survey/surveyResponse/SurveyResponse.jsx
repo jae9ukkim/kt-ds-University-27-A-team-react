@@ -2,8 +2,8 @@ import { useEffect, useState } from "react";
 import surveyStyles from "../Survey.module.css";
 import { fetchSurveyAnswerStat } from "../fetch/surveyFetch";
 import { useParams } from "react-router-dom";
-import MergeTable from "../../../../components/common/mergeTable/MergeTable";
-import Table from "../../../../components/common/table/Table";
+import MergeTable from "@common/mergeTable/MergeTable";
+import Table from "@common/table/Table";
 
 const SurveyResponse = () => {
   const { surveyType, surveyId } = useParams();

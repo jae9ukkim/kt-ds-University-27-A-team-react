@@ -1,8 +1,9 @@
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { useState } from "react";
-import InputGroup from "../../../components/common/inputGroup/InputGroup";
-import Textarea from "../../../components/common/textarea/Textarea";
-import Button from "../../../components/common/button/Button";
+import InputGroup from "@common/inputGroup/InputGroup";
+import Textarea from "@common/textarea/Textarea";
+import Button from "@common/button/Button";
+import { updateInquiry } from "../../../services/memberApi";
 
 const UserInquiryFixPage = () => {
   const { questionBoardId } = useParams();
@@ -36,19 +37,9 @@ const UserInquiryFixPage = () => {
         formData.append("deleteFileNum", num);
       });
 
-      const result = await fetch(
-        `http://localhost:8080/api/inquiryfixPage/${questionBoardId}`,
-        {
-          method: "PUT",
-          body: formData,
-        },
-      );
+      const result = await updateInquiry(questionBoardId, formData);
 
-      if (!result.ok) throw new Error(`HTTP error! status: ${result.status}`);
-
-      const data = await result.json();
-
-      if (data.result) {
+      if (result.result) {
         alert("수정이 완료되었습니다.");
         navigate(`/user/inquiry/${questionBoardId}`);
       } else {

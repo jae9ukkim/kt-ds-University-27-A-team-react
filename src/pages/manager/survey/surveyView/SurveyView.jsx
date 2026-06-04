@@ -1,9 +1,10 @@
 import { Link, useNavigate, useParams } from "react-router-dom";
-import Button from "../../../../components/common/button/Button";
+import Button from "@common/button/Button";
 import surveyStyles from "../Survey.module.css";
 import SurveyQuestionLayout from "../../../../layout/memberSurveyLayout/surveyQuestionLayout/SurveyQuestionLayout";
-import InputGroup from "../../../../components/common/inputGroup/InputGroup";
-import Modal, { InfoModal } from "../../../../components/common/Modal/Modal";
+import InputGroup from "@common/inputGroup/InputGroup";
+import Modal from "@common/Modal/Modal";
+import InfoModal from "@common/Modal/InfoModal";
 import { Fragment, useEffect, useRef, useState } from "react";
 import {
   fetchSurveyDetail,

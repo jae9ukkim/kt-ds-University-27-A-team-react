@@ -1,18 +1,19 @@
 import styles from "../listAll/ListMember.module.css";
 import { Link } from "react-router-dom";
-import Button from "../../../components/common/button/Button.jsx";
-import Table from "../../../components/common/table/Table.jsx";
-import Select from "../../../components/common/Select/Select.jsx";
-import Pagination from "../../../components/common/pagination/Pagination.jsx";
+import Button from "@common/button/Button";
+import Table from "@common/table/Table";
+import Select from "@common/Select/Select";
+import Pagination from "@common/pagination/Pagination";
 import { useEffect, useRef, useState } from "react";
-import InputGroup from "../../../components/common/inputGroup/InputGroup.jsx";
+import InputGroup from "@common/inputGroup/InputGroup";
 import {
   fetchMemberList,
   resetMemberPassword,
   selectDeleteMember,
   downloadMemberExcel,
-} from "../fetch/fetch.js";
-import Modal, { InfoModal } from "../../../components/common/Modal/Modal.jsx";
+} from "../../../services/managerApi";
+import Modal from "@common/Modal/Modal";
+import InfoModal from "@common/Modal/InfoModal";
 
 const getStatusClass = (status) => {
   switch (status) {

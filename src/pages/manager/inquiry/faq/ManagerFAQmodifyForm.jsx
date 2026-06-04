@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import Select from "../../../../components/common/Select/Select";
-import InputGroup from "../../../../components/common/inputGroup/InputGroup";
-import Textarea from "../../../../components/common/textarea/Textarea";
-import Button from "../../../../components/common/button/Button";
+import Select from "@common/Select/Select";
+import InputGroup from "@common/inputGroup/InputGroup";
+import Textarea from "@common/textarea/Textarea";
+import Button from "@common/button/Button";
+import { fetchFaqById, updateFaq } from "../../../../services/faqApi";
 
-const ManagerFAQmodifyForm = () => {
+const ManagerFAQModifyForm = () => {
   const [categorySelectData, setCategorySelectData] = useState([]);
 
   useEffect(() => {
@@ -42,9 +43,7 @@ const ManagerFAQmodifyForm = () => {
   useEffect(() => {
     const fetchFaq = async () => {
       try {
-        const response = await fetch(`http://localhost:8080/api/faqPage/${id}`);
-        const data = await response.json();
-        const faq = data.result.result[0];
+        const faq = await fetchFaqById(id);
 
         setFormData({
           category: faq.envVarId ?? "",
@@ -62,38 +61,17 @@ const ManagerFAQmodifyForm = () => {
   }, [id]);
 
   const onModifyHandler = async () => {
-    const token = localStorage.getItem("accessToken");
-
-    if (!token) {
-      alert("로그인이 필요한 서비스입니다. 다시 로그인해주세요.");
-      navigate("/login");
-      return;
-    }
-
-    const body = new FormData();
-    body.append("envVarId", formData.category);
-    body.append("title", formData.title);
-    body.append("content", formData.answer);
-
     try {
-      const res = await fetch(`http://localhost:8080/api/faqFixPage/${id}`, {
-        method: "PUT",
-        headers: {
-          Authorization: token,
-        },
-        body,
+      await updateFaq(id, {
+        envVarId: formData.category,
+        title: formData.title,
+        content: formData.answer,
       });
-
-      const data = await res.json();
-
-      if (data.result) {
-        alert("수정이 완료되었습니다.");
-        navigate("/manager/faq/list");
-      } else {
-        alert("수정에 실패했습니다.");
-      }
+      alert("수정이 완료되었습니다.");
+      navigate("/manager/faq/list");
     } catch (err) {
       console.error("수정 실패:", err);
+      alert(err.message || "수정에 실패했습니다.");
     }
   };
 
@@ -124,4 +102,4 @@ const ManagerFAQmodifyForm = () => {
   );
 };
 
-export default ManagerFAQmodifyForm;
+export default ManagerFAQModifyForm;

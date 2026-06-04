@@ -1,4 +1,4 @@
-import Sidebar from "../../components/common/sidebar/Sidebar";
+import Sidebar from "@common/sidebar/Sidebar";
 import styles from "./MemberMypage.module.css";
 import { Outlet, useLocation } from "react-router-dom";
 

@@ -1,7 +1,7 @@
 import { useMemo } from "react";
-import Pagination from "../../../../components/common/pagination/Pagination";
-import Table from "../../../../components/common/table/Table";
-import styles from "./SurveyListTemplate.module.css";
+import Pagination from "@common/pagination/Pagination";
+import Table from "@common/table/Table";
+import styles from "../../../../components/member/survey/SurveyListTemplate.module.css";
 import SearchBox from "../searchBox/SearchBox";
 import { useDispatch, useSelector } from "react-redux";
 import {

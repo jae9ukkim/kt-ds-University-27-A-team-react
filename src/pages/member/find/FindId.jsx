@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import InputGroup from "../../../components/common/inputGroup/InputGroup";
-import Button from "../../../components/common/button/Button";
-import Message from "../../../components/common/message/Message";
+import InputGroup from "@common/inputGroup/InputGroup";
+import Button from "@common/button/Button";
+import Message from "@common/message/Message";
+import { findMemberId } from "../../../services/memberApi";
 
 const maskId = (id) => {
   if (!id) return "";
@@ -25,63 +26,58 @@ const FindId = () => {
     }
     console.log("아이디 찾기 시도:", { company, name, email });
 
-    const response = await fetch("http://localhost:8080/api/member/find-id", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({ company, name, email }),
-    });
+    try {
+      const data = await findMemberId(company, name, email);
+      console.log("아이디 찾기 응답:", data);
 
-    const data = await response.json();
-
-    console.log("아이디 찾기 응답:", data);
-
-    if (data.id) {
-      setResult(`회원님의 아이디는 ${maskId(data.id)}입니다.`);
-    } else {
-      setResult("회원정보를 찾을 수 없습니다");
+      if (data.id) {
+        setResult(`회원님의 아이디는 ${maskId(data.id)}입니다.`);
+      } else {
+        setResult("회원정보를 찾을 수 없습니다");
+      }
+    } catch (error) {
+      console.error("아이디 찾기 에러:", error);
+      setResult("아이디를 찾는 중 오류가 발생했습니다.");
     }
   };
 
   return (
-    <div style={{ maxWidth: 480, margin: "0 auto", padding: 20 }}>
-      <h1>아이디 찾기</h1>
-      <div>
-        <div style={{ marginBottom: 12 }}>
-          <InputGroup
-            label="회사명"
-            type="text"
-            value={company}
-            onChange={(e) => setCompany(e.target.value)}
-          />
-        </div>
-        <div style={{ marginBottom: 12 }}>
-          <InputGroup
-            label="회원명"
-            type="text"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-          />
-        </div>
-        <div style={{ marginBottom: 12 }}>
-          <InputGroup
-            label="이메일"
-            type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-          />
-        </div>
-        <div
-          style={{
-            marginTop: 16,
-            display: "flex",
-            justifyContent: "center",
-            flexDirection: "column",
-          }}
-        >
-          <Button text="찾기" onClick={handleSubmit} />
-        </div>
+    <div
+      style={{
+        maxWidth: 480,
+        margin: "0 auto",
+        padding: 24,
+        fontFamily: "sans-serif",
+      }}
+    >
+      <h2>아이디 찾기</h2>
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          gap: 12,
+          marginBottom: 16,
+        }}
+      >
+        <InputGroup
+          label="회사명"
+          type="text"
+          value={company}
+          onChange={(e) => setCompany(e.target.value)}
+        />
+        <InputGroup
+          label="회원명"
+          type="text"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+        />
+        <InputGroup
+          label="이메일"
+          type="email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+        />
+        <Button text="찾기" onClick={handleSubmit} />
       </div>
       {result && <Message message={result} />}
       <div style={{ marginTop: 16, display: "flex", justifyContent: "center" }}>

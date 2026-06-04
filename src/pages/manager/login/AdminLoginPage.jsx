@@ -3,10 +3,10 @@ import { useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import { loginSuccess } from "../../../store/slices/userSlice";
 
-import InputGroup from "../../../components/common/inputGroup/InputGroup";
-import Message from "../../../components/common/message/Message";
-import Button from "../../../components/common/button/Button";
-import NotFoundPage from "../../../components/common/error/NotFoundPage";
+import InputGroup from "@common/inputGroup/InputGroup";
+import Message from "@common/message/Message";
+import Button from "@common/button/Button";
+import NotFoundPage from "@common/error/NotFoundPage";
 
 
 /**

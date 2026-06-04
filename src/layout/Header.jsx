@@ -17,7 +17,7 @@ const Header = () => {
     navigate("/login", { replace: true });
   };
   console.log("user", userInfo);
-  console.log("roles : " + userInfo?.role);
+  console.log("roles : ", userInfo?.role);
   return (
     <header className="headerContainer">
       <div className="header">

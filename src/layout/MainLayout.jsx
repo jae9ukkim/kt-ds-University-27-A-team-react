@@ -3,6 +3,7 @@ import Header from "./Header";
 import { useDispatch, useSelector } from "react-redux";
 import { useEffect, useState } from "react";
 import { loginSuccess, logout } from "../store/slices/userSlice";
+import styles from "./MainLayout.module.css";
 
 const MainLayout = () => {
   const dispatch = useDispatch();
@@ -77,16 +78,7 @@ const MainLayout = () => {
       <div className="container main-layout">
         {/* 2. 레이아웃 안의 '내용물'만 isLoading 상태에 따라 스위칭합니다 */}
         {isLoading ? (
-          <div
-            style={{
-              display: "flex",
-              justifyContent: "center",
-              alignItems: "center",
-              height: "calc(100vh - 70px)",
-              fontSize: "16px",
-              color: "#666",
-            }}
-          >
+          <div className={styles.loadingContainer}>
             회원 정보를 확인하는 중입니다...
           </div>
         ) : (

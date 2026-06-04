@@ -6,14 +6,14 @@ import {
   updateEditingTopVariable,
   updateNewTopVariable,
 } from "../../../store/slices/environmentVariableSlice.js";
-import Table from "../../../components/common/table/Table.jsx";
-import KeyValueTable from "../../../components/common/table/KeyValueTable.jsx";
+import Table from "@common/table/Table";
+import KeyValueTable from "@common/table/KeyValueTable";
 import {
   createTopVariable,
   saveTopVariable,
 } from "../../../store/slices/environmentVariableThunks.js";
 
-import InputGroup from "../../../components/common/inputGroup/InputGroup.jsx";
+import InputGroup from "@common/inputGroup/InputGroup";
 import VariableAction from "./VariableAction.jsx";
 import EnvErrorMessage from "./EnvErrorMessage.jsx";
 import useEnvPanelError from "./useEnvPanelError.js";

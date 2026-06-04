@@ -1,6 +1,11 @@
 import { useNavigate, useParams } from "react-router-dom";
 import { useEffect, useRef, useState } from "react";
-import Button from "../../../components/common/button/Button";
+import Button from "@common/button/Button";
+import {
+  getInquiryDetail,
+  getReInquiries,
+  createReInquiry,
+} from "../../../services/memberApi";
 
 const box = {
   border: "1px solid #dde1e7",
@@ -42,11 +47,7 @@ const UserInquiryContentPage = () => {
   useEffect(() => {
     const fetchResult = async () => {
       try {
-        const result = await fetch(
-          `http://localhost:8080/api/inquiryViewPage/${questionBoardId}`,
-        );
-        if (!result.ok) throw new Error(`HTTP error! status: ${result.status}`);
-        const data = await result.json();
+        const data = await getInquiryDetail(questionBoardId);
         setInquiry(data ?? null);
       } catch (err) {
         console.error(err);
@@ -58,12 +59,7 @@ const UserInquiryContentPage = () => {
 
     const fetchReQuestions = async () => {
       try {
-        const result = await fetch(
-          `http://localhost:8080/api/requestion/${questionBoardId}`,
-          { headers: { Authorization: token } },
-        );
-        if (!result.ok) return;
-        const data = await result.json();
+        const data = await getReInquiries(questionBoardId);
         console.log("받아온 재 질문 데이터", data);
         setReQuestions(data ?? []);
       } catch (err) {
@@ -93,25 +89,20 @@ const UserInquiryContentPage = () => {
     reFiles.forEach((file) => formData.append("attachFIle", file));
 
     try {
-      const result = await fetch(
-        `http://localhost:8080/api/requestion/${inquiry.answerId}`,
-        {
-          method: "POST",
-          body: formData,
-          headers: { Authorization: token },
-        },
-      );
+      const result = await createReInquiry(inquiry.answerId, formData);
 
-      if (!result.ok) throw new Error("재문의 등록 실패");
-
-      alert("재문의가 등록되었습니다.");
-      setShowReInquiry(false);
-      setReContent("");
-      setReFiles([]);
-      fetchReQuestionsRef.current?.();
+      if (result.result) {
+        alert("재질문이 등록되었습니다.");
+        setShowReInquiry(false);
+        setReContent("");
+        setReFiles([]);
+        fetchReQuestionsRef.current?.();
+      } else {
+        alert(result.message || "등록에 실패했습니다.");
+      }
     } catch (err) {
-      console.error(err);
-      alert("등록 중 오류가 발생했습니다.");
+      console.error("재질문 등록 실패:", err);
+      alert("재질문 등록 중 오류가 발생했습니다.");
     }
   };
 

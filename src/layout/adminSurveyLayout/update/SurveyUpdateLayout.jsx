@@ -10,7 +10,8 @@ import {
   setViewMode,
 } from "../../../store/slices/surveySlice.js";
 import { useNavigate, useParams } from "react-router-dom";
-import Modal, { InfoModal } from "../../../components/common/Modal/Modal.jsx";
+import Modal from "@common/Modal/Modal";
+import InfoModal from "@common/Modal/InfoModal";
 import {
   fetchSurveyDetail,
   updateSurvey,

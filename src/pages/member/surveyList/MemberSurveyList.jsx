@@ -1,8 +1,8 @@
 import { useMemo, useState } from "react";
-import styles from "./MemberSurveyList.module.css";
-import MemberSearchBox from "./MemberSearchBox";
-import Table from "../../../components/common/table/Table";
-import Pagination from "../../../components/common/pagination/Pagination";
+import styles from "../../../components/member/survey/MemberSurveyList.module.css";
+import MemberSearchBox from "../../../components/member/survey/MemberSearchBox";
+import Table from "@common/table/Table";
+import Pagination from "@common/pagination/Pagination";
 
 const isActiveSurveyToday = (item) => {
   const today = new Date();

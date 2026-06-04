@@ -1,9 +1,9 @@
 import { useState } from "react";
-import Button from "../../../components/common/button/Button";
-import InputGroup from "../../../components/common/inputGroup/InputGroup";
+import Button from "@common/button/Button";
+import InputGroup from "@common/inputGroup/InputGroup";
 import styles from "../regist/AddManager.module.css";
 import { datas } from "../data/PageData";
-import { registManager } from "../fetch/fetch.js";
+import { registManager } from "../../../services/managerApi";
 
 const AddManager = ({ name }) => {
   const data = datas[name];

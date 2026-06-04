@@ -1,4 +1,4 @@
-import Select from "../../../components/common/Select/Select";
+import Select from "@common/Select/Select";
 import styles from "./MemberSearchBox.module.css";
 
 // Select 옵션 데이터

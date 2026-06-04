@@ -1,17 +1,17 @@
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { useEffect, useRef, useState } from "react";
 import surveyStyles from "../Survey.module.css";
-import Button from "../../../../components/common/button/Button";
-import Modal from "../../../../components/common/Modal/Modal";
+import Button from "@common/button/Button";
+import Modal from "@common/Modal/Modal";
 import {
   surveyListExcelDownload,
   fetchSurveyList,
   fetchUpdateSurveyState,
 } from "../fetch/surveyFetch";
-import Pagination from "../../../../components/common/pagination/Pagination";
+import Pagination from "@common/pagination/Pagination";
 import { useDispatch } from "react-redux";
 import { setSurveyId } from "../../../../store/slices/surveySlice";
-import Table from "../../../../components/common/table/Table";
+import Table from "@common/table/Table";
 
 const SurveyList = () => {
   const [surveys, setSurveys] = useState([]);

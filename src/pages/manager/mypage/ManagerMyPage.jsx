@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import Button from "../../../components/common/button/Button";
+import Button from "@common/button/Button";
 import styles from "../mypage/ManagerMyPage.module.css";
 import { datas } from "../data/PageData";
 import {
@@ -7,9 +7,9 @@ import {
   addManagerMyPageIp,
   deleteManagerMyPageIp,
   updateManagerMyPageInfo,
-} from "../fetch/fetch.js";
-import Modal from "../../../components/common/Modal/Modal";
-import InputGroup from "../../../components/common/inputGroup/InputGroup";
+} from "../../../services/managerApi";
+import Modal from "@common/Modal/Modal";
+import InputGroup from "@common/inputGroup/InputGroup";
 import { useNavigate } from "react-router-dom";
 
 const ManagerMyPage = ({ name }) => {

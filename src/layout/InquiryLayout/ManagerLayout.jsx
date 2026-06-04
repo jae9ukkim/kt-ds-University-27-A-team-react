@@ -1,6 +1,6 @@
 import { Outlet, useLocation } from "react-router-dom";
 import styles from "./Layout.module.css";
-import Sidebar from "../../components/common/sidebar/Sidebar";
+import Sidebar from "@common/sidebar/Sidebar";
 
 const ManagerLayout = () => {
   const location = useLocation();

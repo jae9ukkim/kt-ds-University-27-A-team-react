@@ -1,16 +1,17 @@
 import styles from "../detail/Detail.module.css";
-import Button from "../../../components/common/button/Button";
-import Table from "../../../components/common/table/Table";
+import Button from "@common/button/Button";
+import Table from "@common/table/Table";
 import {
   fetchManagerDetail,
   resetManagerPassword,
   stateChangeManagers,
   updateManagerInfo,
-} from "../fetch/fetch.js";
+} from "../../../services/managerApi";
 import { useEffect, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import InputGroup from "../../../components/common/inputGroup/InputGroup";
-import Modal, { InfoModal } from "../../../components/common/Modal/Modal";
+import InputGroup from "@common/inputGroup/InputGroup";
+import Modal from "@common/Modal/Modal";
+import InfoModal from "@common/Modal/InfoModal";
 
 const tableHeadersManager = [
   { header: "번호", key: "pchId", width: "50px" },

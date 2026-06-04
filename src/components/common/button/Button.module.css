@@ -85,12 +85,6 @@
   color: var(--color-gray-700);
 
   border-color: var(--color-gray-300);
-  cursor: not-allowed;
-}
-
-/* Button.module.css 파일 하단에 추가 */
-
-button:disabled {
   background-color: #cccccc !important; /* 회색으로 변경 */
   color: #888888 !important;
   cursor: not-allowed; /* 마우스 커서를 '금지' 모양으로 변경 */
@@ -109,9 +103,3 @@ button:disabled {
 .outline:hover {
   background-color: var(--color-primary-light);
 }
-
-/* disabled */
-/* .btn:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-} */

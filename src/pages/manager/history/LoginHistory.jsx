@@ -1,13 +1,13 @@
 import styles from "../history/LoginHistory.module.css";
-import Select from "../../../components/common/Select/Select";
-import Table from "../../../components/common/table/Table";
-import Button from "../../../components/common/button/Button";
-import InputGroup from "../../../components/common/inputGroup/InputGroup";
+import Select from "@common/Select/Select";
+import Table from "@common/table/Table";
+import Button from "@common/button/Button";
+import InputGroup from "@common/inputGroup/InputGroup";
 import { useEffect, useState } from "react";
 import {
   fetchLoginHistoryList,
   downloadLoginHistoryExcel,
-} from "../fetch/fetch.js";
+} from "../../../services/managerApi.js";
 import { useSelector } from "react-redux";
 
 const managerAndUserSelectData = [

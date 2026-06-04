@@ -1,9 +1,15 @@
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import InputGroup from "../../../components/common/inputGroup/InputGroup";
-import Message from "../../../components/common/message/Message";
-import Select from "../../../components/common/Select/Select";
-import Button from "../../../components/common/button/Button";
+import InputGroup from "@common/inputGroup/InputGroup";
+import Message from "@common/message/Message";
+import Select from "@common/Select/Select";
+import Button from "@common/button/Button";
+import {
+  getCompanyList,
+  checkMemberId,
+  checkMemberEmail,
+  signupMember,
+} from "../../../services/memberApi";
 
 const companyOptions = {
   company: [{ name: "직접 입력" }],
@@ -11,10 +17,7 @@ const companyOptions = {
 
 const fetchCompanyOptions = async () => {
   try {
-    const response = await fetch(
-      "http://localhost:8080/api/company/getcompanyList",
-    );
-    const data = await response.json();
+    const data = await getCompanyList();
     // console.log("회사 목록 응답:", data);
     if (Array.isArray(data.company)) {
       companyOptions.company = [
@@ -82,16 +85,7 @@ const Signup = () => {
 
     const checkIdFromServer = async () => {
       try {
-        const response = await fetch(
-          "http://localhost:8080/api/member/check-id",
-          {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ id: userId }),
-          },
-        );
-
-        const result = await response.json();
+        const result = await checkMemberId(userId);
 
         // 비동기 콜백 함수 내부에서 setState를 하는 것은 안전합니다.
         if (result.error) {
@@ -141,16 +135,7 @@ const Signup = () => {
 
     const checkEmailFromServer = async () => {
       try {
-        const response = await fetch(
-          "http://localhost:8080/api/member/check-email",
-          {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ email: email }), // memberCheckVO.getEmail()로 매핑됨
-          },
-        );
-
-        const result = await response.json();
+        const result = await checkMemberEmail(email);
         console.log("이메일 중복 확인 응답:", result);
 
         // 백엔드가 보낸 message 문자열을 검사합니다.
@@ -286,31 +271,33 @@ const Signup = () => {
   ]);
 
   const handleRegister = async () => {
-    const response = await fetch("http://localhost:8080/api/member/signup", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
+    if (!canRegister) {
+      alert("회원가입 양식을 모두 작성해주세요.");
+      return;
+    }
+
+    try {
+      const result = await signupMember({
         id: userId,
         company: selectedCompany,
         name: userName,
         email,
         pwd: password,
-      }),
-    });
+      });
 
-    const result = await response.json();
-    console.log("회원가입 응답:", result);
+      console.log("회원가입 응답:", result);
 
-    if (!canRegister) return;
-    console.log("회원가입 정보:", {
-      userId,
-      company: selectedCompany,
-      userName,
-      email,
-      password,
-    });
-    alert("회원가입이 완료되었습니다. 메인 페이지로 이동합니다.");
-    navigate("/");
+      if (result.error) {
+        alert(result.error || "회원가입에 실패했습니다.");
+        return;
+      }
+
+      alert("회원가입이 완료되었습니다. 메인 페이지로 이동합니다.");
+      navigate("/");
+    } catch (error) {
+      console.error("회원가입 에러:", error);
+      alert("회원가입 중 오류가 발생했습니다.");
+    }
   };
 
   return (

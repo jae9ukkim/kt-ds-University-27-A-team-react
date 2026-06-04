@@ -5,9 +5,9 @@ import {
   fetchMemberDetail,
   resetMemberPassword,
   selectDeleteMember,
-} from "../fetch/fetch.js";
-import Button from "../../../components/common/button/Button";
-import InputGroup from "../../../components/common/inputGroup/InputGroup";
+} from "../../../services/managerApi";
+import Button from "@common/button/Button";
+import InputGroup from "@common/inputGroup/InputGroup";
 import styles from "../detail/Detail.module.css";
 import surveyMemberColumns from "../../member/data/surveyMemberColumns";
 // import MemberSurveyList from "../ihg/page/surveyList/MemberSurveyList";

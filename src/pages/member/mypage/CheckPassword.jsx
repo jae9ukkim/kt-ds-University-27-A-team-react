@@ -2,9 +2,10 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import { logout } from "../../../store/slices/userSlice";
-import InputGroup from "../../../components/common/inputGroup/InputGroup";
-import Message from "../../../components/common/message/Message";
-import Button from "../../../components/common/button/Button";
+import InputGroup from "@common/inputGroup/InputGroup";
+import Message from "@common/message/Message";
+import Button from "@common/button/Button";
+import { verifyPassword } from "../../../services/memberApi";
 
 const CheckPassword = () => {
   const [password, setPassword] = useState("");
@@ -20,39 +21,33 @@ const CheckPassword = () => {
       return;
     }
 
-    const token = localStorage.getItem("accessToken");
     console.log("비밀번호 확인 시도:", password);
-    // console.log("저장된 토큰:", token);
-    const response = await fetch(
-      "http://localhost:8080/api/member/verify-password",
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: token,
-        },
-        body: JSON.stringify({ pwd: password }),
-      },
-    );
 
-    const result = await response.json();
-    console.log("비밀번호 검증 결과:", result);
-    if (result.error) {
-      setErrorMessage("비밀번호가 일치하지 않습니다.");
-      setFailCount((prev) => prev + 1);
-      if (failCount + 1 >= 5) {
-        // 로그아웃 시 로컬 스토리지에서 토큰 제거
-        localStorage.removeItem("accessToken");
-        // Redux 상태 업데이트
-        dispatch(logout());
-        setErrorMessage("로그인이 만료되었습니다. 로그인 페이지로 이동합니다.");
-        navigate("/login", { replace: true });
+    try {
+      const result = await verifyPassword(password);
+      console.log("비밀번호 검증 결과:", result);
+
+      if (result.error) {
+        setErrorMessage("비밀번호가 일치하지 않습니다.");
+        setFailCount((prev) => prev + 1);
+        if (failCount + 1 >= 5) {
+          // 로그아웃 시 로컬 스토리지에서 토큰 제거
+          localStorage.removeItem("accessToken");
+          // Redux 상태 업데이트
+          dispatch(logout());
+          setErrorMessage(
+            "로그인이 만료되었습니다. 로그인 페이지로 이동합니다.",
+          );
+          navigate("/login", { replace: true });
+        }
+      } else {
+        setErrorMessage("");
+        alert("비밀번호가 확인되었습니다. 다음 단계로 이동합니다.");
+        navigate("/mypage/member-information");
       }
-    } else {
-      setErrorMessage("");
-      alert("비밀번호가 확인되었습니다. 다음 단계로 이동합니다.");
-      // navigate("/member-information");
-      navigate("/mypage/member-information");
+    } catch (error) {
+      console.error("비밀번호 검증 에러:", error);
+      setErrorMessage("비밀번호 확인 중 오류가 발생했습니다.");
     }
   };
 
