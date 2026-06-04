@@ -9,7 +9,7 @@ import {
   fetchSurveyDetail,
   fetchDeleteSurvey,
   fetchUpdateSurveyState,
-} from "@api/surveyFetch";
+} from "@api/surveyManagerFetch";
 
 const SurveyView = () => {
   const { surveyType, surveyId } = useParams();

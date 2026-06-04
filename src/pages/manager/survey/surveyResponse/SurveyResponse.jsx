@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import surveyStyles from "../Survey.module.css";
-import { fetchSurveyAnswerStat } from "@api/surveyFetch";
+import { fetchSurveyAnswerStat } from "@api/surveyManagerFetch";
 import { useParams } from "react-router-dom";
 import MergeTable from "@common/mergeTable/MergeTable";
 import Table from "@common/table/Table";

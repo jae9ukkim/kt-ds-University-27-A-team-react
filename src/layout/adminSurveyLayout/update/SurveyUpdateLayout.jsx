@@ -12,7 +12,7 @@ import {
 } from "@slices/surveySlice.js";
 import { useNavigate, useParams } from "react-router-dom";
 import Modal, { InfoModal } from "@common/Modal/Modal.jsx";
-import { fetchSurveyDetail, updateSurvey } from "@api/surveyFetch.js";
+import { fetchSurveyDetail, updateSurvey } from "@api/surveyManagerFetch.js";
 
 /**
  * 설문 등록 메인 컴포넌트

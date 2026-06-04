@@ -1,15 +1,4 @@
-const BASE_URL = "http://localhost:8080";
-const token = localStorage.getItem("accessToken");
-
-const parseResponse = async (response) => {
-  const data = await response.json().catch(() => null);
-  if (!response.ok) {
-    console.error("API response error:", response.status, data);
-    throw new Error("서버 요청 중 오류가 발생했습니다.");
-  }
-  const result = data?.result ?? data;
-  return result;
-};
+import request from "./config.js";
 
 const mapVariableToBackend = (item) => {
   const payload = {
@@ -32,79 +21,72 @@ const mapVariableToBackend = (item) => {
   return payload;
 };
 
-const envApiFetch = async (url, options = {}) => {
-  const response = await fetch(`${BASE_URL}${url}`, {
-    ...options,
-    headers: {
-      Authorization: token,
-      "Content-Type": "application/json",
-      ...options.headers,
-    },
-  });
-  return parseResponse(response);
+// 상위 변수 전체 조회
+export const getParentEnvs = async () => {
+  return await request("/manager/prnt-env", { method: "GET" });
 };
 
-// 상위 변수 전체 조회
-export const getParentEnvs = () =>
-  envApiFetch("/api/manager/prnt-env", { method: "GET" });
-
 // 상위 변수 상세 조회
-export const getParentById = (envVarId) =>
-  envApiFetch(`/api/manager/prnt-env/${encodeURIComponent(envVarId)}`, {
+export const getParentById = async (envVarId) => {
+  return await request(`/manager/prnt-env/${encodeURIComponent(envVarId)}`, {
     method: "GET",
   });
+};
 
 // 선택한 상위 변수의 하위 전체 조회
-export const getChildrenByParent = (prntEnvVarId) =>
-  envApiFetch(
-    `/api/manager/prnt-env/${encodeURIComponent(prntEnvVarId)}/chld-env`,
+export const getChildrenByParent = async (prntEnvVarId) => {
+  return await request(
+    `/manager/prnt-env/${encodeURIComponent(prntEnvVarId)}/chld-env`,
     {
       method: "GET",
     },
   );
+};
 
 // 선택한 상위 변수의 하위 상세 조회
-export const getChildById = (prntEnvVarId, envVarId) =>
-  envApiFetch(
-    `/api/manager/prnt-env/${encodeURIComponent(prntEnvVarId)}/chld-env/${encodeURIComponent(envVarId)}`,
-    {
-      method: "GET",
-    },
+export const getChildById = async (prntEnvVarId, envVarId) => {
+  return await request(
+    `/manager/prnt-env/${encodeURIComponent(prntEnvVarId)}/chld-env/${encodeURIComponent(envVarId)}`,
+    { method: "GET" },
   );
-
+};
 // 상위 환경 변수 생성
-export const createParentEnv = (body) =>
-  envApiFetch("/api/manager/prnt-env", {
+export const createParentEnv = async (body) => {
+  return await request("/manager/prnt-env", {
     method: "POST",
     body: JSON.stringify(mapVariableToBackend(body)),
   });
+};
 
 // 상위 환경 변수 수정
-export const updateParentEnv = (envVarId, body) =>
-  envApiFetch(`/api/manager/prnt-env/${encodeURIComponent(envVarId)}`, {
+export const updateParentEnv = async (envVarId, body) => {
+  return await request(`/manager/prnt-env/${encodeURIComponent(envVarId)}`, {
     method: "PUT",
     body: JSON.stringify(mapVariableToBackend(body)),
   });
+};
 
 // 하위 환경 변수 생성
-export const createChildEnv = (prntEnvVarId, body) =>
-  envApiFetch(
-    `/api/manager/prnt-env/${encodeURIComponent(prntEnvVarId)}/chld-env`,
+export const createChildEnv = async (prntEnvVarId, body) => {
+  return await request(
+    `/manager/prnt-env/${encodeURIComponent(prntEnvVarId)}/chld-env`,
     {
       method: "POST",
       body: JSON.stringify(mapVariableToBackend(body)),
     },
   );
+};
 
 // 하위 환경 변수 수정
-export const updateChildEnv = (prntEnvVarId, envVarId, body) =>
-  envApiFetch(
-    `/api/manager/prnt-env/${encodeURIComponent(prntEnvVarId)}/chld-env/${encodeURIComponent(envVarId)}`,
+export const updateChildEnv = async (prntEnvVarId, envVarId, body) => {
+  return await request(
+    `/manager/prnt-env/${encodeURIComponent(prntEnvVarId)}/chld-env/${encodeURIComponent(envVarId)}`,
     {
       method: "PUT",
       body: JSON.stringify(mapVariableToBackend(body)),
     },
   );
+};
 
 // legacy alias used by components
 export const createEnvironmentVariable = createParentEnv;

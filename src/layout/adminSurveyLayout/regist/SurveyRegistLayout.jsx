@@ -7,7 +7,7 @@ import SecondPage from "../../../pages/manager/survey/regist/SecondPage.jsx";
 
 import Modal, { InfoModal } from "@common/Modal/Modal.jsx";
 
-import { fetchSurveyDetail, registSurvey } from "@api/surveyFetch.js";
+import { fetchSurveyDetail, registSurvey } from "@api/surveyManagerFetch.js";
 
 import {
   resetSurveyState,

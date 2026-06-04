@@ -7,7 +7,7 @@ import {
   surveyListExcelDownload,
   fetchSurveyList,
   fetchUpdateSurveyState,
-} from "@api/surveyFetch";
+} from "@api/surveyManagerFetch";
 import Pagination from "@common/pagination/Pagination";
 import { useDispatch } from "react-redux";
 import { setSurveyId } from "@slices/surveySlice";
