@@ -10,7 +10,10 @@ import {
 import Button from "../../../../components/common/button/Button.jsx";
 import Select from "../../../../components/common/Select/Select.jsx";
 import Pagination from "../../../../components/common/pagination/Pagination.jsx";
-import selectData from "../../../../dummyData/manager/survey/pagination/participantsListSelectData.json";
+import {
+  participationOptions,
+  paginationOptions,
+} from "./participantsListSelectData.js";
 import Message from "../../../../components/common/message/Message.jsx";
 import { useState } from "react";
 
@@ -53,7 +56,7 @@ const ParticipantsListHeader = () => {
         <div>
           참여 여부
           <Select
-            options={selectData.participationOptions}
+            options={participationOptions}
             variant="primary"
             value={filter.participation}
             onChange={(e) => {
@@ -82,7 +85,7 @@ const ParticipantsListHeader = () => {
       </div>
       <div className="pagination">
         <Select
-          options={selectData.paginationOptions}
+          options={paginationOptions}
           variant="primary"
           value={filter.pageSize}
           onChange={(e) => dispatch(setPageSize(Number(e.target.value)))}

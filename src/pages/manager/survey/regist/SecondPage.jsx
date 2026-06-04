@@ -17,27 +17,15 @@ import Button from "../../../../components/common/button/Button.jsx";
 const SecondPage = ({ onSave }) => {
   const dispatch = useDispatch();
 
-  // Redux store에서 설문 분야 배열을 가져온다.
-  // 각 분야 안에는 여러 설문 항목이 포함된다.
   const surveyFields = useSelector((state) => state.survey.surveyFields);
 
   return (
     <div className={styles.secondPage}>
-      {/* 설문 분야(SurveyField)들을 순회하며 렌더링 */}
       {surveyFields.map((field, fieldIndex) => (
         <SurveyField key={fieldIndex} field={field} fieldIndex={fieldIndex} />
       ))}
 
       <div className={styles.addButtons}>
-        {/* <button
-          className={styles.addSurveyButton}
-          onClick={() =>
-            dispatch(addSurvey({ fieldIndex: surveyFields.length - 1 }))
-          }
-        >
-          + 설문 추가
-        </button> */}
-
         <Button
           className={styles.addFieldButton}
           variant="outline"
