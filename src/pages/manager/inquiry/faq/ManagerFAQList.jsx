@@ -5,12 +5,16 @@ import Select from "../../../../components/common/Select/Select";
 import Table from "../../../../components/common/table/Table";
 import Modal from "../../../../components/common/Modal/Modal";
 import InputGroup from "../../../../components/common/inputGroup/InputGroup";
+import Pagination from "../../../../components/common/Pagination/Pagination"; // 추가
+
+const ITEM_PER_PAGE = 10;
+
 const ManagerFAQList = () => {
   const navigate = useNavigate();
 
   const [selectedCategory, setSelectedCategory] = useState("");
   const [categoryOptions, setCategoryOptions] = useState([]);
-
+  const [currentPage, setCurrentPage] = useState(1); // 추가
   const [faqState, setFaqState] = useState({
     list: [],
     loading: true,
@@ -26,6 +30,18 @@ const ManagerFAQList = () => {
           );
     return filtered.map((item, index) => ({ ...item, rnum: index + 1 }));
   }, [faqState.list, selectedCategory]);
+
+  // 현재 페이지에 해당하는 데이터만 슬라이싱
+  const paginatedFaqList = useMemo(() => {
+    const start = (currentPage - 1) * ITEM_PER_PAGE;
+    return filteredFaqList.slice(start, start + ITEM_PER_PAGE);
+  }, [filteredFaqList, currentPage]);
+
+  // 카테고리 변경 시 1페이지로 리셋
+  const onCategoryChangeHandler = (e) => {
+    setSelectedCategory(e.target.value);
+    setCurrentPage(1);
+  };
 
   const dialogRef = useRef();
   const addCategoryDialogRef = useRef();
@@ -345,11 +361,16 @@ const ManagerFAQList = () => {
               })),
             ]}
             value={selectedCategory}
-            onChange={(e) => setSelectedCategory(e.target.value)}
+            onChange={onCategoryChangeHandler}
           />
         </div>
-
-        <Table columns={columns} data={filteredFaqList} />
+        <Table columns={columns} data={paginatedFaqList} /> {/* 교체 */}
+        <Pagination
+          totalItems={filteredFaqList.length}
+          itemPerPage={ITEM_PER_PAGE}
+          currentPage={currentPage}
+          onPageChange={setCurrentPage}
+        />
         <div style={{ marginTop: "12px" }}>
           <Button
             text="등록하기"

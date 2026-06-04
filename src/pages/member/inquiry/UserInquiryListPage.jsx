@@ -1,7 +1,10 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import Table from "../../../components/common/table/Table";
 import Modal from "../../../components/common/Modal/Modal";
+import Pagination from "../../../components/common/Pagination/Pagination";
+
+const ITEM_PER_PAGE = 10;
 
 const UserInquiryListPage = () => {
   const navigate = useNavigate();
@@ -9,6 +12,7 @@ const UserInquiryListPage = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [selectedId, setSelectedId] = useState(null);
+  const [currentPage, setCurrentPage] = useState(1);
   const modalRef = useRef();
 
   useEffect(() => {
@@ -18,11 +22,8 @@ const UserInquiryListPage = () => {
         const response = await fetch("http://localhost:8080/api/inquiryPage", {
           headers: { Authorization: token },
         });
-
-        if (!response.ok) {
+        if (!response.ok)
           throw new Error(`HTTP error! status: ${response.status}`);
-        }
-
         const data = await response.json();
         setInquiries(data.result?.result ?? []);
       } catch (err) {
@@ -32,9 +33,13 @@ const UserInquiryListPage = () => {
         setLoading(false);
       }
     };
-
     fetchInquiries();
   }, []);
+
+  const paginatedInquiries = useMemo(() => {
+    const start = (currentPage - 1) * ITEM_PER_PAGE;
+    return inquiries.slice(start, start + ITEM_PER_PAGE);
+  }, [inquiries, currentPage]);
 
   const gotoDetailHandler = (questionBoardId) => {
     navigate(`/user/inquiry/${questionBoardId}`);
@@ -52,12 +57,9 @@ const UserInquiryListPage = () => {
         `http://localhost:8080/api/inquiryDeletePage/${selectedId}`,
         { method: "DELETE" },
       );
-
       if (!response.ok)
         throw new Error(`HTTP error! status: ${response.status}`);
-
       const data = await response.json();
-
       if (data.result) {
         setInquiries((prev) =>
           prev.filter((item) => item.questionBoardId !== selectedId),
@@ -110,7 +112,13 @@ const UserInquiryListPage = () => {
 
   return (
     <>
-      <Table columns={columns} data={inquiries} />
+      <Table columns={columns} data={paginatedInquiries} />
+      <Pagination
+        totalItems={inquiries.length}
+        itemPerPage={ITEM_PER_PAGE}
+        currentPage={currentPage}
+        onPageChange={setCurrentPage}
+      />
       <Modal
         dialogRef={modalRef}
         title="문의 삭제"

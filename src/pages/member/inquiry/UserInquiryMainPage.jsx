@@ -1,12 +1,16 @@
 import { useEffect, useRef, useState } from "react";
 import Table from "../../../components/common/table/Table";
 import { InfoModal } from "../../../components/common/Modal/Modal";
+import Pagination from "../../../components/common/Pagination/Pagination"; // 경로 맞게 수정
+
+const ITEM_PER_PAGE = 10; // 페이지당 항목 수
 
 const UserInquiryMainPage = () => {
   const [faqList, setFaqList] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [selectedFaq, setSelectedFaq] = useState(null);
+  const [currentPage, setCurrentPage] = useState(1); // 추가
   const modalRef = useRef();
 
   useEffect(() => {
@@ -32,6 +36,12 @@ const UserInquiryMainPage = () => {
     };
     fetchFaqs();
   }, []);
+
+  // 현재 페이지에 해당하는 데이터만 슬라이싱
+  const paginatedList = faqList.slice(
+    (currentPage - 1) * ITEM_PER_PAGE,
+    currentPage * ITEM_PER_PAGE,
+  );
 
   const openAnswerHandler = (row) => {
     setSelectedFaq(row);
@@ -64,7 +74,14 @@ const UserInquiryMainPage = () => {
 
   return (
     <>
-      <Table columns={columns} data={faqList} />
+      <Table columns={columns} data={paginatedList} />{" "}
+      {/* faqList → paginatedList */}
+      <Pagination
+        totalItems={faqList.length}
+        itemPerPage={ITEM_PER_PAGE}
+        currentPage={currentPage}
+        onPageChange={setCurrentPage}
+      />
       <InfoModal dialogRef={modalRef} title="답변">
         <p>{selectedFaq?.content}</p>
       </InfoModal>

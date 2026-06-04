@@ -1,6 +1,9 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo } from "react";
 import styles from "./Dashboard.module.css";
 import Table from "../../../../components/common/table/Table";
+import Pagination from "../../../../components/common/Pagination/Pagination";
+
+const ITEM_PER_PAGE = 10;
 
 const ManagerDashboard = () => {
   const [inquiries, setInquiries] = useState([]);
@@ -11,6 +14,7 @@ const ManagerDashboard = () => {
   });
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [currentPage, setCurrentPage] = useState(1); // 추가
 
   useEffect(() => {
     const fetchData = async () => {
@@ -36,12 +40,9 @@ const ManagerDashboard = () => {
         );
         const faqList = faqData.result?.result ?? [];
 
-        const mapped = unanswered.map((item, index) => ({
-          ...item,
-          rnum: index + 1,
-        }));
-
-        setInquiries(mapped);
+        setInquiries(
+          unanswered.map((item, index) => ({ ...item, rnum: index + 1 })),
+        );
         setStats({
           totalInquiry: allInquiries.length,
           unanswered: unanswered.length,
@@ -58,12 +59,14 @@ const ManagerDashboard = () => {
     fetchData();
   }, []);
 
+  // 현재 페이지 슬라이싱
+  const paginatedInquiries = useMemo(() => {
+    const start = (currentPage - 1) * ITEM_PER_PAGE;
+    return inquiries.slice(start, start + ITEM_PER_PAGE);
+  }, [inquiries, currentPage]);
+
   const columns = [
-    {
-      header: "번호",
-      key: "id",
-      render: (row) => row.rnum,
-    },
+    { header: "번호", key: "id", render: (row) => row.rnum },
     {
       header: "제목",
       key: "title",
@@ -111,7 +114,13 @@ const ManagerDashboard = () => {
 
       <div className={styles.tableSection}>
         <h3 className={styles.tableTitle}>최근 문의 목록</h3>
-        <Table columns={columns} data={inquiries} />
+        <Table columns={columns} data={paginatedInquiries} /> {/* 교체 */}
+        <Pagination
+          totalItems={inquiries.length}
+          itemPerPage={ITEM_PER_PAGE}
+          currentPage={currentPage}
+          onPageChange={setCurrentPage}
+        />
       </div>
     </div>
   );

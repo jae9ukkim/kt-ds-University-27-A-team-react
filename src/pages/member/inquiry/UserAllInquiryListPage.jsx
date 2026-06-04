@@ -1,12 +1,17 @@
 import { useNavigate } from "react-router-dom";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo } from "react";
 import Table from "../../../components/common/table/Table";
+import Pagination from "../../../components/common/Pagination/Pagination";
+
+const ITEM_PER_PAGE = 10;
 
 const UserAllInquiryListPage = () => {
   const navigate = useNavigate();
   const [inquiries, setInquiries] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [currentPage, setCurrentPage] = useState(1); // 추가
+
   useEffect(() => {
     const fetchInquiries = async () => {
       const token = localStorage.getItem("accessToken");
@@ -15,13 +20,9 @@ const UserAllInquiryListPage = () => {
           "http://localhost:8080/api/inquiryViewPage",
           { headers: { Authorization: token } },
         );
-
-        if (!response.ok) {
+        if (!response.ok)
           throw new Error(`HTTP error! status: ${response.status}`);
-        }
-
         const data = await response.json();
-        console.log("보낸 데이터", data);
         const filtered = (data.result?.result ?? []).filter(
           (item) => item.status !== "미응답",
         );
@@ -33,9 +34,14 @@ const UserAllInquiryListPage = () => {
         setLoading(false);
       }
     };
-
     fetchInquiries();
   }, []);
+
+  // 현재 페이지 슬라이싱
+  const paginatedInquiries = useMemo(() => {
+    const start = (currentPage - 1) * ITEM_PER_PAGE;
+    return inquiries.slice(start, start + ITEM_PER_PAGE);
+  }, [inquiries, currentPage]);
 
   const gotoDetailHandler = (questionBoardId) => {
     navigate(`/user/inquiry/${questionBoardId}`);
@@ -63,10 +69,7 @@ const UserAllInquiryListPage = () => {
     { header: "작성자", key: "author", render: (item) => item.memberVO?.name },
     { header: "작성일", key: "createdAt", render: (item) => item.regDt },
     { header: "상태", key: "status" },
-    {
-      header: "공개 여부",
-      key: "isSecret",
-    },
+    { header: "공개 여부", key: "isSecret" },
   ];
 
   if (loading) return <div>로딩 중...</div>;
@@ -74,7 +77,13 @@ const UserAllInquiryListPage = () => {
 
   return (
     <>
-      <Table columns={columns} data={inquiries} />
+      <Table columns={columns} data={paginatedInquiries} /> {/* 교체 */}
+      <Pagination
+        totalItems={inquiries.length}
+        itemPerPage={ITEM_PER_PAGE}
+        currentPage={currentPage}
+        onPageChange={setCurrentPage}
+      />
     </>
   );
 };
