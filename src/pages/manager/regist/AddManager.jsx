@@ -3,7 +3,7 @@ import Button from "@common/button/Button";
 import InputGroup from "@common/inputGroup/InputGroup";
 import styles from "../regist/AddManager.module.css";
 import { datas } from "../data/PageData";
-import { registManager } from "../../../services/managerApi";
+import { registManager } from "../../../api/managerApi";
 
 const AddManager = ({ name }) => {
   const data = datas[name];

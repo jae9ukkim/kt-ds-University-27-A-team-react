@@ -5,7 +5,7 @@ import { logout } from "../../../store/slices/userSlice";
 import InputGroup from "@common/inputGroup/InputGroup";
 import Message from "@common/message/Message";
 import Button from "@common/button/Button";
-import { verifyPassword } from "../../../services/memberApi";
+import { verifyPassword } from "../../../api/memberApi";
 
 const CheckPassword = () => {
   const [password, setPassword] = useState("");

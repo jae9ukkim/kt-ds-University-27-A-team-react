@@ -6,7 +6,7 @@ import {
   fetchSurveyById,
   saveSurveyDraft,
   startSurvey,
-} from "../../../../services/surveyApi";
+} from "../../../../api/surveyApi";
 import { isSurveyExpired } from "../data/surveyColumns";
 
 export const QUESTION_TYPE = {

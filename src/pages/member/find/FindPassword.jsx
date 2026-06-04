@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import InputGroup from "@common/inputGroup/InputGroup";
 import Button from "@common/button/Button";
 import Message from "@common/message/Message";
-import { findMemberPassword } from "../../../services/memberApi";
+import { findMemberPassword } from "../../../api/memberApi";
 
 const FindPassword = () => {
   const [id, setId] = useState("");

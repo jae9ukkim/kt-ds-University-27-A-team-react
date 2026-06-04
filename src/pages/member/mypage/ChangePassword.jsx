@@ -3,7 +3,7 @@ import { useDispatch } from "react-redux";
 import { logout } from "../../../store/slices/userSlice";
 import InputGroup from "@common/inputGroup/InputGroup";
 import Button from "@common/button/Button";
-import { changeMemberPassword } from "../../../services/memberApi";
+import { changeMemberPassword } from "../../../api/memberApi";
 
 const validatePassword = (password) => {
   const lengthCheck = password.length >= 8;

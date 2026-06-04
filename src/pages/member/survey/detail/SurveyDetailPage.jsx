@@ -11,7 +11,7 @@ import {
   fetchSurveyById,
   saveSurveyDraft,
   startSurvey,
-} from "../../../../services/surveyApi";
+} from "../../../../api/surveyApi";
 import { isSurveyExpired } from "../data/surveyColumns";
 import Textarea from "@common/textarea/Textarea";
 import { useNavigate, useParams } from "react-router-dom";

@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
 import {
   fetchLoginHistoryList,
   downloadLoginHistoryExcel,
-} from "../../../services/managerApi.js";
+} from "../../../api/managerApi.js";
 import { useSelector } from "react-redux";
 
 const managerAndUserSelectData = [

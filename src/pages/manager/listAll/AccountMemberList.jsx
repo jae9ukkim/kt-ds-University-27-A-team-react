@@ -11,7 +11,7 @@ import {
   resetMemberPassword,
   selectDeleteMember,
   downloadMemberExcel,
-} from "../../../services/managerApi";
+} from "../../../api/managerApi";
 import Modal from "@common/Modal/Modal";
 import InfoModal from "@common/Modal/InfoModal";
 

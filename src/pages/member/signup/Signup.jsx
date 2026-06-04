@@ -9,7 +9,7 @@ import {
   checkMemberId,
   checkMemberEmail,
   signupMember,
-} from "../../../services/memberApi";
+} from "../../../api/memberApi";
 
 const companyOptions = {
   company: [{ name: "직접 입력" }],

@@ -11,7 +11,7 @@ import {
   resetManagerPassword,
   stateChangeManagers,
   downloadManagerExcel,
-} from "../../../services/managerApi.js";
+} from "../../../api/managerApi.js";
 
 import Modal from "@common/Modal/Modal.jsx";
 import SearchInputBox from "../../../components/manager/SearchInputBox";

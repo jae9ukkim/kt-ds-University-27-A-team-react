@@ -5,7 +5,7 @@ import {
   getInquiryDetail,
   getReInquiries,
   createReInquiry,
-} from "../../../services/memberApi";
+} from "../../../api/memberApi";
 
 const box = {
   border: "1px solid #dde1e7",

@@ -6,7 +6,7 @@ import {
   resetManagerPassword,
   stateChangeManagers,
   updateManagerInfo,
-} from "../../../services/managerApi";
+} from "../../../api/managerApi";
 import { useEffect, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import InputGroup from "@common/inputGroup/InputGroup";

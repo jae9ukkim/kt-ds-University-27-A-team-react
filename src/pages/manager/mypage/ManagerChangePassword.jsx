@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import styles from "../mypage/ManagerChangePassword.module.css";
-import { changeMyManagerPassword } from "../../../services/managerApi";
+import { changeMyManagerPassword } from "../../../api/managerApi";
 import { useNavigate } from "react-router-dom";
 import InputGroup from "@common/inputGroup/InputGroup";
 import Message from "@common/message/Message";

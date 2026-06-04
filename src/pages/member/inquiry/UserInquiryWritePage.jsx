@@ -4,7 +4,7 @@ import InputGroup from "@common/inputGroup/InputGroup";
 import Select from "@common/Select/Select";
 import Textarea from "@common/textarea/Textarea";
 import Button from "@common/button/Button";
-import { getCategories, createInquiry } from "../../../services/memberApi";
+import { getCategories, createInquiry } from "../../../api/memberApi";
 
 const UserInquiryWritePage = () => {
   const [categorySelectData, setCategorySelectData] = useState([]);

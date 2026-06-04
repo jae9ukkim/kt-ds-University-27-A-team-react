@@ -5,7 +5,7 @@ import {
   fetchMemberDetail,
   resetMemberPassword,
   selectDeleteMember,
-} from "../../../services/managerApi";
+} from "../../../api/managerApi";
 import Button from "@common/button/Button";
 import InputGroup from "@common/inputGroup/InputGroup";
 import styles from "../detail/Detail.module.css";

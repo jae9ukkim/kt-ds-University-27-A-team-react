@@ -3,7 +3,7 @@ import { useState } from "react";
 import InputGroup from "@common/inputGroup/InputGroup";
 import Textarea from "@common/textarea/Textarea";
 import Button from "@common/button/Button";
-import { updateInquiry } from "../../../services/memberApi";
+import { updateInquiry } from "../../../api/memberApi";
 
 const UserInquiryFixPage = () => {
   const { questionBoardId } = useParams();

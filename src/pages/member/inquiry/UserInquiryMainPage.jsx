@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import Table from "../../../components/common/table/Table";
-import { InfoModal } from "../../../components/common/Modal/Modal";
 import Pagination from "../../../components/common/Pagination/Pagination"; // 경로 맞게 수정
+import InfoModal from "@common/Modal/InfoModal";
 
 const ITEM_PER_PAGE = 10; // 페이지당 항목 수
 

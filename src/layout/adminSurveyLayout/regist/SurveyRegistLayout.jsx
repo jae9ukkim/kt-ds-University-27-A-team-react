@@ -9,12 +9,13 @@ import {
   setSurveyInfo,
   setViewMode,
 } from "../../../store/slices/surveySlice.js";
-import Modal, { InfoModal } from "../../../components/common/Modal/Modal.jsx";
+import Modal from "../../../components/common/Modal/Modal.jsx";
 import { useNavigate, useParams } from "react-router-dom";
 import {
   fetchSurveyDetail,
   registSurvey,
 } from "../../../pages/manager/survey/fetch/surveyFetch.js";
+import InfoModal from "@common/Modal/InfoModal.jsx";
 
 /**
  * 설문 등록 메인 컴포넌트

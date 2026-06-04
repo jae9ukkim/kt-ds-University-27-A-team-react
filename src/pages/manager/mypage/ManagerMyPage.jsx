@@ -7,7 +7,7 @@ import {
   addManagerMyPageIp,
   deleteManagerMyPageIp,
   updateManagerMyPageInfo,
-} from "../../../services/managerApi";
+} from "../../../api/managerApi";
 import Modal from "@common/Modal/Modal";
 import InputGroup from "@common/inputGroup/InputGroup";
 import { useNavigate } from "react-router-dom";

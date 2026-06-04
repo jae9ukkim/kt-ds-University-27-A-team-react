@@ -4,7 +4,7 @@ import Select from "@common/Select/Select";
 import InputGroup from "@common/inputGroup/InputGroup";
 import Textarea from "@common/textarea/Textarea";
 import Button from "@common/button/Button";
-import { createFaq, fetchFaqCategories } from "../../../../services/faqApi";
+import { createFaq, fetchFaqCategories } from "../../../../api/faqApi";
 
 const ManagerFAQForm = () => {
   const navigate = useNavigate();

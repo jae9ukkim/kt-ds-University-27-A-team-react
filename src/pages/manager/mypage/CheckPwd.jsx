@@ -5,7 +5,7 @@ import { logout } from "../../../store/slices/userSlice";
 import InputGroup from "@common/inputGroup/InputGroup";
 import Message from "@common/message/Message";
 import Button from "@common/button/Button";
-import { verifyManagerPassword } from "../../../services/managerApi";
+import { verifyManagerPassword } from "../../../api/managerApi";
 import styles from "../mypage/CheckPwd.module.css";
 const CheckPwd = () => {
   const [password, setPassword] = useState("");

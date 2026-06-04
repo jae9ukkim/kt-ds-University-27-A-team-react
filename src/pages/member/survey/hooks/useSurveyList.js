@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
-import { fetchSurveys } from "../../../../services/surveyApi";
+import { fetchSurveys } from "../../../../api/surveyApi";
 import { getDisplayStatus } from "../data/surveyColumns";
 
 // 페이지별 설정값

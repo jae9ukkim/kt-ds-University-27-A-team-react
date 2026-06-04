@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import InputGroup from "@common/inputGroup/InputGroup";
 import Button from "@common/button/Button";
 import Message from "@common/message/Message";
-import { findMemberId } from "../../../services/memberApi";
+import { findMemberId } from "../../../api/memberApi";
 
 const maskId = (id) => {
   if (!id) return "";

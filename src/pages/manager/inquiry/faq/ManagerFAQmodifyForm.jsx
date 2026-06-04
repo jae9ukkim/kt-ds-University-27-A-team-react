@@ -4,7 +4,7 @@ import Select from "@common/Select/Select";
 import InputGroup from "@common/inputGroup/InputGroup";
 import Textarea from "@common/textarea/Textarea";
 import Button from "@common/button/Button";
-import { fetchFaqById, updateFaq } from "../../../../services/faqApi";
+import { fetchFaqById, updateFaq } from "../../../../api/faqApi";
 
 const ManagerFAQModifyForm = () => {
   const [categorySelectData, setCategorySelectData] = useState([]);

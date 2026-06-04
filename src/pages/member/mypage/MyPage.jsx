@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import surveyMemberColumns from "../data/surveyMemberColumns";
-import { fetchMySurveys } from "../../../services/surveyApi";
+import { fetchMySurveys } from "../../../api/surveyApi";
 import MemberSurveyList from "../surveyList/MemberSurveyList";
 
 const MyPage = () => {

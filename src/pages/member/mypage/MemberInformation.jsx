@@ -11,7 +11,7 @@ import {
   getMemberInfo,
   updateMemberProfile,
   withdrawMember,
-} from "../../../services/memberApi";
+} from "../../../api/memberApi";
 
 const companyOptions = {
   company: [{ name: "직접 입력" }],
@@ -74,12 +74,10 @@ const MemberInformation = () => {
   }, [dispatch, navigate, token]);
 
   const [company, setCompany] = useState("직접 입력");
-  const [customCompany, setCustomCompany] = useState(
-    userInfo?.user?.company || "",
-  );
+  const [customCompany, setCustomCompany] = useState(userInfo?.company || "");
   const [formData, setFormData] = useState({
-    name: userInfo?.user?.name || "",
-    email: userInfo?.user?.email || "",
+    name: userInfo?.name || "",
+    email: userInfo?.email || "",
   });
 
   // 기존의 회사명만 가져오던 useEffect를 아래와 같이 확장합니다.
@@ -92,12 +90,12 @@ const MemberInformation = () => {
       if (userInfo?.user) {
         // 이름과 이메일 동기화
         setFormData({
-          name: userInfo.user.name || "",
-          email: userInfo.user.email || "",
+          name: userInfo.name || "",
+          email: userInfo.email || "",
         });
 
         // 회사명 동기화
-        const userCompany = userInfo.user.company;
+        const userCompany = userInfo.company;
         if (userCompany) {
           const isExist = companyOptions.company.some(
             (item) => item.name !== "직접 입력" && item.name === userCompany,
@@ -240,7 +238,7 @@ const MemberInformation = () => {
             <InputGroup
               label="아이디"
               type="text"
-              value={userInfo?.user?.id}
+              value={userInfo?.id}
               readOnly={true}
               style={{ backgroundColor: "#f5f5f5", cursor: "not-allowed" }}
             />
@@ -350,7 +348,7 @@ const MemberInformation = () => {
               )}
             </div>
 
-            <div>가입일: {userInfo?.user?.regDt}</div>
+            <div>가입일: {userInfo?.regDt}</div>
           </div>
         </div>
 
