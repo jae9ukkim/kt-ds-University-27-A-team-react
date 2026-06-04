@@ -132,7 +132,8 @@ const Header = () => {
           {isAuthenticated ? (
             <>
               <span className="welcome-text">
-                {userInfo?.name || "사용자"}님 환영합니다!
+                {userInfo?.name || userInfo?.user?.name || "사용자"}님
+                환영합니다!
               </span>
               <button className="btn btn-primary" onClick={logoutHandler}>
                 로그아웃
