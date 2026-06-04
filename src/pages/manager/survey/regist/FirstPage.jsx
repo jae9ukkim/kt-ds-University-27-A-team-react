@@ -1,5 +1,13 @@
 import styles from "./FirstPage.module.css";
+
+import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
+
+import Button from "@common/button/Button.jsx";
+import Message from "@common/message/Message.jsx";
+import Textarea from "@common/textarea/Textarea.jsx";
+import InputGroup from "@common/inputGroup/InputGroup.jsx";
+
 import {
   setEstmTime,
   setSurveyBeginningDate,
@@ -9,12 +17,7 @@ import {
   setSurveyTitle,
   setSurveyUser,
   setViewMode,
-} from "../../../../store/slices/surveySlice.js";
-import Textarea from "../../../../components/common/textarea/Textarea.jsx";
-import InputGroup from "../../../../components/common/inputGroup/InputGroup.jsx";
-import Button from "../../../../components/common/button/Button.jsx";
-import { useState } from "react";
-import Message from "../../../../components/common/message/Message.jsx";
+} from "@slices/surveySlice.js";
 
 /**
  * FirstPage.jsx

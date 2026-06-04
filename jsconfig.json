@@ -2,7 +2,9 @@
   "compilerOptions": {
     "baseUrl": ".",
     "paths": {
-      "@common/*": ["src/components/common/*"]
+      "@common/*": ["src/components/common/*"],
+      "@slices/*": ["src/store/slices/*"],
+      "@api/*": ["src/api/*"]
     }
   },
   "include": ["src"]

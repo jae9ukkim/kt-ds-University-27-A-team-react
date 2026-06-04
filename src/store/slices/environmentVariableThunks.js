@@ -18,7 +18,7 @@ import {
   getParentEnvs,
   updateChildEnv,
   updateParentEnv,
-} from "../../pages/manager/environmentVariable/fetch/envfetch.js";
+} from "@api/envfetch.js";
 
 export const fetchTopVariables = () => async (dispatch) => {
   dispatch(setLoading(true));

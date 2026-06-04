@@ -1,24 +1,25 @@
+import styles from "./VariablePanel.module.css";
+
 import { useDispatch, useSelector } from "react-redux";
+import VariableAction from "./VariableAction.jsx";
+import EnvErrorMessage from "./EnvErrorMessage.jsx";
+import useEnvPanelError from "./useEnvPanelError.js";
+
+import Table from "@common/table/Table.jsx";
+import KeyValueTable from "@common/table/KeyValueTable.jsx";
+import InputGroup from "@common/inputGroup/InputGroup.jsx";
+
 import {
   addTopVariable,
   resetSubVariable,
   selectTopVariable,
   updateEditingTopVariable,
   updateNewTopVariable,
-} from "../../../store/slices/environmentVariableSlice.js";
-import Table from "../../../components/common/table/Table.jsx";
-import KeyValueTable from "../../../components/common/table/KeyValueTable.jsx";
+} from "@slices/environmentVariableSlice.js";
 import {
   createTopVariable,
   saveTopVariable,
-} from "../../../store/slices/environmentVariableThunks.js";
-
-import InputGroup from "../../../components/common/inputGroup/InputGroup.jsx";
-import VariableAction from "./VariableAction.jsx";
-import EnvErrorMessage from "./EnvErrorMessage.jsx";
-import useEnvPanelError from "./useEnvPanelError.js";
-
-import styles from "./VariablePanel.module.css";
+} from "@slices/environmentVariableThunks.js";
 
 /**
  * 환경 변수 관리

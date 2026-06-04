@@ -1,8 +1,10 @@
 import { useDispatch, useSelector } from "react-redux";
-import Table from "../../../../components/common/table/Table.jsx";
-import { maskName } from "../../../../components/common/utils/maskName.js";
-import { setSort } from "../../../../store/slices/participantsSlice.js";
-import Button from "../../../../components/common/button/Button.jsx";
+
+import Table from "@common/table/Table.jsx";
+import Button from "@common/button/Button.jsx";
+import { maskName } from "@common/utils/maskName.js";
+
+import { setSort } from "@slices/participantsSlice.js";
 
 const ParticipantsListMain = () => {
   const dispatch = useDispatch();

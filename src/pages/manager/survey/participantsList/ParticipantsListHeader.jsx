@@ -1,21 +1,24 @@
+import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import InputGroup from "../../../../components/common/inputGroup/InputGroup.jsx";
+
+import {
+  participationOptions,
+  paginationOptions,
+} from "./participantsListOption.js";
+
+import Button from "@common/button/Button.jsx";
+import Select from "@common/Select/Select.jsx";
+import Message from "@common/message/Message.jsx";
+import InputGroup from "@common/inputGroup/InputGroup.jsx";
+import Pagination from "@common/pagination/Pagination.jsx";
+
 import {
   setCompanyFilter,
   setParticipationFilter,
   setCurrentPage,
   runSearch,
   setPageSize,
-} from "../../../../store/slices/participantsSlice.js";
-import Button from "../../../../components/common/button/Button.jsx";
-import Select from "../../../../components/common/Select/Select.jsx";
-import Pagination from "../../../../components/common/pagination/Pagination.jsx";
-import {
-  participationOptions,
-  paginationOptions,
-} from "./participantsListSelectData.js";
-import Message from "../../../../components/common/message/Message.jsx";
-import { useState } from "react";
+} from "@slices/participantsSlice.js";
 
 /**
  * Header 안에 들어갈 내용

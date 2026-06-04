@@ -1,20 +1,21 @@
 import { useDispatch, useSelector } from "react-redux";
+import { useEffect, useRef, useState } from "react";
+import { useNavigate, useParams } from "react-router-dom";
+
 import FirstPage from "../../../pages/manager/survey/regist/FirstPage.jsx";
 import SecondPage from "../../../pages/manager/survey/regist/SecondPage.jsx";
-import { useEffect, useRef, useState } from "react";
+
+import Modal, { InfoModal } from "@common/Modal/Modal.jsx";
+
+import { fetchSurveyDetail, registSurvey } from "@api/surveyFetch.js";
+
 import {
   resetSurveyState,
   setIsSubmitted,
   setSurveyFields,
   setSurveyInfo,
   setViewMode,
-} from "../../../store/slices/surveySlice.js";
-import Modal, { InfoModal } from "../../../components/common/Modal/Modal.jsx";
-import { useNavigate, useParams } from "react-router-dom";
-import {
-  fetchSurveyDetail,
-  registSurvey,
-} from "../../../pages/manager/survey/fetch/surveyFetch.js";
+} from "@slices/surveySlice.js";
 
 /**
  * 설문 등록 메인 컴포넌트

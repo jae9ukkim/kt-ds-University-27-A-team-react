@@ -8,13 +8,10 @@ import {
   setSurveyFields,
   setSurveyInfo,
   setViewMode,
-} from "../../../store/slices/surveySlice.js";
+} from "@slices/surveySlice.js";
 import { useNavigate, useParams } from "react-router-dom";
-import Modal, { InfoModal } from "../../../components/common/Modal/Modal.jsx";
-import {
-  fetchSurveyDetail,
-  updateSurvey,
-} from "../../../pages/manager/survey/fetch/surveyFetch.js";
+import Modal, { InfoModal } from "@common/Modal/Modal.jsx";
+import { fetchSurveyDetail, updateSurvey } from "@api/surveyFetch.js";
 
 /**
  * 설문 등록 메인 컴포넌트

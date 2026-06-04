@@ -1,6 +1,7 @@
 import { useRef } from "react";
-import Button from "../../../components/common/button/Button.jsx";
-import Modal from "../../../components/common/Modal/Modal.jsx";
+
+import Button from "@common/button/Button.jsx";
+import Modal from "@common/Modal/Modal.jsx";
 
 /**
  * 환경 변수 관리

@@ -1,5 +1,14 @@
 import styles from "./SurveyItem.module.css";
+
+import { useRef } from "react";
 import { useDispatch, useSelector } from "react-redux";
+
+import Modal from "@common/Modal/Modal.jsx";
+import Button from "@common/button/Button.jsx";
+import Select from "@common/Select/Select.jsx";
+import Message from "@common/message/Message.jsx";
+import InputGroup from "@common/inputGroup/InputGroup.jsx";
+
 import {
   addSelectOption,
   deleteSelectOption,
@@ -10,13 +19,7 @@ import {
   updateSurvey,
   updateSurveyCategory,
   updateSurveyRequired,
-} from "../../../../store/slices/surveySlice.js";
-import InputGroup from "../../../../components/common/inputGroup/InputGroup.jsx";
-import Button from "../../../../components/common/button/Button.jsx";
-import { useRef } from "react";
-import Modal from "../../../../components/common/Modal/Modal.jsx";
-import Select from "../../../../components/common/Select/Select.jsx";
-import Message from "../../../../components/common/message/Message.jsx";
+} from "@slices/surveySlice.js";
 
 /**
  * SurveyItem.jsx

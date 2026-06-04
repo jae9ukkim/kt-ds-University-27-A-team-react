@@ -2,11 +2,8 @@ import { useEffect, useState } from "react";
 import ParticipantsListHeader from "../../../pages/manager/survey/participantsList/ParticipantsListHeader.jsx";
 import ParticipantsListMain from "../../../pages/manager/survey/participantsList/ParticipantsListMain.jsx";
 import { useDispatch } from "react-redux";
-import { getSurveyParticipants } from "../../../pages/manager/survey/fetch/surveyFetch.js";
-import {
-  setCounts,
-  setMembers,
-} from "../../../store/slices/participantsSlice.js";
+import { getSurveyParticipants } from "@api/surveyFetch.js";
+import { setCounts, setMembers } from "@slices/participantsSlice.js";
 import { useParams } from "react-router-dom";
 
 const SurveyParticipantsListLayout = () => {
