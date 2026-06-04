@@ -70,8 +70,9 @@ const SurveyRegistLayout = () => {
       setModalContents("설문을 저장하시겠습니까?");
       setConfirmHandler(() => async () => {
         const registResult = await registSurvey(surveyInfo, surveyFields);
+
         if (registResult.error) {
-          alert(registResult.error);
+          alert(registResult.error[0].defaultMessage);
           return;
         }
         setModalTitle("저장결과");

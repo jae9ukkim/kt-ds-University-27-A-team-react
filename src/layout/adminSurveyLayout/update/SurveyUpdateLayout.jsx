@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 
 import {
   resetSurveyState,
+  setIsSubmitted,
   setSurveyFields,
   setSurveyInfo,
   setViewMode,
@@ -32,6 +33,7 @@ const SurveyUpdateLayout = () => {
   const [modalTitle, setModalTitle] = useState();
   const [modalContents, setModalContents] = useState();
   const [confirmHandler, setConfirmHandler] = useState();
+  const [infoConfirmHandler, setInfoConfirmHandler] = useState();
   const userInfo = useSelector((state) => state.user.userInfo);
   const surveyInfo = useSelector((state) => state.survey.surveyInfo);
   const surveyFields = useSelector((state) => state.survey.surveyFields);
@@ -52,6 +54,11 @@ const SurveyUpdateLayout = () => {
   }, [surveyId, surveyType]);
 
   const onClickSaveHandler = () => {
+    if (checkValidation()) {
+      setModalContents("설문을 완성해 주세요");
+      infoModalRef.current.showModal();
+      return;
+    }
     setModalTitle("설문저장");
     setModalContents("설문을 저장하시겠습니까?");
     setConfirmHandler(() => async () => {
@@ -61,17 +68,17 @@ const SurveyUpdateLayout = () => {
         surveyFields,
       );
       if (updateResult.error) {
-        alert(updateResult.error);
+        alert(updateResult.error[0].defaultMessage);
         return;
       }
       setModalTitle("저장결과");
 
       if (!updateResult.result) {
         setModalContents("저장에 실패했습니다");
-        setConfirmHandler(() => infoModalRef.current.close);
+        setInfoConfirmHandler(() => infoModalRef.current.close);
       } else {
         setModalContents("저장에 성공했습니다");
-        setConfirmHandler(() => () => {
+        setInfoConfirmHandler(() => () => {
           infoModalRef.current.close();
           // slice 초기화
           dispatch(resetSurveyState());
@@ -81,6 +88,37 @@ const SurveyUpdateLayout = () => {
       infoModalRef.current.showModal();
     });
     modalRef.current.showModal();
+  };
+
+  const checkValidation = () => {
+    dispatch(setIsSubmitted());
+    return hasEmptyState(surveyInfo) || hasEmptyState(surveyFields);
+  };
+
+  const hasEmptyState = (data) => {
+    if (data === null || data === undefined) {
+      return true;
+    }
+
+    if (typeof data === "string") {
+      return data.trim() === "";
+    }
+
+    if (typeof data === "number" || typeof data === "boolean") {
+      return false;
+    }
+
+    if (Array.isArray(data)) {
+      return data.some((item) => hasEmptyState(item));
+    }
+
+    if (typeof data === "object" && data !== null) {
+      return Object.entries(data)
+        .filter(([key, value]) => key !== "srvyId" && key !== "answers")
+        .some(([key, value]) => hasEmptyState(value));
+    }
+
+    return false;
   };
 
   return (
@@ -95,7 +133,7 @@ const SurveyUpdateLayout = () => {
       <InfoModal
         dialogRef={infoModalRef}
         title={modalTitle}
-        onConfirm={confirmHandler}
+        onConfirm={infoConfirmHandler}
       >
         <div>{modalContents}</div>
       </InfoModal>

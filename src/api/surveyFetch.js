@@ -22,7 +22,12 @@ export const registSurvey = async (surveyInfo, surveyFields) => {
         surveys: null,
         pagination: {},
       },
-      error: "서비스가 잠시 중단되었습니다. 잠시 후 다시 시도해주세요.",
+      error: [
+        {
+          defaultMessage:
+            "서비스가 잠시 중단되었습니다. 잠시 후 다시 시도해주세요.",
+        },
+      ],
     };
   }
 };
@@ -52,7 +57,12 @@ export const updateSurvey = async (userInfo, surveyInfo, surveyFields) => {
         surveys: null,
         pagination: {},
       },
-      error: "서비스가 잠시 중단되었습니다. 잠시 후 다시 시도해주세요.",
+      error: [
+        {
+          defaultMessage:
+            "서비스가 잠시 중단되었습니다. 잠시 후 다시 시도해주세요.",
+        },
+      ],
     };
   }
 };
