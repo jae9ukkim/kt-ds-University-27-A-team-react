@@ -2,9 +2,9 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { loginSuccess } from "../../../store/slices/userSlice";
 import { useDispatch } from "react-redux";
-import InputGroup from "../../../components/common/inputGroup/InputGroup";
-import Message from "../../../components/common/message/Message";
-import Button from "../../../components/common/button/Button";
+import InputGroup from "@common/inputGroup/InputGroup";
+import Message from "@common/message/Message";
+import Button from "@common/button/Button";
 
 const Login = () => {
   const [id, setId] = useState("");
