@@ -50,6 +50,7 @@ import MemberDetail from "../pages/manager/detail/MemberDetail.jsx";
 import LoginHistory from "../pages/manager/history/LoginHistory.jsx";
 import CheckPwd from "../pages/manager/mypage/CheckPwd.jsx";
 import ManagerMyPage from "../pages/manager/mypage/ManagerMyPage.jsx";
+import AutoLogin from "../pages/member/login/AutoLogin.jsx";
 
 const MainRouter = () => {
   const router = createBrowserRouter([
@@ -60,6 +61,7 @@ const MainRouter = () => {
       children: [
         { index: true, element: <Main /> }, // 메인 페이지
         { path: "login", element: <Login /> }, // 로그인 페이지
+        { path: "alsvy/survey/:surveyId", element: <AutoLogin /> }, // 자동 로그인 전용 페이지
         { path: "signup", element: <Signup /> }, // 회원가입 페이지
         { path: "change-password/:token", element: <OTUChangePassword /> }, // 비밀번호 변경 페이지
         {
@@ -94,7 +96,7 @@ const MainRouter = () => {
                   element: <SurveyMainLayout />, // 사이드바 있는 영역
                   children: [
                     { index: true, element: <SurveyPage /> }, // 설문 조회
-                    { path: "type/:type", element: <SurveyPage /> }, // 만족도 조사, 사전/사후 설문 (type: satisfaction, pre-post
+                    { path: "type/:type", element: <SurveyPage /> }, // 만족 조사, 사전/사후 설문 (type: satisfaction, pre-post
                   ],
                 },
 

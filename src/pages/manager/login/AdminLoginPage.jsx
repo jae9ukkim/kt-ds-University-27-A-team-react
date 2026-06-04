@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
-import { loginSuccess } from "../../../store/slices/userSlice";
+import { loginSuccess } from "@slices/userSlice";
 
-import InputGroup from "../../../components/common/inputGroup/InputGroup";
-import Message from "../../../components/common/message/Message";
-import Button from "../../../components/common/button/Button";
-import NotFoundPage from "../../../components/common/error/NotFoundPage";
+import InputGroup from "@common/inputGroup/InputGroup";
+import Message from "@common/message/Message";
+import Button from "@common/button/Button";
+import NotFoundPage from "@common/error/NotFoundPage";
 
 
 /**
@@ -65,12 +65,10 @@ const AdminLoginPage = () => {
             },
             body: JSON.stringify({ id: adminId, pwd: adminPassword }),
         });
-        console.log("API 응답:", response);
         const userResult = await response.json();
-        console.log("로그인 성공:", userResult);
         if (userResult.error) {
-            console.log("구라임 ", userResult.error);
             setResError(userResult.error);
+
             setLoading(false);
             return;
         }
@@ -82,11 +80,8 @@ const AdminLoginPage = () => {
         localStorage.setItem("accessToken", userResult.token);
         setLoading(false);
 
-
-
         dispatch(loginSuccess(userResult));
         navigate("/");
-
     };
     return (
         pageLoad

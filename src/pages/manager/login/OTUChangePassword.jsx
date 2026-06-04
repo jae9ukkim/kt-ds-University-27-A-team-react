@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 import { useParams } from 'react-router-dom';
-import NotFoundPage from "../../../components/common/error/NotFoundPage";
-import Message from "../../../components/common/message/Message";
-import Button from "../../../components/common/button/Button";
-import InputGroup from "../../../components/common/inputGroup/InputGroup";
+import NotFoundPage from "@common/error/NotFoundPage";
+import Message from "@common/message/Message";
+import Button from "@common/button/Button";
+import InputGroup from "@common/inputGroup/InputGroup";
 
 const OTUChangePassword = () => {
     // Local Storage에   accessToken 값만 있으면 인증이 되었다 보니까

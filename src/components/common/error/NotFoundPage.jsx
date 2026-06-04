@@ -13,7 +13,6 @@ const NotFoundPage = () => {
           <p>3. 잘못된 요청</p>
         </div>
 
-
       </div>
     </div>
   );
