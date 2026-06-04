@@ -1,50 +1,22 @@
 import styles from "../listAll/ListMember.module.css";
-import { Link } from "react-router-dom";
-import Button from "../../../components/common/button/Button.jsx";
-import Table from "../../../components/common/table/Table.jsx";
-import Select from "../../../components/common/Select/Select.jsx";
-import Pagination from "../../../components/common/pagination/Pagination.jsx";
+import Button from "@common/button/Button.jsx";
+import Table from "@common/table/Table.jsx";
+import Select from "@common/Select/Select.jsx";
+import Pagination from "@common/pagination/Pagination.jsx";
 import { useEffect, useRef, useState } from "react";
-import InputGroup from "../../../components/common/inputGroup/InputGroup.jsx";
+import InputGroup from "@common/inputGroup/InputGroup.jsx";
 import {
   fetchMemberList,
   resetMemberPassword,
   selectDeleteMember,
   downloadMemberExcel,
-} from "../fetch/fetch.js";
-import Modal, { InfoModal } from "../../../components/common/Modal/Modal.jsx";
-
-const getStatusClass = (status) => {
-  switch (status) {
-    case "Y":
-      return "progress";
-    case "N":
-      return "wait";
-    default:
-      return "expired";
-  }
-};
-
-const selectOptionData = [
-  { name: "10개씩보기", value: "10" },
-  { name: "30개씩보기", value: "30" },
-  { name: "50개씩보기", value: "50" },
-  { name: "100개씩보기", value: "100" },
-];
-const selectOptionData2 = [
-  {
-    name: "계정상태 전체보기",
-    value: "",
-  },
-  {
-    name: "사용중인 계정만 보기",
-    value: "N",
-  },
-  {
-    name: "잠긴계정만 보기",
-    value: "Y",
-  },
-];
+} from "@api/managerFetch.js";
+import Modal, { InfoModal } from "@common/Modal/Modal.jsx";
+import {
+  MEMBER_SELECT_OPTION_DATA,
+  MEMBER_SELECT_OPTION_DATA2,
+} from "../../../utils/managerListConstants.js";
+import { getMemberTableHeaders } from "./MemberListColumn.jsx";
 
 const AccountMemberList = () => {
   const [members, setMembers] = useState([]);
@@ -62,7 +34,9 @@ const AccountMemberList = () => {
 
   const itemPerPage = pagination?.listSize || pageSelectCount;
   const currentData = members;
+
   console.log(currentData);
+
   const dialogRef = useRef();
   const passwordResetModalRef = useRef();
   const passwordModalRef = useRef();
@@ -85,6 +59,7 @@ const AccountMemberList = () => {
       [name]: value,
     }));
   };
+
   const loadMembers = async (page = curPage) => {
     const data = await fetchMemberList(page - 1, pageSelectCount, search);
 
@@ -99,6 +74,7 @@ const AccountMemberList = () => {
   useEffect(() => {
     loadMembers();
   }, [curPage, pageSelectCount, search.blockYn]);
+
   const onPageChangeHandler = (pageNo) => {
     setCurPage(pageNo);
     setSelectedId([]);
@@ -147,6 +123,7 @@ const AccountMemberList = () => {
       setPagination(data.pagination);
     }
   };
+
   const handleExcelDownload = async () => {
     await downloadMemberExcel({
       pageNo: curPage - 1,
@@ -154,6 +131,7 @@ const AccountMemberList = () => {
       search,
     });
   };
+
   const handleStateChange = () => {
     if (selectedId.length === 0) {
       alert("계정을 선택하세요.");
@@ -202,6 +180,7 @@ const AccountMemberList = () => {
         selectedId,
         passwordResetComment,
       );
+
       const resultList = Array.isArray(result) ? result : result.result || [];
 
       setResetPasswordData(resultList);
@@ -237,110 +216,25 @@ const AccountMemberList = () => {
 
     alert("전체 복사 완료");
   };
+
   const getMemberIdByUuid = (uuid) => {
     const member = members.find((m) => m.uuid === uuid);
     return member ? member.id : uuid;
   };
-  // const data = datas[name];
 
-  // if (!data) {
-  //   return <h1>데이터 없음</h1>;
-  // }
-
-  const userTableHeaders = [
-    {
-      header: (
-        <input
-          type="checkbox"
-          checked={isAllSelected}
-          onChange={(e) => {
-            if (e.target.checked) {
-              setIsAllSelected(true);
-              setSelectedId(currentData.map((m) => m.uuid));
-            } else {
-              setIsAllSelected(false);
-              setSelectedId([]);
-            }
-          }}
-        />
-      ),
-      key: "checkboxAll",
-      render: (item) => (
-        <input
-          type="checkbox"
-          checked={selectedId.includes(item.uuid)}
-          onChange={(e) => {
-            if (e.target.checked) {
-              setSelectedId((prev) =>
-                prev.includes(item.uuid) ? prev : [...prev, item.uuid],
-              );
-            } else {
-              setSelectedId((prev) =>
-                prev.filter((uuid) => uuid !== item.uuid),
-              );
-              setIsAllSelected(false);
-            }
-          }}
-        />
-      ),
-    },
-    {
-      header: "번호",
-      key: "count",
-    },
-    {
-      header: "아이디",
-      key: "displayId",
-    },
-    {
-      header: "회사명",
-      key: "company",
-    },
-    {
-      header: "생성일",
-      key: "regDt",
-    },
-    {
-      header: "이메일인증 유/무",
-      key: "emailAccYn",
-      render: (item, tableStyles) => (
-        <span
-          className={`${tableStyles.emailAccYn} ${
-            tableStyles[getStatusClass(item.emailAccYn)]
-          }`}
-        >
-          {item.emailAccYn}
-        </span>
-      ),
-    },
-    {
-      header: "이름",
-      key: "name",
-      render: (item, tableStyles) => (
-        <Link to={`/memberDetail/${item.id}`} className={tableStyles.titleLink}>
-          {item.name}
-        </Link>
-      ),
-    },
-    {
-      header: "계정잠금상태",
-      key: "blockYn",
-      render: (item, tableStyles) => (
-        <span
-          className={`${tableStyles.status} ${
-            tableStyles[getStatusClass(item.blockYn)]
-          }`}
-        >
-          {item.blockYn}
-        </span>
-      ),
-    },
-  ];
+  const userTableHeaders = getMemberTableHeaders({
+    isAllSelected,
+    setIsAllSelected,
+    selectedId,
+    setSelectedId,
+    currentData,
+  });
 
   return (
     <>
       <div className={styles.wrapper}>
         <h1 className={styles.alignCenter}>사용자계정 목록</h1>
+
         <div className={styles.frameItem}>
           <div className={styles.frameItemRow}>
             <div className={styles.frameItem}>
@@ -352,6 +246,7 @@ const AccountMemberList = () => {
                 placeholder="아이디입력"
               />
             </div>
+
             <div className={styles.frameItem}>
               <div className={styles.label}>회사명</div>
               <InputGroup
@@ -362,6 +257,7 @@ const AccountMemberList = () => {
               />
             </div>
           </div>
+
           <div className={styles.frameItemRow}>
             <div className={styles.frameItem}>
               <div className={styles.label}>이름</div>
@@ -372,6 +268,7 @@ const AccountMemberList = () => {
                 placeholder="이름입력"
               />
             </div>
+
             <div className={styles.frameItem}>
               <div className={styles.label}>이메일</div>
               <InputGroup
@@ -382,6 +279,7 @@ const AccountMemberList = () => {
               />
             </div>
           </div>
+
           <div className={styles.frameItemRow}>
             <div className={styles.frameItem}>
               <div className={styles.label}>시작일</div>
@@ -392,6 +290,7 @@ const AccountMemberList = () => {
                 onChange={handleChange2}
               />
             </div>
+
             <div className={styles.frameItem}>
               <div className={styles.label}>종료일</div>
               <InputGroup
@@ -403,17 +302,20 @@ const AccountMemberList = () => {
             </div>
           </div>
         </div>
+
         <div className={styles.frameItemRowButton}>
           <Button text="검색" variant="primary" onClick={handleSearch} />
         </div>
+
         <div className={styles.selectBox}>
           <Select
-            options={selectOptionData}
+            options={MEMBER_SELECT_OPTION_DATA}
             variant="cancel"
             onChange={handleChange}
           />
+
           <Select
-            options={selectOptionData2}
+            options={MEMBER_SELECT_OPTION_DATA2}
             variant="cancel"
             onChange={(e) => {
               setSearch((prev) => ({
@@ -462,13 +364,14 @@ const AccountMemberList = () => {
             </div>
           </div>
         </div>
+
         <Table
           columns={userTableHeaders}
           data={currentData.map((item, index) => ({
             ...item,
 
             displayId: item.id,
-            //id : - 로 초기화해서 페이징 NO가 깨진다..
+            // id : - 로 초기화해서 페이징 NO가 깨진다..
             id: item.uuid || `${item.id}-${curPage}-${index}`,
 
             count: (curPage - 1) * itemPerPage + index + 1,

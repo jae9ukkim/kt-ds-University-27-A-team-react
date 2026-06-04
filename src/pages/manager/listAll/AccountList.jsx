@@ -1,63 +1,23 @@
 import styles from "../listAll/List.module.css";
-import { Link } from "react-router-dom";
-import Button from "../../../components/common/button/Button.jsx";
-import Table from "../../../components/common/table/Table.jsx";
-import Select from "../../../components/common/Select/Select.jsx";
-import Pagination from "../../../components/common/pagination/Pagination.jsx";
+import Button from "@common/button/Button.jsx";
+import Table from "@common/table/Table.jsx";
+import Select from "@common/Select/Select.jsx";
+import Pagination from "@common/pagination/Pagination.jsx";
 import { useEffect, useRef, useState } from "react";
-import InputGroup from "../../../components/common/inputGroup/InputGroup.jsx";
+import InputGroup from "@common/inputGroup/InputGroup.jsx";
 import {
   fetchManagerList,
   resetManagerPassword,
   stateChangeManagers,
   downloadManagerExcel,
-} from "../fetch/fetch.js";
+} from "@api/managerFetch.js";
 import SearchInputBox from "./SearchInputBox.jsx";
-import Modal, { InfoModal } from "../../../components/common/Modal/Modal.jsx";
-const getStatusClass = (status) => {
-  switch (status) {
-    case "Y":
-      return "progress"; // 진행중 스타일
-    case "N":
-      return "wait"; // 대기 스타일
-    case "로그인성공":
-      return "complete"; // 완료 스타일
-    default:
-      return "expired"; // 종료 스타일
-  }
-};
-const selectOptionData = [
-  {
-    name: "10개씩보기",
-    value: "10",
-  },
-  {
-    name: "30개씩보기",
-    value: "30",
-  },
-  {
-    name: "50개씩보기",
-    value: "50",
-  },
-  {
-    name: "100개씩보기",
-    value: "100",
-  },
-];
-const selectOptionData2 = [
-  {
-    name: "계정상태 전체보기",
-    value: "",
-  },
-  {
-    name: "사용중인 계정만 보기",
-    value: "Y",
-  },
-  {
-    name: "잠긴계정만 보기",
-    value: "N",
-  },
-];
+import Modal, { InfoModal } from "@common/Modal/Modal.jsx";
+import {
+  SELECT_OPTION_DATA,
+  SELECT_OPTION_DATA2,
+} from "../../../utils/managerListConstants.js";
+import { getManagerTableHeaders } from "./ManagerListColumn.jsx";
 
 const AccountList = () => {
   const [managers, setManagers] = useState([]);
@@ -80,10 +40,12 @@ const AccountList = () => {
   const startIndex = (currentPage - 1) * itemPerPage;
   const currentData = managers.slice(startIndex, startIndex + itemPerPage);
   const [passwordResetComment, setPasswordResetComment] = useState("");
+
   console.log(currentData);
 
   const dialogRef = useRef();
   const passwordResetModalRef = useRef();
+
   const submitPasswordReset = async () => {
     if (!passwordResetComment.trim()) {
       alert("변경 사유를 입력해주세요.");
@@ -95,6 +57,7 @@ const AccountList = () => {
         selectedId,
         passwordResetComment,
       );
+
       setResetPasswordData(result);
 
       passwordModalRef.current.showModal();
@@ -113,9 +76,11 @@ const AccountList = () => {
       alert("비활성화할 계정을 선택하세요.");
       return;
     }
+
     // 모달 열기
     dialogRef.current.showModal();
   };
+
   const handlePasswordReset = () => {
     if (selectedId.length === 0) {
       alert("계정을 선택하세요.");
@@ -124,6 +89,7 @@ const AccountList = () => {
 
     passwordResetModalRef.current.showModal();
   };
+
   const handleCopyPassword = async (id, password) => {
     try {
       await navigator.clipboard.writeText(password);
@@ -133,6 +99,7 @@ const AccountList = () => {
       alert("복사 실패");
     }
   };
+
   const handleCopyAll = async () => {
     const text = resetPasswordData
       .map((item) => `${item.id} : ${item.resetPassword}`)
@@ -142,11 +109,13 @@ const AccountList = () => {
 
     alert("전체 복사 완료");
   };
+
   const modalStateChange = async () => {
     if (selectedId.length === 0) {
       alert("비활성화할 계정을 선택하세요.");
       return;
     }
+
     if (!modalInputComment.trim()) {
       alert("변경 사유를 입력해주세요.");
       return;
@@ -174,6 +143,7 @@ const AccountList = () => {
       setSelectedId([]);
     }
   };
+
   const handleChange = (e) => {
     setPageSelectCount(Number(e.target.value));
   };
@@ -202,6 +172,7 @@ const AccountList = () => {
       setPagination(data.pagination);
     }
   };
+
   useEffect(() => {
     const fetchData = async () => {
       await loadManagers();
@@ -219,6 +190,7 @@ const AccountList = () => {
       state,
     });
   };
+
   const handleStatusChange = (value) => {
     setSearchType(value);
   };
@@ -248,6 +220,7 @@ const AccountList = () => {
       const confirmed = window.confirm(
         "검색 결과가 없습니다. 전체 리스트를 다시 불러올까요?",
       );
+
       if (confirmed) {
         const defaultData = await fetchManagerList(
           0,
@@ -256,6 +229,7 @@ const AccountList = () => {
           "",
           "",
         );
+
         setManagers(defaultData.result.result);
         setPagination(defaultData.pagination);
       }
@@ -265,122 +239,20 @@ const AccountList = () => {
       setPagination(data.pagination);
     }
   };
+
   // const data = datas[name];
   // if (!data) {
   //   return <h1>데이터 없음</h1>;
   // }
 
-  const managertTableHeaders = [
-    {
-      header: (
-        <input
-          type="checkbox"
-          checked={isAllSelected}
-          onChange={(e) => {
-            if (e.target.checked) {
-              // 전체 선택은 상태 검사 없이 그냥 가능하게 둠
-              setIsAllSelected(true);
-              setSelectedId(currentData.map((m) => m.id));
-            } else {
-              setIsAllSelected(false);
-              setSelectedId([]);
-            }
-          }}
-        />
-      ),
-      key: "checkboxAll",
-      render: (item) => (
-        <input
-          type="checkbox"
-          checked={selectedId.includes(item.id)}
-          onChange={(e) => {
-            if (e.target.checked) {
-              // 개별 선택 시 상태 비교
-              if (selectedId.length > 0) {
-                const firstSelected = managers.find(
-                  (m) => m.id === selectedId[0],
-                );
-                if (firstSelected && firstSelected.state !== item.state) {
-                  alert("상태가 같은 계정만 선택할 수 있습니다.");
-                  return; // 선택 취소
-                }
-              }
-
-              const newSelected = [...selectedId, item.id];
-              setSelectedId(newSelected);
-              if (newSelected.length === currentData.length) {
-                setIsAllSelected(true);
-              }
-            } else {
-              const newSelected = selectedId.filter((id) => id !== item.id);
-              setSelectedId(newSelected);
-              setIsAllSelected(false);
-            }
-          }}
-        />
-      ),
-    },
-    {
-      header: "번호",
-      key: "count",
-    },
-    {
-      header: "아이디",
-      key: "id",
-    },
-    {
-      header: "이메일",
-      key: "managerEmail",
-    },
-    {
-      header: "이름",
-      key: "name",
-
-      render: (item, tableStyles) => (
-        <Link
-          to={`/managerDetail/${item.uuid}`}
-          className={tableStyles.titleLink}
-        >
-          {item.name}
-        </Link>
-      ),
-    },
-
-    {
-      header: "등록일",
-      key: "crtDt",
-    },
-    {
-      header: "잠김상태",
-      key: "blockYn",
-    },
-    {
-      header: "비밀번호 실패횟수",
-      key: "lgnFailCnt",
-    },
-    {
-      header: "활성화상태",
-      key: "state",
-      render: (item, tableStyles) => (
-        <span
-          className={`${tableStyles.status} ${tableStyles[getStatusClass(item.state)]}`}
-        >
-          {item.state}
-        </span>
-      ),
-    },
-    {
-      header: "활성화 코멘트",
-      key: "stateComment",
-      render: (item, tableStyles) => (
-        <span
-          className={`${tableStyles.status} ${tableStyles[getStatusClass(item.stateComment)]}`}
-        >
-          {item.stateComment}
-        </span>
-      ),
-    },
-  ];
+  const managertTableHeaders = getManagerTableHeaders({
+    isAllSelected,
+    setIsAllSelected,
+    selectedId,
+    setSelectedId,
+    currentData,
+    managers,
+  });
 
   return (
     <>
@@ -403,6 +275,7 @@ const AccountList = () => {
               >
                 활성화/비활성화
               </button>
+
               <button
                 className={`${styles.btn} ${styles.btnPrimary}`}
                 onClick={handlePasswordReset}
@@ -418,17 +291,19 @@ const AccountList = () => {
               선택옵션
             </button>
           )}
+
           <div className={styles.searchBoxs}>
             <div className={styles.selectBox}>
               <Select
-                options={selectOptionData}
+                options={SELECT_OPTION_DATA}
                 variant="cancel"
                 onChange={handleChange}
               />
             </div>
+
             <div className={styles.selectBox}>
               <Select
-                options={selectOptionData2}
+                options={SELECT_OPTION_DATA2}
                 variant="cancel"
                 onChange={(e) => {
                   setState(e.target.value);
@@ -436,6 +311,7 @@ const AccountList = () => {
                 }}
               />
             </div>
+
             {/* 오른쪽: 검색 */}
             <div className={styles.rightArea}>
               {/* 검색 */}
@@ -449,6 +325,7 @@ const AccountList = () => {
             </div>
           </div>
         </div>
+
         <Table
           columns={managertTableHeaders}
           data={currentData.map((item, index) => ({
@@ -456,6 +333,7 @@ const AccountList = () => {
             count: (curPage - 1) * itemPerPage + index + 1,
           }))}
         />
+
         <div className={styles.pagination}>
           <Pagination
             totalItems={pagination?.pageCount * pagination.pageCountInGroup}
@@ -473,6 +351,7 @@ const AccountList = () => {
           />
         </div>
       </div>
+
       <Modal
         dialogRef={dialogRef}
         title="계정 비활성화"
@@ -496,6 +375,7 @@ const AccountList = () => {
           placeholder="사유를 입력해주세요"
         />
       </Modal>
+
       <Modal
         dialogRef={passwordResetModalRef}
         title="비밀번호 초기화"
@@ -518,6 +398,7 @@ const AccountList = () => {
           placeholder="사유를 입력해주세요"
         />
       </Modal>
+
       <InfoModal
         dialogRef={passwordModalRef}
         title="초기화 비밀번호"
@@ -558,4 +439,5 @@ const AccountList = () => {
     </>
   );
 };
+
 export default AccountList;
