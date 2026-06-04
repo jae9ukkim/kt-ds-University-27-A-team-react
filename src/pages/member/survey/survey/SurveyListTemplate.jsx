@@ -1,6 +1,6 @@
 import { useMemo } from "react";
-import Pagination from "../../../../components/common/pagination/Pagination";
-import Table from "../../../../components/common/table/Table";
+import Pagination from "@common/pagination/Pagination";
+import Table from "@common/table/Table";
 import styles from "./SurveyListTemplate.module.css";
 import SearchBox from "../searchBox/SearchBox";
 import { useDispatch, useSelector } from "react-redux";
@@ -9,7 +9,7 @@ import {
   setSearchKeyword,
   runSearch,
   setCurrentPage,
-} from "../../../../store/slices/surveyListSlice";
+} from "@slices/surveyListSlice";
 
 // 설문 공통 컴포넌트
 const SurveyListTemplate = ({ title, description, columns, data }) => {

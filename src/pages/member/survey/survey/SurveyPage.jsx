@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import SurveyListTemplate from "./SurveyListTemplate";
-import { fetchSurveys } from "../../../../api/fetchSurveys";
+import { fetchSurveys } from "@api/SurveysMemberfetch";
 import surveyColumns, { getDisplayStatus } from "../data/surveyColumns";
 
 // 페이지별 설정값

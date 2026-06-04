@@ -2,10 +2,10 @@ import { useNavigate, useParams } from "react-router-dom";
 import SurveyQuestionLayout from "../../../../layout/memberSurveyLayout/surveyQuestionLayout/SurveyQuestionLayout";
 import SurveyDetailLayout from "../../../../layout/memberSurveyLayout/surveyDetailLayout/SurveyDetailLayout";
 import SurveyProgress from "./SurveyProgress";
-import Button from "../../../../components/common/button/Button";
-import InputGroup from "../../../../components/common/inputGroup/InputGroup";
-import Textarea from "../../../../components/common/textarea/Textarea";
-import Modal from "../../../../components/common/Modal/Modal";
+import Button from "@common/button/Button";
+import InputGroup from "@common/inputGroup/InputGroup";
+import Textarea from "@common/textarea/Textarea";
+import Modal from "@common/Modal/Modal";
 
 // hooks
 import { useSurvey } from "../../../../hooks/useSurvey";
