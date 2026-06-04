@@ -1,8 +1,8 @@
 import { useNavigate, useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
-import Table from "../../../../components/common/table/Table";
-import Textarea from "../../../../components/common/textarea/Textarea";
-import Button from "../../../../components/common/button/Button";
+import Table from "@common/table/Table";
+import Textarea from "@common/textarea/Textarea";
+import Button from "@common/button/Button";
 const box = {
   border: "1px solid #dde1e7",
   borderRadius: "8px",
@@ -126,11 +126,17 @@ const ManagerInquiryDetailPage = () => {
   ];
 
   const onAnswerHandler = async () => {
+    if (!answerContent || answerContent.trim() === "") {
+      alert("답변을 입력해주세요.");
+      return;
+    }
+
     if (!token) {
       alert("로그인이 필요한 서비스입니다. 다시 로그인해주세요.");
       navigate("/login");
       return;
     }
+
     try {
       const formData = new URLSearchParams();
       formData.append("answerContent", answerContent);

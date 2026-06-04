@@ -1,15 +1,15 @@
 import { useNavigate } from "react-router-dom";
 import { useState, useRef, useEffect, useMemo } from "react";
-import Button from "../../../../components/common/button/Button";
-import Select from "../../../../components/common/Select/Select";
-import Table from "../../../../components/common/table/Table";
-import Modal from "../../../../components/common/Modal/Modal";
-import InputGroup from "../../../../components/common/inputGroup/InputGroup";
-import Pagination from "../../../../components/common/Pagination/Pagination"; // 추가
+import Button from "@common/button/Button";
+import Select from "@common/Select/Select";
+import Table from "@common/table/Table";
+import Modal from "@common/Modal/Modal";
+import InputGroup from "@common/inputGroup/InputGroup";
+import Pagination from "@common/Pagination/Pagination"; // 추가
 
 const ITEM_PER_PAGE = 10;
 
-const ManagerFAQList = () => {
+const ManagerFaqList = () => {
   const navigate = useNavigate();
 
   const [selectedCategory, setSelectedCategory] = useState("");
@@ -463,4 +463,4 @@ const ManagerFAQList = () => {
   );
 };
 
-export default ManagerFAQList;
+export default ManagerFaqList;

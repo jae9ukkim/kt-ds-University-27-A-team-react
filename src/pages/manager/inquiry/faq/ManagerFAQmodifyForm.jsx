@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import Select from "../../../../components/common/Select/Select";
-import InputGroup from "../../../../components/common/inputGroup/InputGroup";
-import Textarea from "../../../../components/common/textarea/Textarea";
-import Button from "../../../../components/common/button/Button";
+import Select from "@common/Select/Select";
+import InputGroup from "@common/inputGroup/InputGroup";
+import Textarea from "@common/textarea/Textarea";
+import Button from "@common/button/Button";
 
-const ManagerFAQmodifyForm = () => {
+const ManagerFaqModifyForm = () => {
   const [categorySelectData, setCategorySelectData] = useState([]);
 
   useEffect(() => {
@@ -124,4 +124,4 @@ const ManagerFAQmodifyForm = () => {
   );
 };
 
-export default ManagerFAQmodifyForm;
+export default ManagerFaqModifyForm;

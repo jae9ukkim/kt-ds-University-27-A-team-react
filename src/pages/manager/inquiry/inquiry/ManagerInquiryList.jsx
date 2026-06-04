@@ -1,10 +1,10 @@
 import { useState, useMemo, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import styles from "./ManagerInquiryList.module.css";
-import Select from "../../../../components/common/Select/Select";
-import InputGroup from "../../../../components/common/inputGroup/InputGroup";
-import Table from "../../../../components/common/table/Table";
-import Pagination from "../../../../components/common/Pagination/Pagination";
+import Select from "@common/Select/Select";
+import InputGroup from "@common/inputGroup/InputGroup";
+import Table from "@common/table/Table";
+import Pagination from "@common/Pagination/Pagination";
 
 const ITEM_PER_PAGE = 10;
 

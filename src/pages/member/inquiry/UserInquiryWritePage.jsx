@@ -1,40 +1,22 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import InputGroup from "../../../components/common/inputGroup/InputGroup";
-import Select from "../../../components/common/Select/Select";
-import Textarea from "../../../components/common/textarea/Textarea";
-import Button from "../../../components/common/button/Button";
+import { useDispatch, useSelector } from "react-redux";
+
+import {
+  fetchInquiryCategories,
+  createInquiryThunk,
+} from "@slices/inquirySlice";
+
+import InputGroup from "@common/inputGroup/InputGroup";
+import Select from "@common/Select/Select";
+import Textarea from "@common/textarea/Textarea";
+import Button from "@common/button/Button";
 
 const UserInquiryWritePage = () => {
-  const [categorySelectData, setCategorySelectData] = useState([]);
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
 
-  useEffect(() => {
-    const fetchCategories = async () => {
-      const token = localStorage.getItem("accessToken");
-      try {
-        const response = await fetch(
-          "http://localhost:8080/api/manager/prnt-env/200/chld-env",
-          { headers: { Authorization: token } },
-        );
-        const data = await response.json();
-        const categories = data.result?.result ?? [];
-        setCategorySelectData(
-          // 기본데이터 값을 입력해주세요 추가
-          [
-            { name: "문의 분야를 선택해주세요" },
-            ...categories.map((cat) => ({
-              value: cat.envVarId,
-              name: cat.envVarName,
-            })),
-          ],
-        );
-        console.log("카테고리 조회 성공:", categories);
-      } catch (err) {
-        console.error("분야 목록 조회 실패:", err);
-      }
-    };
-    fetchCategories();
-  }, []);
+  const { categories } = useSelector((state) => state.inquiry);
 
   const [formData, setFormData] = useState({
     envVarId: "",
@@ -42,8 +24,12 @@ const UserInquiryWritePage = () => {
     content: "",
   });
   const [files, setFiles] = useState([]);
-  const navigate = useNavigate();
 
+  useEffect(() => {
+    dispatch(fetchInquiryCategories());
+  }, [dispatch]);
+
+  // 파일 추가
   const handleFileChange = (e) => {
     const selected = Array.from(e.target.files);
     setFiles((prev) => [...prev, ...selected]);
@@ -58,7 +44,7 @@ const UserInquiryWritePage = () => {
     const token = localStorage.getItem("accessToken");
 
     if (!token) {
-      alert("로그인이 필요한 서비스입니다. 다시 로그인해주세요.");
+      alert("로그인이 필요한 서비스입니다. 다시 로그인해주세요.!!!!");
       navigate("/login");
       return;
     }
@@ -68,68 +54,83 @@ const UserInquiryWritePage = () => {
       return;
     }
 
-    const result = new FormData();
-    result.append("envVarId", formData.envVarId);
-    result.append("title", formData.title);
-    result.append("content", formData.content);
-    files.forEach((file) => result.append("attachFile", file));
+    if (!formData.title.trim()) {
+      alert("제목을 입력해주세요.");
+      return;
+    }
 
-    console.log(result);
+    if (!formData.content.trim()) {
+      alert("내용을 입력해주세요.");
+      return;
+    }
 
-    try {
-      const res = await fetch("http://localhost:8080/api/inquiryWrite", {
-        method: "POST",
-        headers: {
-          Authorization: token,
-        },
-        body: result,
-      });
+    const sendData = new FormData();
+    sendData.append("envVarId", formData.envVarId);
+    sendData.append("title", formData.title);
+    sendData.append("content", formData.content);
+    files.forEach((file) => sendData.append("attachFile", file));
 
-      const data = await res.json();
+    const resultAction = await dispatch(createInquiryThunk(sendData));
 
+    if (createInquiryThunk.fulfilled.match(resultAction)) {
+      const data = resultAction.payload;
       if (data.result) {
         alert("문의가 등록되었습니다.");
         navigate("/user/inquiry/list");
       } else {
         alert(data.message || "등록에 실패했습니다.");
       }
-    } catch (err) {
-      console.error("등록 실패:", err);
     }
   };
 
   return (
-    <div>
+    <div style={{ padding: "20px" }}>
+      {/* 문의 분야 선택 */}
       <Select
-        options={categorySelectData}
+        options={categories}
         value={formData.envVarId}
         onChange={(e) =>
           setFormData((prev) => ({ ...prev, envVarId: e.target.value }))
         }
       />
+
+      {/* 제목 입력 */}
       <InputGroup
         label="제목"
         placeholder="제목을 입력하세요"
+        value={formData.title}
         onChange={(e) =>
           setFormData((prev) => ({ ...prev, title: e.target.value }))
         }
       />
+
+      {/* 내용 입력 */}
       <Textarea
         placeholder="내용을 입력하세요"
+        value={formData.content}
         onChange={(e) =>
           setFormData((prev) => ({ ...prev, content: e.target.value }))
         }
       />
 
-      <div>
+      {/* 첨부파일 구역 */}
+      <div style={{ margin: "20px 0" }}>
         <InputGroup type="file" multiple onChange={handleFileChange} />
 
         {files.length > 0 && (
-          <ul>
+          <ul style={{ marginTop: "10px", paddingLeft: "20px" }}>
             {files.map((file, index) => (
-              <li key={index}>
-                <span>{file.name}</span>
-                <span>({(file.size / 1024).toFixed(1)} KB)</span>
+              <li key={index} style={{ marginBottom: "6px" }}>
+                <span style={{ marginRight: "8px" }}>{file.name}</span>
+                <span
+                  style={{
+                    color: "#888",
+                    fontSize: "13px",
+                    marginRight: "12px",
+                  }}
+                >
+                  ({(file.size / 1024).toFixed(1)} KB)
+                </span>
                 <Button
                   text="삭제하기"
                   onClick={() => handleFileRemove(index)}
@@ -140,6 +141,7 @@ const UserInquiryWritePage = () => {
         )}
       </div>
 
+      {/* 최종 제출 버튼 */}
       <Button text="등록하기" onClick={submitHandler} />
     </div>
   );

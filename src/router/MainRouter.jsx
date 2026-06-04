@@ -4,16 +4,14 @@ import MainLayout from "../layout/MainLayout";
 import SurveyRegistLayout from "../layout/adminSurveyLayout/regist/SurveyRegistLayout.jsx";
 import SurveyParticipantsListLayout from "../layout/adminSurveyLayout/participantsMember/SurveyParticipantsListLayout.jsx";
 import EnvironmentVariableLayout from "../layout/environmentVariable/environmentVariableLayout.jsx";
-import ManagerLayout from "../layout/InquiryLayout/ManagerLayout.jsx";
-import UserLayout from "../layout/InquiryLayout/UserLayout.jsx";
+import ManagerLayout from "../layout/inquiryLayout/ManagerLayout.jsx";
+import UserLayout from "../layout/inquiryLayout/UserLayout.jsx";
 import SurveyUpdateLayout from "../layout/adminSurveyLayout/update/SurveyUpdateLayout.jsx";
 import MemberMypage from "../layout/memberMypageLayout/MemberMypage.jsx";
 import ManagerProtectedRoute from "./ManagerProtectedRoute.jsx";
 import ManagerInquiryList from "../pages/manager/inquiry/inquiry/ManagerInquiryList.jsx";
 import ManagerInquiryDetailPage from "../pages/manager/inquiry/page/ManagerInquiryDetailPage.jsx";
-import ManagerFAQList from "../pages/manager/inquiry/faq/ManagerFAQList.jsx";
-import ManagerFAQForm from "../pages/manager/inquiry/faq/ManagerAQForm.jsx";
-import ManagerFAQmodifyForm from "../pages/manager/inquiry/faq/ManagerFAQmodifyForm.jsx";
+
 import ManagerDashboard from "../pages/manager/inquiry/page/ManagerDashboard.jsx";
 import Main from "../pages/member/Main.jsx";
 import Login from "../pages/member/login/Login.jsx";
@@ -51,6 +49,9 @@ import LoginHistory from "../pages/manager/history/LoginHistory.jsx";
 import CheckPwd from "../pages/manager/mypage/CheckPwd.jsx";
 import ManagerMyPage from "../pages/manager/mypage/ManagerMyPage.jsx";
 import AutoLogin from "../pages/member/login/AutoLogin.jsx";
+import ManagerFaqList from "../pages/manager/inquiry/faq/ManagerFAQList.jsx";
+import ManagerFaqForm from "../pages/manager/inquiry/faq/ManagerFaqForm.jsx";
+import ManagerFaqModifyForm from "../pages/manager/inquiry/faq/ManagerFAQmodifyForm.jsx";
 
 const MainRouter = () => {
   const router = createBrowserRouter([
@@ -169,15 +170,15 @@ const MainRouter = () => {
             },
             {
               path: "faq/list",
-              element: <ManagerFAQList />,
+              element: <ManagerFaqList />,
             },
             {
               path: "faq/write",
-              element: <ManagerFAQForm />,
+              element: <ManagerFaqForm />,
             },
             {
               path: "faq/Modify/:id",
-              element: <ManagerFAQmodifyForm />,
+              element: <ManagerFaqModifyForm />,
             },
             {
               path: "dashboard",

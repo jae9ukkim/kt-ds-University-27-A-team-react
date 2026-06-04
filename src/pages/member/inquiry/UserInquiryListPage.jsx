@@ -1,45 +1,37 @@
 import { useEffect, useRef, useState, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
-import Table from "../../../components/common/table/Table";
-import Modal from "../../../components/common/Modal/Modal";
-import Pagination from "../../../components/common/Pagination/Pagination";
+import { useDispatch, useSelector } from "react-redux";
 
-const ITEM_PER_PAGE = 10;
+import {
+  setCurrentPage,
+  fetchMyInquiries,
+  deleteInquiryThunk,
+} from "@slices/inquirySlice";
+
+import Table from "@common/table/Table";
+import Modal from "@common/Modal/Modal";
+import Pagination from "@common/Pagination/Pagination";
 
 const UserInquiryListPage = () => {
   const navigate = useNavigate();
-  const [inquiries, setInquiries] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+  const dispatch = useDispatch();
+
+  const { inquiries, currentPage, itemPerPage, loading, error } = useSelector(
+    (state) => state.inquiry,
+  );
+
   const [selectedId, setSelectedId] = useState(null);
-  const [currentPage, setCurrentPage] = useState(1);
   const modalRef = useRef();
 
+  // 문의 내역 전체 조회
   useEffect(() => {
-    const fetchInquiries = async () => {
-      const token = localStorage.getItem("accessToken");
-      try {
-        const response = await fetch("http://localhost:8080/api/inquiryPage", {
-          headers: { Authorization: token },
-        });
-        if (!response.ok)
-          throw new Error(`HTTP error! status: ${response.status}`);
-        const data = await response.json();
-        setInquiries(data.result?.result ?? []);
-      } catch (err) {
-        console.error("문의 목록 조회 실패:", err);
-        setError("데이터를 불러오는 데 실패했습니다.");
-      } finally {
-        setLoading(false);
-      }
-    };
-    fetchInquiries();
-  }, []);
+    dispatch(fetchMyInquiries());
+  }, [dispatch]);
 
   const paginatedInquiries = useMemo(() => {
-    const start = (currentPage - 1) * ITEM_PER_PAGE;
-    return inquiries.slice(start, start + ITEM_PER_PAGE);
-  }, [inquiries, currentPage]);
+    const start = (currentPage - 1) * itemPerPage;
+    return inquiries.slice(start, start + itemPerPage);
+  }, [inquiries, currentPage, itemPerPage]);
 
   const gotoDetailHandler = (questionBoardId) => {
     navigate(`/user/inquiry/${questionBoardId}`);
@@ -51,26 +43,9 @@ const UserInquiryListPage = () => {
     modalRef.current.showModal();
   };
 
-  const deleteInquiryHandler = async () => {
-    try {
-      const response = await fetch(
-        `http://localhost:8080/api/inquiryDeletePage/${selectedId}`,
-        { method: "DELETE" },
-      );
-      if (!response.ok)
-        throw new Error(`HTTP error! status: ${response.status}`);
-      const data = await response.json();
-      if (data.result) {
-        setInquiries((prev) =>
-          prev.filter((item) => item.questionBoardId !== selectedId),
-        );
-      } else {
-        alert("삭제에 실패했습니다.");
-      }
-    } catch (err) {
-      console.error(err);
-      alert("오류가 발생했습니다.");
-    }
+  // 문의 삭제
+  const deleteInquiryHandler = () => {
+    dispatch(deleteInquiryThunk(selectedId));
   };
 
   const columns = [
@@ -113,12 +88,14 @@ const UserInquiryListPage = () => {
   return (
     <>
       <Table columns={columns} data={paginatedInquiries} />
+
       <Pagination
         totalItems={inquiries.length}
-        itemPerPage={ITEM_PER_PAGE}
+        itemPerPage={itemPerPage}
         currentPage={currentPage}
-        onPageChange={setCurrentPage}
+        onPageChange={(page) => dispatch(setCurrentPage(page))}
       />
+
       <Modal
         dialogRef={modalRef}
         title="문의 삭제"

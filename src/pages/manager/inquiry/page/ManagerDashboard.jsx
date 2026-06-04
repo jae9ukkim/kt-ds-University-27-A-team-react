@@ -1,7 +1,7 @@
 import { useEffect, useState, useMemo } from "react";
 import styles from "./Dashboard.module.css";
-import Table from "../../../../components/common/table/Table";
-import Pagination from "../../../../components/common/Pagination/Pagination";
+import Table from "@common/table/Table";
+import Pagination from "@common/Pagination/Pagination";
 
 const ITEM_PER_PAGE = 10;
 

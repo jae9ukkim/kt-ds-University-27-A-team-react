@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import Select from "../../../../components/common/Select/Select";
-import InputGroup from "../../../../components/common/inputGroup/InputGroup";
-import Textarea from "../../../../components/common/textarea/Textarea";
-import Button from "../../../../components/common/button/Button";
+import Select from "@common/Select/Select";
+import InputGroup from "@common/inputGroup/InputGroup";
+import Textarea from "@common/textarea/Textarea";
+import Button from "@common/button/Button";
 
-const ManagerFAQForm = () => {
+const ManagerFaqForm = () => {
   const navigate = useNavigate();
 
   const [formData, setFormData] = useState({
@@ -106,4 +106,4 @@ const ManagerFAQForm = () => {
     </>
   );
 };
-export default ManagerFAQForm;
+export default ManagerFaqForm;

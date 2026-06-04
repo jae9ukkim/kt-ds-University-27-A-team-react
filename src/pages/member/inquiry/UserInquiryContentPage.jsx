@@ -1,6 +1,15 @@
+import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import { useEffect, useRef, useState } from "react";
-import Button from "../../../components/common/button/Button";
+import { useDispatch, useSelector } from "react-redux";
+
+import {
+  fetchInquiryDetail,
+  fetchReQuestions,
+  createReInquiryThunk,
+  clearCurrentInquiry,
+} from "@slices/inquirySlice";
+
+import Button from "@common/button/Button";
 
 const box = {
   border: "1px solid #dde1e7",
@@ -9,7 +18,6 @@ const box = {
   backgroundColor: "#f8f9fb",
   marginBottom: "10px",
 };
-
 const label = {
   fontSize: "12px",
   fontWeight: "600",
@@ -18,68 +26,40 @@ const label = {
   textTransform: "uppercase",
   letterSpacing: "0.05em",
 };
-
-const value = {
-  fontSize: "15px",
-  color: "#1a1a1a",
-  lineHeight: "1.6",
-};
+const value = { fontSize: "15px", color: "#1a1a1a", lineHeight: "1.6" };
 
 const UserInquiryContentPage = () => {
   const { questionBoardId } = useParams();
   const navigate = useNavigate();
-  const [inquiry, setInquiry] = useState(null);
-  const [reQuestions, setReQuestions] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+  const dispatch = useDispatch();
+
+  // Redux Store 상태 구독
+  const { currentInquiry, reQuestions, loading, error } = useSelector(
+    (state) => state.inquiry,
+  );
+
   const [showReInquiry, setShowReInquiry] = useState(false);
   const [reContent, setReContent] = useState("");
   const [reFiles, setReFiles] = useState([]);
 
-  const token = localStorage.getItem("accessToken");
-  const fetchReQuestionsRef = useRef(null);
-
+  // 데이터 조회
   useEffect(() => {
-    const fetchResult = async () => {
-      try {
-        const result = await fetch(
-          `http://localhost:8080/api/inquiryViewPage/${questionBoardId}`,
-        );
-        if (!result.ok) throw new Error(`HTTP error! status: ${result.status}`);
-        const data = await result.json();
-        setInquiry(data ?? null);
-      } catch (err) {
-        console.error(err);
-        setError("데이터를 불러오는 데 실패했습니다.");
-      } finally {
-        setLoading(false);
-      }
+    dispatch(fetchInquiryDetail(questionBoardId));
+    dispatch(fetchReQuestions(questionBoardId));
+
+    return () => {
+      dispatch(clearCurrentInquiry());
     };
+  }, [dispatch, questionBoardId]);
 
-    const fetchReQuestions = async () => {
-      try {
-        const result = await fetch(
-          `http://localhost:8080/api/requestion/${questionBoardId}`,
-          { headers: { Authorization: token } },
-        );
-        if (!result.ok) return;
-        const data = await result.json();
-        console.log("받아온 재 질문 데이터", data);
-        setReQuestions(data ?? []);
-      } catch (err) {
-        console.error(err);
-      }
-    };
-
-    fetchReQuestionsRef.current = fetchReQuestions;
-    fetchResult();
-    fetchReQuestions();
-  }, [questionBoardId]);
-
+  // 수정 페이지 이동 핸들러
   const gotoFixInquiryHandler = () => {
-    navigate(`/user/inquiry/fix/${questionBoardId}`, { state: { inquiry } });
+    navigate(`/user/inquiry/fix/${questionBoardId}`, {
+      state: { inquiry: currentInquiry },
+    });
   };
 
+  // 재문의 등록 제출 핸들러
   const submitReInquiryHandler = async () => {
     if (!reContent.trim()) {
       alert("내용을 입력해주세요.");
@@ -92,32 +72,28 @@ const UserInquiryContentPage = () => {
     formData.append("content", reContent);
     reFiles.forEach((file) => formData.append("attachFIle", file));
 
-    try {
-      const result = await fetch(
-        `http://localhost:8080/api/requestion/${inquiry.answerId}`,
-        {
-          method: "POST",
-          body: formData,
-          headers: { Authorization: token },
-        },
-      );
+    // Thunk 액션 디스패치 (인자로 ID 데이터 묶어서 전달)
+    const resultAction = await dispatch(
+      createReInquiryThunk({
+        questionBoardId,
+        answerId: currentInquiry.answerId,
+        formData,
+      }),
+    );
 
-      if (!result.ok) throw new Error("재문의 등록 실패");
-
+    // 성공적으로 데이터가 등록 및 갱신 완료되었을 때만 양식 폼 닫기
+    if (createReInquiryThunk.fulfilled.match(resultAction)) {
       alert("재문의가 등록되었습니다.");
       setShowReInquiry(false);
       setReContent("");
       setReFiles([]);
-      fetchReQuestionsRef.current?.();
-    } catch (err) {
-      console.error(err);
-      alert("등록 중 오류가 발생했습니다.");
     }
   };
 
+  // 로딩 및 데이터 검증 예외 처리 UI
   if (loading) return <div>로딩 중...</div>;
   if (error) return <div>{error}</div>;
-  if (!inquiry) return <div>문의 내용을 찾을 수 없습니다.</div>;
+  if (!currentInquiry) return <div>문의 내용을 찾을 수 없습니다.</div>;
 
   return (
     <div style={{ maxWidth: "auto", padding: "32px 20px" }}>
@@ -131,17 +107,17 @@ const UserInquiryContentPage = () => {
           borderBottom: "2px solid #e2e6ea",
         }}
       >
-        {inquiry.title}
+        {currentInquiry.title}
       </h2>
 
-      {/* 문의 내용 */}
+      {/* 오리지널 문의 내용 */}
       <div style={box}>
         <div style={label}>문의 내용</div>
-        <div style={value}>{inquiry.content}</div>
+        <div style={value}>{currentInquiry.content}</div>
         <div style={label}>첨부파일</div>
         <div style={value}>
-          {inquiry.files && inquiry.files.length > 0 ? (
-            inquiry.files.map((file) => (
+          {currentInquiry.files && currentInquiry.files.length > 0 ? (
+            currentInquiry.files.map((file) => (
               <div key={file.fileNum} style={{ marginTop: "4px" }}>
                 <a
                   href={`http://localhost:8080/api/files/download/${file.fileNum}`}
@@ -171,19 +147,18 @@ const UserInquiryContentPage = () => {
         <div
           style={{
             ...value,
-            color: inquiry.answerVO?.answerContent ? "#1a1a1a" : "#aaa",
+            color: currentInquiry.answerVO?.answerContent ? "#1a1a1a" : "#aaa",
           }}
         >
-          {inquiry.answerVO?.answerContent ?? "아직 답변이 없습니다."}
+          {currentInquiry.answerVO?.answerContent ?? "아직 답변이 없습니다."}
         </div>
       </div>
 
-      {/* 재질문 목록 */}
+      {/*재질문 목록*/}
       {reQuestions.length > 0 && (
         <div style={{ marginBottom: "24px" }}>
           {reQuestions.map((re) => (
             <div key={re.requestionId}>
-              {/* 재문의 내용 */}
               <div style={box}>
                 <div style={{ ...label, color: "#3b82f6" }}>재문의 내용</div>
                 <div style={value}>{re.content}</div>
@@ -193,8 +168,6 @@ const UserInquiryContentPage = () => {
                   {re.regDt}
                 </div>
               </div>
-
-              {/* 재문의 답변 */}
               <div
                 style={{
                   ...box,
@@ -217,19 +190,20 @@ const UserInquiryContentPage = () => {
         </div>
       )}
 
-      {/* 버튼 */}
+      {/*버튼*/}
       {!showReInquiry && (
         <div style={{ display: "flex", gap: "10px" }}>
-          {inquiry.answerId &&
+          {currentInquiry.answerId &&
           (reQuestions.length === 0 ||
             reQuestions[reQuestions.length - 1]?.answerVO?.answerContent) ? (
             <Button text="재문의 하기" onClick={() => setShowReInquiry(true)} />
-          ) : !inquiry.answerId ? (
+          ) : !currentInquiry.answerId ? (
             <Button text="수정하기" onClick={gotoFixInquiryHandler} />
           ) : null}
         </div>
       )}
-      {/* 재문의 폼 */}
+
+      {/* 재문의 폼  */}
       {showReInquiry && (
         <div
           style={{
@@ -248,7 +222,6 @@ const UserInquiryContentPage = () => {
           >
             재문의 작성
           </h3>
-
           <div style={{ ...box, backgroundColor: "#fff" }}>
             <div style={label}>문의 내용</div>
             <textarea
@@ -269,7 +242,6 @@ const UserInquiryContentPage = () => {
               placeholder="재문의 내용을 입력해주세요."
             />
           </div>
-
           <div style={{ ...box, marginBottom: "24px" }}>
             <div style={label}>첨부파일</div>
             <input
@@ -279,7 +251,6 @@ const UserInquiryContentPage = () => {
               style={{ fontSize: "14px", color: "#1a1a1a" }}
             />
           </div>
-
           <div style={{ display: "flex", gap: "10px" }}>
             <Button text="등록하기" onClick={submitReInquiryHandler} />
             <Button

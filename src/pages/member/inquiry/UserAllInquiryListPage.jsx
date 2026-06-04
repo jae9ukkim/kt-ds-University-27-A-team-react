@@ -1,47 +1,28 @@
+import { useEffect, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
-import { useEffect, useState, useMemo } from "react";
-import Table from "../../../components/common/table/Table";
-import Pagination from "../../../components/common/Pagination/Pagination";
+import { useDispatch, useSelector } from "react-redux";
 
-const ITEM_PER_PAGE = 10;
+import { setAllCurrentPage, fetchAllInquiries } from "@slices/inquirySlice";
+
+import Table from "@common/table/Table";
+import Pagination from "@common/Pagination/Pagination";
 
 const UserAllInquiryListPage = () => {
   const navigate = useNavigate();
-  const [inquiries, setInquiries] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
-  const [currentPage, setCurrentPage] = useState(1); // 추가
+  const dispatch = useDispatch();
 
+  const { allInquiries, allCurrentPage, itemPerPage, loading, error } =
+    useSelector((state) => state.inquiry);
+
+  // 전체 문의 데이터 조회
   useEffect(() => {
-    const fetchInquiries = async () => {
-      const token = localStorage.getItem("accessToken");
-      try {
-        const response = await fetch(
-          "http://localhost:8080/api/inquiryViewPage",
-          { headers: { Authorization: token } },
-        );
-        if (!response.ok)
-          throw new Error(`HTTP error! status: ${response.status}`);
-        const data = await response.json();
-        const filtered = (data.result?.result ?? []).filter(
-          (item) => item.status !== "미응답",
-        );
-        setInquiries(filtered);
-      } catch (err) {
-        console.error("문의 목록 조회 실패:", err);
-        setError("데이터를 불러오는 데 실패했습니다.");
-      } finally {
-        setLoading(false);
-      }
-    };
-    fetchInquiries();
-  }, []);
+    dispatch(fetchAllInquiries());
+  }, [dispatch]);
 
-  // 현재 페이지 슬라이싱
   const paginatedInquiries = useMemo(() => {
-    const start = (currentPage - 1) * ITEM_PER_PAGE;
-    return inquiries.slice(start, start + ITEM_PER_PAGE);
-  }, [inquiries, currentPage]);
+    const start = (allCurrentPage - 1) * itemPerPage;
+    return allInquiries.slice(start, start + itemPerPage);
+  }, [allInquiries, allCurrentPage, itemPerPage]);
 
   const gotoDetailHandler = (questionBoardId) => {
     navigate(`/user/inquiry/${questionBoardId}`);
@@ -77,12 +58,13 @@ const UserAllInquiryListPage = () => {
 
   return (
     <>
-      <Table columns={columns} data={paginatedInquiries} /> {/* 교체 */}
+      <Table columns={columns} data={paginatedInquiries} />
+
       <Pagination
-        totalItems={inquiries.length}
-        itemPerPage={ITEM_PER_PAGE}
-        currentPage={currentPage}
-        onPageChange={setCurrentPage}
+        totalItems={allInquiries.length}
+        itemPerPage={itemPerPage}
+        currentPage={allCurrentPage}
+        onPageChange={(page) => dispatch(setAllCurrentPage(page))}
       />
     </>
   );
