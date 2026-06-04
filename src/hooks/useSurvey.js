@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { mapServerAnswers } from "../utils/surveyMapper";
-import { fetchSurveyById } from "../pages/member/survey/fetch/fetchSurveys";
+import { fetchSurveyById } from "../api/fetchSurveys";
 import { isSurveyExpired } from "../pages/member/survey/data/surveyColumns";
 
 export const useSurvey = (surveyId) => {
