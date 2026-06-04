@@ -1,8 +1,10 @@
 import { useState, useMemo } from "react";
 import { useDispatch } from "react-redux";
-import { logout } from "../../../store/slices/userSlice";
-import InputGroup from "../../../components/common/inputGroup/InputGroup";
-import Button from "../../../components/common/button/Button";
+import { logout } from "@slices/userSlice";
+import InputGroup from "@common/inputGroup/InputGroup";
+import Button from "@common/button/Button";
+import { changeMemberPassword } from "@api/memberFetch";
+import { useNavigate } from "react-router-dom";
 
 const validatePassword = (password) => {
   const lengthCheck = password.length >= 8;
@@ -15,7 +17,7 @@ const validatePassword = (password) => {
 
 const ChangePassword = () => {
   const dispatch = useDispatch();
-  const token = localStorage.getItem("accessToken");
+  const navigate = useNavigate();
 
   const [currentPassword, setCurrentPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
@@ -60,28 +62,14 @@ const ChangePassword = () => {
     if (!canSubmit) return;
 
     try {
-      const response = await fetch(
-        "http://localhost:8080/api/member/change-password",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: token,
-          },
-          body: JSON.stringify({
-            currentPassword: currentPassword,
-            newPassword: newPassword,
-          }),
-        },
-      );
-
-      const result = await response.json();
-
-      if (response.ok && !result.error) {
+      const result = await changeMemberPassword(currentPassword, newPassword);
+      console.log("비밀번호 변경 API 응답:", result);
+      if (result.message) {
         alert(result.message || "비밀번호가 성공적으로 변경되었습니다.");
         localStorage.removeItem("accessToken");
         // Redux 상태 업데이트
         dispatch(logout());
+        navigate("/login", { replace: true });
       } else {
         alert(result.error || "비밀번호 변경에 실패했습니다.");
       }

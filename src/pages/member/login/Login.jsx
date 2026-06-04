@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { loginSuccess } from "../../../store/slices/userSlice";
+import { loginSuccess } from "@slices/userSlice";
 import { useDispatch } from "react-redux";
 import InputGroup from "@common/inputGroup/InputGroup";
 import Message from "@common/message/Message";
 import Button from "@common/button/Button";
+import { loginMember } from "@api/memberFetch";
 
 const Login = () => {
   const [id, setId] = useState("");
@@ -47,37 +48,27 @@ const Login = () => {
       setError("이메일과 비밀번호를 모두 입력해주세요.");
       return;
     }
-    // 1. 로그인 API 호출 (실제 구현에서는 백엔드와 통신해야 함)
-    // localhost:8080/api/member/login 으로 호출
-    const response = await fetch("http://localhost:8080/api/member/login", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({ id, pwd: password }),
-    });
+    try {
+      const mockUser = await loginMember(id, password);
 
-    // console.log("API 응답:", response);
-
-    const mockUser = await response.json();
-    // console.log("로그인 성공:", mockUser);
-    console.log("로그인 API 응답:", mockUser);
-    if (mockUser.error) {
-      setError("");
-      console.log("백엔드에서 던져준 로그인 실패:", mockUser.error);
-      if (mockUser.error === "Internal Server Error") {
-        setResError("아이디 또는 비밀번호가 일치하지 않습니다.");
+      // console.log("로그인 성공:", mockUser);
+      console.log("로그인 API 응답:", mockUser);
+      if (mockUser.error) {
+        setError("");
+        console.log("백엔드에서 던져준 로그인 실패:", mockUser.error);
+        if (mockUser.error === "Internal Server Error") {
+          setResError("아이디 또는 비밀번호가 일치하지 않습니다.");
+          return;
+        }
+        setResError(mockUser.error);
         return;
       }
-      setResError(mockUser.error);
-      return;
+      localStorage.setItem("accessToken", mockUser.accessToken);
+      dispatch(loginSuccess(mockUser));
+    } catch (error) {
+      console.error("로그인 에러:", error);
+      alert("로그인 중 오류가 발생했습니다.");
     }
-    localStorage.setItem("accessToken", mockUser.accessToken);
-
-    // 3. 리덕스 상태를 강제로 업데이트 (이 순간 Header의 UI가 실시간으로 바뀜)
-    dispatch(loginSuccess(mockUser));
-
-    // 4. 메인 페이지로 이동
     navigate("/");
   };
 

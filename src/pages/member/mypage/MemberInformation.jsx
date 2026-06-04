@@ -1,11 +1,17 @@
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { useRef, useState, useMemo, useEffect } from "react";
-import InputGroup from "../../../components/common/inputGroup/InputGroup";
-import Select from "../../../components/common/Select/Select";
-import Button from "../../../components/common/button/Button";
-import Modal from "../../../components/common/Modal/Modal";
-import { loginSuccess } from "../../../store/slices/userSlice";
+import InputGroup from "@common/inputGroup/InputGroup";
+import Select from "@common/Select/Select";
+import Button from "@common/button/Button";
+import Modal from "@common/Modal/Modal";
+import { loginSuccess } from "@slices/userSlice";
+import {
+  getCompanyList,
+  getMemberInfo,
+  updateMemberProfile,
+  withdrawMember,
+} from "@api/memberFetch";
 
 const companyOptions = {
   company: [{ name: "직접 입력" }],
@@ -13,10 +19,8 @@ const companyOptions = {
 
 const fetchCompanyOptions = async () => {
   try {
-    const response = await fetch(
-      "http://localhost:8080/api/company/getcompanyList",
-    );
-    const data = await response.json();
+    const data = await getCompanyList();
+    console.log("회사 목록 응답:", data);
     if (Array.isArray(data.company)) {
       companyOptions.company = [
         { name: "직접 입력" },
@@ -48,17 +52,7 @@ const MemberInformation = () => {
         return;
       }
       try {
-        const response = await fetch(
-          "http://localhost:8080/api/member/findMyInfo",
-          {
-            method: "GET",
-            headers: {
-              Authorization: token,
-              "Content-Type": "application/json",
-            },
-          },
-        );
-        const result = await response.json();
+        const result = await getMemberInfo();
         console.log("세션 복구 API 응답:", result);
         if (!result.error) {
           console.log("세션 복구 성공 - 사용자 정보:", result);
@@ -171,21 +165,9 @@ const MemberInformation = () => {
     console.log("업데이트 요청 페이로드:", payload);
 
     try {
-      const response = await fetch(
-        "http://localhost:8080/api/member/update-profile",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: token,
-          },
-          body: JSON.stringify(payload),
-        },
-      );
+      const result = await updateMemberProfile(payload);
 
-      const result = await response.json();
-
-      if (response.ok && !result.error) {
+      if (result.message) {
         alert(result.message || "정보가 성공적으로 수정되었습니다.");
         window.location.reload();
       } else {
@@ -223,19 +205,8 @@ const MemberInformation = () => {
 
   const handleDeleteAccount = async () => {
     try {
-      const response = await fetch(
-        "http://localhost:8080/api/member/withdraw",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: token,
-          },
-          body: JSON.stringify({ delRsn: textbox }),
-        },
-      );
-      const result = await response.json();
-
+      const result = await withdrawMember({ delRsn: textbox });
+      console.log("탈퇴 API 응답:", result);
       if (result.message) {
         alert("탈퇴되었습니다");
         localStorage.removeItem("accessToken");
@@ -245,7 +216,7 @@ const MemberInformation = () => {
         alert(result.error || "탈퇴에 실패했습니다.");
       }
     } catch (error) {
-      alert("서버 통신 오류가 발생했습니다.");
+      alert("서버 통신 오류가 발생했습니다.", error);
     }
   };
 
