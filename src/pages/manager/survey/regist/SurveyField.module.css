@@ -1,13 +1,26 @@
 .survey-field {
-  border: 1px solid #ccc;
+  /* border-bottom: 1px solid #ccc; */
   padding: 10px;
   margin-bottom: 10px;
 }
 
 .field-header {
+  background-color: white;
+  border: 1px solid #aaa;
+  border-top: 5px solid var(--color-primary);
+  border-radius: 12px;
+  padding: 18px 18px 0 18px;
+  margin-bottom: 5px;
+}
+
+.field-header > div {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: baseline;
+}
+
+.field-header > div > div {
+  flex-basis: 800px;
 }
 
 .add-survey-button {

@@ -13,6 +13,8 @@ import {
 import Textarea from "../../../../components/common/textarea/Textarea.jsx";
 import InputGroup from "../../../../components/common/inputGroup/InputGroup.jsx";
 import Button from "../../../../components/common/button/Button.jsx";
+import { useState } from "react";
+import Message from "../../../../components/common/message/Message.jsx";
 
 /**
  * FirstPage.jsx
@@ -24,8 +26,38 @@ import Button from "../../../../components/common/button/Button.jsx";
 const FirstPage = () => {
   const dispatch = useDispatch();
   const surveyInfo = useSelector((state) => state.survey.surveyInfo);
+  const [validationError, setValidationError] = useState();
   // "다음" 버튼 클릭 시 viewMode를 secondPage로 변경
   const handleNext = () => {
+    if (!surveyInfo.srvyTtl) {
+      setValidationError("srvyTtl");
+      return;
+    }
+    if (!surveyInfo.srvySbttl) {
+      setValidationError("srvySbttl");
+      return;
+    }
+    if (!surveyInfo.srvyUser) {
+      setValidationError("srvyUser");
+      return;
+    }
+    if (!surveyInfo.estmTime) {
+      setValidationError("estmTime");
+      return;
+    }
+    if (!surveyInfo.bgngDt) {
+      setValidationError("bgngDt");
+      return;
+    }
+    if (!surveyInfo.endDt) {
+      setValidationError("endDt");
+      return;
+    }
+    if (!surveyInfo.srvyOtln) {
+      setValidationError("srvyOtln");
+      return;
+    }
+    setValidationError("");
     dispatch(setViewMode("secondPage"));
   };
 
@@ -34,24 +66,39 @@ const FirstPage = () => {
       <h2 className={styles.title}>새 설문 등록</h2>
 
       <div className={styles.inputGroup}>
+        {validationError === "srvyTtl" && (
+          <Message message="설문 제목은 필수 입력 값입니다." color="red" />
+        )}
         <InputGroup
           name={"srvyTtl"}
           placeholder="설문 제목을 입력하세요."
           value={surveyInfo.srvyTtl}
           onChange={(e) => dispatch(setSurveyTitle(e.target.value))}
         />
+
+        {validationError === "survySbttl" && (
+          <Message message="설문 부제목은 필수 입력 값입니다." color="red" />
+        )}
         <InputGroup
           name={"survySbttl"}
-          placeholder="설문 부 제목을 입력하세요."
+          placeholder="설문 부제목을 입력하세요."
           value={surveyInfo.srvySbttl}
           onChange={(e) => dispatch(setSurveySubTitle(e.target.value))}
         />
+
+        {validationError === "srvyUser" && (
+          <Message message="설문자는 필수 입력 값입니다." color="red" />
+        )}
         <InputGroup
           name={"srvyUser"}
           placeholder="설문자를 입력하세요. Ex) 주식회사 케이티디에스"
           value={surveyInfo.srvyUser}
           onChange={(e) => dispatch(setSurveyUser(e.target.value))}
         />
+
+        {validationError === "estmTime" && (
+          <Message message="예상 완료 시간은 필수 입력 값입니다." color="red" />
+        )}
         <InputGroup
           type="number"
           name={"estmTime"}
@@ -61,6 +108,12 @@ const FirstPage = () => {
         />
       </div>
 
+      {validationError === "bgngDt" && (
+        <Message message="설문 시작 일자는 필수 입력 값입니다." color="red" />
+      )}
+      {validationError === "endDt" && (
+        <Message message="설문 종료 일자는 필수 입력 값입니다." color="red" />
+      )}
       <div className={styles.dateGroup}>
         <div>
           설문 시작 일자
@@ -83,6 +136,9 @@ const FirstPage = () => {
       </div>
 
       <div className={styles.inputGroup}>
+        {validationError === "srvyOtln" && (
+          <Message message="설문 개요는 필수 입력 값입니다." color="red" />
+        )}
         <Textarea
           name="srvyOtln"
           placeholder="설문 개요를 입력하세요."

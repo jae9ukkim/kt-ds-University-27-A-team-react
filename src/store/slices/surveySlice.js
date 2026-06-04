@@ -22,7 +22,8 @@ const initialState = {
     srvyOtln: "",
   },
   // 설문 분야 배열
-  surveyFields: [],
+  surveyFields: [{ srvyFld: "", questions: [] }],
+  isSubmitted: false,
 };
 
 const surveySlice = createSlice({
@@ -106,6 +107,43 @@ const surveySlice = createSlice({
       const { fieldIndex, surveyIndex, value } = action.payload;
       state.surveyFields[fieldIndex].questions[surveyIndex].qitemTypeName =
         value;
+      // 초기화
+      state.surveyFields[fieldIndex].questions[surveyIndex].options = [];
+      if (value === "선택형") {
+        state.surveyFields[fieldIndex].questions[surveyIndex].options.push(
+          {
+            srvyOption: "",
+            optionVal: "",
+          },
+          {
+            srvyOption: "",
+            optionVal: "",
+          },
+        );
+      } else if (value === "척도형") {
+        state.surveyFields[fieldIndex].questions[surveyIndex].options.push(
+          {
+            srvyOption: "매우 낮다",
+            optionVal: "0",
+          },
+          {
+            srvyOption: "낮다",
+            optionVal: "1",
+          },
+          {
+            srvyOption: "보통이다",
+            optionVal: "2",
+          },
+          {
+            srvyOption: "높다",
+            optionVal: "3",
+          },
+          {
+            srvyOption: "매우 높다",
+            optionVal: "4",
+          },
+        );
+      }
     },
 
     // 설문 필수 여부 변경
@@ -167,6 +205,10 @@ const surveySlice = createSlice({
     resetSurveyState: () => {
       return initialState;
     },
+
+    setIsSubmitted: (state) => {
+      state.isSubmitted = true;
+    },
   },
 });
 
@@ -197,6 +239,7 @@ export const {
   resetSurveyState,
   setSurveyInfo,
   setSurveyFields,
+  setIsSubmitted,
 } = surveySlice.actions;
 
 // 리듀서 export

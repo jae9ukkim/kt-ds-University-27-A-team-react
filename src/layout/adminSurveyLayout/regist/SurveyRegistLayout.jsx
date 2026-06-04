@@ -4,6 +4,7 @@ import SecondPage from "../../../pages/manager/survey/regist/SecondPage.jsx";
 import { useEffect, useRef, useState } from "react";
 import {
   resetSurveyState,
+  setIsSubmitted,
   setSurveyFields,
   setSurveyInfo,
   setViewMode,
@@ -34,6 +35,7 @@ const SurveyRegistLayout = () => {
   const [modalTitle, setModalTitle] = useState();
   const [modalContents, setModalContents] = useState();
   const [confirmHandler, setConfirmHandler] = useState();
+  const [infoConfirmHandler, setInfoConfirmHandler] = useState();
   const surveyFields = useSelector((state) => state.survey.surveyFields);
   const { surveyType } = useParams();
 
@@ -41,7 +43,10 @@ const SurveyRegistLayout = () => {
     if (surveyInfo.srvyId) {
       const copySurvey = async () => {
         dispatch(setViewMode("firstPage"));
-        const copyResult = await fetchSurveyDetail("demand", surveyInfo.srvyId);
+        const copyResult = await fetchSurveyDetail(
+          surveyType,
+          surveyInfo.srvyId,
+        );
         const { fields, ...info } = copyResult.result;
 
         dispatch(setSurveyInfo(info));
@@ -55,33 +60,69 @@ const SurveyRegistLayout = () => {
   }, [surveyInfo.srvyId, dispatch]);
 
   const onClickSaveHandler = () => {
-    setModalTitle("설문저장");
-    setModalContents("설문을 저장하시겠습니까?");
-    setConfirmHandler(() => async () => {
-      const registResult = await registSurvey(surveyInfo, surveyFields);
-      if (registResult.error) {
-        alert(registResult.error);
-        return;
-      }
-      setModalTitle("저장결과");
-
-      if (!registResult.result) {
-        setModalContents("저장에 실패했습니다");
-        setConfirmHandler(() => infoModalRef.current.close);
-      } else {
-        setModalContents("저장에 성공했습니다");
-        setConfirmHandler(() => () => {
-          infoModalRef.current.close();
-          // slice 초기화
-          dispatch(resetSurveyState());
-          console.log(surveyType);
-          navigate(`/manager/survey/${surveyType}/list`);
-          // navigate(`/manager/survey/demand/list`);
-        });
-      }
+    if (checkValidation()) {
+      setModalContents("설문을 완성해 주세요");
       infoModalRef.current.showModal();
-    });
-    modalRef.current.showModal();
+      return;
+    } else {
+      setModalTitle("설문저장");
+      setModalContents("설문을 저장하시겠습니까?");
+      setConfirmHandler(() => async () => {
+        const registResult = await registSurvey(surveyInfo, surveyFields);
+        if (registResult.error) {
+          alert(registResult.error);
+          return;
+        }
+        setModalTitle("저장결과");
+
+        if (!registResult.result) {
+          setModalContents("저장에 실패했습니다");
+          setInfoConfirmHandler(() => infoModalRef.current.close);
+        } else {
+          setModalContents("저장에 성공했습니다");
+          setInfoConfirmHandler(() => () => {
+            infoModalRef.current.close();
+            // slice 초기화
+            dispatch(resetSurveyState());
+
+            navigate(`/manager/survey/${surveyType}/list`);
+          });
+        }
+        infoModalRef.current.showModal();
+      });
+      modalRef.current.showModal();
+    }
+  };
+
+  const checkValidation = () => {
+    dispatch(setIsSubmitted());
+    return hasEmptyState(surveyInfo) || hasEmptyState(surveyFields);
+  };
+
+  const hasEmptyState = (data) => {
+    if (data === null || data === undefined) {
+      return true;
+    }
+
+    if (typeof data === "string") {
+      return data.trim() === "";
+    }
+
+    if (typeof data === "number" || typeof data === "boolean") {
+      return false;
+    }
+
+    if (Array.isArray(data)) {
+      return data.some((item) => hasEmptyState(item));
+    }
+
+    if (typeof data === "object" && data !== null) {
+      return Object.entries(data)
+        .filter(([key, value]) => key !== "srvyId" && key !== "answers")
+        .some(([key, value]) => hasEmptyState(value));
+    }
+
+    return false;
   };
 
   return (
@@ -96,7 +137,7 @@ const SurveyRegistLayout = () => {
       <InfoModal
         dialogRef={infoModalRef}
         title={modalTitle}
-        onConfirm={confirmHandler}
+        onConfirm={infoConfirmHandler}
       >
         <div>{modalContents}</div>
       </InfoModal>

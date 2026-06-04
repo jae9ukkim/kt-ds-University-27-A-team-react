@@ -1,5 +1,5 @@
 import styles from "./SurveyField.module.css";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import SurveyItem from "./SurveyItem.jsx";
 import {
   addSurvey,
@@ -10,6 +10,7 @@ import InputGroup from "../../../../components/common/inputGroup/InputGroup.jsx"
 import Button from "../../../../components/common/button/Button.jsx";
 import Modal from "../../../../components/common/Modal/Modal.jsx";
 import { useRef } from "react";
+import Message from "../../../../components/common/message/Message.jsx";
 
 /**
  * SurveyField.jsx
@@ -24,18 +25,28 @@ const SurveyField = ({ field, fieldIndex }) => {
   const handleDeleteConfirm = () => {
     dispatch(deleteSurveyField({ fieldIndex }));
   };
+  const isSubmitted = useSelector((state) => state.survey.isSubmitted);
 
   return (
     <div className={styles["survey-field"]}>
       <div className={styles["field-header"]}>
-        <InputGroup
-          placeholder={`${fieldIndex + 1}. 설문 분야를 입력하세요.`}
-          value={field.srvyFld}
-          onChange={(e) =>
-            dispatch(updateSurveyField({ fieldIndex, value: e.target.value }))
-          }
-        />
-        <Button text="삭제" onClick={() => dialogRef.current.showModal()} />
+        {isSubmitted && !field.srvyFld && (
+          <Message message="설문 분야를 입력하세요" color="red" />
+        )}
+        <div>
+          <InputGroup
+            placeholder={`${fieldIndex + 1}. 설문 분야를 입력하세요.`}
+            value={field.srvyFld}
+            onChange={(e) =>
+              dispatch(updateSurveyField({ fieldIndex, value: e.target.value }))
+            }
+          />
+          <Button
+            text="삭제"
+            variant="cancel"
+            onClick={() => dialogRef.current.showModal()}
+          />
+        </div>
         <Modal
           dialogRef={dialogRef}
           title="삭제 확인"
@@ -55,12 +66,12 @@ const SurveyField = ({ field, fieldIndex }) => {
           fieldIndex={fieldIndex}
         />
       ))}
-      <button
+      <Button
+        text={"+ 설문 추가"}
+        variant="outline"
         className={styles["add-survey-button"]}
         onClick={() => dispatch(addSurvey({ fieldIndex }))}
-      >
-        + 설문 추가
-      </button>
+      />
     </div>
   );
 };

@@ -1,5 +1,25 @@
 .surveyItem {
-  margin-bottom: 16px;
+  margin-bottom: 15px;
+  padding: 25px;
+  border: 1px solid #aaa;
+  border-radius: 12px;
+  background-color: white;
+}
+
+.itemHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.itemContent {
+  flex-basis: 800px;
+}
+
+.itemOption {
+  display: flex;
+  gap: 3px;
+  flex-basis: 340px;
 }
 
 .scaleType {
@@ -8,7 +28,7 @@
 
 .scaleHeader {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   gap: 8px;
 }
 
@@ -25,8 +45,12 @@
 
 .selectOption {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   gap: 4px;
+}
+
+.selectOption div {
+  flex-basis: 800px;
 }
 
 .label {

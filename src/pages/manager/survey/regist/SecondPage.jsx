@@ -40,9 +40,10 @@ const SecondPage = ({ onSave }) => {
 
         <Button
           className={styles.addFieldButton}
+          variant="outline"
           text={"+ 설문 분야 추가"}
           onClick={() => dispatch(addSurveyField())}
-        ></Button>
+        />
       </div>
 
       <div className={styles.bottomButtons}>
@@ -51,7 +52,7 @@ const SecondPage = ({ onSave }) => {
           onClick={() => dispatch(setViewMode("firstPage"))}
         />
         {/* TODO : 구현해야함. */}
-        <Button text="저장" onClick={onSave} />
+        <Button variant="success" text="저장" onClick={onSave} />
       </div>
     </div>
   );

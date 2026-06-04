@@ -1,5 +1,5 @@
 import styles from "./SurveyItem.module.css";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import {
   addSelectOption,
   deleteSelectOption,
@@ -15,6 +15,8 @@ import InputGroup from "../../../../components/common/inputGroup/InputGroup.jsx"
 import Button from "../../../../components/common/button/Button.jsx";
 import { useRef } from "react";
 import Modal from "../../../../components/common/Modal/Modal.jsx";
+import Select from "../../../../components/common/Select/Select.jsx";
+import Message from "../../../../components/common/message/Message.jsx";
 
 /**
  * SurveyItem.jsx
@@ -29,6 +31,7 @@ const SurveyItem = ({ survey, surveyIndex, fieldIndex }) => {
   const handleDeleteConfirm = () => {
     dispatch(deleteSurvey({ fieldIndex, surveyIndex }));
   };
+  const isSubmitted = useSelector((state) => state.survey.isSubmitted);
 
   return (
     <div
@@ -40,59 +43,81 @@ const SurveyItem = ({ survey, surveyIndex, fieldIndex }) => {
             : styles["scale-type"]
       }
     >
-      <div className="survey-item">
-        <InputGroup
-          placeholder="설문을 입력하세요."
-          value={survey.srvyQitem}
-          onChange={(e) =>
-            dispatch(
-              updateSurvey({ fieldIndex, surveyIndex, value: e.target.value }),
-            )
-          }
-        />
-        <Button text="삭제" onClick={() => dialogRef.current.showModal()} />
-        <Modal
-          dialogRef={dialogRef}
-          title="삭제 확인"
-          onConfirm={handleDeleteConfirm}
-          onClose={() => console.log("취소됨")}
-        >
-          <p>정말로 이 항목을 삭제하시겠습니까?</p>
-        </Modal>
-        {/* TODO : Select Component와 styles 맞추기. */}
-        <select
-          value={survey.qitemTypeName}
-          onChange={(e) =>
-            dispatch(
-              updateSurveyCategory({
-                fieldIndex,
-                surveyIndex,
-                value: e.target.value,
-              }),
-            )
-          }
-        >
-          <option value="">유형 선택</option>
-          <option value="척도형">척도형</option>
-          <option value="입력형">입력형</option>
-          <option value="선택형">선택형</option>
-        </select>
+      <div className={styles.surveyItem}>
+        {isSubmitted && !survey.srvyQitem && (
+          <Message message="설문을 입력하세요" color="red" />
+        )}
+        {isSubmitted && !survey.qitemTypeName && (
+          <Message message="설문유형을 선택하세요" color="red" />
+        )}
+        <div className={styles.itemHeader}>
+          <div className={styles.itemContent}>
+            <InputGroup
+              placeholder={`${fieldIndex + 1}.${surveyIndex + 1} 설문을 입력하세요.`}
+              value={survey.srvyQitem}
+              onChange={(e) =>
+                dispatch(
+                  updateSurvey({
+                    fieldIndex,
+                    surveyIndex,
+                    value: e.target.value,
+                  }),
+                )
+              }
+            />
+          </div>
+          <div className={styles.itemOption}>
+            {/* TODO : Select Component와 styles 맞추기. */}
+            <Select
+              value={survey.qitemTypeName}
+              onChange={(e) =>
+                dispatch(
+                  updateSurveyCategory({
+                    fieldIndex,
+                    surveyIndex,
+                    value: e.target.value,
+                  }),
+                )
+              }
+              options={[
+                { value: "", name: "유형 선택" },
+                { value: "척도형", name: "척도형" },
+                { value: "입력형", name: "입력형" },
+                { value: "선택형", name: "선택형" },
+              ]}
+            />
 
-        <select
-          value={survey.requiredYn}
-          onChange={(e) =>
-            dispatch(
-              updateSurveyRequired({
-                fieldIndex,
-                surveyIndex,
-                value: e.target.value,
-              }),
-            )
-          }
-        >
-          <option value="Y">필수</option>
-          <option value="N">선택</option>
-        </select>
+            <Select
+              value={survey.requiredYn}
+              onChange={(e) =>
+                dispatch(
+                  updateSurveyRequired({
+                    fieldIndex,
+                    surveyIndex,
+                    value: e.target.value,
+                  }),
+                )
+              }
+              options={[
+                { value: "Y", name: "필수" },
+                { value: "N", name: "선택" },
+              ]}
+            />
+            <Button
+              text="삭제"
+              variant="cancel"
+              onClick={() => dialogRef.current.showModal()}
+            />
+            <Modal
+              dialogRef={dialogRef}
+              title="삭제 확인"
+              onConfirm={handleDeleteConfirm}
+              onClose={() => console.log("취소됨")}
+            >
+              <p>정말로 이 항목을 삭제하시겠습니까?</p>
+            </Modal>
+          </div>
+        </div>
 
         {survey.qitemTypeName === "척도형" && (
           <div className={styles.scaleType}>
@@ -117,21 +142,26 @@ const SurveyItem = ({ survey, surveyIndex, fieldIndex }) => {
             <div className={styles.scaleOptions}>
               <div className={styles.label}>척도 선택안</div>
               {survey.options.map((count, optionIndex) => (
-                <InputGroup
-                  key={optionIndex}
-                  type="text"
-                  value={count.srvyOption}
-                  onChange={(e) =>
-                    dispatch(
-                      updateScaleOption({
-                        fieldIndex,
-                        surveyIndex,
-                        optionIndex,
-                        value: e.target.value,
-                      }),
-                    )
-                  }
-                />
+                <>
+                  {isSubmitted && !count.srvyOption && (
+                    <Message message="선택값을 입력하세요" color="red" />
+                  )}
+                  <InputGroup
+                    key={optionIndex}
+                    type="text"
+                    value={count.srvyOption}
+                    onChange={(e) =>
+                      dispatch(
+                        updateScaleOption({
+                          fieldIndex,
+                          surveyIndex,
+                          optionIndex,
+                          value: e.target.value,
+                        }),
+                      )
+                    }
+                  />
+                </>
               ))}
             </div>
           </div>
@@ -139,42 +169,49 @@ const SurveyItem = ({ survey, surveyIndex, fieldIndex }) => {
 
         {survey.qitemTypeName === "선택형" && (
           <div className={styles.selectType}>
+            {survey.options.map((selectValue, optionIndex) => (
+              <>
+                {isSubmitted && !selectValue.srvyOption && (
+                  <Message message="선택값을 입력하세요" color="red" />
+                )}
+                <div key={optionIndex} className={styles.selectOption}>
+                  <InputGroup
+                    type="text"
+                    value={selectValue.srvyOption}
+                    onChange={(e) =>
+                      dispatch(
+                        updateSelectOption({
+                          fieldIndex,
+                          surveyIndex,
+                          optionIndex,
+                          value: e.target.value,
+                        }),
+                      )
+                    }
+                  />
+                  <Button
+                    text="X"
+                    variant="cancel"
+                    onClick={() =>
+                      dispatch(
+                        deleteSelectOption({
+                          fieldIndex,
+                          surveyIndex,
+                          optionIndex,
+                        }),
+                      )
+                    }
+                  />
+                </div>
+              </>
+            ))}
             <Button
-              text="선택 값 추가"
+              text="+ 선택 값 추가"
+              variant="outline"
               onClick={() =>
                 dispatch(addSelectOption({ fieldIndex, surveyIndex }))
               }
             />
-            {survey.options.map((selectValue, optionIndex) => (
-              <div key={optionIndex} className={styles.selectOption}>
-                <InputGroup
-                  type="text"
-                  value={selectValue.srvyOption}
-                  onChange={(e) =>
-                    dispatch(
-                      updateSelectOption({
-                        fieldIndex,
-                        surveyIndex,
-                        optionIndex,
-                        value: e.target.value,
-                      }),
-                    )
-                  }
-                />
-                <Button
-                  text="X"
-                  onClick={() =>
-                    dispatch(
-                      deleteSelectOption({
-                        fieldIndex,
-                        surveyIndex,
-                        optionIndex,
-                      }),
-                    )
-                  }
-                />
-              </div>
-            ))}
           </div>
         )}
       </div>

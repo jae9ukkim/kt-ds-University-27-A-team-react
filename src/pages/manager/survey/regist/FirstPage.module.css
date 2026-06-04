@@ -20,12 +20,12 @@
 .inputGroup {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  /* gap: 8px; */
 }
 
 .dateGroup {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: 8px;
 }
 
