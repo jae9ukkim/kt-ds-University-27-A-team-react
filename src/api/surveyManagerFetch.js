@@ -40,22 +40,24 @@ export const getSurveyParticipants = async (surveyId) => {
   );
 };
 
-export const surveyListExcelDownload = async (surveyType) => {
+export const surveyListExcelDownload = async (surveyType, reason) => {
   const sType = typeMap[surveyType] || "";
 
   try {
-    const response = await blobRequest(
+    const { data, fileName } = await blobRequest(
       `/surveys/amdin/exceldown?surveyType=${sType}`,
       {
-        method: "GET",
+        method: "PUT",
+        body: JSON.stringify({ reason: reason }),
       },
     );
 
-    const url = window.URL.createObjectURL(response);
+    const url = window.URL.createObjectURL(data);
     const fileDownLink = document.createElement("a");
+    fileDownLink.download = fileName;
 
     fileDownLink.href = url;
-    fileDownLink.download = "설문목록.xlsx";
+    // fileDownLink.download = "설문목록.xlsx";
 
     document.body.appendChild(fileDownLink);
     fileDownLink.click();

@@ -12,6 +12,7 @@ import Pagination from "@common/pagination/Pagination";
 import { useDispatch } from "react-redux";
 import { setSurveyId } from "@slices/surveySlice";
 import Table from "@common/table/Table";
+import { ExcelDownloadModal } from "@common/Modal/ExcelDownModal";
 
 const SurveyList = () => {
   const [surveys, setSurveys] = useState([]);
@@ -28,6 +29,7 @@ const SurveyList = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { surveyType } = useParams();
+  const excelModalRef = useRef();
 
   const onClickChangeStateHandler = (surveyId, surveyState, e) => {
     e.preventDefault();
@@ -66,8 +68,8 @@ const SurveyList = () => {
     modalRef.current.showModal();
   };
 
-  const surveyListExcelDownloadHandler = async () => {
-    await surveyListExcelDownload(surveyType);
+  const surveyListExcelDownloadHandler = async (reason) => {
+    await surveyListExcelDownload(surveyType, reason);
   };
 
   useEffect(() => {
@@ -195,7 +197,7 @@ const SurveyList = () => {
           <Button
             text={"목록 엑셀 다운로드"}
             variant="success"
-            onClick={surveyListExcelDownloadHandler}
+            onClick={() => excelModalRef.current.showModal()}
           />
         </div>
       </div>
@@ -212,6 +214,11 @@ const SurveyList = () => {
       <Modal dialogRef={modalRef} title={modalTitle} onConfirm={confirmHandler}>
         <div>{modalContents}</div>
       </Modal>
+
+      <ExcelDownloadModal
+        dialogRef={excelModalRef}
+        onConfirm={surveyListExcelDownloadHandler}
+      />
     </div>
   );
 };
