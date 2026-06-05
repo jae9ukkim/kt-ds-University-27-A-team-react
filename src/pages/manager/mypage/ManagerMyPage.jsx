@@ -103,60 +103,48 @@ const ManagerMyPage = ({ name }) => {
   const isSuperManager = name == "superManagerMyPage";
   return (
     <>
-      <div className={styles.wrapper}>
-        <div className={styles.ipWrapper}>
+      <div className={styles.pageContainer}>
+        <div className={styles.leftPanel}>
           <h1 className={styles.alignCenter}>Mypage</h1>
 
           <div className={styles.bframe}>
             <div className={styles.frameItem}>
               <div className={styles.label}>아이디</div>
-              {isSuperManager ? (
-                <InputGroup
-                  className={styles.value}
+
+              <div className={styles.value}>
+                <input
+                  className={styles.input}
                   value={managerId}
                   onChange={(e) => setManagerId(e.target.value)}
+                  disabled={!isSuperManager}
                 />
-              ) : (
-                <InputGroup
-                  className={styles.value2}
-                  value={managerId}
-                  disable
-                />
-              )}
+              </div>
             </div>
 
             <div className={styles.frameItem}>
               <div className={styles.label}>이름</div>
-              {isSuperManager ? (
-                <InputGroup
-                  className={styles.value}
+
+              <div className={styles.value}>
+                <input
+                  className={styles.input}
                   value={managerName}
                   onChange={(e) => setManagerName(e.target.value)}
+                  disabled={!isSuperManager}
                 />
-              ) : (
-                <InputGroup
-                  className={styles.value2}
-                  value={managerName}
-                  disable
-                />
-              )}
+              </div>
             </div>
 
             <div className={styles.frameItem}>
               <div className={styles.label}>{data.email}</div>
-              {isSuperManager ? (
-                <InputGroup
-                  className={styles.value}
+
+              <div className={styles.value}>
+                <input
+                  className={styles.input}
                   value={managerEmail}
                   onChange={(e) => setManagerEmail(e.target.value)}
+                  disabled={!isSuperManager}
                 />
-              ) : (
-                <InputGroup
-                  className={styles.value}
-                  value={managerEmail}
-                  disabled
-                />
-              )}
+              </div>
             </div>
           </div>
           <div className={styles.buttonGroup}>
@@ -176,32 +164,45 @@ const ManagerMyPage = ({ name }) => {
             )}
           </div>
         </div>
-      </div>
 
-      <div className={styles.wrapper}>
-        {/* <h1 className={styles.alignCenter}>{data.title2}</h1> */}
+        <div className={styles.rightPanel}>
+          <h1 className={styles.alignCenter}>허용 IP 관리</h1>
 
-        <div className={styles.ipWrapper}>
-          <div className={styles.searchGroup}>
-            <input
-              type="text"
-              placeholder="아이피를 입력하세요  ex : 192.168.0.1"
-              className="input"
-              value={ip}
-              onChange={(e) => setIp(e.target.value)}
-            />
-            <Button variant="outline" text="추가" onClick={handleAddIp} />
-          </div>
+          <div className={styles.bframe}>
+            <div className={styles.frameItem}>
+              <div className={styles.label}>IP 추가</div>
 
-          <div className={styles.ipWrapper2}>
-            {ipList.map((item) => (
-              <div key={item.ipId} className={styles.searchGroup}>
-                <input type="text" value={item.ip} className="input" disabled />
-                <Button
-                  variant="danger"
-                  text="삭제"
-                  onClick={() => handleRemoveIp(item.ipId)}
+              <div className={styles.ipInputArea}>
+                <input
+                  type="text"
+                  placeholder="192.168.0.1"
+                  className="input"
+                  value={ip}
+                  onChange={(e) => setIp(e.target.value)}
                 />
+
+                <Button variant="outline" text="추가" onClick={handleAddIp} />
+              </div>
+            </div>
+
+            {ipList.map((item) => (
+              <div key={item.ipId} className={styles.frameItem}>
+                <div className={styles.label}>허용 IP</div>
+
+                <div className={styles.ipItem}>
+                  <input
+                    type="text"
+                    value={item.ip}
+                    className="input"
+                    disabled
+                  />
+
+                  <Button
+                    variant="danger"
+                    text="삭제"
+                    onClick={() => handleRemoveIp(item.ipId)}
+                  />
+                </div>
               </div>
             ))}
           </div>

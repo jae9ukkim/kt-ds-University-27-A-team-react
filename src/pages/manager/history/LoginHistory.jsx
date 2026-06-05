@@ -91,91 +91,84 @@ const LoginHistory = () => {
 
         <div className={styles.searchSection}>
           <div className={styles.searchGrid}>
-            <div className={styles.searchItem}>
-              <label className={styles.label}>권한</label>
+            <div className={styles.searchRow}>
+              <div className={styles.label}>권한</div>
+              <div className={styles.field}>
+                <Select
+                  name="role"
+                  value={search.role}
+                  onChange={handleChange}
+                  options={roleSelectOptions}
+                />
+              </div>
 
-              <Select
-                name="role"
-                value={search.role}
-                onChange={handleChange}
-                options={roleSelectOptions}
-                variant="cancel"
-              />
+              <div className={styles.label}>아이디</div>
+              <div className={styles.field}>
+                <InputGroup
+                  name="userId"
+                  value={search.userId}
+                  onChange={handleChange}
+                />
+              </div>
             </div>
 
-            <div className={styles.searchItem}>
-              <label className={styles.label}>아이디</label>
+            <div className={styles.searchRow}>
+              <div className={styles.label}>회사명</div>
+              <div className={styles.field}>
+                <InputGroup
+                  name="company"
+                  value={search.company}
+                  onChange={handleChange}
+                />
+              </div>
 
-              <InputGroup
-                name="userId"
-                value={search.userId}
-                onChange={handleChange}
-                placeholder="아이디 입력"
-              />
+              <div className={styles.label}>이름</div>
+              <div className={styles.field}>
+                <InputGroup
+                  name="userName"
+                  value={search.userName}
+                  onChange={handleChange}
+                />
+              </div>
             </div>
 
-            <div className={styles.searchItem}>
-              <label className={styles.label}>회사명</label>
+            <div className={styles.searchRow}>
+              <div className={styles.label}>로그인 날짜</div>
+              <div className={styles.field}>
+                <InputGroup
+                  type="date"
+                  name="loginDt"
+                  value={search.loginDt}
+                  onChange={handleChange}
+                />
+              </div>
 
-              <InputGroup
-                name="company"
-                value={search.company}
-                onChange={handleChange}
-                placeholder="회사명 입력"
-              />
-            </div>
-
-            <div className={styles.searchItem}>
-              <label className={styles.label}>이름</label>
-
-              <InputGroup
-                name="userName"
-                value={search.userName}
-                onChange={handleChange}
-                placeholder="회사명 입력"
-              />
-            </div>
-
-            <div className={styles.searchItem}>
-              <label className={styles.label}>로그인 날짜</label>
-
-              <InputGroup
-                type="date"
-                name="loginDt"
-                value={search.loginDt}
-                onChange={handleChange}
-              />
-            </div>
-
-            <div className={styles.searchItem}>
-              <label className={styles.label}>상태</label>
-
-              <Select
-                name="blockYn"
-                value={search.blockYn}
-                onChange={handleChange}
-                options={LOGIN_STATE_OPTIONS}
-                variant="cancel"
-              />
+              <div className={styles.label}>상태</div>
+              <div className={styles.field}>
+                <Select
+                  name="blockYn"
+                  value={search.blockYn}
+                  onChange={handleChange}
+                  options={LOGIN_STATE_OPTIONS}
+                />
+              </div>
             </div>
           </div>
         </div>
 
         <div className={styles.searchButton}>
+          <Button
+            variant="outline"
+            text="EXCEL"
+            onClick={handleExcelDownload}
+          />
+
           <Button text="검색" variant="primary" onClick={handleSearch} />
         </div>
 
         <div className={styles.frameItemRowButton}></div>
 
         <Table columns={loginHistoryTableHeaders} data={tableData} />
-
-        <div className={styles.lbuttonGroup}>
-          <Button
-            variant="success"
-            text="EXCEL"
-            onClick={handleExcelDownload}
-          />
-        </div>
       </div>
     </>
   );

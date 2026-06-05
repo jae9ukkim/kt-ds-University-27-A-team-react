@@ -62,30 +62,33 @@ const CheckPwd = () => {
   };
 
   return (
-    <>
-      <div className={styles.wrapper}>
-        <div className="check-password-container">
-          <h1>비밀번호 확인</h1>
+    <div className={styles.wrapper}>
+      <div className={styles.card}>
+        <h1 className={styles.title}>비밀번호 확인</h1>
+        <div className={styles.attemptCount}>
+          비밀번호 확인 시도 : {failCount}/5
+        </div>
 
-          <div>
-            <div className="password-input-group">
-              <InputGroup
-                type="password"
-                placeholder="비밀번호를 입력하세요"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-              />
+        <div className={styles.inputWrapper}>
+          <InputGroup
+            type="password"
+            placeholder="비밀번호를 입력하세요"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+          />
 
-              {errorMessage && <Message message={errorMessage} color="red" />}
+          {errorMessage && (
+            <div className={styles.errorMessage}>
+              <Message message={errorMessage} color="red" />
             </div>
+          )}
+        </div>
 
-            <Button text="확인" onClick={handleSubmit} />
-          </div>
-
-          <div className="attempt-count">시도: {failCount}/5</div>
+        <div className={styles.buttonWrapper}>
+          <Button text="확인" onClick={handleSubmit} />
         </div>
       </div>
-    </>
+    </div>
   );
 };
 export default CheckPwd;

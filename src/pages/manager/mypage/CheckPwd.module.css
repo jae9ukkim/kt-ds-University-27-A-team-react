@@ -1,7 +1,49 @@
 .wrapper {
-  border: 1px solid rgb(192, 190, 190);
-  border-radius: 1rem;
-  background-color: rgb(255, 255, 255);
-  padding: 3rem;
-  margin: 1rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - 250px);
+  padding: var(--spacing-xl);
+}
+
+.card {
+  width: 100%;
+  max-width: 500px;
+  background: var(--color-white);
+  border: 1px solid var(--color-gray-200);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  padding: 40px;
+}
+
+.title {
+  font-size: 28px;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-gray-900);
+}
+
+.inputWrapper {
+  display: flex;
+  flex-direction: column;
+
+  gap: 12px;
+
+  margin-bottom: 24px;
+}
+
+.buttonWrapper {
+  display: flex;
+  justify-content: flex-end;
+
+  margin-top: 24px;
+}
+
+.attemptCount {
+  margin-bottom: 24px;
+  font-size: var(--font-size-sm);
+  color: var(--color-gray-500);
+}
+
+.errorMessage {
+  margin-top: 4px;
 }

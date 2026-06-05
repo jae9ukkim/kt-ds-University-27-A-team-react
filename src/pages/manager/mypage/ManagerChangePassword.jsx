@@ -125,9 +125,9 @@ const ManagerChangePassword = () => {
     <>
       <div className={styles.wrapper}>
         <div className={styles.head1}>
-          <h1 style={{ marginBottom: "16px" }}>비밀번호 변경</h1>
+          <h1 className={styles.title}>비밀번호 변경</h1>
 
-          <div>
+          <div className={styles.formArea}>
             <InputGroup
               label="현재 비밀번호"
               name="currentPassword"
@@ -171,7 +171,13 @@ const ManagerChangePassword = () => {
             )}
           </div>
 
-          <Button text="비밀번호 변경" onClick={handleSubmit} />
+          <div className={styles.buttonArea}>
+            <Button
+              text="비밀번호 변경"
+              variant="primary"
+              onClick={handleSubmit}
+            />
+          </div>
         </div>
       </div>
       <InfoModal
@@ -182,7 +188,8 @@ const ManagerChangePassword = () => {
           navigate("/admin/login", { replace: true });
         }}
       >
-        비밀번호 변경이 완료되었습니다.
+        {" "}
+        비밀번호 변경이 완료되었습니다.{" "}
       </InfoModal>
     </>
   );
