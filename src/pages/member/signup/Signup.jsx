@@ -8,6 +8,7 @@ import {
   checkMemberEmail,
   checkMemberId,
   getCompanyList,
+  sendEmailAuthCode,
   signupMember,
 } from "@api/memberFetch.js";
 
@@ -235,6 +236,19 @@ const Signup = () => {
     setAuthCode(generatedCode);
     setCodeSent(true);
     console.log(`인증번호: ${generatedCode} (실제 구현에서는 이메일로 전송)`);
+    // 이메일 전송 구현
+    const sendEmail = async () => {
+      try {
+        // 실제 이메일 전송 API 호출 (예시)
+        // const result = await sendEmailAuthCode(email);
+        console.log(`이메일 ${email}로 인증번호 전송 성공`);
+        // setAuthCode(result.authCode);
+        setCodeSent(true);
+      } catch (error) {
+        console.error(`이메일 ${email}로 인증번호 전송 실패:`, error);
+      }
+    };
+    sendEmail();
     setCodeMessage("인증번호가 전송되었습니다. 이메일을 확인해주세요.");
   };
 

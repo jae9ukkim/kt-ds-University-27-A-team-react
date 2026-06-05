@@ -150,3 +150,17 @@ export const getCompanyList = async () => {
     throw error;
   }
 };
+
+// ==================== Email ====================
+
+export const sendEmailAuthCode = async (email) => {
+  try {
+    return await request("/email/send-auth-code", {
+      method: "POST",
+      body: JSON.stringify({ email }),
+    });
+  } catch (error) {
+    console.error("이메일 인증번호 전송 실패:", error);
+    throw error;
+  }
+};
