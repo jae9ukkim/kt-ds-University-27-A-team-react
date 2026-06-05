@@ -1,12 +1,22 @@
 import { useDispatch, useSelector } from "react-redux";
-import { Link, NavLink, useNavigate } from "react-router-dom";
+import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { logout } from "../store/slices/userSlice";
+import styles from "./Header.module.css";
 
 const Header = () => {
   // Redux에서 인증 상태와 사용자 정보를 가져옵니다
   const { isAuthenticated, userInfo } = useSelector((state) => state.user);
   const dispatch = useDispatch();
   const navigate = useNavigate();
+  const location = useLocation();
+
+  const isSurveyPage = location.pathname.startsWith("/manager/survey");
+
+  const isCustomerPage = [
+    "/manager/dashboard",
+    "/manager/inquiry",
+    "/manager/faq",
+  ].some((path) => location.pathname.startsWith(path));
 
   const logoutHandler = () => {
     // 로그아웃 시 로컬 스토리지에서 토큰 제거
@@ -49,21 +59,64 @@ const Header = () => {
               <NavLink className="nav-link" to="/userList">
                 유저리스트
               </NavLink>
+              <NavLink className="nav-link" to="/loginHistory">
+                로그인내역
+              </NavLink>
               {/* <NavLink className="nav-link" to="/managerDetail">
                 관리자 상세정보
               </NavLink> */}
               {/* <NavLink className="nav-link" to="/userDetail">
                 유저 상세정보
               </NavLink> */}
-              <NavLink className="nav-link" to="/loginHistory">
-                로그인내역
-              </NavLink>
-              <NavLink className="nav-link" to="/manager/survey/demand/list">
-                관리자-설문조회
-              </NavLink>
-              <NavLink className="nav-link" to="/manager/dashboard">
-                고객센터-관리자
-              </NavLink>
+
+              <div className={styles.dropdown}>
+                <span
+                  className={`${styles.menuTitle} ${
+                    isSurveyPage ? styles.activeMenu : ""
+                  }`}
+                >
+                  설문조회
+                </span>
+                <div className={styles.dropdownMenu}>
+                  <NavLink
+                    className={styles.dropdownLink}
+                    to="/manager/survey/demand/list"
+                  >
+                    관리자-설문조회
+                  </NavLink>
+                </div>
+              </div>
+
+              <div className={styles.dropdown}>
+                <span
+                  className={`${styles.menuTitle} ${
+                    isCustomerPage ? styles.activeMenu : ""
+                  }`}
+                >
+                  고객센터-관리자
+                </span>
+                <div className={styles.dropdownMenu}>
+                  <NavLink
+                    className={styles.dropdownLink}
+                    to="/manager/dashboard"
+                  >
+                    대시보드
+                  </NavLink>
+                  <NavLink
+                    className={styles.dropdownLink}
+                    to="/manager/inquiry/listpage"
+                  >
+                    1:1 문의
+                  </NavLink>
+                  <NavLink
+                    className={styles.dropdownLink}
+                    to="/manager/faq/list"
+                  >
+                    자주 묻는 질문
+                  </NavLink>
+                </div>
+              </div>
+
               <NavLink className="nav-link" to="/manager/env">
                 관리자-환경 변수 관리
               </NavLink>

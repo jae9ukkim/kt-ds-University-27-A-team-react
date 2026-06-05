@@ -1,6 +1,5 @@
 import { Outlet, useLocation } from "react-router-dom";
 import styles from "./Layout.module.css";
-import Sidebar from "../../components/common/sidebar/Sidebar";
 
 const ManagerLayout = () => {
   const location = useLocation();
@@ -12,23 +11,24 @@ const ManagerLayout = () => {
 
   const currentTitle = titleMap[location.pathname] || "관리자 시스템";
 
-  const menuList = [
-    {
-      title: "대시보드",
-      path: "dashboard",
-    },
-    {
-      title: "1:1 문의",
-      path: "inquiry/listpage",
-    },
-    {
-      title: "자주 묻는 질문",
-      path: "faq/list",
-    },
-  ];
+  // const menuList = [
+  //   {
+  //     title: "대시보드",
+  //     path: "dashboard",
+  //   },
+  //   {
+  //     title: "1:1 문의",
+  //     path: "inquiry/listpage",
+  //   },
+  //   {
+  //     title: "자주 묻는 질문",
+  //     path: "faq/list",
+  //   },
+  // ];
+
   return (
     <div className={styles.mainLayout}>
-      <Sidebar menuList={menuList} maintitle="관리자" />
+      {/* <Sidebar menuList={menuList} maintitle="관리자" /> */}
       <div className={styles.container}>
         <h2 className={styles.pageTitle}>{currentTitle}</h2>
         <Outlet />

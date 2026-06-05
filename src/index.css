@@ -211,6 +211,8 @@ body {
   position: sticky;
   top: 0;
   background: #fff;
+
+  box-shadow: 0 1px 10px rgba(0, 0, 0, 0.05);
 }
 
 .header {
@@ -242,7 +244,8 @@ body {
 .nav {
   display: flex;
   align-items: center;
-  gap: 12px;
+  /* gap: 12px; */
+  gap: 4px;
 }
 
 /* 링크 기본 */
