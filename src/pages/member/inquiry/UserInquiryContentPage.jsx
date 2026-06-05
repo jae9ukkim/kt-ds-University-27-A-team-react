@@ -22,6 +22,12 @@ const UserInquiryContentPage = () => {
     (state) => state.inquiry,
   );
 
+  const token = localStorage.getItem("accessToken");
+  const payload = token ? JSON.parse(atob(token.split(".")[1])) : null;
+  const myUuid = payload?.identify ?? null;
+  console.log("myUuid:", myUuid);
+  console.log("currentInquiry uuid:", currentInquiry?.uuid);
+
   const [showReInquiry, setShowReInquiry] = useState(false);
   const [reContent, setReContent] = useState("");
   const [reFiles, setReFiles] = useState([]);
@@ -140,10 +146,11 @@ const UserInquiryContentPage = () => {
       {!showReInquiry && (
         <div className={styles.contentButton}>
           {currentInquiry.answerId &&
+          currentInquiry.uuid === myUuid && // 본인 글 확인
           (reQuestions.length === 0 ||
             reQuestions[reQuestions.length - 1]?.answerVO?.answerContent) ? (
             <Button text="재문의 하기" onClick={() => setShowReInquiry(true)} />
-          ) : !currentInquiry.answerId ? (
+          ) : !currentInquiry.answerId && currentInquiry.uuid === myUuid ? (
             <Button text="수정하기" onClick={gotoFixInquiryHandler} />
           ) : null}
         </div>
