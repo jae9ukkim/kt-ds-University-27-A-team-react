@@ -1,10 +1,13 @@
+import styles from "./ParticipantsList.module.css";
+
 import { useDispatch, useSelector } from "react-redux";
 
 import Table from "@common/table/Table.jsx";
 import Button from "@common/button/Button.jsx";
 import { maskName } from "@common/utils/maskName.js";
 
-import { setSort } from "@slices/participantsSlice.js";
+import { setCurrentPage, setSort } from "@slices/participantsSlice.js";
+import Pagination from "@common/pagination/Pagination";
 
 const ParticipantsListMain = () => {
   const dispatch = useDispatch();
@@ -124,7 +127,23 @@ const ParticipantsListMain = () => {
     },
   ];
 
-  return <Table columns={columns} data={paginatedResults} />;
+  return (
+    <>
+      <div className={styles.tableContainer}>
+        <Table columns={columns} data={paginatedResults} />
+      </div>
+      <div className={styles.pagination}>
+        <Pagination
+          totalItems={
+            searchResults.length > 0 ? searchResults.length : members.length
+          }
+          itemPerPage={filter.pageSize}
+          currentPage={filter.currentPage}
+          onPageChange={(page) => dispatch(setCurrentPage(page))}
+        />
+      </div>
+    </>
+  );
 };
 
 export default ParticipantsListMain;

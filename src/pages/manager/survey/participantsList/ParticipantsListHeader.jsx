@@ -1,3 +1,5 @@
+import styles from "./ParticipantsList.module.css";
+
 import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 
@@ -10,15 +12,14 @@ import Button from "@common/button/Button.jsx";
 import Select from "@common/Select/Select.jsx";
 import Message from "@common/message/Message.jsx";
 import InputGroup from "@common/inputGroup/InputGroup.jsx";
-import Pagination from "@common/pagination/Pagination.jsx";
 
 import {
   setCompanyFilter,
   setParticipationFilter,
-  setCurrentPage,
   runSearch,
   setPageSize,
 } from "@slices/participantsSlice.js";
+import { useLocation } from "react-router-dom";
 
 /**
  * Header 안에 들어갈 내용
@@ -30,9 +31,12 @@ import {
  * 10, 30, 50, 100 ==> Pagenation
  */
 const ParticipantsListHeader = () => {
+  console.log("styles:", styles);
+  const location = useLocation();
+  const { surveyTitle } = location.state || {};
+
   const dispatch = useDispatch();
   const {
-    members,
     filter,
     searchResults,
     totalCount,
@@ -48,59 +52,52 @@ const ParticipantsListHeader = () => {
 
   return (
     <>
-      <div className="memberCount">
+      <div className={styles.memberCount}>
         <div>전체 : {totalCount}</div>
         <div>참여 : {participatedCount}</div>
         <div>미 참여 : {notParticipatedCount}</div>
       </div>
-      <div className="subject">설문 제목</div>
-      <div className="filter">
-        검색 필터
-        <div>
-          참여 여부
-          <Select
-            options={participationOptions}
-            variant="primary"
-            value={filter.participation}
-            onChange={(e) => {
-              console.log("선택값:", e.target.value);
-              dispatch(setParticipationFilter(e.target.value));
-            }}
-          />
-        </div>
-        <div>
-          참여 회사명
-          <InputGroup
-            type="text"
-            text="참여자 명을 입력하세요."
-            value={filter.company}
-            onChange={(e) => dispatch(setCompanyFilter(e.target.value))}
-          />
-        </div>
-        <div>
-          <Button text="검색" onClick={handleSearchClick} />
-          {clicked && (
-            <Message
-              message={`${searchResults.length > 0 ? searchResults.length : 0}명이 검색되었습니다.`}
+      <div className={styles.subject}>{surveyTitle}</div>
+      <div className={styles.parentFilter}>
+        <div className={styles.filter}>
+          <div className={styles.participationFilter}>
+            <Select
+              options={participationOptions}
+              variant="primary"
+              value={filter.participation}
+              onChange={(e) => {
+                console.log("선택값:", e.target.value);
+                dispatch(setParticipationFilter(e.target.value));
+              }}
             />
-          )}
+          </div>
+          <div className={styles.companyFilter}>
+            <InputGroup
+              type="text"
+              placeholder="이름 또는 회사명을 입력하세요."
+              value={filter.company}
+              onChange={(e) => dispatch(setCompanyFilter(e.target.value))}
+            />
+          </div>
+          <div className={styles.searchButton}>
+            <Button text="검색" onClick={handleSearchClick} />
+          </div>
+          <div className={styles.searchMessage}>
+            {clicked && (
+              <Message
+                message={`${searchResults.length > 0 ? searchResults.length : 0}명이 검색되었습니다.`}
+              />
+            )}
+          </div>
         </div>
-      </div>
-      <div className="pagination">
-        <Select
-          options={paginationOptions}
-          variant="primary"
-          value={filter.pageSize}
-          onChange={(e) => dispatch(setPageSize(Number(e.target.value)))}
-        />
-        <Pagination
-          totalItems={
-            searchResults.length > 0 ? searchResults.length : members.length
-          }
-          itemPerPage={filter.pageSize}
-          currentPage={filter.currentPage}
-          onPageChange={(page) => dispatch(setCurrentPage(page))}
-        />
+        <div className={styles.paginationOption}>
+          <Select
+            options={paginationOptions}
+            variant="primary"
+            value={filter.pageSize}
+            onChange={(e) => dispatch(setPageSize(Number(e.target.value)))}
+          />
+        </div>
       </div>
     </>
   );

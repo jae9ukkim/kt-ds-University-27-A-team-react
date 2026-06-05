@@ -125,6 +125,7 @@ const SurveyList = () => {
         participationRate: (
           <Link
             to={`/manager/survey/${srvyId}/participants`}
+            state={{ surveyTitle: srvyTtl }}
             className={surveyStyles.actionLink}
           >
             {participationRate}% ({participantCnt}명/{totalCnt}명)
