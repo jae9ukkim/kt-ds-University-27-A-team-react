@@ -1,7 +1,11 @@
+import blobRequest from "./blobConfig.js";
 import request from "./config.js";
 
-export const registSurvey = async (surveyInfo, surveyFields) => {
-  const registData = { ...surveyInfo, fields: surveyFields, srvyType: "DMD" };
+const typeMap = { demand: "DMD", satisfaction: "STFC", "pre-post": "BFAF" };
+
+export const registSurvey = async (surveyType, surveyInfo, surveyFields) => {
+  const sType = typeMap[surveyType] || "";
+  const registData = { ...surveyInfo, fields: surveyFields, srvyType: sType };
   return await request("/surveys/admin/regist", {
     method: "POST",
     body: JSON.stringify(registData),
@@ -17,7 +21,6 @@ export const updateSurvey = async (userInfo, surveyInfo, surveyFields) => {
 };
 
 export const fetchSurveyAnswerStat = async (surveyType, surveyId) => {
-  const typeMap = { demand: "DMD", satisfaction: "STFC", "pre-post": "BFAF" };
   const sType = typeMap[surveyType] || "";
   return await request(
     `/surveys/admin/answer/${surveyId}?surveyType=${sType}`,
@@ -38,29 +41,17 @@ export const getSurveyParticipants = async (surveyId) => {
 };
 
 export const surveyListExcelDownload = async (surveyType) => {
-  console.log("ExcelDown");
-  const typeMap = { demand: "DMD", satisfaction: "STFC", "pre-post": "BFAF" };
   const sType = typeMap[surveyType] || "";
 
   try {
-    const accessToken = localStorage.getItem("accessToken");
-    const response = await fetch(
-      `http://localhost:8080/api/surveys/admin/exceldown?surveyType=${sType}`,
+    const response = await blobRequest(
+      `/surveys/amdin/exceldown?surveyType=${sType}`,
       {
         method: "GET",
-        headers: { Authorization: accessToken ? `Bearer ${accessToken}` : "" },
       },
     );
 
-    if (!response.ok) {
-      alert("엑셀 다운로드에 실패했습니다.");
-      return;
-    }
-
-    const blob = await response.blob();
-
-    const url = window.URL.createObjectURL(blob);
-
+    const url = window.URL.createObjectURL(response);
     const fileDownLink = document.createElement("a");
 
     fileDownLink.href = url;
@@ -78,7 +69,6 @@ export const surveyListExcelDownload = async (surveyType) => {
 };
 
 export const fetchSurveyList = async (surveyType, pageNo = 0) => {
-  const typeMap = { demand: "DMD", satisfaction: "STFC", "pre-post": "BFAF" };
   const sType = typeMap[surveyType] || "";
   return await request(
     `/surveys/admin/list?surveyType=${sType}&pageNo=${pageNo}`,
@@ -89,7 +79,6 @@ export const fetchSurveyList = async (surveyType, pageNo = 0) => {
 };
 
 export const fetchSurveyDetail = async (surveyType, surveyId) => {
-  const typeMap = { demand: "DMD", satisfaction: "STFC", "pre-post": "BFAF" };
   const sType = typeMap[surveyType] || "";
   return await request(`/surveys/admin/${surveyId}?surveyType=${sType}`, {
     method: "GET",
@@ -97,7 +86,6 @@ export const fetchSurveyDetail = async (surveyType, surveyId) => {
 };
 
 export const fetchDeleteSurvey = async (surveyType, surveyId) => {
-  const typeMap = { demand: "DMD", satisfaction: "STFC", "pre-post": "BFAF" };
   const sType = typeMap[surveyType] || "";
   return await request(`/surveys/admin/${surveyId}?surveyType=${sType}`, {
     method: "DELETE",
@@ -105,7 +93,6 @@ export const fetchDeleteSurvey = async (surveyType, surveyId) => {
 };
 
 export const fetchUpdateSurveyState = async (surveyType, surveyId, state) => {
-  const typeMap = { demand: "DMD", satisfaction: "STFC", "pre-post": "BFAF" };
   const sType = typeMap[surveyType] || "";
   return await request(`/surveys/admin/${surveyId}/state`, {
     method: "PUT",

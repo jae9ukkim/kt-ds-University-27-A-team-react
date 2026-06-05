@@ -1,3 +1,4 @@
+import fieldStepStyles from "../../../../pages/member/survey/surveyDetailPage/SurveyProgress.module.css";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import Button from "@common/button/Button";
 import surveyStyles from "../Survey.module.css";
@@ -11,6 +12,11 @@ import {
   fetchUpdateSurveyState,
 } from "@api/surveyManagerFetch";
 
+import Textarea from "@common/textarea/Textarea";
+import { useSurveyStep } from "../../../../hooks/useSurveyStep";
+import { QUESTION_TYPE } from "../../../../utils/surveyConstants";
+import SurveyDetailLayout from "../../../../layout/memberSurveyLayout/surveyDetailLayout/SurveyDetailLayout";
+
 const SurveyView = () => {
   const { surveyType, surveyId } = useParams();
 
@@ -23,6 +29,16 @@ const SurveyView = () => {
   const [error, setError] = useState();
   const [surveyData, setSurveyData] = useState({});
   const navigate = useNavigate();
+  const goBack = () => navigate(-1);
+
+  const isViewMode = "EXPIRED";
+  /* 단계 관리 */
+  const { currentStep, moveStep, setCurrentStep } = useSurveyStep(
+    surveyId,
+    surveyData?.fields?.length,
+    isViewMode,
+  );
+  const currentField = surveyData?.fields?.[currentStep];
 
   useEffect(() => {
     const loadSurveyDetail = async () => {
@@ -53,8 +69,10 @@ const SurveyView = () => {
     regUser,
     mdfDt,
     mdfUser,
+    srvyUser,
     state,
     fields,
+    srvyOtln,
   } = surveyData;
 
   const surveyDeleteHandler = () => {
@@ -120,102 +138,185 @@ const SurveyView = () => {
 
   return (
     <div className={surveyStyles.container}>
-      <div className={`flex ${surveyStyles.surveyViewTitle}`}>
-        <div>
+      <div className={surveyStyles.surveyInfo}>
+        <div className={`flex ${surveyStyles.surveyViewTitle}`}>
           <h1>{srvyTtl}</h1>
         </div>
-      </div>
-      <div className={`flex ${surveyStyles.surveyView}`}>
-        <div>설문 문항 수</div>
-        <div>{questionCnt}</div>
-      </div>
-      <div className={`flex ${surveyStyles.surveyView}`}>
-        <div>예상 완료 시간</div>
-        <div>{estmTime}</div>
-      </div>
-      <div className={`flex ${surveyStyles.surveyView}`}>
-        <div>참여율(참여자 수/전체 대상자 수)</div>
-        <div>
-          {participationRate ? participationRate : "-"} ({participantCnt}/
-          {totalCnt})
+        <div className={`flex ${surveyStyles.surveyView}`}>
+          <div>설문 문항 수</div>
+          <div>{questionCnt}</div>
+        </div>
+        <div className={`flex ${surveyStyles.surveyView}`}>
+          <div>예상 완료 시간</div>
+          <div>{estmTime}</div>
+        </div>
+        <div className={`flex ${surveyStyles.surveyView}`}>
+          <div>참여율</div>
+          <div>
+            {participationRate ? participationRate : "-"} ({participantCnt}/
+            {totalCnt})
+          </div>
+        </div>
+        <div className={`flex ${surveyStyles.surveyView}`}>
+          <div>설문 기간</div>
+          <div>{`${bgngDt} ~ ${endDt} (${surveyPeriod}일)`}</div>
+        </div>
+        <div className={`flex ${surveyStyles.surveyView}`}>
+          <div>설문 등록자</div>
+          <div>{regUser}</div>
+        </div>
+        <div className={`flex ${surveyStyles.surveyView}`}>
+          <div>설문 등록일</div>
+          <div>{regDt}</div>
+        </div>
+        <div className={`flex ${surveyStyles.surveyView}`}>
+          <div>설문 수정자</div>
+          <div>{mdfUser}</div>
+        </div>
+        <div className={`flex ${surveyStyles.surveyView}`}>
+          <div>설문 수정일</div>
+          <div>{mdfDt}</div>
+        </div>
+        <div className={`flex ${surveyStyles.surveyView}`}>
+          <div>설문 신청 기관</div>
+          <div>{srvyUser}</div>
+        </div>
+        <div className={`flex ${surveyStyles.surveyView}`}>
+          <div>설문 개요</div>
+          <div>{srvyOtln}</div>
         </div>
       </div>
-      <div className={`flex ${surveyStyles.surveyView}`}>
-        <div>설문 기간</div>
-        <div>{`${bgngDt} ~ ${endDt} (${surveyPeriod}일)`}</div>
-      </div>
-      <div className={`flex ${surveyStyles.surveyView}`}>
-        <div>설문 등록자</div>
-        <div>{regUser}</div>
-      </div>
-      <div className={`flex ${surveyStyles.surveyView}`}>
-        <div>설문 등록일</div>
-        <div>{regDt}</div>
-      </div>
-      <div className={`flex ${surveyStyles.surveyView}`}>
-        <div>설문 수정자</div>
-        <div>{mdfUser}</div>
-      </div>
-      <div className={`flex ${surveyStyles.surveyView}`}>
-        <div>설문 수정일</div>
-        <div>{mdfDt}</div>
-      </div>
-      <div className={`flex ${surveyStyles.surveyView}`}>
-        <div>설문 신청 기관</div>
-        <div></div>
-      </div>
-      <div className={`flex ${surveyStyles.surveyView}`}>
-        <div>등록 설문</div>
-        <div>
-          {fields?.map(({ srvyFld, srvyFldId, questions }) => (
-            <Fragment key={srvyFldId}>
-              <div>{srvyFld}</div>
-              {questions.map(
-                ({ qitemNo, srvyQitem, inputType, options, requiredYn }) => (
-                  <SurveyQuestionLayout
-                    key={qitemNo}
-                    number={qitemNo}
-                    question={srvyQitem}
-                    required={requiredYn}
-                  >
-                    <InputGroup
-                      // key={options.optionVal}
-                      type={inputType}
-                      name={`question-${qitemNo}`}
-                      options={options || []}
-                    />
-                  </SurveyQuestionLayout>
-                ),
-              )}
-            </Fragment>
-          ))}
-        </div>
-      </div>
-      <div className={`flex ${surveyStyles.surveyButtons}`}>
-        <div>
-          <Button
-            variant="outline"
-            text={surveyState}
-            onClick={onClickChangeStateHandler}
-          />
-        </div>
-        {surveyState === "작성중" && (
+      <SurveyDetailLayout
+        // title={surveyData?.srvyTtl || "설문 상세"}
+        stickyContent={
           <>
-            <div>
-              <Link to={`/manager/survey/${surveyType}/update/${surveyId}`}>
-                <Button text={"수정"} />
-              </Link>
+            <div className={`flex ${surveyStyles.surveyButtons}`}>
+              <div>
+                <Button
+                  variant="outline"
+                  text={surveyState}
+                  onClick={onClickChangeStateHandler}
+                />
+              </div>
+              {surveyState === "작성중" && (
+                <>
+                  <div>
+                    <Link
+                      to={`/manager/survey/${surveyType}/update/${surveyId}`}
+                    >
+                      <Button text={"수정"} />
+                    </Link>
+                  </div>
+                  <div>
+                    <Button
+                      text={"삭제"}
+                      variant="danger"
+                      onClick={surveyDeleteHandler}
+                    />
+                  </div>
+                </>
+              )}
             </div>
-            <div>
-              <Button
-                text={"삭제"}
-                variant="danger"
-                onClick={surveyDeleteHandler}
-              />
+            <div className={fieldStepStyles.stepList}>
+              {surveyData?.fields?.map((field, index) => {
+                const isCurrent = currentStep === index;
+
+                return (
+                  <button
+                    key={field.srvyFldId || index}
+                    type="button"
+                    className={[
+                      fieldStepStyles.stepBtn,
+                      fieldStepStyles.completed,
+                      isCurrent && fieldStepStyles.current,
+                    ]
+                      .filter(Boolean)
+                      .join(" ")}
+                    onClick={async () => {
+                      setCurrentStep(index);
+                    }}
+                  >
+                    {index + 1}. {field.srvyFld}
+                  </button>
+                );
+              })}
             </div>
           </>
-        )}
-      </div>
+        }
+      >
+        {/* 질문 리스트 */}
+        {currentField?.questions?.map((question, index) => (
+          <SurveyQuestionLayout
+            key={question.srvyQitemId}
+            number={index + 1}
+            question={question.srvyQitem}
+            required={question.requiredYn === "Y"}
+          >
+            {/* INPUT */}
+            {question.qitemTypeName === QUESTION_TYPE.INPUT && (
+              <Textarea disabled={isViewMode} />
+            )}
+
+            {/* RADIO / SCALE */}
+            {(question.qitemTypeName === QUESTION_TYPE.RADIO ||
+              question.qitemTypeName === QUESTION_TYPE.SCALE) && (
+              <InputGroup
+                type="radio"
+                disabled={isViewMode}
+                name={`question-${question.srvyQitemId}`}
+                options={question.options.map((opt) => ({
+                  label: opt.label,
+                  value: opt.srvyOptionId,
+                }))}
+              />
+            )}
+
+            {/* CHECKBOX */}
+            {question.qitemTypeName === QUESTION_TYPE.CHECKBOX && (
+              <InputGroup
+                type="checkbox"
+                disabled={isViewMode}
+                name={`question-${question.srvyQitemId}`}
+                options={question.options.map((opt) => ({
+                  label: opt.label,
+                  value: opt.srvyOptionId,
+                }))}
+              />
+            )}
+          </SurveyQuestionLayout>
+        ))}
+
+        {/* 하단 버튼 */}
+        <div style={{ display: "flex", gap: 12, justifyContent: "center" }}>
+          <Button
+            text={currentStep === 0 ? "뒤로 가기" : "이전"}
+            variant="cancel"
+            onClick={() => {
+              if (currentStep === 0) {
+                goBack();
+              } else {
+                setCurrentStep((prev) => prev - 1);
+              }
+            }}
+          />
+
+          {
+            <Button
+              text={
+                currentStep === surveyData?.fields?.length - 1 ? "닫기" : "다음"
+              }
+              // disabled={isSubmitting}
+              onClick={async () => {
+                if (currentStep === surveyData?.fields?.length - 1) {
+                  goBack();
+                  return;
+                }
+                setCurrentStep((prev) => prev + 1);
+              }}
+            />
+          }
+        </div>
+      </SurveyDetailLayout>
       <Modal dialogRef={modalRef} title={modalTitle} onConfirm={confirmHandler}>
         <div>{modalContents}</div>
       </Modal>

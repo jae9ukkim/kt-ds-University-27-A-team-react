@@ -12,6 +12,13 @@
 }
 
 /* SurveyView */
+.surveyInfo {
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  padding: 24px;
+}
+
 .surveyView {
   display: flex;
   gap: var(--spacing-xs);
@@ -20,22 +27,27 @@
 .surveyView > div {
   font-size: var(--font-size-md);
   padding: var(--spacing-xs);
+  margin-bottom: 10px;
 }
 
 /* 좌측 제목 영역 */
 .surveyView > div:first-child {
-  flex: 0 0 250px;
+  flex: 0 0 180px;
   font-weight: var(--font-weight-bold);
+  font-size: 18px;
+  font-weight: 600;
 }
 
 /* 우측 내용 영역 */
 .surveyView > div:nth-child(2) {
   flex: 1;
+  font-size: 18px;
 }
 
 .surveyViewTitle {
   justify-content: center;
   align-items: center;
+  margin-bottom: 10px;
 }
 
 /* SurveyReportPreview - 미리보기 영역 */
