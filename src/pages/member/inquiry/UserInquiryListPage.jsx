@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
+import styles from "./MemberInquiry.module.css";
 
 import {
   setCurrentPage,
@@ -60,8 +61,8 @@ const UserInquiryListPage = () => {
       key: "title",
       render: (item) => (
         <div
+          className={styles.pointer}
           onClick={() => gotoDetailHandler(item.questionBoardId)}
-          style={{ cursor: "pointer" }}
         >
           {item.title}
         </div>

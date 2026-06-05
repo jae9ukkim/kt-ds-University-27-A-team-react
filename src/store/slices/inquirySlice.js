@@ -8,12 +8,14 @@ import {
   submitReInquiry,
   getInquiryCategories,
   createInquiry,
-  updateInquiryDetail, // [추가] 문의 수정 API 함수 임포트
+  updateInquiryDetail,
+  getAllInquiriesForManager,
+  getManagerInquiryDetail,
+  submitAnswerApi,
+  getFaqs,
 } from "../../api/inquiryfetch";
 
-// https://velog.io/@raejoonee/createAsyncThunk
-
-// 1. [조회] 내 문의 내역
+// 1. 내 문의 내역
 export const fetchMyInquiries = createAsyncThunk(
   "inquiry/fetchMyInquiries",
   async (_, thunkAPI) => {
@@ -25,7 +27,7 @@ export const fetchMyInquiries = createAsyncThunk(
   },
 );
 
-// 2. [조회] 전체 문의 내역
+// 2. 전체 문의 내역
 export const fetchAllInquiries = createAsyncThunk(
   "inquiry/fetchAllInquiries",
   async (_, thunkAPI) => {
@@ -40,7 +42,7 @@ export const fetchAllInquiries = createAsyncThunk(
   },
 );
 
-// 3. [삭제] 내 문의 삭제
+// 3. 내 문의 삭제
 export const deleteInquiryThunk = createAsyncThunk(
   "inquiry/deleteInquiryThunk",
   async (selectedId, thunkAPI) => {
@@ -57,7 +59,7 @@ export const deleteInquiryThunk = createAsyncThunk(
   },
 );
 
-// 4. [조회] 문의 단건 상세 조회
+// 4. 문의 단건 상세 조회
 export const fetchInquiryDetail = createAsyncThunk(
   "inquiry/fetchInquiryDetail",
   async (questionBoardId, thunkAPI) => {
@@ -69,7 +71,7 @@ export const fetchInquiryDetail = createAsyncThunk(
   },
 );
 
-// 5. [조회] 재질문 목록 조회
+// 5 재질문 목록 조회
 export const fetchReQuestions = createAsyncThunk(
   "inquiry/fetchReQuestions",
   async (questionBoardId, thunkAPI) => {
@@ -81,7 +83,7 @@ export const fetchReQuestions = createAsyncThunk(
   },
 );
 
-// 6. [등록] 재질문 등록
+// 6. 재질문 등록
 export const createReInquiryThunk = createAsyncThunk(
   "inquiry/createReInquiryThunk",
   async ({ questionBoardId, answerId, formData }, thunkAPI) => {
@@ -95,7 +97,7 @@ export const createReInquiryThunk = createAsyncThunk(
   },
 );
 
-// 7. [조회] 문의 분야 카테고리 목록 조회
+// 7.문의 분야 카테고리 목록 조회
 export const fetchInquiryCategories = createAsyncThunk(
   "inquiry/fetchInquiryCategories",
   async (_, thunkAPI) => {
@@ -116,7 +118,7 @@ export const fetchInquiryCategories = createAsyncThunk(
   },
 );
 
-// 8. [등록] 신규 문의사항 등록 (FormData 전송)
+// 8. 신규 문의사항 등록
 export const createInquiryThunk = createAsyncThunk(
   "inquiry/createInquiryThunk",
   async (formData, thunkAPI) => {
@@ -128,7 +130,7 @@ export const createInquiryThunk = createAsyncThunk(
   },
 );
 
-// 9. [수정] 문의사항 수정 제출 (FormData 전송) [추가]
+// 9.  문의사항 수정
 export const updateInquiryThunk = createAsyncThunk(
   "inquiry/updateInquiryThunk",
   async ({ questionBoardId, formData }, thunkAPI) => {
@@ -139,15 +141,72 @@ export const updateInquiryThunk = createAsyncThunk(
     }
   },
 );
+// 10. 관리자 전체 문의 조회
+export const fetchAllInquiriesForManager = createAsyncThunk(
+  "inquiry/fetchAllInquiriesForManager",
+  async (_, thunkAPI) => {
+    try {
+      const data = await getAllInquiriesForManager();
+      return (data.result?.result ?? []).map((item, index) => ({
+        ...item,
+        rnum: index + 1,
+      }));
+    } catch {
+      return thunkAPI.rejectWithValue("데이터를 불러오는 데 실패했습니다.");
+    }
+  },
+);
+// 11. 관리자 문의 단건 조회
+export const fetchManagerInquiryDetail = createAsyncThunk(
+  "inquiry/fetchManagerInquiryDetail",
+  async (questionBoardId, thunkAPI) => {
+    try {
+      const data = await getManagerInquiryDetail(questionBoardId);
+      return data.result?.result ?? [];
+    } catch {
+      return thunkAPI.rejectWithValue("데이터를 불러오는 데 실패했습니다.");
+    }
+  },
+);
 
+// 12.  관리자 답변 등록
+export const submitAnswerThunk = createAsyncThunk(
+  "inquiry/submitAnswerThunk",
+  async ({ questionBoardId, answerContent }, thunkAPI) => {
+    try {
+      const data = await submitAnswerApi({ questionBoardId, answerContent });
+      if (!data.result) throw new Error(data.message || "답변 등록 실패");
+      return true;
+    } catch {
+      return thunkAPI.rejectWithValue("답변 등록 실패");
+    }
+  },
+);
+
+// 13 FAQ 조회
+export const fetchFaqs = createAsyncThunk(
+  "inquiry/fetchFaqs",
+  async (_, thunkAPI) => {
+    try {
+      const data = await getFaqs();
+      return data.result?.result ?? [];
+    } catch {
+      return thunkAPI.rejectWithValue("FAQ 목록을 불러오는 데 실패했습니다.");
+    }
+  },
+);
 const initialState = {
   inquiries: [],
   allInquiries: [],
+  managerInquiries: [],
   currentInquiry: null,
   reQuestions: [],
   categories: [],
+  managerInquiryDetail: [],
+  faqs: [],
   currentPage: 1,
   allCurrentPage: 1,
+  managerCurrentPage: 1,
   itemPerPage: 10,
   loading: true,
   error: null,
@@ -162,6 +221,9 @@ const inquirySlice = createSlice({
     },
     setAllCurrentPage(state, action) {
       state.allCurrentPage = action.payload;
+    },
+    setManagerCurrentPage(state, action) {
+      state.managerCurrentPage = action.payload;
     },
     resetPage() {
       return initialState;
@@ -245,6 +307,33 @@ const inquirySlice = createSlice({
       // 문의 수정 에러 핸들링 [추가]
       .addCase(updateInquiryThunk.rejected, (state, action) => {
         alert(action.payload);
+      })
+      .addCase(fetchAllInquiriesForManager.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(fetchAllInquiriesForManager.fulfilled, (state, action) => {
+        state.loading = false;
+        state.managerInquiries = action.payload;
+      })
+      .addCase(fetchAllInquiriesForManager.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload;
+      })
+      .addCase(fetchManagerInquiryDetail.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(fetchManagerInquiryDetail.fulfilled, (state, action) => {
+        state.loading = false;
+        state.managerInquiryDetail = action.payload;
+      })
+      .addCase(fetchManagerInquiryDetail.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload;
+      })
+      .addCase(fetchFaqs.fulfilled, (state, action) => {
+        state.faqs = action.payload;
       });
   },
 });
@@ -252,8 +341,8 @@ const inquirySlice = createSlice({
 export const {
   setCurrentPage,
   setAllCurrentPage,
+  setManagerCurrentPage,
   resetPage,
   clearCurrentInquiry,
 } = inquirySlice.actions;
-
 export default inquirySlice.reducer;

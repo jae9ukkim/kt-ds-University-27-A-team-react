@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+
 import { useDispatch, useSelector } from "react-redux";
 
 import {
@@ -11,6 +12,7 @@ import InputGroup from "@common/inputGroup/InputGroup";
 import Select from "@common/Select/Select";
 import Textarea from "@common/textarea/Textarea";
 import Button from "@common/button/Button";
+import styles from "./MemberInquiry.module.css";
 
 const UserInquiryWritePage = () => {
   const dispatch = useDispatch();
@@ -84,52 +86,52 @@ const UserInquiryWritePage = () => {
   };
 
   return (
-    <div style={{ padding: "20px" }}>
+    <div className={styles.writeWrapper}>
       {/* 문의 분야 선택 */}
-      <Select
-        options={categories}
-        value={formData.envVarId}
-        onChange={(e) =>
-          setFormData((prev) => ({ ...prev, envVarId: e.target.value }))
-        }
-      />
+      <div className={styles.writeSelect}>
+        <Select
+          options={categories}
+          value={formData.envVarId}
+          onChange={(e) =>
+            setFormData((prev) => ({ ...prev, envVarId: e.target.value }))
+          }
+        />
+      </div>
 
       {/* 제목 입력 */}
-      <InputGroup
-        label="제목"
-        placeholder="제목을 입력하세요"
-        value={formData.title}
-        onChange={(e) =>
-          setFormData((prev) => ({ ...prev, title: e.target.value }))
-        }
-      />
+      <div className={styles.writeTitle}>
+        <InputGroup
+          label="제목"
+          placeholder="제목을 입력하세요"
+          value={formData.title}
+          onChange={(e) =>
+            setFormData((prev) => ({ ...prev, title: e.target.value }))
+          }
+        />
+      </div>
 
       {/* 내용 입력 */}
-      <Textarea
-        placeholder="내용을 입력하세요"
-        value={formData.content}
-        onChange={(e) =>
-          setFormData((prev) => ({ ...prev, content: e.target.value }))
-        }
-      />
+      <div className={styles.writeContent}>
+        <Textarea
+          placeholder="내용을 입력하세요"
+          value={formData.content}
+          onChange={(e) =>
+            setFormData((prev) => ({ ...prev, content: e.target.value }))
+          }
+        />
+      </div>
 
       {/* 첨부파일 구역 */}
-      <div style={{ margin: "20px 0" }}>
+      <div className={styles.writeFileSection}>
         <InputGroup type="file" multiple onChange={handleFileChange} />
 
         {files.length > 0 && (
-          <ul style={{ marginTop: "10px", paddingLeft: "20px" }}>
+          <ul className={styles.writeFileList}>
             {files.map((file, index) => (
-              <li key={index} style={{ marginBottom: "6px" }}>
-                <span style={{ marginRight: "8px" }}>{file.name}</span>
-                <span
-                  style={{
-                    color: "#888",
-                    fontSize: "13px",
-                    marginRight: "12px",
-                  }}
-                >
-                  ({(file.size / 1024).toFixed(1)} KB)
+              <li key={index} className={styles.writeFileItem}>
+                <span className={styles.writeFileName}>{file.name}</span>
+                <span className={styles.writeFileSize}>
+                  (({(file.size / 1024).toFixed(1)} KB)
                 </span>
                 <Button
                   text="삭제하기"

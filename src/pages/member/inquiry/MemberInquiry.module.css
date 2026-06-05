@@ -1,0 +1,240 @@
+.pointer {
+  cursor: pointer;
+}
+
+.box {
+  border: 1px solid #dde1e7;
+  border-radius: 8px;
+  padding: 14px 18px;
+  background-color: #f8f9fb;
+  margin-bottom: 10px;
+}
+
+.box2 {
+  border: 1px solid #dde1e7;
+  border-radius: 8px;
+  padding: 14px 18px;
+  background-color: #f8f9fb;
+  margin-bottom: 10px;
+  border-left: 3px solid #3b82f6;
+  margin-left: 1rem;
+}
+
+.box3 {
+  border: 1px solid #dde1e7;
+  border-radius: 8px;
+  padding: 14px 18px;
+  background-color: #fff;
+  margin-bottom: 10px;
+}
+.box4 {
+  border: 1px solid #dde1e7;
+  border-radius: 8px;
+  padding: 14px 18px;
+  background-color: #f8f9fb;
+  margin-bottom: 24px;
+}
+.answerbox {
+  border: 1px solid #dde1e7;
+  border-radius: 8px;
+  padding: 14px 18px;
+  background-color: #f8f9fb;
+  margin-bottom: 10px;
+  border-left: 3px solid #3b82f6;
+  margin-left: 1rem;
+}
+
+.label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #888;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.value {
+  font-size: 15px;
+  color: #1a1a1a;
+  line-height: 1.6;
+}
+.value2 {
+  font-size: 15px;
+  color: #1a1a1a;
+  line-height: 1.6;
+}
+
+.key {
+  margin-top: 4px;
+}
+
+.file {
+  color: #3b82f6;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.files {
+  color: #aaa;
+  font-size: 14px;
+}
+
+.inquiryAnswer {
+  color: #aaa;
+}
+
+.hasContent {
+  color: #1a1a1a;
+}
+
+.requestionContent {
+  font-size: 12px;
+  color: #aaa;
+  margin-top: 6px;
+}
+
+.reInquiry {
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #3b82f6;
+}
+.hasContent {
+  color: #1a1a1a;
+}
+
+.contentButton {
+  display: flex;
+  gap: 10px;
+}
+
+.requetionForm {
+  margin-top: 20px;
+  border-top: 2px solid #e2e6ea;
+  padding-top: 20px;
+}
+
+.requetionH3 {
+  font-size: 16px;
+  font-weight: 700;
+  color: #111;
+  margin-bottom: 12px;
+}
+
+.requetionTextarea {
+  width: 100%;
+  padding: 8px 0;
+  border: none;
+  font-size: 15px;
+  color: #1a1a1a;
+  line-height: 1.6;
+  resize: vertical;
+  background-color: transparent;
+  box-sizing: border-box;
+}
+
+.contentWrapper {
+  max-width: auto;
+  padding: 32px 20px;
+}
+
+.contentH2 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #111;
+  margin-bottom: 20px;
+  padding-bottom: 14px;
+  border-bottom: 2px solid #e2e6ea;
+}
+
+.fixWrapper {
+  padding: 20px;
+}
+
+.fixTitle {
+  margin-bottom: 16px;
+}
+
+/* 여기서부터 복사해서 기존 파일 하단에 붙여넣으세요 */
+
+.formGroup {
+  margin-bottom: 16px;
+}
+
+.formLabel {
+  font-size: 14px;
+  font-weight: 600;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.fileSection {
+  margin-bottom: 24px;
+}
+
+.existingFilesList {
+  margin-bottom: 10px;
+  padding-left: 10px;
+}
+
+.fileItem {
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.fileName {
+  font-size: 14px;
+}
+
+.buttonGroup {
+  display: flex;
+  gap: 8px;
+}
+
+/* 여기서부터 복사해서 기존 파일 최하단에 붙여넣으세요 */
+
+.writeWrapper {
+  padding: 20px;
+}
+
+.writeSelect {
+  margin-bottom: 16px;
+}
+
+.writeTitle {
+  margin-bottom: 16px;
+}
+
+.writeContent {
+  margin-bottom: 16px;
+}
+
+.writeFileSection {
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+
+.writeFileList {
+  margin-top: 10px;
+  padding-left: 20px;
+}
+
+.writeFileItem {
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+}
+
+.writeFileName {
+  margin-right: 8px;
+}
+
+.writeFileSize {
+  color: #888;
+  font-size: 13px;
+  margin-right: 12px;
+}

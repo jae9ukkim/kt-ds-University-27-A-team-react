@@ -6,6 +6,7 @@ import { setAllCurrentPage, fetchAllInquiries } from "@slices/inquirySlice";
 
 import Table from "@common/table/Table";
 import Pagination from "@common/Pagination/Pagination";
+import styles from "./MemberInquiry.module.css";
 
 const UserAllInquiryListPage = () => {
   const navigate = useNavigate();
@@ -40,8 +41,8 @@ const UserAllInquiryListPage = () => {
       key: "title",
       render: (item) => (
         <div
+          className={styles.pointer}
           onClick={() => gotoDetailHandler(item.questionBoardId)}
-          style={{ cursor: "pointer" }}
         >
           {item.title}
         </div>

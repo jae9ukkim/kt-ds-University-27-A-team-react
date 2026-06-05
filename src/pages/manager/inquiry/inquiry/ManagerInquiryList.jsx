@@ -1,77 +1,41 @@
 import { useState, useMemo, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
 import styles from "./ManagerInquiryList.module.css";
 import Select from "@common/Select/Select";
 import InputGroup from "@common/inputGroup/InputGroup";
 import Table from "@common/table/Table";
 import Pagination from "@common/Pagination/Pagination";
+import {
+  fetchAllInquiriesForManager,
+  setManagerCurrentPage,
+} from "@slices/inquirySlice";
+import { fetchCategories } from "@slices/faqSlice";
 
 const ITEM_PER_PAGE = 10;
 
 const ManagerInquiryList = () => {
   const navigate = useNavigate();
-  const [inquiries, setInquiries] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+  const dispatch = useDispatch();
+
+  const { managerInquiries, managerCurrentPage, loading, error } = useSelector(
+    (state) => state.inquiry,
+  );
+  const { categoryOptions } = useSelector((state) => state.faq);
+
+  // 로컬 상태 (필터 UI만)
   const [selectedCategory, setSelectedCategory] = useState("");
   const [selectedStatus, setSelectedStatus] = useState("");
   const [titleKeyword, setTitleKeyword] = useState("");
   const [userKeyword, setUserKeyword] = useState("");
-  const [currentPage, setCurrentPage] = useState(1);
-  const [categorySelectData, setCategorySelectData] = useState([]);
 
   useEffect(() => {
-    const fetchCategories = async () => {
-      const token = localStorage.getItem("accessToken");
-      try {
-        const response = await fetch(
-          "http://localhost:8080/api/manager/prnt-env/200/chld-env",
-          { headers: { Authorization: token } },
-        );
-        const data = await response.json();
-        const categories = data.result?.result ?? [];
-        setCategorySelectData(
-          categories.map((cat) => ({
-            value: cat.envVarId,
-            name: cat.envVarName,
-          })),
-        );
-      } catch (err) {
-        console.error("분야 목록 조회 실패:", err);
-      }
-    };
-    fetchCategories();
-  }, []);
-
-  useEffect(() => {
-    const fetchInquiries = async () => {
-      const token = localStorage.getItem("accessToken");
-      try {
-        const response = await fetch(
-          "http://localhost:8080/api/findAllInquiryViewPage",
-          { headers: { Authorization: token } },
-        );
-        if (!response.ok)
-          throw new Error(`HTTP error! status: ${response.status}`);
-        const data = await response.json();
-        setInquiries(
-          (data.result?.result ?? []).map((item, index) => ({
-            ...item,
-            rnum: index + 1,
-          })),
-        );
-      } catch (err) {
-        console.error("문의 목록 조회 실패:", err);
-        setError("데이터를 불러오는 데 실패했습니다.");
-      } finally {
-        setLoading(false);
-      }
-    };
-    fetchInquiries();
-  }, []);
+    dispatch(fetchAllInquiriesForManager());
+    dispatch(fetchCategories());
+  }, [dispatch]);
 
   const filteredInquiries = useMemo(() => {
-    return inquiries.filter((row) => {
+    return managerInquiries.filter((row) => {
       const matchCategory =
         selectedCategory === "" ||
         String(row.envVO?.envVarId) === selectedCategory;
@@ -85,30 +49,34 @@ const ManagerInquiryList = () => {
         userKeyword === "" || row.memberVO?.name?.includes(userKeyword);
       return matchCategory && matchStatus && matchTitle && matchUser;
     });
-  }, [inquiries, selectedCategory, selectedStatus, titleKeyword, userKeyword]);
+  }, [
+    managerInquiries,
+    selectedCategory,
+    selectedStatus,
+    titleKeyword,
+    userKeyword,
+  ]);
 
-  // 필터링된 결과를 현재 페이지 기준으로 슬라이싱
   const paginatedInquiries = useMemo(() => {
-    const start = (currentPage - 1) * ITEM_PER_PAGE;
+    const start = (managerCurrentPage - 1) * ITEM_PER_PAGE;
     return filteredInquiries.slice(start, start + ITEM_PER_PAGE);
-  }, [filteredInquiries, currentPage]);
+  }, [filteredInquiries, managerCurrentPage]);
 
-  // 필터 변경 시 1페이지로 리셋
   const onCategoryChangeHandler = (e) => {
     setSelectedCategory(e.target.value);
-    setCurrentPage(1);
+    dispatch(setManagerCurrentPage(1));
   };
   const onStatusChangeHandler = (e) => {
     setSelectedStatus(e.target.value);
-    setCurrentPage(1);
+    dispatch(setManagerCurrentPage(1));
   };
   const onTitleKeywordChangeHandler = (e) => {
     setTitleKeyword(e.target.value);
-    setCurrentPage(1);
+    dispatch(setManagerCurrentPage(1));
   };
   const onUserKeywordChangeHandler = (e) => {
     setUserKeyword(e.target.value);
-    setCurrentPage(1);
+    dispatch(setManagerCurrentPage(1));
   };
 
   const responseOption = [
@@ -195,7 +163,13 @@ const ManagerInquiryList = () => {
     <div>
       <div style={{ display: "flex", gap: "5px" }}>
         <Select
-          options={categorySelectData}
+          options={[
+            { value: "", name: "전체 분야" },
+            ...categoryOptions.map((cat) => ({
+              value: String(cat.envVarId),
+              name: cat.envVarName,
+            })),
+          ]}
           variant="primary"
           style={{ width: "20%" }}
           value={selectedCategory}
@@ -226,12 +200,12 @@ const ManagerInquiryList = () => {
         />
       </div>
       <h2 className={styles.pageTitle}>문의 내역 관리</h2>
-      <Table columns={columns} data={paginatedInquiries} /> {/* 교체 */}
+      <Table columns={columns} data={paginatedInquiries} />
       <Pagination
         totalItems={filteredInquiries.length}
         itemPerPage={ITEM_PER_PAGE}
-        currentPage={currentPage}
-        onPageChange={setCurrentPage}
+        currentPage={managerCurrentPage}
+        onPageChange={(page) => dispatch(setManagerCurrentPage(page))}
       />
     </div>
   );

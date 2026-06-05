@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
-
+import styles from "./MemberInquiry.module.css";
 import {
   fetchInquiryDetail,
   fetchReQuestions,
@@ -11,29 +11,13 @@ import {
 
 import Button from "@common/button/Button";
 
-const box = {
-  border: "1px solid #dde1e7",
-  borderRadius: "8px",
-  padding: "14px 18px",
-  backgroundColor: "#f8f9fb",
-  marginBottom: "10px",
-};
-const label = {
-  fontSize: "12px",
-  fontWeight: "600",
-  color: "#888",
-  marginBottom: "6px",
-  textTransform: "uppercase",
-  letterSpacing: "0.05em",
-};
-const value = { fontSize: "15px", color: "#1a1a1a", lineHeight: "1.6" };
+import InputGroup from "@common/inputGroup/InputGroup";
 
 const UserInquiryContentPage = () => {
   const { questionBoardId } = useParams();
   const navigate = useNavigate();
   const dispatch = useDispatch();
 
-  // Redux Store 상태 구독
   const { currentInquiry, reQuestions, loading, error } = useSelector(
     (state) => state.inquiry,
   );
@@ -96,91 +80,53 @@ const UserInquiryContentPage = () => {
   if (!currentInquiry) return <div>문의 내용을 찾을 수 없습니다.</div>;
 
   return (
-    <div style={{ maxWidth: "auto", padding: "32px 20px" }}>
-      <h2
-        style={{
-          fontSize: "20px",
-          fontWeight: "700",
-          color: "#111",
-          marginBottom: "20px",
-          paddingBottom: "14px",
-          borderBottom: "2px solid #e2e6ea",
-        }}
-      >
-        {currentInquiry.title}
-      </h2>
+    <div className={styles.contentWrapper}>
+      <h2 className={styles.contentH2}>{currentInquiry.title}</h2>
 
-      {/* 오리지널 문의 내용 */}
-      <div style={box}>
-        <div style={label}>문의 내용</div>
-        <div style={value}>{currentInquiry.content}</div>
-        <div style={label}>첨부파일</div>
-        <div style={value}>
+      <div className={styles.box}>
+        <div className={styles.label}>문의 내용</div>
+        <div className={styles.value}>{currentInquiry.content}</div>
+        <div className={styles.label}>첨부파일</div>
+        <div className={styles.value}>
           {currentInquiry.files && currentInquiry.files.length > 0 ? (
             currentInquiry.files.map((file) => (
-              <div key={file.fileNum} style={{ marginTop: "4px" }}>
+              <div key={file.fileNum} className={styles.key}>
                 <a
                   href={`http://localhost:8080/api/files/download/${file.fileNum}`}
-                  style={{
-                    color: "#3b82f6",
-                    textDecoration: "none",
-                    fontSize: "14px",
-                  }}
+                  className={styles.file}
                 >
                   {file.displayName}
                 </a>
               </div>
             ))
           ) : (
-            <span style={{ color: "#aaa", fontSize: "14px" }}>
-              첨부파일 없음
-            </span>
+            <span className={styles.files}>첨부파일 없음</span>
           )}
         </div>
       </div>
 
-      {/* 답변 내용 */}
-      <div
-        style={{ ...box, borderLeft: "3px solid #3b82f6", marginLeft: "1rem" }}
-      >
-        <div style={label}>답변 내용</div>
+      <div className={styles.answerbox}>
+        <div className={styles.value}>답변 내용</div>
         <div
-          style={{
-            ...value,
-            color: currentInquiry.answerVO?.answerContent ? "#1a1a1a" : "#aaa",
-          }}
+          className={`${styles.inquiryAnswer} ${currentInquiry.answerVO?.answerContent ? styles.hasContent : ""}`}
         >
           {currentInquiry.answerVO?.answerContent ?? "아직 답변이 없습니다."}
         </div>
       </div>
 
-      {/*재질문 목록*/}
       {reQuestions.length > 0 && (
         <div style={{ marginBottom: "24px" }}>
           {reQuestions.map((re) => (
             <div key={re.requestionId}>
-              <div style={box}>
-                <div style={{ ...label, color: "#3b82f6" }}>재문의 내용</div>
-                <div style={value}>{re.content}</div>
-                <div
-                  style={{ fontSize: "12px", color: "#aaa", marginTop: "6px" }}
-                >
-                  {re.regDt}
-                </div>
+              <div className={styles.box}>
+                <div className={styles.reInquiry}>재문의 내용</div>
+                <div className={styles.value}>{re.content}</div>
+                <div className={styles.requestionContent}>{re.regDt}</div>
               </div>
-              <div
-                style={{
-                  ...box,
-                  borderLeft: "3px solid #3b82f6",
-                  marginLeft: "1rem",
-                }}
-              >
-                <div style={label}>재문의 답변</div>
+              <div className={styles.box2}>
+                <div className={styles.l}>재문의 답변</div>
                 <div
-                  style={{
-                    ...value,
-                    color: re.answerVO?.answerContent ? "#1a1a1a" : "#aaa",
-                  }}
+                  className={`${styles.value} ${re.answerVO?.answerContent ? styles.hasContent : ""}`}
                 >
                   {re.answerVO?.answerContent ?? "아직 답변이 없습니다."}
                 </div>
@@ -192,7 +138,7 @@ const UserInquiryContentPage = () => {
 
       {/*버튼*/}
       {!showReInquiry && (
-        <div style={{ display: "flex", gap: "10px" }}>
+        <div className={styles.contentButton}>
           {currentInquiry.answerId &&
           (reQuestions.length === 0 ||
             reQuestions[reQuestions.length - 1]?.answerVO?.answerContent) ? (
@@ -205,50 +151,24 @@ const UserInquiryContentPage = () => {
 
       {/* 재문의 폼  */}
       {showReInquiry && (
-        <div
-          style={{
-            marginTop: "20px",
-            borderTop: "2px solid #e2e6ea",
-            paddingTop: "20px",
-          }}
-        >
-          <h3
-            style={{
-              fontSize: "16px",
-              fontWeight: "700",
-              color: "#111",
-              marginBottom: "12px",
-            }}
-          >
-            재문의 작성
-          </h3>
-          <div style={{ ...box, backgroundColor: "#fff" }}>
-            <div style={label}>문의 내용</div>
+        <div className={styles.requetionForm}>
+          <h3 className={styles.requetionH3}>재문의 작성</h3>
+          <div className={styles.box3}>
+            <div className={styles.label}>문의 내용</div>
             <textarea
               value={reContent}
               onChange={(e) => setReContent(e.target.value)}
               rows={6}
-              style={{
-                width: "100%",
-                padding: "8px 0",
-                border: "none",
-                fontSize: "15px",
-                color: "#1a1a1a",
-                lineHeight: "1.6",
-                resize: "vertical",
-                backgroundColor: "transparent",
-                boxSizing: "border-box",
-              }}
+              className={styles.requetionTextarea}
               placeholder="재문의 내용을 입력해주세요."
             />
           </div>
-          <div style={{ ...box, marginBottom: "24px" }}>
-            <div style={label}>첨부파일</div>
-            <input
+          <div className={styles.box4}>
+            <div className={styles.label}>첨부파일</div>
+            <InputGroup
               type="file"
               multiple
               onChange={(e) => setReFiles(Array.from(e.target.files))}
-              style={{ fontSize: "14px", color: "#1a1a1a" }}
             />
           </div>
           <div style={{ display: "flex", gap: "10px" }}>

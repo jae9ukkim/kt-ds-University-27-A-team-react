@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, useMemo } from "react";
 import { useDispatch, useSelector } from "react-redux";
+import styles from "./MemberInquiry.module.css";
 
 import {
   setSelectedCategory,
@@ -61,10 +62,7 @@ const UserInquiryMainPage = () => {
       header: "질문",
       key: "question",
       render: (row) => (
-        <div
-          onClick={() => openAnswerHandler(row)}
-          style={{ cursor: "pointer" }}
-        >
+        <div onClick={() => openAnswerHandler(row)} className={styles.pointer}>
           {row.title}
         </div>
       ),
@@ -72,7 +70,7 @@ const UserInquiryMainPage = () => {
   ];
 
   if (loading) return <p>불러오는 중...</p>;
-  if (error) return <p style={{ color: "red" }}>{error}</p>;
+  if (error) return <p>{error}</p>;
 
   return (
     <>

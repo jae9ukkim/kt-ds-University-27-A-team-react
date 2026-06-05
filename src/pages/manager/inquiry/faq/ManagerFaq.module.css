@@ -1,0 +1,28 @@
+.listContainer {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+.mainContent {
+  flex: 1;
+}
+
+.filterSection {
+  margin-bottom: 12px;
+}
+
+.actionButtonGroup {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.disclosureText {
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.errorMessage {
+  color: red;
+}

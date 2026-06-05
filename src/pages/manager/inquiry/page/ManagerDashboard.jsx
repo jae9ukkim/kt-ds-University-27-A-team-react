@@ -1,69 +1,59 @@
-import { useEffect, useState, useMemo } from "react";
+import { useEffect, useMemo } from "react";
+import { useDispatch, useSelector } from "react-redux";
 import styles from "./Dashboard.module.css";
 import Table from "@common/table/Table";
 import Pagination from "@common/Pagination/Pagination";
+import {
+  fetchAllInquiriesForManager,
+  fetchFaqs,
+  setManagerCurrentPage,
+} from "@slices/inquirySlice";
 
 const ITEM_PER_PAGE = 10;
 
 const ManagerDashboard = () => {
-  const [inquiries, setInquiries] = useState([]);
-  const [stats, setStats] = useState({
-    totalInquiry: 0,
-    unanswered: 0,
-    faqCount: 0,
-  });
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
-  const [currentPage, setCurrentPage] = useState(1); // 추가
+  const dispatch = useDispatch();
+
+  const {
+    managerInquiries,
+    faqs,
+    managerCurrentPage: currentPage,
+    loading,
+    error,
+  } = useSelector((state) => state.inquiry);
 
   useEffect(() => {
-    const fetchData = async () => {
-      const token = localStorage.getItem("accessToken");
-      try {
-        const [inquiryRes, faqRes] = await Promise.all([
-          fetch("http://localhost:8080/api/findAllInquiryViewPage", {
-            headers: { Authorization: token },
-          }),
-          fetch("http://localhost:8080/api/findAllFaq"),
-        ]);
+    dispatch(fetchAllInquiriesForManager());
+    dispatch(fetchFaqs());
+  }, [dispatch]);
 
-        if (!inquiryRes.ok)
-          throw new Error(`HTTP error! status: ${inquiryRes.status}`);
-        if (!faqRes.ok) throw new Error(`HTTP error! status: ${faqRes.status}`);
+  const stats = useMemo(() => {
+    const totalInquiry = managerInquiries.length;
+    const unanswered = managerInquiries.filter(
+      (item) => item.memberInquiryBoardVO?.status !== "답변완료",
+    ).length;
 
-        const inquiryData = await inquiryRes.json();
-        const faqData = await faqRes.json();
-
-        const allInquiries = inquiryData.result?.result ?? [];
-        const unanswered = allInquiries.filter(
-          (item) => item.memberInquiryBoardVO?.status !== "답변완료",
-        );
-        const faqList = faqData.result?.result ?? [];
-
-        setInquiries(
-          unanswered.map((item, index) => ({ ...item, rnum: index + 1 })),
-        );
-        setStats({
-          totalInquiry: allInquiries.length,
-          unanswered: unanswered.length,
-          faqCount: faqList.length,
-        });
-      } catch (err) {
-        console.error("데이터 조회 실패:", err);
-        setError("데이터를 불러오는 데 실패했습니다.");
-      } finally {
-        setLoading(false);
-      }
+    return {
+      totalInquiry,
+      unanswered,
+      faqCount: faqs.length,
     };
+  }, [managerInquiries, faqs]);
 
-    fetchData();
-  }, []);
+  const unansweredInquiries = useMemo(() => {
+    return managerInquiries
+      .filter((item) => item.memberInquiryBoardVO?.status !== "답변완료")
+      .map((item, index) => ({ ...item, rnum: index + 1 }));
+  }, [managerInquiries]);
 
-  // 현재 페이지 슬라이싱
   const paginatedInquiries = useMemo(() => {
     const start = (currentPage - 1) * ITEM_PER_PAGE;
-    return inquiries.slice(start, start + ITEM_PER_PAGE);
-  }, [inquiries, currentPage]);
+    return unansweredInquiries.slice(start, start + ITEM_PER_PAGE);
+  }, [unansweredInquiries, currentPage]);
+
+  const handlePageChange = (page) => {
+    dispatch(setManagerCurrentPage(page));
+  };
 
   const columns = [
     { header: "번호", key: "id", render: (row) => row.rnum },
@@ -114,12 +104,12 @@ const ManagerDashboard = () => {
 
       <div className={styles.tableSection}>
         <h3 className={styles.tableTitle}>최근 문의 목록</h3>
-        <Table columns={columns} data={paginatedInquiries} /> {/* 교체 */}
+        <Table columns={columns} data={paginatedInquiries} />
         <Pagination
-          totalItems={inquiries.length}
+          totalItems={unansweredInquiries.length}
           itemPerPage={ITEM_PER_PAGE}
           currentPage={currentPage}
-          onPageChange={setCurrentPage}
+          onPageChange={handlePageChange}
         />
       </div>
     </div>

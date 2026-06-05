@@ -1,5 +1,6 @@
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { useState } from "react";
+
 import { useDispatch } from "react-redux";
 
 import { updateInquiryThunk } from "@slices/inquirySlice";
@@ -7,6 +8,7 @@ import { updateInquiryThunk } from "@slices/inquirySlice";
 import InputGroup from "@common/inputGroup/InputGroup";
 import Textarea from "@common/textarea/Textarea";
 import Button from "@common/button/Button";
+import styles from "./MemberInquiry.module.css";
 
 const UserInquiryFixPage = () => {
   const { questionBoardId } = useParams();
@@ -78,10 +80,10 @@ const UserInquiryFixPage = () => {
   };
 
   return (
-    <div style={{ padding: "20px" }}>
+    <div className={styles.fixWrapper}>
       <h2>문의 수정</h2>
 
-      <div style={{ marginBottom: "16px" }}>
+      <div className={styles.fixTitle}>
         <InputGroup
           label="제목"
           value={title}
@@ -89,48 +91,22 @@ const UserInquiryFixPage = () => {
         />
       </div>
 
-      <div style={{ marginBottom: "16px" }}>
-        <span
-          style={{
-            fontSize: "14px",
-            fontWeight: "600",
-            display: "block",
-            marginBottom: "6px",
-          }}
-        >
-          내용
-        </span>
+      <div className={styles.formGroup}>
+        <span className={styles.formLabel}>내용</span>
         <Textarea
           value={content}
           onChange={(e) => setContent(e.target.value)}
         />
       </div>
 
-      <div style={{ marginBottom: "24px" }}>
-        <span
-          style={{
-            fontSize: "14px",
-            fontWeight: "600",
-            display: "block",
-            marginBottom: "6px",
-          }}
-        >
-          첨부파일
-        </span>
+      <div className={styles.fileSection}>
+        <span className={styles.formLabel}>첨부파일</span>
 
         {existingFiles.length > 0 && (
-          <div style={{ marginBottom: "10px", paddingLeft: "10px" }}>
+          <div className={styles.existingFilesList}>
             {existingFiles.map((file) => (
-              <div
-                key={file.fileNum}
-                style={{
-                  marginBottom: "6px",
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "8px",
-                }}
-              >
-                <span style={{ fontSize: "14px" }}>{file.displayName}</span>
+              <div key={file.fileNum} className={styles.fileItem}>
+                <span className={styles.fileName}>{file.displayName}</span>
                 <Button
                   text="삭제"
                   onClick={() => deleteExistingFileHandler(file.fileNum)}
@@ -147,7 +123,7 @@ const UserInquiryFixPage = () => {
         />
       </div>
 
-      <div style={{ display: "flex", gap: "8px" }}>
+      <div className={styles.buttonGroup}>
         <Button text="수정완료" onClick={updateInquiry} />
         <Button
           text="취소"

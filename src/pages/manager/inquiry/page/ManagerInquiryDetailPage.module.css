@@ -1,0 +1,75 @@
+.detailContainer {
+  padding: 32px 20px;
+}
+
+.detailTitle {
+  font-size: 20px;
+  font-weight: 700;
+  color: #111;
+  margin-bottom: 8px;
+  padding-bottom: 14px;
+  border-bottom: 2px solid #e2e6ea;
+}
+
+.statusText {
+  margin-bottom: 20px;
+}
+
+.box {
+  border: 1px solid #dde1e7;
+  border-radius: 8px;
+  padding: 14px 18px;
+  background-color: #f8f9fb;
+  margin-bottom: 10px;
+}
+
+.label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #888;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.value {
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.marginTop20 {
+  margin-top: 20px;
+}
+
+.answerBox {
+  border-left: 3px solid #3b82f6;
+  margin-left: 1rem;
+}
+
+.reInquiryLabel {
+  color: #3b82f6;
+}
+
+.regDate {
+  font-size: 12px;
+  color: #aaa;
+  margin-top: 6px;
+}
+
+.reQuestionSection {
+  margin-bottom: 24px;
+}
+
+.hasContent {
+  color: #1a1a1a;
+}
+
+.noContent {
+  color: #aaa;
+}
+
+.answerFormSection {
+  margin-top: 24px;
+  border-top: 2px solid #e2e6ea;
+  padding-top: 20px;
+}
