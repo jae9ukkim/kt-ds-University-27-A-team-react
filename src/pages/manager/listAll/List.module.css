@@ -1,229 +1,153 @@
 .wrapper {
-  border: 1px solid rgb(192, 190, 190);
-  border-radius: 1rem;
-  background-color: rgb(255, 255, 255);
-  padding: 3rem;
-  margin: 1rem;
+  background: #fff;
+  padding: 24px;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
 }
-.bframe {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  margin: 5%;
-}
-.bframe > .frameItemRowButton {
-  align-items: flex-end;
-}
+
 .alignCenter {
-  display: flex;
-  justify-content: center;
-}
-.frameItem {
-  display: flex;
-  flex-direction: row;
-  white-space: nowrap;
-}
-.frameItemRow {
-  display: flex;
-  flex-direction: column;
-  white-space: nowrap;
-  align-items: self-end;
-}
-.frameItemWidth100 {
-  width: 100%;
-}
-.frameItemRowButton {
-  display: flex;
-  flex-direction: row-reverse;
-}
-.label {
-  gap: var(--spacing-sm);
-  width: 10rem;
-  height: 3rem;
-  padding: 12px 14px;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
-  background-color: var(--color-primary-light);
-  font-size: var(--font-size-md);
-  color: var(--color-gray-900);
-  outline: none;
-  transition:
-    border-color var(--transition-fast),
-    box-shadow var(--transition-fast);
-}
-.value {
-  gap: var(--spacing-sm);
-  width: 100%;
-  height: 3rem;
-  padding: 12px 14px;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
-  background-color: var(--color-white);
-  font-size: var(--font-size-md);
-  color: var(--color-gray-900);
-  margin-right: 0.625rem;
-  outline: none;
-  transition:
-    border-color var(--transition-fast),
-    box-shadow var(--transition-fast);
-}
-.buttonGroup {
-  margin: 1rem;
-  display: flex;
-  justify-content: space-evenly;
-}
-.selectBox {
-  width: 15%;
-}
-.content {
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-sm);
-
-  flex: 1;
-  min-width: 0;
-  height: 100%;
-}
-
-/* 상단 */
-.pageHeader {
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-sm);
-}
-
-.title {
   font-size: 28px;
-  font-weight: var(--font-weight-bold);
-
+  font-weight: 700;
   color: var(--color-gray-900);
-}
 
-.description {
-  font-size: var(--font-size-sm);
+  margin-bottom: 24px;
+  padding-bottom: 12px;
 
-  color: var(--color-gray-500);
-}
-
-/* 취소 및 검색 영역 */
-.searchBoxs {
-  display: flex;
-  align-items: end;
-  justify-content: space-between;
-  gap: var(--spacing-md);
-  justify-content: center;
-  margin-bottom: var(--spacing-sm);
+  border-bottom: 1px solid #e5e7eb;
 }
 
 .leftArea {
   display: flex;
-  align-items: center;
   justify-content: space-between;
+  align-items: center;
+
+  margin-bottom: 16px;
+}
+
+.actionArea {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.searchBoxs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.selectBox {
+  width: 140px;
 }
 
 .rightArea {
   display: flex;
-  align-items: end;
-  gap: var(--spacing-md);
+  align-items: center;
 }
 
-/* 버튼 기본 스타일 */
+.buttonGroup {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
 
   padding: 10px 16px;
-  border-radius: var(--radius-sm);
 
-  font-weight: var(--font-weight-medium);
-  font-size: var(--font-size-sm);
+  border-radius: 6px;
+  border: none;
+
+  font-size: 14px;
+  font-weight: 500;
 
   cursor: pointer;
-  text-decoration: none;
-
-  transition: var(--transition-fast);
+  transition: 0.2s;
 }
 
-/* 삭제 */
-.btnDanger {
-  background: var(--color-danger);
-  color: var(--color-white);
-  border: 1px solid var(--color-danger);
-}
 .btnPrimary {
   background: var(--color-primary);
-  color: var(--color-white);
-  border: 1px solid var(--color-primary);
+  color: white;
 }
+
+.btnPrimary:hover {
+  background: var(--color-primary-hover);
+}
+
 .btnSuccess {
   background: var(--color-success);
-  color: var(--color-white);
-  border: 1px solid var(--color-success);
+  color: white;
 }
 
-.btnDanger:hover {
-  background: var(--color-danger);
-  border-color: var(--color-danger);
-}
-
-/* 취소 */
 .btnSecondary {
-  background: var(--color-gray-50);
-  color: var(--color-gray-900);
-  border: 1px solid var(--color-secondary);
-
-  margin-right: 12px;
+  background: white;
+  border: 1px solid #d1d5db;
+  color: #374151;
 }
 
 .btnSecondary:hover {
-  background: var(--color-secondary);
-  color: var(--color-white);
-  border-color: var(--color-secondary);
+  background: #f3f4f6;
 }
 
-.btn:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-
-/* 페이지네이션  */
 .pagination {
   display: flex;
   justify-content: center;
 
-  margin-top: auto;
+  margin-top: 24px;
 }
 
 .modalDivWrapper {
   display: flex;
   flex-direction: column;
   gap: 8px;
+
+  margin-top: 12px;
 }
+
 .modalSelectedData {
-  padding: 6px 10px;
-  border: 1px solid #ccc;
-  border-radius: 4px;
-  background: #f9f9f9;
+  padding: 10px 14px;
+
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+
+  background: #fafafa;
 }
+
+.warningText {
+  padding: 12px;
+
+  margin-bottom: 16px;
+
+  border-radius: 8px;
+
+  background: #fff8e1;
+  color: #8a6d3b;
+}
+
 .resetPasswordWrapper {
   display: flex;
   flex-direction: column;
+
   gap: 12px;
 
-  max-height: 400px;
+  max-height: 450px;
   overflow-y: auto;
 }
 
 .resetPasswordItem {
   display: flex;
-  align-items: center;
   justify-content: space-between;
+  align-items: center;
 
-  border: 1px solid #ddd;
+  padding: 14px;
+
+  border: 1px solid #e5e7eb;
   border-radius: 8px;
 
-  padding: 12px;
+  background: #fff;
 }
 
 .resetPasswordInfo {
@@ -233,44 +157,30 @@
 }
 
 .resetId {
-  font-size: 14px;
+  font-size: 13px;
   color: #666;
 }
 
 .resetPassword {
   font-size: 18px;
   font-weight: 700;
-  letter-spacing: 1px;
+
+  color: var(--color-primary);
 }
 
 .copyButton {
   border: none;
-  background: #007bff;
-  color: white;
 
   padding: 8px 14px;
+
   border-radius: 6px;
+
+  background: var(--color-primary);
+  color: white;
 
   cursor: pointer;
 }
-.warningText {
-  margin-bottom: 16px;
-  padding: 12px;
-  border-radius: 8px;
-  background-color: #fff3cd;
-  color: #856404;
-  font-size: 14px;
-}
 
-.confirmButtonWrapper {
-  display: flex;
-  justify-content: flex-end;
-  margin-top: 20px;
-}
-
-.confirmButton {
-  padding: 8px 16px;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
+.copyButton:hover {
+  background: var(--color-primary-hover);
 }

@@ -179,67 +179,86 @@ const Detail = ({ name }) => {
               </div>
             </>
           ) : (
-            <>
-              <div className={styles.frameItem}>
-                <>
-                  <div className={styles.label}>아이디</div>
-
+            <div className={styles.detailPanel}>
+              <div className={styles.detailRow}>
+                <div className={styles.detailLabel}>아이디</div>
+                <div className={styles.detailValue}>
                   {isDisabled ? (
-                    <div className={styles.value}>{managerId}</div>
+                    managerId
                   ) : (
                     <InputGroup
                       value={managerId}
                       onChange={(e) => setManagerId(e.target.value)}
                     />
                   )}
-                </>
-                <>
-                  <div className={styles.label}>이메일</div>
+                </div>
 
+                <div className={styles.detailLabel}>이메일</div>
+                <div className={styles.detailValue}>
                   {isDisabled ? (
-                    <div className={styles.value}>{managerEmail}</div>
+                    managerEmail
                   ) : (
                     <InputGroup
                       value={managerEmail}
                       onChange={(e) => setManagerEmail(e.target.value)}
                     />
                   )}
-                  <div className={styles.label}>이름</div>
+                </div>
+              </div>
+
+              <div className={styles.detailRow}>
+                <div className={styles.detailLabel}>이름</div>
+                <div className={styles.detailValue}>
                   {isDisabled ? (
-                    <div className={styles.value}>{name}</div>
+                    userName
                   ) : (
                     <InputGroup
                       value={userName}
                       onChange={(e) => setUserName(e.target.value)}
                     />
                   )}
-                </>
+                </div>
+
+                <div className={styles.detailLabel}>생성일</div>
+                <div className={styles.detailValue}>{detail.crtDt || "-"}</div>
               </div>
-              <div className={styles.frameItem}>
-                <div className={styles.label}>생성일</div>
-                <div className={styles.value}>{detail.crtDt}</div>
-                <div className={styles.label}>상태 코멘트</div>
-                <div className={styles.value}>{detail.stateComment}</div>
-                <div className={styles.label}>마지막 수정일</div>
-                <div className={styles.value}>{detail.modDt || "없음"}</div>
-                <div className={styles.label}>상태변경일</div>
-                <div className={styles.value}>
-                  {detail.modStateDt || "없음"}
+
+              <div className={styles.detailRow}>
+                <div className={styles.detailLabel}>상태 코멘트</div>
+                <div className={styles.detailValue}>
+                  {detail.stateComment || "-"}
+                </div>
+
+                <div className={styles.detailLabel}>마지막 수정일</div>
+                <div className={styles.detailValue}>{detail.modDt || "-"}</div>
+              </div>
+
+              <div className={styles.detailRow}>
+                <div className={styles.detailLabel}>상태변경일</div>
+                <div className={styles.detailValue}>
+                  {detail.modStateDt || "-"}
+                </div>
+
+                <div className={styles.detailLabel}>상태</div>
+                <div className={styles.detailValue}>
+                  {detail.state === "Y" ? "활성" : "비활성"}
                 </div>
               </div>
-            </>
+            </div>
           )}
         </div>
 
         {/* managerDetail일 때 비밀번호 변경 이력 */}
         {name === "managerDetail" && (
-          <Table
-            columns={tableHeadersManager}
-            data={(detail.historyVo || []).map((item, index) => ({
-              ...item,
-              pchId: index + 1,
-            }))}
-          />
+          <div className={styles.managerHistory}>
+            <Table
+              columns={tableHeadersManager}
+              data={(detail.historyVo || []).map((item, index) => ({
+                ...item,
+                pchId: index + 1,
+              }))}
+            />
+          </div>
         )}
 
         <div className={styles.buttonGroup}>

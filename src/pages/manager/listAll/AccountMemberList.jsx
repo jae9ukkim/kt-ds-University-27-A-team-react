@@ -233,134 +233,136 @@ const AccountMemberList = () => {
   return (
     <>
       <div className={styles.wrapper}>
-        <h1 className={styles.alignCenter}>사용자계정 목록</h1>
+        <h1 className={styles.pageTitle}>사용자 계정 관리</h1>
 
-        <div className={styles.frameItem}>
-          <div className={styles.frameItemRow}>
-            <div className={styles.frameItem}>
-              <div className={styles.label}>아이디</div>
-              <InputGroup
+        <div className={styles.searchSection}>
+          <div className={styles.searchPanel}>
+            <div className={styles.searchRow}>
+              <div className={styles.searchTitle}>아이디</div>
+              <input
+                className={styles.searchInput}
                 name="id"
                 value={search.id}
                 onChange={handleChange2}
-                placeholder="아이디입력"
               />
             </div>
 
-            <div className={styles.frameItem}>
-              <div className={styles.label}>회사명</div>
-              <InputGroup
-                name="company"
-                value={search.company}
-                onChange={handleChange2}
-                placeholder="회사명입력"
-              />
-            </div>
-          </div>
-
-          <div className={styles.frameItemRow}>
-            <div className={styles.frameItem}>
-              <div className={styles.label}>이름</div>
-              <InputGroup
+            <div className={styles.searchRow}>
+              <div className={styles.searchTitle}>이름</div>
+              <input
+                className={styles.searchInput}
                 name="name"
                 value={search.name}
                 onChange={handleChange2}
-                placeholder="이름입력"
               />
             </div>
 
-            <div className={styles.frameItem}>
-              <div className={styles.label}>이메일</div>
-              <InputGroup
+            <div className={styles.searchRow}>
+              <div className={styles.searchTitle}>회사명</div>
+              <input
+                className={styles.searchInput}
+                name="company"
+                value={search.company}
+                onChange={handleChange2}
+              />
+            </div>
+
+            <div className={styles.searchRow}>
+              <div className={styles.searchTitle}>이메일</div>
+              <input
+                className={styles.searchInput}
                 name="email"
                 value={search.email}
                 onChange={handleChange2}
-                placeholder="이메일입력"
-              />
-            </div>
-          </div>
-
-          <div className={styles.frameItemRow}>
-            <div className={styles.frameItem}>
-              <div className={styles.label}>시작일</div>
-              <InputGroup
-                type="date"
-                name="startDt"
-                value={search.startDt}
-                onChange={handleChange2}
               />
             </div>
 
-            <div className={styles.frameItem}>
-              <div className={styles.label}>종료일</div>
-              <InputGroup
-                type="date"
-                name="endDt"
-                value={search.endDt}
-                onChange={handleChange2}
-              />
+            <div className={styles.searchRow}>
+              <div className={styles.searchTitle}>등록일</div>
+
+              <div className={styles.dateArea}>
+                <input
+                  type="date"
+                  className={styles.searchInput}
+                  name="startDt"
+                  value={search.startDt}
+                  onChange={handleChange2}
+                />
+
+                <span>~</span>
+
+                <input
+                  type="date"
+                  className={styles.searchInput}
+                  name="endDt"
+                  value={search.endDt}
+                  onChange={handleChange2}
+                />
+
+                <div className={styles.searchButtonArea}>
+                  <Button
+                    text="검색"
+                    variant="primary"
+                    onClick={handleSearch}
+                  />
+                </div>
+              </div>
             </div>
           </div>
         </div>
 
-        <div className={styles.frameItemRowButton}>
-          <Button text="검색" variant="primary" onClick={handleSearch} />
-        </div>
+        <div className={styles.tableToolbar}>
+          <div className={styles.filterArea}>
+            {isEditMode ? (
+              <>
+                <Button text="취소" variant="cancel" onClick={toggleEditMode} />
 
-        <div className={styles.selectBox}>
-          <Select
-            options={MEMBER_SELECT_OPTION_DATA}
-            variant="cancel"
-            onChange={handleChange}
-          />
+                <Button
+                  text="비밀번호 초기화"
+                  variant="primary"
+                  onClick={handlePasswordReset}
+                />
 
-          <Select
-            options={MEMBER_SELECT_OPTION_DATA2}
-            variant="cancel"
-            onChange={(e) => {
-              setSearch((prev) => ({
-                ...prev,
-                blockYn: e.target.value,
-              }));
-              setCurPage(1);
-              setSelectedId([]);
-              setIsAllSelected(false);
-            }}
-          />
-
-          <div className={styles.searchBoxs}>
-            <div className={styles.leftArea}>
-              {isEditMode ? (
-                <>
-                  <button
-                    className={`${styles.btn} ${styles.btnSecondary}`}
-                    onClick={toggleEditMode}
-                  >
-                    취소
-                  </button>
-
-                  <button
-                    className={`${styles.btn} ${styles.btnPrimary}`}
-                    onClick={handlePasswordReset}
-                  >
-                    비밀번호 초기화
-                  </button>
-
-                  <button
-                    className={`${styles.btn} ${styles.btnDanger}`}
-                    onClick={handleStateChange}
-                  >
-                    삭제
-                  </button>
-                </>
-              ) : (
-                <button
-                  className={`${styles.btn} ${styles.btnSuccess}`}
+                <Button
+                  text="삭제"
+                  variant="danger"
+                  onClick={handleStateChange}
+                />
+              </>
+            ) : (
+              <>
+                <Button
+                  text="선택관리"
+                  variant="success"
                   onClick={toggleEditMode}
-                >
-                  선택옵션
-                </button>
-              )}
+                />
+                <Button
+                  text="Excel"
+                  variant="outline"
+                  onClick={handleExcelDownload}
+                />
+              </>
+            )}
+          </div>
+          <div className={styles.actionArea}>
+            <div>
+              <Select
+                options={MEMBER_SELECT_OPTION_DATA}
+                variant="cancel"
+                onChange={handleChange}
+              />
+            </div>
+            <div>
+              <Select
+                options={MEMBER_SELECT_OPTION_DATA2}
+                variant="cancel"
+                onChange={(e) => {
+                  setSearch((prev) => ({
+                    ...prev,
+                    blockYn: e.target.value,
+                  }));
+                }}
+              />
             </div>
           </div>
         </div>
@@ -369,11 +371,8 @@ const AccountMemberList = () => {
           columns={userTableHeaders}
           data={currentData.map((item, index) => ({
             ...item,
-
             displayId: item.id,
-            // id : - 로 초기화해서 페이징 NO가 깨진다..
             id: item.uuid || `${item.id}-${curPage}-${index}`,
-
             count: (curPage - 1) * itemPerPage + index + 1,
           }))}
         />
@@ -384,14 +383,6 @@ const AccountMemberList = () => {
             itemPerPage={pagination.pageCountInGroup}
             currentPage={pagination.pageNo + 1}
             onPageChange={onPageChangeHandler}
-          />
-        </div>
-
-        <div className={styles.buttonGroup}>
-          <Button
-            variant="success"
-            text="Excel"
-            onClick={handleExcelDownload}
           />
         </div>
       </div>

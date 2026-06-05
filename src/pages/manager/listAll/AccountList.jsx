@@ -257,40 +257,49 @@ const AccountList = () => {
   return (
     <>
       <div className={styles.wrapper}>
-        <h1 className={styles.alignCenter}>매니저계정 목록</h1>
-
+        <h1 className={styles.alignCenter}>관리자 계정 관리</h1>
         <div className={styles.leftArea}>
-          {isEditMode ? (
-            <>
-              <button
-                className={`${styles.btn} ${styles.btnSecondary}`}
-                onClick={toggleEditMode}
-              >
-                취소
-              </button>
+          <div className={styles.actionArea}>
+            {isEditMode ? (
+              <>
+                <button
+                  className={`${styles.btn} ${styles.btnSecondary}`}
+                  onClick={toggleEditMode}
+                >
+                  취소
+                </button>
 
-              <button
-                className={`${styles.btn} ${styles.btnSuccess}`}
-                onClick={handleStateChange}
-              >
-                활성화/비활성화
-              </button>
+                <button
+                  className={`${styles.btn} ${styles.btnSuccess}`}
+                  onClick={handleStateChange}
+                >
+                  활성화/비활성화
+                </button>
 
-              <button
-                className={`${styles.btn} ${styles.btnPrimary}`}
-                onClick={handlePasswordReset}
-              >
-                초기화
-              </button>
-            </>
-          ) : (
-            <button
-              className={`${styles.btn} ${styles.btnSuccess}`}
-              onClick={toggleEditMode}
-            >
-              선택옵션
-            </button>
-          )}
+                <button
+                  className={`${styles.btn} ${styles.btnPrimary}`}
+                  onClick={handlePasswordReset}
+                >
+                  초기화
+                </button>
+              </>
+            ) : (
+              <>
+                <button
+                  className={`${styles.btn} ${styles.btnSuccess}`}
+                  onClick={toggleEditMode}
+                >
+                  선택옵션
+                </button>
+
+                <Button
+                  variant="outline"
+                  text="Excel"
+                  onClick={handleExcelDownload}
+                />
+              </>
+            )}
+          </div>
 
           <div className={styles.searchBoxs}>
             <div className={styles.selectBox}>
@@ -340,14 +349,6 @@ const AccountList = () => {
             itemPerPage={pagination.pageCountInGroup}
             currentPage={pagination.pageNo + 1}
             onPageChange={onPageChangeHandler}
-          />
-        </div>
-
-        <div className={styles.buttonGroup}>
-          <Button
-            variant="success"
-            text="Excel"
-            onClick={handleExcelDownload}
           />
         </div>
       </div>

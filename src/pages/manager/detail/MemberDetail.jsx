@@ -131,48 +131,58 @@ const MemberDetail = () => {
             isDeleted ? styles.disabledFrame : ""
           }`}
         >
-          <div className={styles.frameItem}>
-            <div className={styles.label}>아이디</div>
-            <div className={styles.value}>{detail.id || "-"}</div>
+          <div className={styles.detailPanel}>
+            <div className={styles.detailRow}>
+              <div className={styles.detailLabel}>아이디</div>
+              <div className={styles.detailValue}>{detail.id || "-"}</div>
 
-            <div className={styles.label}>회사명</div>
-            <div className={styles.value}>{detail.company || "-"}</div>
+              <div className={styles.detailLabel}>이름</div>
+              <div className={styles.detailValue}>{detail.name || "-"}</div>
+            </div>
 
-            <div className={styles.label}>이름</div>
-            <div className={styles.value}>{detail.name || "-"}</div>
-          </div>
+            <div className={styles.detailRow}>
+              <div className={styles.detailLabel}>회사명</div>
+              <div className={styles.detailValue}>{detail.company || "-"}</div>
 
-          <div className={styles.frameItem}>
-            <div className={styles.label}>이메일</div>
-            <div className={styles.value}>{detail.email || "-"}</div>
+              <div className={styles.detailLabel}>이메일</div>
+              <div className={styles.detailValue}>{detail.email || "-"}</div>
+            </div>
 
-            <div className={styles.label}>이메일 인증 여부</div>
-            <div className={styles.value}>{detail.emailAccYn || "-"}</div>
+            <div className={styles.detailRow}>
+              <div className={styles.detailLabel}>이메일 인증 여부</div>
+              <div className={styles.detailValue}>
+                {detail.emailAccYn || "-"}
+              </div>
 
-            <div className={styles.label}>가입일</div>
-            <div className={styles.value}>{detail.regDt || "-"}</div>
-          </div>
+              <div className={styles.detailLabel}>가입일</div>
+              <div className={styles.detailValue}>{detail.regDt || "-"}</div>
+            </div>
 
-          <div className={styles.frameItem}>
-            <div className={styles.label}>수정일</div>
-            <div className={styles.value}>{detail.modDt || "-"}</div>
+            <div className={styles.detailRow}>
+              <div className={styles.detailLabel}>수정일</div>
+              <div className={styles.detailValue}>{detail.modDt || "-"}</div>
 
-            <div className={styles.label}>삭제일</div>
-            <div className={styles.value}>{detail.delDt || "-"}</div>
+              <div className={styles.detailLabel}>삭제일</div>
+              <div className={styles.detailValue}>{detail.delDt || "-"}</div>
+            </div>
 
-            <div className={styles.label}>삭제 사유</div>
-            <div className={styles.value}>{detail.delRsn || "-"}</div>
-          </div>
+            <div className={styles.detailRow}>
+              <div className={styles.detailLabel}>삭제 사유</div>
+              <div className={styles.detailValue}>{detail.delRsn || "-"}</div>
 
-          <div className={styles.frameItem}>
-            <div className={styles.label}>로그인 실패 횟수</div>
-            <div className={styles.value}>{detail.lgnFailCnt ?? 0}</div>
+              <div className={styles.detailLabel}>잠금 여부</div>
+              <div className={styles.detailValue}>{detail.blockYn || "-"}</div>
+            </div>
 
-            <div className={styles.label}>마지막 로그인 실패일</div>
-            <div className={styles.value}>{detail.lgnFailDt || "-"}</div>
+            <div className={styles.detailRow}>
+              <div className={styles.detailLabel}>로그인 실패 횟수</div>
+              <div className={styles.detailValue}>{detail.lgnFailCnt ?? 0}</div>
 
-            <div className={styles.label}>잠금 여부</div>
-            <div className={styles.value}>{detail.blockYn || "-"}</div>
+              <div className={styles.detailLabel}>마지막 로그인 실패일</div>
+              <div className={styles.detailValue}>
+                {detail.lgnFailDt || "-"}
+              </div>
+            </div>
           </div>
         </div>
 
@@ -192,7 +202,7 @@ const MemberDetail = () => {
           />
         </div>
       </div>
-      <div className={styles.wrapper}>
+      <div className={styles.memberSurveyWrapper}>
         <MemberSurveyList
           title="회원 설문 목록"
           description="해당 회원이 응답한 설문 리스트"
