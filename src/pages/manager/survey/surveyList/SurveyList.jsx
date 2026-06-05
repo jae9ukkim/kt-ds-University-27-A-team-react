@@ -81,7 +81,7 @@ const SurveyList = () => {
       }
     };
     loadSurveyList();
-  }, [curPage, surveyState]);
+  }, [surveyType, curPage, surveyState]);
 
   const headerColumns = [
     { header: "번호", key: "rownum", width: "100px" },

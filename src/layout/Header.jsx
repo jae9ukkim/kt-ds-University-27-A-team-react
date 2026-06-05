@@ -82,7 +82,19 @@ const Header = () => {
                     className={styles.dropdownLink}
                     to="/manager/survey/demand/list"
                   >
-                    관리자-설문조회
+                    수요설문조회
+                  </NavLink>
+                  <NavLink
+                    className={styles.dropdownLink}
+                    to="/manager/survey/satisfaction/list"
+                  >
+                    만족도설문조회
+                  </NavLink>
+                  <NavLink
+                    className={styles.dropdownLink}
+                    to="/manager/survey/pre-post/list"
+                  >
+                    사전사후설문조회
                   </NavLink>
                 </div>
               </div>
