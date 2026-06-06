@@ -2,7 +2,6 @@ import styles from "../history/LoginHistory.module.css";
 import Select from "@common/Select/Select";
 import Table from "@common/table/Table";
 import Button from "@common/button/Button";
-import InputGroup from "@common/inputGroup/InputGroup";
 import { useEffect, useState } from "react";
 import {
   fetchLoginHistoryList,
@@ -85,92 +84,94 @@ const LoginHistory = () => {
   };
 
   return (
-    <>
-      <div className={styles.wrapper}>
-        <h1 className={styles.alignCenter}>로그인 내역</h1>
+    <div className={styles.wrapper}>
+      <h1 className={styles.alignCenter}>로그인 내역</h1>
 
-        <div className={styles.searchSection}>
-          <div className={styles.searchGrid}>
-            <div className={styles.searchRow}>
-              <div className={styles.label}>권한</div>
-              <div className={styles.field}>
-                <Select
-                  name="role"
-                  value={search.role}
-                  onChange={handleChange}
-                  options={roleSelectOptions}
-                />
-              </div>
-
-              <div className={styles.label}>아이디</div>
-              <div className={styles.field}>
-                <InputGroup
-                  name="userId"
-                  value={search.userId}
-                  onChange={handleChange}
-                />
-              </div>
+      <div className={styles.searchSection}>
+        <div className={styles.searchGrid}>
+          <div className={styles.searchRow}>
+            <div className={styles.label}>권한</div>
+            <div className={styles.field}>
+              <Select
+                name="role"
+                value={search.role}
+                onChange={handleChange}
+                options={roleSelectOptions}
+              />
             </div>
 
-            <div className={styles.searchRow}>
-              <div className={styles.label}>회사명</div>
-              <div className={styles.field}>
-                <InputGroup
-                  name="company"
-                  value={search.company}
-                  onChange={handleChange}
-                />
-              </div>
+            <div className={styles.label}>아이디</div>
+            <div className={styles.field}>
+              <input
+                type="text"
+                name="userId"
+                value={search.userId}
+                onChange={handleChange}
+                className={styles.input}
+                placeholder="아이디 입력"
+              />
+            </div>
+          </div>
 
-              <div className={styles.label}>이름</div>
-              <div className={styles.field}>
-                <InputGroup
-                  name="userName"
-                  value={search.userName}
-                  onChange={handleChange}
-                />
-              </div>
+          <div className={styles.searchRow}>
+            <div className={styles.label}>회사명</div>
+            <div className={styles.field}>
+              <input
+                type="text"
+                name="company"
+                value={search.company}
+                onChange={handleChange}
+                className={styles.input}
+                placeholder="회사명 입력"
+              />
             </div>
 
-            <div className={styles.searchRow}>
-              <div className={styles.label}>로그인 날짜</div>
-              <div className={styles.field}>
-                <InputGroup
-                  type="date"
-                  name="loginDt"
-                  value={search.loginDt}
-                  onChange={handleChange}
-                />
-              </div>
+            <div className={styles.label}>이름</div>
+            <div className={styles.field}>
+              <input
+                type="text"
+                name="userName"
+                value={search.userName}
+                onChange={handleChange}
+                className={styles.input}
+                placeholder="이름 입력"
+              />
+            </div>
+          </div>
 
-              <div className={styles.label}>상태</div>
-              <div className={styles.field}>
-                <Select
-                  name="blockYn"
-                  value={search.blockYn}
-                  onChange={handleChange}
-                  options={LOGIN_STATE_OPTIONS}
-                />
-              </div>
+          <div className={styles.searchRow}>
+            <div className={styles.label}>로그인 날짜</div>
+            <div className={styles.field}>
+              <input
+                type="date"
+                name="loginDt"
+                value={search.loginDt}
+                onChange={handleChange}
+                className={styles.input}
+              />
+            </div>
+
+            <div className={styles.label}>상태</div>
+            <div className={styles.field}>
+              <Select
+                name="blockYn"
+                value={search.blockYn}
+                onChange={handleChange}
+                options={LOGIN_STATE_OPTIONS}
+              />
             </div>
           </div>
         </div>
-
-        <div className={styles.searchButton}>
-          <Button
-            variant="outline"
-            text="EXCEL"
-            onClick={handleExcelDownload}
-          />
-
-          <Button text="검색" variant="primary" onClick={handleSearch} />
-        </div>
-
-        <div className={styles.frameItemRowButton}></div>
-
-        <Table columns={loginHistoryTableHeaders} data={tableData} />
       </div>
-    </>
+
+      <div className={styles.searchButton}>
+        <Button variant="outline" text="EXCEL" onClick={handleExcelDownload} />
+
+        <Button text="검색" variant="primary" onClick={handleSearch} />
+      </div>
+
+      <Table columns={loginHistoryTableHeaders} data={tableData} />
+    </div>
   );
 };
 

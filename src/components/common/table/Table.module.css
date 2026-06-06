@@ -68,14 +68,21 @@
 
 /* 제목 링크 */
 .titleLink {
-  color: var(--color-gray-900);
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #eef4ff;
+  color: var(--color-primary);
+  font-weight: 600;
   text-decoration: none;
-
-  transition: var(--transition-fast);
+  transition: all 0.2s ease;
 }
 
 .titleLink:hover {
-  text-decoration: underline;
+  background: var(--color-primary);
+  color: white;
+  transform: translateY(-1px);
 }
 
 /* 상태 공통 */

@@ -1,101 +1,75 @@
 .wrapper {
-  border: 1px solid rgb(192, 190, 190);
-  border-radius: 1rem;
-  background-color: rgb(255, 255, 255);
-  padding: 3rem;
-  margin: 1rem;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 24px;
+  background: var(--color-white);
+  border: 1px solid var(--color-gray-200);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
 }
-.submitButton {
-  display: flex;
-  width: 80%;
-  flex-direction: row-reverse;
-  margin-top: 1rem;
+
+.title {
+  font-size: 28px;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-gray-900);
+  margin-bottom: 24px;
 }
-.frame {
+
+.formArea {
   display: flex;
   flex-direction: column;
-  gap: 0.625rem;
-  margin-left: 20%;
-  margin-right: 20%;
 }
-.frame > .dataInput {
-  height: 1.5rem;
-  border-radius: 0.3125rem;
-}
-.frame > label {
-  text-align: left;
-}
-/* .width100 {
-  width: 500px;
-} */
-.ipFrame {
-  /* margin-top: 3rem; */
+
+.ipSection {
   display: flex;
-  flex-direction: row;
-  gap: 1rem;
-  align-items: center;
-  justify-content: space-between;
+  align-items: flex-end;
+  gap: 8px;
 }
-.ipInput {
-  height: 1.5rem;
-  border-radius: 0.3125rem;
-  width: 100%;
-  height: 3rem;
+.ipInfo {
+  margin-bottom: var(--spacing-lg);
 }
-.addButton {
-  width: 5rem;
-  height: 3rem;
-  border-radius: 0.5rem;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  margin-left: auto;
-}
-.padding10 {
-  padding: 0.625rem;
+
+.ipSection > div:first-child {
+  flex: 1;
 }
 
 .ipList {
-  margin-top: 1rem;
-  padding: 1rem;
-  border: 1px solid #ccc;
-  border-radius: 0.75rem;
-  background-color: #fafafa;
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 10px;
+  min-height: 120px;
+  padding: 12px;
+  border: 1px solid var(--color-gray-200);
+  border-radius: var(--radius-md);
+
+  background: var(--color-gray-50);
+}
+
+.emptyIp {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 80px;
+  color: var(--color-gray-500);
+  font-size: var(--font-size-sm);
 }
 
 .ipItem {
   display: flex;
-  align-items: center;
   justify-content: space-between;
-  background: #fff;
-  border: 1px solid #ddd;
-  border-radius: 20px;
-  padding: 6px 12px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  align-items: center;
+
+  padding: 12px 14px;
+
+  border: 1px solid var(--color-gray-200);
+  border-radius: var(--radius-sm);
+
+  background: var(--color-gray-50);
 }
 
-.ipItem span {
-  font-size: 14px;
-  font-weight: 500;
-  color: #333;
-}
+.buttonArea {
+  display: flex;
+  justify-content: flex-end;
 
-.removeBtn {
-  background: #ff4d4f;
-  border: none;
-  color: white;
-  font-size: 12px;
-  font-weight: bold;
-  border-radius: 50%;
-  width: 24px;
-  height: 24px;
-  cursor: pointer;
-  transition: background 0.2s ease;
-}
-
-.removeBtn:hover {
-  background: #d9363e;
+  margin-top: 24px;
 }

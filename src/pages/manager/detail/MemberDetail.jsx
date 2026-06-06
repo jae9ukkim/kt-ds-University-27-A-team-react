@@ -261,9 +261,10 @@ const MemberDetail = () => {
         </div>
 
         {resetPasswordData?.map((item) => (
-          <div className={styles.modalSelectedData} key={item.uuid || item.id}>
-            <div className={styles.modalDivWrapper}>
-              {item.id} : {item.resetPassword}
+          <div className={styles.resetPasswordItem} key={item.uuid || item.id}>
+            <div className={styles.resetPasswordInfo}>
+              <div className={styles.resetId}>{item.id}</div>
+              <div className={styles.resetPassword}>{item.resetPassword}</div>
             </div>
 
             <button

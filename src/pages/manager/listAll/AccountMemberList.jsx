@@ -239,42 +239,50 @@ const AccountMemberList = () => {
           <div className={styles.searchPanel}>
             <div className={styles.searchRow}>
               <div className={styles.searchTitle}>아이디</div>
-              <input
-                className={styles.searchInput}
-                name="id"
-                value={search.id}
-                onChange={handleChange2}
-              />
+              <div className={styles.searchField}>
+                <input
+                  className={styles.searchInput}
+                  name="id"
+                  value={search.id}
+                  onChange={handleChange2}
+                />
+              </div>
             </div>
 
             <div className={styles.searchRow}>
               <div className={styles.searchTitle}>이름</div>
-              <input
-                className={styles.searchInput}
-                name="name"
-                value={search.name}
-                onChange={handleChange2}
-              />
+              <div className={styles.searchField}>
+                <input
+                  className={styles.searchInput}
+                  name="name"
+                  value={search.name}
+                  onChange={handleChange2}
+                />
+              </div>
             </div>
 
             <div className={styles.searchRow}>
               <div className={styles.searchTitle}>회사명</div>
-              <input
-                className={styles.searchInput}
-                name="company"
-                value={search.company}
-                onChange={handleChange2}
-              />
+              <div className={styles.searchField}>
+                <input
+                  className={styles.searchInput}
+                  name="company"
+                  value={search.company}
+                  onChange={handleChange2}
+                />
+              </div>
             </div>
 
             <div className={styles.searchRow}>
               <div className={styles.searchTitle}>이메일</div>
-              <input
-                className={styles.searchInput}
-                name="email"
-                value={search.email}
-                onChange={handleChange2}
-              />
+              <div className={styles.searchField}>
+                <input
+                  className={styles.searchInput}
+                  name="email"
+                  value={search.email}
+                  onChange={handleChange2}
+                />
+              </div>
             </div>
 
             <div className={styles.searchRow}>

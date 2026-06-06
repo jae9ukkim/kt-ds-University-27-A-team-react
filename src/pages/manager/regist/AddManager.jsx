@@ -62,66 +62,70 @@ const AddManager = ({ name }) => {
 
   return (
     <div className={styles.wrapper}>
-      <div className={styles.frame}>
-        <h1>{data.title}</h1>
+      <h1 className={styles.title}>{data.title}</h1>
+
+      <div className={styles.formArea}>
         <InputGroup
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          label={data.email}
-          type="text"
-          placeholder={data.email}
+          label="이메일"
+          placeholder="이메일 입력"
         />
+
         <InputGroup
           value={userName}
           onChange={(e) => setUserName(e.target.value)}
-          label={data.name}
-          type="text"
-          placeholder={data.name}
+          label="이름"
+          placeholder="이름 입력"
         />
+
         <InputGroup
           value={id}
           onChange={(e) => setId(e.target.value)}
-          label={data.id}
-          type="text"
-          placeholder={data.id}
+          label="아이디"
+          placeholder="아이디 입력"
         />
+
         <InputGroup
+          type="password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          label={data.password}
-          type="password"
-          placeholder={data.password}
+          label="비밀번호"
+          placeholder="비밀번호 입력"
         />
-        <div className={styles.ipFrame}>
+
+        <div className={styles.ipSection}>
           <InputGroup
-            label="지정PC"
-            type="text"
-            placeholder="192.168.0.1"
+            label="허용 IP"
             value={ip}
             onChange={(e) => setIp(e.target.value)}
+            placeholder="192.168.0.1"
           />
-          <div className={styles.width100}>
-            <Button text="IP ADD" variant="outline" onClick={handleAddIp} />
+          <div className={styles.ipInfo}>
+            <Button text="IP 추가" variant="outline" onClick={handleAddIp} />
           </div>
         </div>
-      </div>
-      <div className={styles.frame}>
-        <div className={styles.wrapper}>
-          {ipList.map((item, index) => (
-            <div key={index} className={styles.ipItem}>
-              <span>{item}</span>
-              <Button
-                className={styles.removeBtn}
-                onClick={() => handleRemoveIp(item)}
-                text="X"
-                variant="danger"
-              />
-            </div>
-          ))}
+
+        <div className={styles.ipList}>
+          {ipList.length === 0 ? (
+            <div className={styles.emptyIp}>등록된 허용 IP가 없습니다.</div>
+          ) : (
+            ipList.map((item) => (
+              <div key={item} className={styles.ipItem}>
+                <span>{item}</span>
+
+                <Button
+                  text="삭제"
+                  variant="danger"
+                  onClick={() => handleRemoveIp(item)}
+                />
+              </div>
+            ))
+          )}
         </div>
       </div>
 
-      <div className={styles.submitButton}>
+      <div className={styles.buttonArea}>
         <Button text="등록" variant="primary" onClick={handleSubmit} />
       </div>
     </div>
