@@ -23,6 +23,7 @@ import SurveyUpdateLayout from "../../layout/adminSurveyLayout/update/SurveyUpda
 import SurveyResponse from "../../pages/manager/survey/surveyResponse/SurveyResponse.jsx";
 import SurveyReportPreview from "../../pages/manager/survey/reportPreview/SurveyReportPreview.jsx";
 import EnvironmentVariableLayout from "../../layout/environmentVariable/EnvironmentVariableLayout.jsx";
+import ExcelHistory from "../../pages/manager/history/ExcelHistory.jsx";
 
 export const managerRoutes = [
   {
@@ -61,6 +62,10 @@ export const managerRoutes = [
       {
         path: "managerMyPage",
         element: <ManagerMyPage name="managerMyPage" />,
+      },
+      {
+        path: "excelDownload/history",
+        element: <ExcelHistory />,
       },
       {
         path: "manager",

@@ -376,6 +376,8 @@ export const downloadManagerExcel = async ({
   searchType,
   searchKeyword,
   state,
+  downRsn,
+  fileName,
 }) => {
   try {
     const params = new URLSearchParams();
@@ -383,52 +385,98 @@ export const downloadManagerExcel = async ({
     params.append("pageNo", pageNo);
     params.append("listSize", listSize ?? 10);
 
-    if (searchType) {
-      params.append("searchType", searchType);
+    params.append("searchType", searchType ?? "");
+    params.append("searchKeyword", searchKeyword ?? "");
+    params.append("state", state ?? "");
+
+    params.append("downRsn", downRsn ?? "");
+    params.append("fileName", fileName ?? "");
+
+    const response = await fetch(
+      `${BASE_URL}/managers/excel?${params.toString()}`,
+      {
+        method: "GET",
+        headers: getAuthHeaders(),
+      },
+    );
+
+    if (!response.ok) {
+      const data = await response.json().catch(() => null);
+      alert(getServerErrorMessage(data, "엑셀 다운로드에 실패했습니다."));
+      return;
     }
 
-    if (searchKeyword) {
-      params.append("searchKeyword", searchKeyword);
-    }
+    const blob = await response.blob();
+    const url = window.URL.createObjectURL(blob);
 
-    if (state) {
-      params.append("state", state);
-    }
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = fileName;
 
-    await downloadExcelFile({
-      endpoint: `/managers/excel?${params.toString()}`,
-      fileName: "관리자_목록.xlsx",
-      errorMessage: "엑셀 다운로드에 실패했습니다.",
-    });
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+
+    window.URL.revokeObjectURL(url);
   } catch (err) {
-    console.error("엑셀 다운로드 실패:", err);
+    console.error("관리자 목록 엑셀 다운로드 실패:", err);
     alert(err.message || "엑셀 다운로드 중 오류가 발생했습니다.");
   }
 };
 
 export const downloadLoginHistoryExcel = async (search) => {
   try {
-    const queryParams = new URLSearchParams({
-      role: search?.role ?? "",
-      id: search?.userId ?? "",
-      name: search?.userName ?? "",
-      company: search?.company ?? "",
-      loginDt: search?.loginDt ?? "",
-      blockYn: search?.blockYn ?? "",
-    });
+    const queryParams = new URLSearchParams();
 
-    await downloadExcelFile({
-      endpoint: `/loginHistory/excel?${queryParams.toString()}`,
-      fileName: "로그인_이력.xlsx",
-      errorMessage: "엑셀 다운로드에 실패했습니다.",
-    });
+    queryParams.append("role", search?.role ?? "");
+    queryParams.append("id", search?.userId ?? "");
+    queryParams.append("name", search?.userName ?? "");
+    queryParams.append("company", search?.company ?? "");
+    queryParams.append("loginDt", search?.loginDt ?? "");
+    queryParams.append("blockYn", search?.blockYn ?? "");
+
+    queryParams.append("downRsn", search?.downRsn ?? "");
+    queryParams.append("fileName", search?.fileName ?? "");
+
+    const response = await fetch(
+      `${BASE_URL}/loginHistory/excel?${queryParams.toString()}`,
+      {
+        method: "GET",
+        headers: getAuthHeaders(),
+      },
+    );
+
+    if (!response.ok) {
+      const data = await response.json().catch(() => null);
+      alert(getServerErrorMessage(data, "엑셀 다운로드에 실패했습니다."));
+      return;
+    }
+
+    const blob = await response.blob();
+    const url = window.URL.createObjectURL(blob);
+
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = search.fileName;
+
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+
+    window.URL.revokeObjectURL(url);
   } catch (err) {
     console.error("로그인 이력 엑셀 다운로드 실패:", err);
     alert(err.message || "엑셀 다운로드 중 오류가 발생했습니다.");
   }
 };
 
-export const downloadMemberExcel = async ({ pageNo, listSize, search }) => {
+export const downloadMemberExcel = async ({
+  pageNo,
+  listSize,
+  search,
+  downRsn,
+  fileName,
+}) => {
   try {
     const params = new URLSearchParams();
 
@@ -443,11 +491,35 @@ export const downloadMemberExcel = async ({ pageNo, listSize, search }) => {
     params.append("endDt", search?.endDt ?? "");
     params.append("blockYn", search?.blockYn ?? "");
 
-    await downloadExcelFile({
-      endpoint: `/members/excel?${params.toString()}`,
-      fileName: "회원_목록.xlsx",
-      errorMessage: "엑셀 다운로드에 실패했습니다.",
-    });
+    params.append("downRsn", downRsn ?? "");
+    params.append("fileName", fileName ?? "");
+
+    const response = await fetch(
+      `${BASE_URL}/members/excel?${params.toString()}`,
+      {
+        method: "GET",
+        headers: getAuthHeaders(),
+      },
+    );
+
+    if (!response.ok) {
+      const data = await response.json().catch(() => null);
+      alert(getServerErrorMessage(data, "엑셀 다운로드에 실패했습니다."));
+      return;
+    }
+
+    const blob = await response.blob();
+    const url = window.URL.createObjectURL(blob);
+
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = fileName;
+
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+
+    window.URL.revokeObjectURL(url);
   } catch (err) {
     console.error("회원 목록 엑셀 다운로드 실패:", err);
     alert(err.message || "엑셀 다운로드 중 오류가 발생했습니다.");
@@ -484,6 +556,29 @@ export const verifyManagerPassword = async (password) => {
     return {
       ok: false,
       error: DEFAULT_ERROR_MESSAGE,
+    };
+  }
+};
+export const fetchExcelDownHistoryList = async (search = {}) => {
+  try {
+    const params = new URLSearchParams();
+
+    params.append("downRsn", search?.downRsn ?? "");
+    params.append("fileName", search?.fileName ?? "");
+    params.append("startDt", search?.startDt ?? "");
+    params.append("endDt", search?.endDt ?? "");
+    params.append("id", search?.id ?? "");
+    params.append("name", search?.name ?? "");
+
+    return await request(`/excelDownHistory?${params.toString()}`, {
+      method: "GET",
+    });
+  } catch (err) {
+    console.error("엑셀 다운로드 이력 조회 실패:", err);
+
+    return {
+      result: [],
+      error: err.message || DEFAULT_ERROR_MESSAGE,
     };
   }
 };

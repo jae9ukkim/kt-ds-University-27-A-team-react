@@ -34,7 +34,12 @@ const AccountList = () => {
   const [modalInputComment, setModalInputComment] = useState("");
   const [resetPasswordData, setResetPasswordData] = useState([]);
   const [state, setState] = useState("");
+  const [excelInfo, setExcelInfo] = useState({
+    downRsn: "",
+    fileName: "",
+  });
   const passwordModalRef = useRef();
+  const excelModalRef = useRef();
 
   const itemPerPage = pagination?.listSize || pageSelectCount; // 한 페이지에 10개씩 보여줌
   const startIndex = (currentPage - 1) * itemPerPage;
@@ -180,17 +185,42 @@ const AccountList = () => {
 
     fetchData();
   }, [curPage, pageSelectCount, state]);
+  const createManagerExcelFileName = () => {
+    const now = new Date();
 
-  const handleExcelDownload = async () => {
+    const hour = String(now.getHours()).padStart(2, "0");
+    const minute = String(now.getMinutes()).padStart(2, "0");
+    const second = String(now.getSeconds()).padStart(2, "0");
+
+    return `관리자목록_${hour}${minute}${second}`;
+  };
+  const handleExcelDownload = () => {
+    setExcelInfo({
+      downRsn: "",
+      fileName: createManagerExcelFileName(),
+    });
+
+    excelModalRef.current.showModal();
+  };
+  const handleExcelInfoChange = (e) => {
+    const { name, value } = e.target;
+
+    setExcelInfo((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+  };
+  const handleExcelConfirm = async () => {
     await downloadManagerExcel({
       pageNo: curPage - 1,
       listSize: pageSelectCount,
       searchType,
       searchKeyword,
       state,
+      downRsn: excelInfo.downRsn,
+      fileName: excelInfo.fileName,
     });
   };
-
   const handleStatusChange = (value) => {
     setSearchType(value);
   };
@@ -437,6 +467,37 @@ const AccountList = () => {
           ))}
         </div>
       </InfoModal>
+      <Modal
+        dialogRef={excelModalRef}
+        title="엑셀 다운로드"
+        onConfirm={handleExcelConfirm}
+        isDisabled={!excelInfo.downRsn.trim() || !excelInfo.fileName.trim()}
+      >
+        <div className={styles.modalDivWrapper}>
+          <div className={styles.modalSelectedData}>
+            관리자 목록 엑셀 파일을 다운로드합니다.
+          </div>
+        </div>
+
+        <InputGroup
+          label="다운로드 사유"
+          type="text"
+          name="downRsn"
+          value={excelInfo.downRsn}
+          onChange={handleExcelInfoChange}
+          placeholder="사유를 입력해주세요"
+        />
+
+        <InputGroup
+          label="파일명"
+          type="text"
+          name="fileName"
+          value={excelInfo.fileName}
+          onChange={handleExcelInfoChange}
+          placeholder="파일명을 입력해주세요"
+          disabled
+        />
+      </Modal>
     </>
   );
 };

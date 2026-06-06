@@ -2,7 +2,8 @@ import styles from "../history/LoginHistory.module.css";
 import Select from "@common/Select/Select";
 import Table from "@common/table/Table";
 import Button from "@common/button/Button";
-import { useEffect, useState } from "react";
+import Modal from "@common/Modal/Modal";
+import { useEffect, useRef, useState } from "react";
 import {
   fetchLoginHistoryList,
   downloadLoginHistoryExcel,
@@ -14,12 +15,17 @@ import {
   LOGIN_STATE_OPTIONS,
 } from "../../../utils/managerListConstants.js";
 import { loginHistoryTableHeaders } from "./loginHistoryColumn.jsx";
+import InputGroup from "@common/inputGroup/InputGroup";
 
 const LoginHistory = () => {
   const { userInfo } = useSelector((state) => state.user);
   const today = new Date().toISOString().split("T")[0];
   const [tableData, setTableData] = useState([]);
-
+  const excelModalRef = useRef();
+  const [excelInfo, setExcelInfo] = useState({
+    downRsn: "",
+    fileName: "",
+  });
   const defaultRole =
     userInfo?.role === "ROLE_SUPER" ? "ROLE_SUPER" : "ROLE_MEMBER";
 
@@ -79,8 +85,40 @@ const LoginHistory = () => {
     loadLoginHistory();
   };
 
-  const handleExcelDownload = async () => {
-    await downloadLoginHistoryExcel(search);
+  const createExcelFileName = () => {
+    const now = new Date();
+
+    const hour = String(now.getHours()).padStart(2, "0");
+    const minute = String(now.getMinutes()).padStart(2, "0");
+    const second = String(now.getSeconds()).padStart(2, "0");
+
+    return `로그인내역_${hour}${minute}${second}`;
+  };
+
+  const handleExcelDownload = () => {
+    setExcelInfo({
+      downRsn: "",
+      fileName: createExcelFileName(),
+    });
+
+    excelModalRef.current.showModal();
+  };
+
+  const handleExcelInfoChange = (e) => {
+    const { name, value } = e.target;
+
+    setExcelInfo((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+  };
+
+  const handleExcelConfirm = async () => {
+    await downloadLoginHistoryExcel({
+      ...search,
+      downRsn: excelInfo.downRsn,
+      fileName: excelInfo.fileName,
+    });
   };
 
   return (
@@ -171,6 +209,37 @@ const LoginHistory = () => {
       </div>
 
       <Table columns={loginHistoryTableHeaders} data={tableData} />
+      <Modal
+        dialogRef={excelModalRef}
+        title="엑셀 다운로드"
+        onConfirm={handleExcelConfirm}
+        isDisabled={!excelInfo.downRsn.trim() || !excelInfo.fileName.trim()}
+      >
+        <div className={styles.modalDivWrapper}>
+          <div className={styles.modalSelectedData}>
+            로그인 내역 엑셀 파일을 다운로드합니다.
+          </div>
+        </div>
+
+        <InputGroup
+          label="다운로드 사유"
+          type="text"
+          name="downRsn"
+          value={excelInfo.downRsn}
+          onChange={handleExcelInfoChange}
+          placeholder="사유를 입력해주세요"
+        />
+
+        <InputGroup
+          label="파일명"
+          type="text"
+          name="fileName"
+          value={excelInfo.fileName}
+          onChange={handleExcelInfoChange}
+          placeholder="파일명을 입력해주세요"
+          disabled
+        />
+      </Modal>
     </div>
   );
 };

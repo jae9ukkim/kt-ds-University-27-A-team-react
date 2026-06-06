@@ -29,7 +29,7 @@ const AddManager = ({ name }) => {
 
     try {
       const result = await registManager(payload);
-      alert("등록 성공: " + JSON.stringify(result));
+      alert(JSON.stringify(result));
       setEmail("");
       setId("");
       setPassword("");
@@ -37,7 +37,7 @@ const AddManager = ({ name }) => {
       setIpList([]);
       setIp("");
     } catch (error) {
-      alert("등록 실패: " + error.message);
+      alert(error.message);
     }
   };
   const handleAddIp = () => {

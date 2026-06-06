@@ -49,6 +49,9 @@ const Header = () => {
               <NavLink className="nav-link" to="/loginHistory">
                 로그인 기록
               </NavLink>
+              <NavLink className="nav-link" to="/excelDownload/history">
+                엑셀다운로드 기록
+              </NavLink>
               {/* <NavLink className="nav-link" to="/managerDetail">
                 관리자 상세정보
               </NavLink> */}
