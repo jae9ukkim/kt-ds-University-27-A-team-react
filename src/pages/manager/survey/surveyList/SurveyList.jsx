@@ -56,7 +56,9 @@ const SurveyList = () => {
         nextState,
       );
 
-      if (!fetchResult.result) {
+      if (fetchResult.result) {
+        await loadSurveyList();
+      } else if (!fetchResult.result) {
         setModalContents("변경에 실패했습니다");
         setConfirmHandler(() => () => {
           infoModalRef.current.close();
@@ -72,18 +74,19 @@ const SurveyList = () => {
     await surveyListExcelDownload(surveyType, reason);
   };
 
+  const loadSurveyList = async () => {
+    const fetchResult = await fetchSurveyList(surveyType, curPage - 1);
+    if (fetchResult.error) {
+      setError(fetchResult.error);
+    } else {
+      setSurveys(fetchResult.result.surveys);
+      setPagination(fetchResult.pagination);
+    }
+  };
+
   useEffect(() => {
-    const loadSurveyList = async () => {
-      const fetchResult = await fetchSurveyList(surveyType, curPage - 1);
-      if (fetchResult.error) {
-        setError(fetchResult.error);
-      } else {
-        setSurveys(fetchResult.result.surveys);
-        setPagination(fetchResult.pagination);
-      }
-    };
     loadSurveyList();
-  }, [surveyType, curPage, surveyState]);
+  }, [surveyType, curPage]);
 
   const headerColumns = [
     { header: "번호", key: "rownum", width: "100px" },
