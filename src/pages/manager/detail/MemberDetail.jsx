@@ -12,7 +12,20 @@ import styles from "../detail/Detail.module.css";
 import surveyMemberColumns from "../../member/data/surveyMemberColumns";
 import MemberSurveyList from "../../member/surveyList/MemberSurveyList.jsx";
 import Modal, { InfoModal } from "@common/Modal/Modal.jsx";
+import Table from "@common/table/Table";
+const memberPasswordHistoryColumns = [
+  { header: "번호", key: "rowNo", width: "50px" },
+  { header: "변경일", key: "pwdModDt", width: "200px" },
+  { header: "변경사유", key: "pwdModRsn", width: "200px" },
+];
 
+const memberChangeHistoryColumns = [
+  { header: "번호", key: "rowNo", width: "50px" },
+  { header: "변경 전 이름", key: "chgName", width: "160px" },
+  { header: "변경 전 이메일", key: "chgEmail", width: "220px" },
+  { header: "변경 전 회사명", key: "chgCompany", width: "180px" },
+  { header: "변경일", key: "chgModDt", width: "200px" },
+];
 const MemberDetail = () => {
   const navigate = useNavigate();
   const { id } = useParams();
@@ -26,7 +39,8 @@ const MemberDetail = () => {
   const [passwordResetComment, setPasswordResetComment] = useState("");
   const [resetPasswordData, setResetPasswordData] = useState([]);
   const [surveyData, setSurveyData] = useState([]);
-
+  const [passwordHistoryData, setPasswordHistoryData] = useState([]);
+  const [memberChangeHistoryData, setMemberChangeHistoryData] = useState([]);
   useEffect(() => {
     const loadDetail = async () => {
       const result = await fetchMemberDetail(id);
@@ -46,6 +60,24 @@ const MemberDetail = () => {
       }));
 
       setSurveyData(processed);
+
+      const passwordHistoryList = result?.passwordHistoryList ?? [];
+
+      setPasswordHistoryData(
+        passwordHistoryList.map((item, index) => ({
+          ...item,
+          rowNo: index + 1,
+        })),
+      );
+
+      const memberChangeHistoryList = result?.memberChangeHistoryList ?? [];
+
+      setMemberChangeHistoryData(
+        memberChangeHistoryList.map((item, index) => ({
+          ...item,
+          rowNo: index + 1,
+        })),
+      );
     };
 
     loadDetail();
@@ -201,6 +233,21 @@ const MemberDetail = () => {
             onClick={handleDelete}
           />
         </div>
+      </div>
+      <div className={styles.managerHistory}>
+        <h2>비밀번호 변경 이력</h2>
+        <Table
+          columns={memberPasswordHistoryColumns}
+          data={passwordHistoryData}
+        />
+      </div>
+
+      <div className={styles.managerHistory}>
+        <h2>회원 정보 변경 이력</h2>
+        <Table
+          columns={memberChangeHistoryColumns}
+          data={memberChangeHistoryData}
+        />
       </div>
       <div className={styles.memberSurveyWrapper}>
         <MemberSurveyList

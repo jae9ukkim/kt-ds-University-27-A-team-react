@@ -9,7 +9,6 @@ import {
   updateManagerMyPageInfo,
 } from "@api/managerFetch.js";
 import Modal from "@common/Modal/Modal";
-import InputGroup from "@common/inputGroup/InputGroup";
 import { useNavigate } from "react-router-dom";
 
 const ManagerMyPage = ({ name }) => {

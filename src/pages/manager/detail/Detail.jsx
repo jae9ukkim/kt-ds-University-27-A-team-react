@@ -11,14 +11,14 @@ import { useEffect, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import InputGroup from "@common/inputGroup/InputGroup";
 import Modal, { InfoModal } from "@common/Modal/Modal";
-
-const tableHeadersManager = [
-  { header: "번호", key: "pchId", width: "50px" },
-  { header: "변경일", key: "pwdModDt", width: "200px" },
-  { header: "변경사유", key: "pwdModRsn", width: "200px" },
+const tableHeadersManagerChange = [
+  { header: "번호", key: "rowNo", width: "50px" },
+  { header: "변경 전 아이디", key: "chgId", width: "160px" },
+  { header: "변경 전 이메일", key: "chgEmail", width: "220px" },
+  { header: "변경 전 이름", key: "chgName", width: "160px" },
+  { header: "변경일", key: "chgModDt", width: "200px" },
 ];
-
-const tableHeadersUser = [
+const tableHeadersManager = [
   { header: "번호", key: "pchId", width: "50px" },
   { header: "변경일", key: "pwdModDt", width: "200px" },
   { header: "변경사유", key: "pwdModRsn", width: "200px" },
@@ -132,9 +132,7 @@ const Detail = ({ name }) => {
   return (
     <>
       <div className={styles.wrapper}>
-        <h1 className={styles.alignCenter}>
-          {name === "userDetail" ? "사용자 상세" : "매니저 상세"}
-        </h1>
+        <h1 className={styles.alignCenter}>매니저 상세보기</h1>
         {isDisabled && (
           <div className={styles.disabledMessage}>비활성화된 계정입니다.</div>
         )}
@@ -143,162 +141,126 @@ const Detail = ({ name }) => {
             isDisabled ? styles.disabledFrame : ""
           }`}
         >
-          {name === "userDetail" ? (
-            <>
-              <div className={styles.frameItem}>
-                <div className={styles.label}>아이디</div>
-                <div className={styles.value}>{detail.id}</div>
-                <div className={styles.label}>회사명</div>
-                <div className={styles.value}>
-                  {detail.companyName || "없음"}
-                </div>
-                <div className={styles.label}>회사 생성일</div>
-                <div className={styles.value}>
-                  {detail.companyCrtDt || "없음"}
-                </div>
-              </div>
-              <div className={styles.frameItem}>
-                <div className={styles.label}>사용자 이름</div>
-                <div className={styles.value}>{detail.userName || "없음"}</div>
-                <div className={styles.label}>이메일</div>
-                <div className={styles.value}>{detail.managerEmail}</div>
-                <div className={styles.label}>생성일</div>
-                <div className={styles.value}>{detail.crtDt}</div>
-              </div>
-              <div className={styles.frameItem}>
-                <div className={styles.label}>마지막 수정일</div>
-                <div className={styles.value}>{detail.modDt || "없음"}</div>
-                <div className={styles.label}>삭제일</div>
-                <div className={styles.value}>
-                  {detail.deleteDate || "없음"}
-                </div>
-                <div className={styles.label}>삭제 사유</div>
-                <div className={styles.value}>
-                  {detail.deleteComment || "없음"}
-                </div>
-              </div>
-            </>
-          ) : (
-            <div className={styles.detailPanel}>
-              <div className={styles.detailRow}>
-                <div className={styles.detailLabel}>아이디</div>
-                <div className={styles.detailValue}>
-                  {isDisabled ? (
-                    managerId
-                  ) : (
-                    <InputGroup
-                      value={managerId}
-                      onChange={(e) => setManagerId(e.target.value)}
-                    />
-                  )}
-                </div>
-
-                <div className={styles.detailLabel}>이메일</div>
-                <div className={styles.detailValue}>
-                  {isDisabled ? (
-                    managerEmail
-                  ) : (
-                    <InputGroup
-                      value={managerEmail}
-                      onChange={(e) => setManagerEmail(e.target.value)}
-                    />
-                  )}
-                </div>
+          <div className={styles.detailPanel}>
+            <div className={styles.detailRow}>
+              <div className={styles.detailLabel}>아이디</div>
+              <div className={styles.detailValue}>
+                {isDisabled ? (
+                  managerId
+                ) : (
+                  <InputGroup
+                    value={managerId}
+                    onChange={(e) => setManagerId(e.target.value)}
+                  />
+                )}
               </div>
 
-              <div className={styles.detailRow}>
-                <div className={styles.detailLabel}>이름</div>
-                <div className={styles.detailValue}>
-                  {isDisabled ? (
-                    userName
-                  ) : (
-                    <InputGroup
-                      value={userName}
-                      onChange={(e) => setUserName(e.target.value)}
-                    />
-                  )}
-                </div>
-
-                <div className={styles.detailLabel}>생성일</div>
-                <div className={styles.detailValue}>{detail.crtDt || "-"}</div>
-              </div>
-
-              <div className={styles.detailRow}>
-                <div className={styles.detailLabel}>상태 코멘트</div>
-                <div className={styles.detailValue}>
-                  {detail.stateComment || "-"}
-                </div>
-
-                <div className={styles.detailLabel}>마지막 수정일</div>
-                <div className={styles.detailValue}>{detail.modDt || "-"}</div>
-              </div>
-
-              <div className={styles.detailRow}>
-                <div className={styles.detailLabel}>상태변경일</div>
-                <div className={styles.detailValue}>
-                  {detail.modStateDt || "-"}
-                </div>
-
-                <div className={styles.detailLabel}>상태</div>
-                <div className={styles.detailValue}>
-                  {detail.state === "Y" ? "활성" : "비활성"}
-                </div>
+              <div className={styles.detailLabel}>이메일</div>
+              <div className={styles.detailValue}>
+                {isDisabled ? (
+                  managerEmail
+                ) : (
+                  <InputGroup
+                    value={managerEmail}
+                    onChange={(e) => setManagerEmail(e.target.value)}
+                  />
+                )}
               </div>
             </div>
-          )}
+
+            <div className={styles.detailRow}>
+              <div className={styles.detailLabel}>이름</div>
+              <div className={styles.detailValue}>
+                {isDisabled ? (
+                  userName
+                ) : (
+                  <InputGroup
+                    value={userName}
+                    onChange={(e) => setUserName(e.target.value)}
+                  />
+                )}
+              </div>
+
+              <div className={styles.detailLabel}>생성일</div>
+              <div className={styles.detailValue}>{detail.crtDt || "-"}</div>
+            </div>
+
+            <div className={styles.detailRow}>
+              <div className={styles.detailLabel}>상태 코멘트</div>
+              <div className={styles.detailValue}>
+                {detail.stateComment || "-"}
+              </div>
+
+              <div className={styles.detailLabel}>마지막 수정일</div>
+              <div className={styles.detailValue}>{detail.modDt || "-"}</div>
+            </div>
+
+            <div className={styles.detailRow}>
+              <div className={styles.detailLabel}>상태변경일</div>
+              <div className={styles.detailValue}>
+                {detail.modStateDt || "-"}
+              </div>
+
+              <div className={styles.detailLabel}>상태</div>
+              <div className={styles.detailValue}>
+                {detail.state === "Y" ? "활성" : "비활성"}
+              </div>
+            </div>
+          </div>
         </div>
 
-        {/* managerDetail일 때 비밀번호 변경 이력 */}
         {name === "managerDetail" && (
-          <div className={styles.managerHistory}>
-            <Table
-              columns={tableHeadersManager}
-              data={(detail.historyVo || []).map((item, index) => ({
-                ...item,
-                pchId: index + 1,
-              }))}
-            />
-          </div>
+          <>
+            <div className={styles.managerHistory}>
+              <h2>비밀번호 변경 이력</h2>
+              <Table
+                columns={tableHeadersManager}
+                data={(detail.historyVo || []).map((item, index) => ({
+                  ...item,
+                  pchId: index + 1,
+                }))}
+              />
+            </div>
+
+            <div className={styles.managerHistory}>
+              <h2>관리자 정보 변경 이력</h2>
+              <Table
+                columns={tableHeadersManagerChange}
+                data={(detail.managerChangeHistoryVo || []).map(
+                  (item, index) => ({
+                    ...item,
+                    rowNo: index + 1,
+                  }),
+                )}
+              />
+            </div>
+          </>
         )}
 
         <div className={styles.buttonGroup}>
-          {name === "managerDetail" ? (
-            <>
+          <>
+            <Button
+              variant="primary"
+              text="초기화"
+              disabled={isDisabled}
+              onClick={handlePasswordReset}
+            />
+            <Button
+              variant={isDisabled ? "success" : "danger"}
+              text={isDisabled ? "활성화" : "비활성화"}
+              onClick={handleStateChange}
+            />
+            {!isDisabled && (
               <Button
-                variant="primary"
-                text="초기화"
-                disabled={isDisabled}
-                onClick={handlePasswordReset}
+                variant="success"
+                text="저장"
+                onClick={handleModalChange}
               />
-              <Button
-                variant={isDisabled ? "success" : "danger"}
-                text={isDisabled ? "활성화" : "비활성화"}
-                onClick={handleStateChange}
-              />
-              {!isDisabled && (
-                <Button
-                  variant="success"
-                  text="저장"
-                  onClick={handleModalChange}
-                />
-              )}
-            </>
-          ) : (
-            <>
-              <Button variant="primary" text="초기화" />
-              <Button variant="danger" text="삭제" />
-            </>
-          )}
+            )}
+          </>
         </div>
       </div>
 
-      {/* userDetail일 때 설문 이력 */}
-      {name === "userDetail" && (
-        <div className={styles.wrapper}>
-          <h1 className={styles.alignCenter}>{detail.userName} 설문이력</h1>
-          <Table columns={tableHeadersUser} data={detail.surveyList || []} />
-        </div>
-      )}
       <Modal
         dialogRef={dialogRef}
         title="계정상태변경"
