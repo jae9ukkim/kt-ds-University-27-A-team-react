@@ -70,14 +70,22 @@ export const surveyListExcelDownload = async (surveyType, reason) => {
   }
 };
 
-export const fetchSurveyList = async (surveyType, pageNo = 0) => {
+export const fetchSurveyList = async (
+  surveyType,
+  pageNo = 0,
+  state,
+  searchText,
+) => {
   const sType = typeMap[surveyType] || "";
-  return await request(
-    `/surveys/admin/list?surveyType=${sType}&pageNo=${pageNo}`,
-    {
-      method: "GET",
-    },
-  );
+  const queryParams = new URLSearchParams({
+    surveyType: sType,
+    pageNo: pageNo,
+    state: state || "",
+    searchText: searchText || "",
+  });
+  return await request(`/surveys/admin/list?${queryParams.toString()}`, {
+    method: "GET",
+  });
 };
 
 export const fetchSurveyDetail = async (surveyType, surveyId) => {

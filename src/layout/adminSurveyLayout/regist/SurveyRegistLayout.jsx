@@ -12,6 +12,7 @@ import { fetchSurveyDetail, registSurvey } from "@api/surveyManagerFetch.js";
 import {
   resetSurveyState,
   setIsSubmitted,
+  setOriginSurveyId,
   setSurveyFields,
   setSurveyInfo,
   setViewMode,
@@ -51,6 +52,7 @@ const SurveyRegistLayout = () => {
         const { fields, ...info } = copyResult.result;
 
         dispatch(setSurveyInfo(info));
+        dispatch(setOriginSurveyId(surveyInfo.srvyId));
         dispatch(setSurveyFields(fields));
       };
 

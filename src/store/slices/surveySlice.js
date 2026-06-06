@@ -20,6 +20,7 @@ const initialState = {
     bgngDt: "",
     endDt: "",
     srvyOtln: "",
+    orgnSrvyId: "",
   },
   // 설문 분야 배열
   surveyFields: [{ srvyFld: "", questions: [] }],
@@ -37,6 +38,9 @@ const surveySlice = createSlice({
 
     setSurveyId: (state, action) => {
       state.surveyInfo.srvyId = action.payload;
+    },
+    setOriginSurveyId: (state, action) => {
+      state.surveyInfo.orgnSrvyId = action.payload;
     },
     // 첫번째 페이지
     setSurveyTitle: (state, action) => {
@@ -229,6 +233,7 @@ export const {
   updateSelectOption,
   deleteSelectOption,
   setSurveyId,
+  setOriginSurveyId,
   setSurveyTitle,
   setSurveySubTitle,
   setSurveyUser,

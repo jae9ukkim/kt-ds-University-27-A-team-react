@@ -1,5 +1,10 @@
-import { Link, useNavigate, useParams } from "react-router-dom";
-import { useEffect, useRef, useState } from "react";
+import {
+  Link,
+  useNavigate,
+  useParams,
+  useSearchParams,
+} from "react-router-dom";
+import { useCallback, useEffect, useRef, useState } from "react";
 import surveyStyles from "../Survey.module.css";
 import Button from "@common/button/Button";
 import Modal from "@common/Modal/Modal";
@@ -10,9 +15,12 @@ import {
 } from "@api/surveyManagerFetch";
 import Pagination from "@common/pagination/Pagination";
 import { useDispatch } from "react-redux";
-import { setSurveyId } from "@slices/surveySlice";
+import { resetSurveyState, setSurveyId } from "@slices/surveySlice";
 import Table from "@common/table/Table";
 import { ExcelDownloadModal } from "@common/Modal/ExcelDownModal";
+import InputGroup from "@common/inputGroup/InputGroup";
+import Select from "@common/Select/Select";
+import { surveyStateOptions } from "./surveyListOptions";
 
 const SurveyList = () => {
   const [surveys, setSurveys] = useState([]);
@@ -21,21 +29,25 @@ const SurveyList = () => {
   const infoModalRef = useRef();
   const [modalTitle, setModalTitle] = useState();
   const [modalContents, setModalContents] = useState();
-  const [surveyState, setSurveyState] = useState();
   const [confirmHandler, setConfirmHandler] = useState();
   const [error, setError] = useState("");
   const [pagination, setPagination] = useState({});
-  const [curPage, setCurPage] = useState(1);
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { surveyType } = useParams();
+  const [searchParams, setSearchParams] = useSearchParams();
   const excelModalRef = useRef();
+
+  const queryPage = Number(searchParams.get("page")) || 1;
+  const queryState = searchParams.get("state") || "";
+  const querySearch = searchParams.get("search") || "";
+  const [surveyState, setSurveyState] = useState(queryState);
+  const [searchText, setSearchText] = useState(querySearch);
 
   const onClickChangeStateHandler = (surveyId, surveyState, e) => {
     e.preventDefault();
 
     let nextState;
-    const originState = surveyState;
     setModalTitle("작성 상태 변경");
 
     if (surveyState === "완료") {
@@ -49,7 +61,6 @@ const SurveyList = () => {
 
     // modalRef.current.close();
     setConfirmHandler(() => async () => {
-      setSurveyState(nextState);
       const fetchResult = await fetchUpdateSurveyState(
         surveyType,
         surveyId,
@@ -62,7 +73,6 @@ const SurveyList = () => {
         setModalContents("변경에 실패했습니다");
         setConfirmHandler(() => () => {
           infoModalRef.current.close();
-          setSurveyState(originState);
         });
         infoModalRef.current.showModal();
       }
@@ -74,19 +84,24 @@ const SurveyList = () => {
     await surveyListExcelDownload(surveyType, reason);
   };
 
-  const loadSurveyList = async () => {
-    const fetchResult = await fetchSurveyList(surveyType, curPage - 1);
+  const loadSurveyList = useCallback(async () => {
+    const fetchResult = await fetchSurveyList(
+      surveyType,
+      queryPage - 1,
+      queryState,
+      querySearch,
+    );
     if (fetchResult.error) {
       setError(fetchResult.error);
     } else {
       setSurveys(fetchResult.result.surveys);
       setPagination(fetchResult.pagination);
     }
-  };
+  }, [surveyType, queryPage, queryState, querySearch]);
 
   useEffect(() => {
     loadSurveyList();
-  }, [surveyType, curPage]);
+  }, [loadSurveyList]);
 
   const headerColumns = [
     { header: "번호", key: "rownum", width: "100px" },
@@ -179,7 +194,21 @@ const SurveyList = () => {
   );
 
   const onPageChangeHandler = (pageNo) => {
-    setCurPage(pageNo);
+    setSearchParams({
+      page: String(pageNo),
+      state: searchParams.get("state") || "",
+      search: searchParams.get("search") || "",
+    });
+  };
+
+  const handleSearchSubmit = (e) => {
+    if (e) e.preventDefault();
+
+    setSearchParams({
+      page: "1", // 검색 시 1페이지로 리셋
+      state: surveyState || "",
+      search: searchText || "",
+    });
   };
 
   const onClickLinkHandler = (surveyId, e) => {
@@ -192,7 +221,10 @@ const SurveyList = () => {
     <div className={surveyStyles.wideWrapper}>
       <div className={`flex ${surveyStyles.surveyButtons}`}>
         <div>
-          <Link to={`/manager/survey/${surveyType}/regist`}>
+          <Link
+            to={`/manager/survey/${surveyType}/regist`}
+            onClick={() => dispatch(resetSurveyState())}
+          >
             <Button text={"새 설문 등록"}></Button>
           </Link>
         </div>
@@ -207,12 +239,36 @@ const SurveyList = () => {
 
       <Table columns={headerColumns} data={tableData} />
 
-      <Pagination
-        totalItems={pagination?.pageCount * pagination.pageCountInGroup}
-        itemPerPage={pagination.pageCountInGroup}
-        currentPage={pagination.pageNo + 1}
-        onPageChange={onPageChangeHandler}
-      />
+      <div className={surveyStyles.surveyPagination}>
+        <Pagination
+          totalItems={pagination?.pageCount * pagination.pageCountInGroup}
+          itemPerPage={pagination.pageCountInGroup}
+          currentPage={queryPage}
+          onPageChange={onPageChangeHandler}
+        />
+      </div>
+
+      <div className={surveyStyles.surveySearch}>
+        <div>
+          <Select
+            options={surveyStateOptions}
+            variant="primary"
+            value={surveyState}
+            onChange={(e) => setSurveyState(e.target.value)}
+          />
+        </div>
+        <div>
+          <InputGroup
+            type="text"
+            placeholder="설문명 또는 등록자 입력"
+            value={searchText}
+            onChange={(e) => setSearchText(e.target.value)}
+          />
+        </div>
+        <div>
+          <Button text="검색" onClick={handleSearchSubmit} />
+        </div>
+      </div>
 
       <Modal dialogRef={modalRef} title={modalTitle} onConfirm={confirmHandler}>
         <div>{modalContents}</div>

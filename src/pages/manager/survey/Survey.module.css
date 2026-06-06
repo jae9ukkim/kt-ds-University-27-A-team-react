@@ -11,6 +11,17 @@
   margin-bottom: 12px;
 }
 
+/* SurveyList - pagination */
+.surveyPagination {
+  margin: var(--spacing-md);
+}
+
+/* SurveyList - 검색 영역 */
+.surveySearch {
+  display: flex;
+  gap: var(--spacing-xs);
+}
+
 /* SurveyView */
 .surveyInfo {
   background: white;
