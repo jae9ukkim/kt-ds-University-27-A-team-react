@@ -32,7 +32,6 @@ const SurveyDetailPage = () => {
     srvyRspId,
     statusMessageClass,
   } = useSurvey(surveyId);
-
   const goBack = () => navigate(-1);
 
   const STORAGE_KEYS = createStorageKeys(surveyId);

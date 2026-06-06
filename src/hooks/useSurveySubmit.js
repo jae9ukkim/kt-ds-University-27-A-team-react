@@ -31,6 +31,12 @@ export const useSurveySubmit = ({
       currentField,
       answers,
     });
+    console.log("payload:", {
+      srvyRspId,
+      currentStep,
+      currentField,
+      answers,
+    });
 
     await createSurvey(surveyId, payload);
 
@@ -62,6 +68,7 @@ export const useSurveySubmit = ({
   const openSaveModal = () => {
     setModalType("SAVE");
     dialogRef.current?.showModal();
+    console.log(dialogRef.current);
   };
 
   const openSubmitModal = () => {
