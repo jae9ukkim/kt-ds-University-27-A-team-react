@@ -1,17 +1,14 @@
-import { useEffect, useState } from "react";
+import { useRef, useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-
 import { useDispatch, useSelector } from "react-redux";
-
 import {
   fetchInquiryCategories,
   createInquiryThunk,
 } from "@slices/inquirySlice";
-
-import InputGroup from "@common/inputGroup/InputGroup";
 import Select from "@common/Select/Select";
 import Textarea from "@common/textarea/Textarea";
 import Button from "@common/button/Button";
+import InputGroup from "@common/inputGroup/InputGroup";
 import styles from "./MemberInquiry.module.css";
 
 const UserInquiryWritePage = () => {
@@ -26,12 +23,13 @@ const UserInquiryWritePage = () => {
     content: "",
   });
   const [files, setFiles] = useState([]);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const isSubmittingRef = useRef(false);
 
   useEffect(() => {
     dispatch(fetchInquiryCategories());
   }, [dispatch]);
 
-  // 파일 추가
   const handleFileChange = (e) => {
     const selected = Array.from(e.target.files);
     setFiles((prev) => [...prev, ...selected]);
@@ -43,28 +41,29 @@ const UserInquiryWritePage = () => {
   };
 
   const submitHandler = async () => {
-    const token = localStorage.getItem("accessToken");
+    if (isSubmittingRef.current) return;
 
+    const token = localStorage.getItem("accessToken");
     if (!token) {
-      alert("로그인이 필요한 서비스입니다. 다시 로그인해주세요.!!!!");
+      alert("로그인이 필요한 서비스입니다. 다시 로그인해주세요.");
       navigate("/login");
       return;
     }
-
     if (formData.envVarId === "") {
       alert("문의 분야를 선택해주세요.");
       return;
     }
-
     if (!formData.title.trim()) {
       alert("제목을 입력해주세요.");
       return;
     }
-
     if (!formData.content.trim()) {
       alert("내용을 입력해주세요.");
       return;
     }
+
+    isSubmittingRef.current = true;
+    setIsSubmitting(true);
 
     const sendData = new FormData();
     sendData.append("envVarId", formData.envVarId);
@@ -72,22 +71,17 @@ const UserInquiryWritePage = () => {
     sendData.append("content", formData.content);
     files.forEach((file) => sendData.append("attachFile", file));
 
-    const resultAction = await dispatch(createInquiryThunk(sendData));
+    alert("문의가 등록되었습니다.");
+    navigate("/user/inquiry/list");
 
-    if (createInquiryThunk.fulfilled.match(resultAction)) {
-      const data = resultAction.payload;
-      if (data.result) {
-        alert("문의가 등록되었습니다.");
-        navigate("/user/inquiry/list");
-      } else {
-        alert(data.message || "등록에 실패했습니다.");
-      }
-    }
+    dispatch(createInquiryThunk(sendData)).finally(() => {
+      isSubmittingRef.current = false;
+      setIsSubmitting(false);
+    });
   };
 
   return (
     <div className={styles.writeWrapper}>
-      {/* 문의 분야 선택 */}
       <div className={styles.writeSelect}>
         <Select
           options={categories}
@@ -98,7 +92,6 @@ const UserInquiryWritePage = () => {
         />
       </div>
 
-      {/* 제목 입력 */}
       <div className={styles.writeTitle}>
         <InputGroup
           label="제목"
@@ -110,7 +103,6 @@ const UserInquiryWritePage = () => {
         />
       </div>
 
-      {/* 내용 입력 */}
       <div className={styles.writeContent}>
         <Textarea
           placeholder="내용을 입력하세요"
@@ -121,9 +113,23 @@ const UserInquiryWritePage = () => {
         />
       </div>
 
-      {/* 첨부파일 구역 */}
-      <div className={styles.writeFileSection}>
-        <InputGroup type="file" multiple onChange={handleFileChange} />
+      <div className={styles.writeFileBox}>
+        <div className={styles.writeFileTop}>
+          <label className={styles.writeFileLabel}>
+            파일 선택
+            <input
+              type="file"
+              multiple
+              onChange={handleFileChange}
+              className={styles.writeFileInput}
+            />
+          </label>
+          <span className={styles.writeFileHint}>
+            {files.length === 0
+              ? "선택된 파일 없음"
+              : `${files.length}개 파일 선택됨`}
+          </span>
+        </div>
 
         {files.length > 0 && (
           <ul className={styles.writeFileList}>
@@ -131,20 +137,20 @@ const UserInquiryWritePage = () => {
               <li key={index} className={styles.writeFileItem}>
                 <span className={styles.writeFileName}>{file.name}</span>
                 <span className={styles.writeFileSize}>
-                  (({(file.size / 1024).toFixed(1)} KB)
+                  ({(file.size / 1024).toFixed(1)} KB)
                 </span>
-                <Button
-                  text="삭제하기"
-                  onClick={() => handleFileRemove(index)}
-                />
+                <Button text="삭제" onClick={() => handleFileRemove(index)} />
               </li>
             ))}
           </ul>
         )}
       </div>
 
-      {/* 최종 제출 버튼 */}
-      <Button text="등록하기" onClick={submitHandler} />
+      <Button
+        text={isSubmitting ? "등록 중..." : "등록하기"}
+        onClick={submitHandler}
+        disabled={isSubmitting}
+      />
     </div>
   );
 };
