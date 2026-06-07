@@ -162,7 +162,7 @@ const SurveyList = () => {
         ),
         reportPreview: (
           <Link
-            to={`/manager/survey/${surveyType}/reportPreview`}
+            to={`/manager/survey/${surveyType}/reportPreview/${srvyId}`}
             className={surveyStyles.actionLink}
           >
             미리보기

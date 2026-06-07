@@ -109,3 +109,9 @@ export const fetchUpdateSurveyState = async (surveyType, surveyId, state) => {
     body: JSON.stringify({ surveyType: sType, state }),
   });
 };
+
+export const fetchReport = async (surveyId) => {
+  return await request(`/surveys/admin/report/${surveyId}`, {
+    method: "GET",
+  });
+};

@@ -105,7 +105,7 @@ export const managerRoutes = [
                 element: <SurveyResponse />,
               },
               {
-                path: ":surveyType/reportPreview",
+                path: ":surveyType/reportPreview/:surveyId",
                 element: <SurveyReportPreview />,
               },
             ],
