@@ -1,4 +1,6 @@
 import { useSelector } from "react-redux";
+import AllSurveyPage from "./survey/survey/AllSurveyPage";
+import Login from "./login/Login";
 
 function Main() {
   const userRole = useSelector((state) => state?.user?.userInfo?.role);
@@ -13,13 +15,7 @@ function Main() {
     );
   }
   if (userRole === "ROLE_MEMBER") {
-    return (
-      <div className="main-page">
-        <h1>메인 페이지 입니다.</h1>
-        <div>회원 권한이 확인되었습니다.</div>
-        <div>뭘 보여줘야 될까요?</div>
-      </div>
-    );
+    return <AllSurveyPage />;
   }
   if (userRole === "ROLE_SUPER") {
     return (
@@ -30,13 +26,7 @@ function Main() {
       </div>
     );
   }
-  return (
-    <div className="main-page">
-      <h1>메인 페이지 입니다.</h1>
-      <div>로그인을 통해 서비스를 이용해 보세요</div>
-      <div>뭘 보여줘야 될까요?</div>
-    </div>
-  );
+  return <Login />;
 }
 
 export default Main;
