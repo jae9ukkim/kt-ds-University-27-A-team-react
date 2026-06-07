@@ -4,6 +4,10 @@ import Table from "@common/table/Table.jsx";
 import Select from "@common/Select/Select.jsx";
 import Pagination from "@common/pagination/Pagination.jsx";
 import { useEffect, useRef, useState } from "react";
+import {
+  validateMemberSearchForm,
+  validateMemberExcelForm,
+} from "./accountMemberListValidation.js";
 import InputGroup from "@common/inputGroup/InputGroup.jsx";
 import {
   fetchMemberList,
@@ -72,15 +76,22 @@ const AccountMemberList = () => {
     }));
   };
 
-  const loadMembers = async (page = curPage) => {
-    const data = await fetchMemberList(page - 1, pageSelectCount, search);
+  const loadMembers = async (page = curPage, searchCondition = search) => {
+    const data = await fetchMemberList(
+      page - 1,
+      pageSelectCount,
+      searchCondition,
+    );
 
     if (data.error) {
+      alert(data.error);
       setError(data.error);
-    } else {
-      setMembers(data.result.result);
-      setPagination(data.pagination);
+      setMembers([]);
+      return;
     }
+
+    setMembers(data.result.result);
+    setPagination(data.pagination);
   };
 
   useEffect(() => {
@@ -110,12 +121,21 @@ const AccountMemberList = () => {
   };
 
   const handleSearch = async () => {
+    const errors = validateMemberSearchForm(search);
+
+    if (errors.length > 0) {
+      alert(errors[0]);
+      return;
+    }
+
     setCurPage(1);
 
     const data = await fetchMemberList(0, pageSelectCount, search);
 
     if (data.error) {
+      alert(data.error);
       setError(data.error);
+      setMembers([]);
       return;
     }
 
@@ -126,6 +146,12 @@ const AccountMemberList = () => {
 
       if (confirmed) {
         const defaultData = await fetchMemberList(0, pageSelectCount, {});
+
+        if (defaultData.error) {
+          alert(defaultData.error);
+          setError(defaultData.error);
+          return;
+        }
 
         setMembers(defaultData.result.result);
         setPagination(defaultData.pagination);
@@ -152,6 +178,16 @@ const AccountMemberList = () => {
     }));
   };
   const handleExcelConfirm = async () => {
+    const errors = validateMemberExcelForm({
+      search,
+      excelInfo,
+    });
+
+    if (errors.length > 0) {
+      alert(errors[0]);
+      return;
+    }
+
     await downloadMemberExcel({
       pageNo: curPage - 1,
       listSize: pageSelectCount,

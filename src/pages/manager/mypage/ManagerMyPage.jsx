@@ -109,17 +109,47 @@ const ManagerMyPage = ({ name }) => {
           <div className={styles.bframe}>
             <div className={styles.frameItem}>
               <div className={styles.label}>아이디</div>
-              <div className={styles.valueText}>{managerId}</div>
+
+              {isSuperManager ? (
+                <input
+                  type="text"
+                  className="input"
+                  value={managerId}
+                  onChange={(e) => setManagerId(e.target.value)}
+                />
+              ) : (
+                <div className={styles.valueText}>{managerId}</div>
+              )}
             </div>
 
             <div className={styles.frameItem}>
               <div className={styles.label}>이름</div>
-              <div className={styles.valueText}>{managerName}</div>
+
+              {isSuperManager ? (
+                <input
+                  type="text"
+                  className="input"
+                  value={managerName}
+                  onChange={(e) => setManagerName(e.target.value)}
+                />
+              ) : (
+                <div className={styles.valueText}>{managerName}</div>
+              )}
             </div>
 
             <div className={styles.frameItem}>
               <div className={styles.label}>{data.email}</div>
-              <div className={styles.valueText}>{managerEmail}</div>
+
+              {isSuperManager ? (
+                <input
+                  type="text"
+                  className="input"
+                  value={managerEmail}
+                  onChange={(e) => setManagerEmail(e.target.value)}
+                />
+              ) : (
+                <div className={styles.valueText}>{managerEmail}</div>
+              )}
             </div>
           </div>
           <div className={styles.buttonGroup}>

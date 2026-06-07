@@ -10,7 +10,7 @@ import {
 import { useEffect, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import InputGroup from "@common/inputGroup/InputGroup";
-import Modal, { InfoModal } from "@common/Modal/Modal";
+import Modal from "@common/Modal/Modal";
 const tableHeadersManagerChange = [
   { header: "번호", key: "rowNo", width: "50px" },
   { header: "변경 전 아이디", key: "chgId", width: "160px" },
@@ -30,14 +30,12 @@ const Detail = ({ name }) => {
   const dialogRef2 = useRef();
 
   const [modalInputComment, setModalInputComment] = useState("");
-  const { id } = useParams(); // URL에서 id 추출
+  const { id: uuid } = useParams();
   const [detail, setDetail] = useState(null);
   const [managerId, setManagerId] = useState("");
   const [managerEmail, setManagerEmail] = useState("");
   const [userName, setUserName] = useState("");
   const [passwordResetComment, setPasswordResetComment] = useState("");
-  const [resetPasswordData, setResetPasswordData] = useState([]);
-  const passwordModalRef = useRef();
   const passwordResetModalRef = useRef();
   const submitPasswordReset = async () => {
     if (!passwordResetComment.trim()) {
@@ -46,21 +44,29 @@ const Detail = ({ name }) => {
     }
 
     try {
-      const result = await resetManagerPassword([id], passwordResetComment);
+      const result = await resetManagerPassword(
+        [managerId],
+        passwordResetComment,
+      );
 
-      setResetPasswordData(result);
+      console.log("관리자 비밀번호 초기화 이메일 발송 결과:", result);
+
+      alert("임시 비밀번호 이메일을 발송했습니다.");
+
       passwordResetModalRef.current.close();
-      passwordModalRef.current.showModal();
 
       setPasswordResetComment("");
+
+      const detailResult = await fetchManagerDetail(uuid);
+
+      setDetail(detailResult.data);
+      setManagerId(detailResult.data.id);
+      setManagerEmail(detailResult.data.managerEmail);
+      setUserName(detailResult.data.name);
     } catch (err) {
       console.error(err);
       alert("비밀번호 초기화 실패");
     }
-  };
-  const handleCopyPassword = async (id, password) => {
-    await navigator.clipboard.writeText(password);
-    alert(`${password} 복사 완료`);
   };
   const handlePasswordReset = () => {
     passwordResetModalRef.current.showModal();
@@ -73,7 +79,7 @@ const Detail = ({ name }) => {
   };
   const modalManagerInfoChange = async () => {
     try {
-      await updateManagerInfo(id, managerId, managerEmail, userName);
+      await updateManagerInfo(uuid, managerId, managerEmail, userName);
 
       alert("정보 수정 완료");
 
@@ -85,7 +91,7 @@ const Detail = ({ name }) => {
   };
   useEffect(() => {
     const loadDetail = async () => {
-      const result = await fetchManagerDetail(id);
+      const result = await fetchManagerDetail(uuid);
       console.log(result.data);
       setDetail(result.data);
       setManagerId(result.data.id);
@@ -94,7 +100,7 @@ const Detail = ({ name }) => {
     };
 
     loadDetail();
-  }, [id]);
+  }, [uuid]);
   const modalStateChange = async () => {
     if (!modalInputComment.trim()) {
       alert("변경 사유를 입력해주세요.");
@@ -102,12 +108,12 @@ const Detail = ({ name }) => {
     }
 
     try {
-      await stateChangeManagers([id], modalInputComment);
+      await stateChangeManagers([detail.id], modalInputComment);
 
       alert("상태 변경 완료");
 
       // 상세 재조회
-      const result = await fetchManagerDetail(id);
+      const result = await fetchManagerDetail(uuid);
 
       setDetail(result.data);
       setManagerId(result.data.id);
@@ -271,7 +277,7 @@ const Detail = ({ name }) => {
           ? " 선택한 계정을 활성화하시겠습니까?"
           : " 선택한 계정을 비활성화하시겠습니까?"}
         <div className={styles.modalDivWrapper}>
-          <div className={styles.modalSelectedData}>{id}</div>
+          <div className={styles.modalSelectedData}>{userName}</div>
         </div>
         <InputGroup
           onChange={(e) => setModalInputComment(e.target.value)}
@@ -303,7 +309,7 @@ const Detail = ({ name }) => {
       >
         선택한 계정의 비밀번호를 초기화하시겠습니까?
         <div className={styles.modalDivWrapper}>
-          <div className={styles.modalSelectedData}>{id}</div>
+          <div className={styles.modalSelectedData}>{userName}</div>
         </div>
         <InputGroup
           onChange={(e) => setPasswordResetComment(e.target.value)}
@@ -312,30 +318,6 @@ const Detail = ({ name }) => {
           placeholder="사유를 입력해주세요"
         />
       </Modal>
-      <InfoModal
-        dialogRef={passwordModalRef}
-        title="초기화 비밀번호"
-        onConfirm={async () => {
-          alert("확인 완료");
-        }}
-      >
-        <div className={styles.warningText}>
-          ⚠ 확인 버튼을 누르면 다시 비밀번호를 확인할 수 없습니다. 반드시 복사
-          후 진행해주세요.
-        </div>
-        {resetPasswordData?.map((item) => (
-          <div className={styles.modalSelectedData} key={item.id}>
-            <div className={styles.modalDivWrapper}>{item.resetPassword}</div>
-
-            <button
-              className={styles.copyButton}
-              onClick={() => handleCopyPassword(item.id, item.resetPassword)}
-            >
-              복사
-            </button>
-          </div>
-        ))}
-      </InfoModal>
     </>
   );
 };

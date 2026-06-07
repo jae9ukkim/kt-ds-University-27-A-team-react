@@ -11,7 +11,7 @@ import InputGroup from "@common/inputGroup/InputGroup";
 import styles from "../detail/Detail.module.css";
 import surveyMemberColumns from "../../member/data/surveyMemberColumns";
 import MemberSurveyList from "../../member/surveyList/MemberSurveyList.jsx";
-import Modal, { InfoModal } from "@common/Modal/Modal.jsx";
+import Modal from "@common/Modal/Modal.jsx";
 import Table from "@common/table/Table";
 const memberPasswordHistoryColumns = [
   { header: "번호", key: "rowNo", width: "50px" },
@@ -32,12 +32,10 @@ const MemberDetail = () => {
 
   const deleteModalRef = useRef();
   const passwordResetModalRef = useRef();
-  const passwordModalRef = useRef();
 
   const [detail, setDetail] = useState(null);
   const [modalInputComment, setModalInputComment] = useState("");
   const [passwordResetComment, setPasswordResetComment] = useState("");
-  const [resetPasswordData, setResetPasswordData] = useState([]);
   const [surveyData, setSurveyData] = useState([]);
   const [passwordHistoryData, setPasswordHistoryData] = useState([]);
   const [memberChangeHistoryData, setMemberChangeHistoryData] = useState([]);
@@ -95,29 +93,38 @@ const MemberDetail = () => {
 
     try {
       const result = await resetMemberPassword([id], passwordResetComment);
-      const resultList = Array.isArray(result) ? result : result.result || [];
 
-      setResetPasswordData(resultList);
+      console.log("회원 비밀번호 초기화 이메일 발송 결과:", result);
+
+      alert("임시 비밀번호 이메일을 발송했습니다.");
 
       setPasswordResetComment("");
 
       passwordResetModalRef.current.close();
-      passwordModalRef.current.showModal();
+
+      const detailResult = await fetchMemberDetail(id);
+
+      if (detailResult.error) {
+        alert(detailResult.error);
+        return;
+      }
+
+      setDetail(detailResult.data);
+
+      const passwordHistoryList = detailResult?.passwordHistoryList ?? [];
+
+      setPasswordHistoryData(
+        passwordHistoryList.map((item, index) => ({
+          ...item,
+          rowNo: index + 1,
+        })),
+      );
     } catch (err) {
       console.error(err);
       alert("비밀번호 초기화 실패");
     }
   };
 
-  const handleCopyPassword = async (id, password) => {
-    try {
-      await navigator.clipboard.writeText(password);
-      alert(`${id} 비밀번호 복사 완료`);
-    } catch (err) {
-      console.error(err);
-      alert("복사 실패");
-    }
-  };
   const handleDelete = () => {
     deleteModalRef.current.showModal();
   };
@@ -293,36 +300,6 @@ const MemberDetail = () => {
           placeholder="사유를 입력해주세요"
         />
       </Modal>
-
-      <InfoModal
-        dialogRef={passwordModalRef}
-        title="초기화 비밀번호"
-        onConfirm={async () => {
-          alert("확인 완료");
-          await fetchMemberDetail(id);
-        }}
-      >
-        <div className={styles.warningText}>
-          ⚠ 확인 버튼을 누르면 다시 비밀번호를 확인할 수 없습니다. 반드시 복사
-          후 진행해주세요.
-        </div>
-
-        {resetPasswordData?.map((item) => (
-          <div className={styles.resetPasswordItem} key={item.uuid || item.id}>
-            <div className={styles.resetPasswordInfo}>
-              <div className={styles.resetId}>{item.id}</div>
-              <div className={styles.resetPassword}>{item.resetPassword}</div>
-            </div>
-
-            <button
-              className={styles.copyButton}
-              onClick={() => handleCopyPassword(item.id, item.resetPassword)}
-            >
-              복사
-            </button>
-          </div>
-        ))}
-      </InfoModal>
     </>
   );
 };

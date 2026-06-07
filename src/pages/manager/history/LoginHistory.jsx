@@ -3,6 +3,10 @@ import Select from "@common/Select/Select";
 import Table from "@common/table/Table";
 import Button from "@common/button/Button";
 import Modal from "@common/Modal/Modal";
+import {
+  validateLoginHistorySearchForm,
+  validateLoginHistoryExcelForm,
+} from "./loginHistoryValidation.js";
 import { useEffect, useRef, useState } from "react";
 import {
   fetchLoginHistoryList,
@@ -43,10 +47,13 @@ const LoginHistory = () => {
       return;
     }
 
-    setSearch((prev) => ({
-      ...prev,
+    const nextSearch = {
+      ...search,
       role: userInfo.role === "ROLE_SUPER" ? "ROLE_SUPER" : "ROLE_MEMBER",
-    }));
+    };
+
+    setSearch(nextSearch);
+    loadLoginHistory(nextSearch);
   }, [userInfo?.role]);
 
   const roleSelectOptions =
@@ -63,25 +70,35 @@ const LoginHistory = () => {
     }));
   };
 
-  const loadLoginHistory = async () => {
-    const result = await fetchLoginHistoryList(search);
+  const loadLoginHistory = async (searchCondition = search) => {
+    const result = await fetchLoginHistoryList(searchCondition);
 
     console.log(result);
 
-    const numberedData = result.result.map((item, index) => ({
+    if (result.error) {
+      alert(result.error);
+      setTableData([]);
+      return;
+    }
+
+    const resultList = result.result || [];
+
+    const numberedData = resultList.map((item, index) => ({
       ...item,
       id: index + 1,
     }));
 
-    setTableData(result.result);
     setTableData(numberedData);
   };
 
-  useEffect(() => {
-    loadLoginHistory();
-  }, []);
-
   const handleSearch = () => {
+    const errors = validateLoginHistorySearchForm(search);
+
+    if (errors.length > 0) {
+      alert(errors[0]);
+      return;
+    }
+
     loadLoginHistory();
   };
 
@@ -114,6 +131,16 @@ const LoginHistory = () => {
   };
 
   const handleExcelConfirm = async () => {
+    const errors = validateLoginHistoryExcelForm({
+      search,
+      excelInfo,
+    });
+
+    if (errors.length > 0) {
+      alert(errors[0]);
+      return;
+    }
+
     await downloadLoginHistoryExcel({
       ...search,
       downRsn: excelInfo.downRsn,
