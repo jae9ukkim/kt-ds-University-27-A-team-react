@@ -153,11 +153,11 @@ export const getCompanyList = async () => {
 
 // ==================== Email ====================
 
-export const sendEmailAuthCode = async (email) => {
+export const sendEmailAuthCode = async (email, type) => {
   try {
-    return await request("/email/send-auth-code", {
+    return await request("/sendmail", {
       method: "POST",
-      body: JSON.stringify({ email }),
+      body: JSON.stringify({ email, type }),
     });
   } catch (error) {
     console.error("이메일 인증번호 전송 실패:", error);

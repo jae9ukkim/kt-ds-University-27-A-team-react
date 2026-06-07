@@ -137,7 +137,7 @@ const Header = () => {
               </NavLink>
             </>
           )}
-          {userInfo?.role === "ROLE_MEMBER" && (
+          {(userInfo?.role || userInfo?.user?.role) === "ROLE_MEMBER" && (
             <>
               <NavLink className="nav-link" to="/survey">
                 사용자-설문조회

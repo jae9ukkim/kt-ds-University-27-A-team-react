@@ -58,6 +58,7 @@ const Signup = () => {
   const [enteredCode, setEnteredCode] = useState("");
   const [emailVerified, setEmailVerified] = useState(false);
   const [codeMessage, setCodeMessage] = useState("");
+  const [isEmailValid, setIsEmailValid] = useState(false);
 
   const isLoggedIn = useMemo(() => !!localStorage.getItem("authToken"), []);
 
@@ -232,17 +233,14 @@ const Signup = () => {
       alert("사용 가능한 이메일을 입력한 뒤 인증을 요청해주세요.");
       return;
     }
-    const generatedCode = String(Math.floor(100000 + Math.random() * 900000));
-    setAuthCode(generatedCode);
     setCodeSent(true);
-    console.log(`인증번호: ${generatedCode} (실제 구현에서는 이메일로 전송)`);
     // 이메일 전송 구현
     const sendEmail = async () => {
       try {
         // 실제 이메일 전송 API 호출 (예시)
-        // const result = await sendEmailAuthCode(email);
+        const result = await sendEmailAuthCode(email, "MCE");
         console.log(`이메일 ${email}로 인증번호 전송 성공`);
-        // setAuthCode(result.authCode);
+        setAuthCode(result.generatedCode);
         setCodeSent(true);
       } catch (error) {
         console.error(`이메일 ${email}로 인증번호 전송 실패:`, error);
@@ -260,6 +258,7 @@ const Signup = () => {
     if (enteredCode === authCode) {
       setEmailVerified(true);
       setCodeMessage("인증이 완료되었습니다.");
+      setIsEmailValid(true);
     } else {
       setEmailVerified(false);
       setCodeMessage("인증번호가 잘못되었습니다. 다시 시도해주세요.");
@@ -476,8 +475,13 @@ const Signup = () => {
                     padding: 8,
                     marginTop: 4,
                   }}
+                  disabled={emailVerified} // 인증이 완료되면 입력창 비활성화
                 />
-                <Button text="인증" onClick={handleVerifyCode} />
+                <Button
+                  text="인증"
+                  onClick={handleVerifyCode}
+                  variant={emailVerified ? "disabled" : "primary"}
+                />
               </div>
               <Message message={codeMessage} color={emailInfo.color} />
             </>
