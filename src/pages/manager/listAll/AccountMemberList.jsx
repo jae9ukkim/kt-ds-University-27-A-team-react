@@ -11,7 +11,7 @@ import {
   selectDeleteMember,
   downloadMemberExcel,
 } from "@api/managerFetch.js";
-import Modal, { InfoModal } from "@common/Modal/Modal.jsx";
+import Modal from "@common/Modal/Modal.jsx";
 import {
   MEMBER_SELECT_OPTION_DATA,
   MEMBER_SELECT_OPTION_DATA2,
@@ -30,7 +30,6 @@ const AccountMemberList = () => {
 
   const [modalInputComment, setModalInputComment] = useState("");
   const [passwordResetComment, setPasswordResetComment] = useState("");
-  const [resetPasswordData, setResetPasswordData] = useState([]);
   const [excelInfo, setExcelInfo] = useState({
     downRsn: "",
     fileName: "",
@@ -52,7 +51,6 @@ const AccountMemberList = () => {
 
   const dialogRef = useRef();
   const passwordResetModalRef = useRef();
-  const passwordModalRef = useRef();
   const excelModalRef = useRef();
 
   const [search, setSearch] = useState({
@@ -212,14 +210,13 @@ const AccountMemberList = () => {
         passwordResetComment,
       );
 
-      const resultList = Array.isArray(result) ? result : result.result || [];
+      console.log("회원 비밀번호 초기화 이메일 발송 결과:", result);
 
-      setResetPasswordData(resultList);
-      console.log("비밀번호 초기화 결과:", result);
-      setResetPasswordData(result);
+      alert("선택한 회원에게 임시 비밀번호 이메일을 발송했습니다.");
 
       passwordResetModalRef.current.close();
-      passwordModalRef.current.showModal();
+
+      await loadMembers();
 
       setSelectedId([]);
       setIsAllSelected(false);
@@ -227,25 +224,6 @@ const AccountMemberList = () => {
     } catch (err) {
       alert("비밀번호 초기화 실패");
     }
-  };
-
-  const handleCopyPassword = async (id, password) => {
-    try {
-      await navigator.clipboard.writeText(password);
-      alert(`${id} 비밀번호 복사 완료`);
-    } catch (err) {
-      alert("복사 실패");
-    }
-  };
-
-  const handleCopyAll = async () => {
-    const text = resetPasswordData
-      .map((item) => `${item.id} : ${item.resetPassword}`)
-      .join("\n");
-
-    await navigator.clipboard.writeText(text);
-
-    alert("전체 복사 완료");
   };
 
   const getMemberIdByUuid = (uuid) => {
@@ -468,39 +446,6 @@ const AccountMemberList = () => {
         />
       </Modal>
 
-      <InfoModal
-        dialogRef={passwordModalRef}
-        title="초기화 비밀번호"
-        onConfirm={async () => {
-          alert("확인 완료");
-          await loadMembers();
-        }}
-      >
-        <div className={styles.warningText}>⚠ 반드시 복사 후 진행해주세요.</div>
-
-        <button className={styles.copyButton} onClick={handleCopyAll}>
-          전체 복사
-        </button>
-
-        <div className={styles.resetPasswordWrapper}>
-          {resetPasswordData?.map((item) => (
-            <div key={item.id} className={styles.resetPasswordItem}>
-              <div className={styles.resetPasswordInfo}>
-                <div className={styles.resetId}>{item.id}</div>
-
-                <div className={styles.resetPassword}>{item.resetPassword}</div>
-              </div>
-
-              <button
-                className={styles.copyButton}
-                onClick={() => handleCopyPassword(item.id, item.resetPassword)}
-              >
-                복사
-              </button>
-            </div>
-          ))}
-        </div>
-      </InfoModal>
       <Modal
         dialogRef={excelModalRef}
         title="엑셀 다운로드"

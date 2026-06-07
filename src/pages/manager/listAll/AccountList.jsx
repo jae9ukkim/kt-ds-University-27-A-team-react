@@ -12,7 +12,7 @@ import {
   downloadManagerExcel,
 } from "@api/managerFetch.js";
 import SearchInputBox from "./SearchInputBox.jsx";
-import Modal, { InfoModal } from "@common/Modal/Modal.jsx";
+import Modal from "@common/Modal/Modal.jsx";
 import {
   SELECT_OPTION_DATA,
   SELECT_OPTION_DATA2,
@@ -38,7 +38,6 @@ const AccountList = () => {
     downRsn: "",
     fileName: "",
   });
-  const passwordModalRef = useRef();
   const excelModalRef = useRef();
 
   const itemPerPage = pagination?.listSize || pageSelectCount; // 한 페이지에 10개씩 보여줌
@@ -63,13 +62,14 @@ const AccountList = () => {
         passwordResetComment,
       );
 
-      setResetPasswordData(result);
+      console.log("비밀번호 초기화 이메일 발송 결과:", result);
 
-      passwordModalRef.current.showModal();
+      alert("선택한 관리자에게 임시 비밀번호 이메일을 발송했습니다.");
+
+      await loadManagers();
 
       setSelectedId([]);
       setIsAllSelected(false);
-
       setPasswordResetComment("");
     } catch (err) {
       alert("비밀번호 초기화 실패");
@@ -93,26 +93,6 @@ const AccountList = () => {
     }
 
     passwordResetModalRef.current.showModal();
-  };
-
-  const handleCopyPassword = async (id, password) => {
-    try {
-      await navigator.clipboard.writeText(password);
-
-      alert(`${id} 비밀번호 복사 완료`);
-    } catch (err) {
-      alert("복사 실패");
-    }
-  };
-
-  const handleCopyAll = async () => {
-    const text = resetPasswordData
-      .map((item) => `${item.id} : ${item.resetPassword}`)
-      .join("\n");
-
-    await navigator.clipboard.writeText(text);
-
-    alert("전체 복사 완료");
   };
 
   const modalStateChange = async () => {
@@ -430,43 +410,6 @@ const AccountList = () => {
         />
       </Modal>
 
-      <InfoModal
-        dialogRef={passwordModalRef}
-        title="초기화 비밀번호"
-        onConfirm={async () => {
-          alert("비밀번호 확인이 완료되었습니다.");
-
-          await loadManagers();
-        }}
-      >
-        <div className={styles.warningText}>
-          ⚠ 확인 버튼을 누르면 다시 비밀번호를 확인할 수 없습니다. 반드시 복사
-          후 진행해주세요.
-        </div>
-
-        <button className={styles.copyButton} onClick={handleCopyAll}>
-          전체 복사
-        </button>
-
-        <div className={styles.resetPasswordWrapper}>
-          {resetPasswordData?.map((item) => (
-            <div key={item.id} className={styles.resetPasswordItem}>
-              <div className={styles.resetPasswordInfo}>
-                <div className={styles.resetId}>{item.id}</div>
-
-                <div className={styles.resetPassword}>{item.resetPassword}</div>
-              </div>
-
-              <button
-                className={styles.copyButton}
-                onClick={() => handleCopyPassword(item.id, item.resetPassword)}
-              >
-                복사
-              </button>
-            </div>
-          ))}
-        </div>
-      </InfoModal>
       <Modal
         dialogRef={excelModalRef}
         title="엑셀 다운로드"
