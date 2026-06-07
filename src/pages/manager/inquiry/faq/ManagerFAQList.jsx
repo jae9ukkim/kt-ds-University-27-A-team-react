@@ -1,5 +1,5 @@
+import { useState, useRef, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { useState, useRef, useEffect, useMemo } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import Button from "@common/button/Button";
 import Select from "@common/Select/Select";
@@ -27,14 +27,13 @@ const ManagerFaqList = () => {
 
   const {
     faqList,
+    faqTotalCount,
     categoryOptions,
     selectedCategory,
     currentPage,
-    loading,
     error,
   } = useSelector((state) => state.faq);
 
-  // 로컬 상태 (모달 UI만)
   const [faqModalState, setFaqModalState] = useState({
     selectedFaq: null,
     mode: null,
@@ -52,27 +51,18 @@ const ManagerFaqList = () => {
   const addCategoryDialogRef = useRef();
   const deleteCategoryDialogRef = useRef();
 
+  // 페이지 or 카테고리 바뀔 때 재조회
   useEffect(() => {
-    dispatch(fetchFaqs());
-  }, [dispatch]);
-
-  const filteredFaqList = useMemo(() => {
-    const filtered =
-      selectedCategory === ""
-        ? faqList
-        : faqList.filter(
-            (row) => String(row.envVO?.envVarId) === selectedCategory,
-          );
-    return filtered.map((item, index) => ({ ...item, rnum: index + 1 }));
-  }, [faqList, selectedCategory]);
-
-  const paginatedFaqList = useMemo(() => {
-    const start = (currentPage - 1) * ITEM_PER_PAGE;
-    return filteredFaqList.slice(start, start + ITEM_PER_PAGE);
-  }, [filteredFaqList, currentPage]);
+    dispatch(
+      fetchFaqs({
+        pageNo: currentPage,
+        envVarId: selectedCategory,
+      }),
+    );
+  }, [dispatch, currentPage, selectedCategory]);
 
   const onCategoryChangeHandler = (e) => {
-    dispatch(setSelectedCategory(e.target.value));
+    dispatch(setSelectedCategory(e.target.value)); // currentPage도 1로 리셋됨
   };
 
   const gotoWriteHandler = () => navigate("/manager/faq/write");
@@ -94,16 +84,18 @@ const ManagerFaqList = () => {
   const onFaqModalConfirmHandler = async () => {
     if (faqModalState.mode === "delete") {
       await dispatch(deleteFaq(faqModalState.selectedFaq.faqId));
+      // 삭제 후 재조회
+      dispatch(fetchFaqs({ pageNo: currentPage, envVarId: selectedCategory }));
     } else {
       await dispatch(toggleFaqDisclosure(faqModalState.selectedFaq.faqId));
+      dispatch(fetchFaqs({ pageNo: currentPage, envVarId: selectedCategory }));
     }
     onFaqModalCloseHandler();
   };
 
   // 카테고리 추가 모달
-  const onAddCategoryClickHandler = () => {
+  const onAddCategoryClickHandler = () =>
     addCategoryDialogRef.current.showModal();
-  };
   const onAddCategoryCloseHandler = () => {
     setNewCategory({ envVarId: "", envVarName: "" });
     addCategoryDialogRef.current.close();
@@ -122,10 +114,7 @@ const ManagerFaqList = () => {
   const onDeleteCategoryClickHandler = async () => {
     const result = await dispatch(fetchCategories());
     if (result.meta.requestStatus === "fulfilled") {
-      setDeleteCategoryState((prev) => ({
-        ...prev,
-        list: result.payload,
-      }));
+      setDeleteCategoryState((prev) => ({ ...prev, list: result.payload }));
     }
     deleteCategoryDialogRef.current.showModal();
   };
@@ -138,7 +127,6 @@ const ManagerFaqList = () => {
       return alert("삭제할 분야를 선택해주세요.");
     if (categoryOptions.length <= 1)
       return alert("문의 분야는 최소 1개 이상 존재해야 합니다.");
-
     const isUsed = faqList.some(
       (faq) => String(faq.envVO?.envVarId) === deleteCategoryState.selectedId,
     );
@@ -146,7 +134,6 @@ const ManagerFaqList = () => {
       return alert(
         "해당 분야를 사용 중인 FAQ가 존재합니다. 먼저 FAQ를 수정하거나 삭제해주세요.",
       );
-
     const result = await dispatch(
       deleteCategory(deleteCategoryState.selectedId),
     );
@@ -159,7 +146,12 @@ const ManagerFaqList = () => {
   };
 
   const columns = [
-    { header: "번호", key: "id", render: (row) => row.rnum },
+    {
+      header: "번호",
+      key: "id",
+      render: (row) => row.rnum,
+    },
+
     { header: "분야", key: "category", render: (row) => row.envVO?.envVarName },
     { header: "질문", key: "question", render: (row) => row.title },
     {
@@ -193,7 +185,6 @@ const ManagerFaqList = () => {
     },
   ];
 
-  if (loading) return <p>불러오는 중...</p>;
   if (error) return <p className={styles.errorMessage}>{error}</p>;
 
   return (
@@ -212,9 +203,9 @@ const ManagerFaqList = () => {
             onChange={onCategoryChangeHandler}
           />
         </div>
-        <Table columns={columns} data={paginatedFaqList} />
+        <Table columns={columns} data={faqList} />
         <Pagination
-          totalItems={filteredFaqList.length}
+          totalItems={faqTotalCount}
           itemPerPage={ITEM_PER_PAGE}
           currentPage={currentPage}
           onPageChange={(page) => dispatch(setCurrentPage(page))}
@@ -238,7 +229,6 @@ const ManagerFaqList = () => {
         </div>
       </div>
 
-      {/* FAQ 공개여부 / 삭제 모달 */}
       <Modal
         dialogRef={dialogRef}
         title={faqModalState.mode === "delete" ? "FAQ 삭제" : "공개 여부 변경"}
@@ -259,7 +249,6 @@ const ManagerFaqList = () => {
         )}
       </Modal>
 
-      {/* 분야 추가 모달 */}
       <Modal
         dialogRef={addCategoryDialogRef}
         title="문의 분야 추가"
@@ -285,7 +274,6 @@ const ManagerFaqList = () => {
         />
       </Modal>
 
-      {/* 분야 삭제 모달 */}
       <Modal
         dialogRef={deleteCategoryDialogRef}
         title="문의 분야 삭제"

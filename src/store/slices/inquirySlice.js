@@ -15,25 +15,28 @@ import {
   getFaqs,
 } from "../../api/inquiryfetch";
 
-// 1. 내 문의 내역
+// 1. 내 문의 내역 (pageNo 받아서 백엔드에 전달)
 export const fetchMyInquiries = createAsyncThunk(
   "inquiry/fetchMyInquiries",
-  async (_, thunkAPI) => {
+  async (pageNo = 1, thunkAPI) => {
     try {
-      return await getMyInquiries();
+      return await getMyInquiries(pageNo);
     } catch {
       return thunkAPI.rejectWithValue("데이터를 불러오는 데 실패했습니다.");
     }
   },
 );
 
-// 2. 전체 문의 내역
+// 2. 전체 문의 내역 (pageNo 받아서 백엔드에 전달)
 export const fetchAllInquiries = createAsyncThunk(
   "inquiry/fetchAllInquiries",
-  async (_, thunkAPI) => {
+  async (pageNo = 1, thunkAPI) => {
     try {
-      const data = await getAllInquiries();
-      return data.filter((item) => item.status !== "미응답");
+      const data = await getAllInquiries(pageNo);
+      return {
+        result: data.result, // ← 미응답 필터 제거
+        count: data.count,
+      };
     } catch {
       return thunkAPI.rejectWithValue(
         "전체 문의 목록을 불러오는 데 실패했습니다.",
@@ -71,7 +74,7 @@ export const fetchInquiryDetail = createAsyncThunk(
   },
 );
 
-// 5 재질문 목록 조회
+// 5. 재질문 목록 조회
 export const fetchReQuestions = createAsyncThunk(
   "inquiry/fetchReQuestions",
   async (questionBoardId, thunkAPI) => {
@@ -97,14 +100,13 @@ export const createReInquiryThunk = createAsyncThunk(
   },
 );
 
-// 7.문의 분야 카테고리 목록 조회
+// 7. 문의 분야 카테고리 목록 조회
 export const fetchInquiryCategories = createAsyncThunk(
   "inquiry/fetchInquiryCategories",
   async (_, thunkAPI) => {
     try {
       const data = await getInquiryCategories();
       const categories = data.result?.result ?? [];
-
       return [
         { value: "", name: "문의 분야를 선택해주세요" },
         ...categories.map((cat) => ({
@@ -130,7 +132,7 @@ export const createInquiryThunk = createAsyncThunk(
   },
 );
 
-// 9.  문의사항 수정
+// 9. 문의사항 수정
 export const updateInquiryThunk = createAsyncThunk(
   "inquiry/updateInquiryThunk",
   async ({ questionBoardId, formData }, thunkAPI) => {
@@ -141,21 +143,41 @@ export const updateInquiryThunk = createAsyncThunk(
     }
   },
 );
+
 // 10. 관리자 전체 문의 조회
 export const fetchAllInquiriesForManager = createAsyncThunk(
   "inquiry/fetchAllInquiriesForManager",
-  async (_, thunkAPI) => {
+  async (
+    {
+      pageNo = 1,
+      status = "",
+      envVarId = "",
+      title = "",
+      memberName = "",
+    } = {},
+    thunkAPI,
+  ) => {
     try {
-      const data = await getAllInquiriesForManager();
-      return (data.result?.result ?? []).map((item, index) => ({
-        ...item,
-        rnum: index + 1,
-      }));
+      const data = await getAllInquiriesForManager({
+        pageNo,
+        status,
+        envVarId,
+        title,
+        memberName,
+      });
+      return {
+        result: (data.result?.result ?? []).map((item, index) => ({
+          ...item,
+          rnum: index + 1,
+        })),
+        count: data.result?.count ?? 0,
+      };
     } catch {
       return thunkAPI.rejectWithValue("데이터를 불러오는 데 실패했습니다.");
     }
   },
 );
+
 // 11. 관리자 문의 단건 조회
 export const fetchManagerInquiryDetail = createAsyncThunk(
   "inquiry/fetchManagerInquiryDetail",
@@ -169,7 +191,7 @@ export const fetchManagerInquiryDetail = createAsyncThunk(
   },
 );
 
-// 12.  관리자 답변 등록
+// 12. 관리자 답변 등록
 export const submitAnswerThunk = createAsyncThunk(
   "inquiry/submitAnswerThunk",
   async ({ questionBoardId, answerContent }, thunkAPI) => {
@@ -183,7 +205,7 @@ export const submitAnswerThunk = createAsyncThunk(
   },
 );
 
-// 13 FAQ 조회
+// 13. FAQ 조회
 export const fetchFaqs = createAsyncThunk(
   "inquiry/fetchFaqs",
   async (_, thunkAPI) => {
@@ -195,16 +217,19 @@ export const fetchFaqs = createAsyncThunk(
     }
   },
 );
+
 const initialState = {
   inquiries: [],
+  myTotalCount: 0, // ← 추가: 내 문의 전체 개수
   allInquiries: [],
+  allTotalCount: 0, // ← 추가: 전체 문의 전체 개수
   managerInquiries: [],
+  managerTotalCount: 0,
   currentInquiry: null,
   reQuestions: [],
   categories: [],
   managerInquiryDetail: [],
   faqs: [],
-  currentPage: 1,
   allCurrentPage: 1,
   managerCurrentPage: 1,
   itemPerPage: 10,
@@ -216,9 +241,6 @@ const inquirySlice = createSlice({
   name: "inquiry",
   initialState,
   reducers: {
-    setCurrentPage(state, action) {
-      state.currentPage = action.payload;
-    },
     setAllCurrentPage(state, action) {
       state.allCurrentPage = action.payload;
     },
@@ -235,28 +257,30 @@ const inquirySlice = createSlice({
   },
   extraReducers: (builder) => {
     builder
-      // 내 문의 내역 조회 상태 관리
+      // 내 문의 내역 조회
       .addCase(fetchMyInquiries.pending, (state) => {
         state.loading = true;
         state.error = null;
       })
       .addCase(fetchMyInquiries.fulfilled, (state, action) => {
         state.loading = false;
-        state.inquiries = action.payload;
+        state.inquiries = action.payload.result;
+        state.myTotalCount = action.payload.count;
       })
       .addCase(fetchMyInquiries.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload;
       })
 
-      // 전체 문의 내역 조회 상태 관리
+      // 전체 문의 내역 조회
       .addCase(fetchAllInquiries.pending, (state) => {
         state.loading = true;
         state.error = null;
       })
       .addCase(fetchAllInquiries.fulfilled, (state, action) => {
         state.loading = false;
-        state.allInquiries = action.payload;
+        state.allInquiries = action.payload.result;
+        state.allTotalCount = action.payload.count;
       })
       .addCase(fetchAllInquiries.rejected, (state, action) => {
         state.loading = false;
@@ -287,12 +311,13 @@ const inquirySlice = createSlice({
         state.categories = action.payload;
       })
 
-      // 내 문의 삭제 및 등록 상태 예외 처리
+      // 내 문의 삭제 (optimistic: 로컬에서 바로 제거)
       .addCase(deleteInquiryThunk.fulfilled, (state, action) => {
         const targetId = action.payload;
         state.inquiries = state.inquiries.filter(
           (item) => item.questionBoardId !== targetId,
         );
+        state.myTotalCount = Math.max(0, state.myTotalCount - 1);
       })
       .addCase(deleteInquiryThunk.rejected, (state, action) => {
         alert(action.payload);
@@ -300,26 +325,29 @@ const inquirySlice = createSlice({
       .addCase(createReInquiryThunk.rejected, (state, action) => {
         alert(action.payload);
       })
-      // 신규 문의 등록 에러 핸들링
       .addCase(createInquiryThunk.rejected, (state, action) => {
         alert(action.payload);
       })
-      // 문의 수정 에러 핸들링 [추가]
       .addCase(updateInquiryThunk.rejected, (state, action) => {
         alert(action.payload);
       })
+
+      // 관리자 전체 문의 조회
       .addCase(fetchAllInquiriesForManager.pending, (state) => {
         state.loading = true;
         state.error = null;
       })
       .addCase(fetchAllInquiriesForManager.fulfilled, (state, action) => {
         state.loading = false;
-        state.managerInquiries = action.payload;
+        state.managerInquiries = action.payload.result;
+        state.managerTotalCount = action.payload.count;
       })
       .addCase(fetchAllInquiriesForManager.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload;
       })
+
+      // 관리자 문의 단건 조회
       .addCase(fetchManagerInquiryDetail.pending, (state) => {
         state.loading = true;
         state.error = null;
@@ -332,6 +360,7 @@ const inquirySlice = createSlice({
         state.loading = false;
         state.error = action.payload;
       })
+
       .addCase(fetchFaqs.fulfilled, (state, action) => {
         state.faqs = action.payload;
       });
@@ -339,7 +368,6 @@ const inquirySlice = createSlice({
 });
 
 export const {
-  setCurrentPage,
   setAllCurrentPage,
   setManagerCurrentPage,
   resetPage,

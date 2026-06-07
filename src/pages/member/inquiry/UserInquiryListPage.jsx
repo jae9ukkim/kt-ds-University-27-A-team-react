@@ -1,13 +1,9 @@
-import { useEffect, useRef, useState, useMemo } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import styles from "./MemberInquiry.module.css";
 
-import {
-  setCurrentPage,
-  fetchMyInquiries,
-  deleteInquiryThunk,
-} from "@slices/inquirySlice";
+import { fetchMyInquiries, deleteInquiryThunk } from "@slices/inquirySlice";
 
 import Table from "@common/table/Table";
 import Modal from "@common/Modal/Modal";
@@ -17,22 +13,18 @@ const UserInquiryListPage = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
 
-  const { inquiries, currentPage, itemPerPage, loading, error } = useSelector(
+  const { inquiries, myTotalCount, itemPerPage, loading, error } = useSelector(
     (state) => state.inquiry,
   );
 
+  const [currentPage, setCurrentPage] = useState(1);
   const [selectedId, setSelectedId] = useState(null);
   const modalRef = useRef();
 
-  // 문의 내역 전체 조회
+  // 페이지 바뀔 때마다 백엔드에 pageNo 전달해서 재조회
   useEffect(() => {
-    dispatch(fetchMyInquiries());
-  }, [dispatch]);
-
-  const paginatedInquiries = useMemo(() => {
-    const start = (currentPage - 1) * itemPerPage;
-    return inquiries.slice(start, start + itemPerPage);
-  }, [inquiries, currentPage, itemPerPage]);
+    dispatch(fetchMyInquiries(currentPage));
+  }, [dispatch, currentPage]);
 
   const gotoDetailHandler = (questionBoardId) => {
     navigate(`/user/inquiry/${questionBoardId}`);
@@ -44,9 +36,17 @@ const UserInquiryListPage = () => {
     modalRef.current.showModal();
   };
 
-  // 문의 삭제
   const deleteInquiryHandler = () => {
-    dispatch(deleteInquiryThunk(selectedId));
+    dispatch(deleteInquiryThunk(selectedId)).then(() => {
+      // 삭제 후 현재 페이지 재조회 (마지막 항목 삭제 시 이전 페이지로)
+      const lastPage = Math.ceil((myTotalCount - 1) / itemPerPage);
+      const nextPage = Math.min(currentPage, Math.max(1, lastPage));
+      if (nextPage !== currentPage) {
+        setCurrentPage(nextPage);
+      } else {
+        dispatch(fetchMyInquiries(currentPage));
+      }
+    });
   };
 
   const columns = [
@@ -88,13 +88,13 @@ const UserInquiryListPage = () => {
 
   return (
     <>
-      <Table columns={columns} data={paginatedInquiries} />
+      <Table columns={columns} data={inquiries} />
 
       <Pagination
-        totalItems={inquiries.length}
+        totalItems={myTotalCount}
         itemPerPage={itemPerPage}
         currentPage={currentPage}
-        onPageChange={(page) => dispatch(setCurrentPage(page))}
+        onPageChange={(page) => setCurrentPage(page)}
       />
 
       <Modal

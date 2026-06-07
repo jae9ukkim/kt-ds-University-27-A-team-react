@@ -1,4 +1,4 @@
-import { useState, useMemo, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import styles from "./ManagerInquiryList.module.css";
@@ -18,9 +18,8 @@ const ManagerInquiryList = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
 
-  const { managerInquiries, managerCurrentPage, loading, error } = useSelector(
-    (state) => state.inquiry,
-  );
+  const { managerInquiries, managerTotalCount, managerCurrentPage, error } =
+    useSelector((state) => state.inquiry);
   const { categoryOptions } = useSelector((state) => state.faq);
 
   const [selectedCategory, setSelectedCategory] = useState("");
@@ -28,50 +27,42 @@ const ManagerInquiryList = () => {
   const [titleKeyword, setTitleKeyword] = useState("");
   const [userKeyword, setUserKeyword] = useState("");
 
+  const debounceTimer = useRef(null);
+
   useEffect(() => {
-    dispatch(fetchAllInquiriesForManager());
     dispatch(fetchCategories());
   }, [dispatch]);
 
-  const filteredInquiries = useMemo(() => {
-    return managerInquiries
-      .filter((row) => {
-        const matchCategory =
-          selectedCategory === "" ||
-          String(row.envVO?.envVarId) === selectedCategory;
-        const matchStatus =
-          selectedStatus === "" ||
-          row.memberInquiryBoardVO?.status === selectedStatus;
-        const matchTitle =
-          titleKeyword === "" ||
-          row.memberInquiryBoardVO?.title?.includes(titleKeyword);
-        const matchUser =
-          userKeyword === "" || row.memberVO?.name?.includes(userKeyword);
-        return matchCategory && matchStatus && matchTitle && matchUser;
-      })
-      .sort((a, b) => {
-        const aStatus = a.memberInquiryBoardVO?.status;
-        const bStatus = b.memberInquiryBoardVO?.status;
+  // 카테고리/상태 바뀌면 즉시 조회
+  useEffect(() => {
+    dispatch(
+      fetchAllInquiriesForManager({
+        pageNo: managerCurrentPage,
+        status: selectedStatus,
+        envVarId: selectedCategory,
+        title: titleKeyword,
+        memberName: userKeyword,
+      }),
+    );
+  }, [dispatch, managerCurrentPage, selectedStatus, selectedCategory]);
 
-        if (aStatus === "미응답" && bStatus !== "미응답") return -1;
-        if (aStatus !== "미응답" && bStatus === "미응답") return 1;
+  useEffect(() => {
+    if (debounceTimer.current) clearTimeout(debounceTimer.current);
+    debounceTimer.current = setTimeout(() => {
+      dispatch(setManagerCurrentPage(1));
+      dispatch(
+        fetchAllInquiriesForManager({
+          pageNo: 1,
+          status: selectedStatus,
+          envVarId: selectedCategory,
+          title: titleKeyword,
+          memberName: userKeyword,
+        }),
+      );
+    }, 250);
 
-        const aDate = new Date(a.memberInquiryBoardVO?.regDt ?? 0);
-        const bDate = new Date(b.memberInquiryBoardVO?.regDt ?? 0);
-        return aDate - bDate;
-      });
-  }, [
-    managerInquiries,
-    selectedCategory,
-    selectedStatus,
-    titleKeyword,
-    userKeyword,
-  ]);
-
-  const paginatedInquiries = useMemo(() => {
-    const start = (managerCurrentPage - 1) * ITEM_PER_PAGE;
-    return filteredInquiries.slice(start, start + ITEM_PER_PAGE);
-  }, [filteredInquiries, managerCurrentPage]);
+    return () => clearTimeout(debounceTimer.current);
+  }, [titleKeyword, userKeyword]);
 
   const onCategoryChangeHandler = (e) => {
     setSelectedCategory(e.target.value);
@@ -83,11 +74,9 @@ const ManagerInquiryList = () => {
   };
   const onTitleKeywordChangeHandler = (e) => {
     setTitleKeyword(e.target.value);
-    dispatch(setManagerCurrentPage(1));
   };
   const onUserKeywordChangeHandler = (e) => {
     setUserKeyword(e.target.value);
-    dispatch(setManagerCurrentPage(1));
   };
 
   const responseOption = [
@@ -167,7 +156,7 @@ const ManagerInquiryList = () => {
     },
   ];
 
-  if (loading) return <div>로딩중 ...</div>;
+  // loading 제거 → 기존 데이터 유지하면서 백그라운드 갱신
   if (error) return <div>{error}</div>;
 
   return (
@@ -211,9 +200,9 @@ const ManagerInquiryList = () => {
         />
       </div>
       <h2 className={styles.pageTitle}>문의 내역 관리</h2>
-      <Table columns={columns} data={paginatedInquiries} />
+      <Table columns={columns} data={managerInquiries} />
       <Pagination
-        totalItems={filteredInquiries.length}
+        totalItems={managerTotalCount}
         itemPerPage={ITEM_PER_PAGE}
         currentPage={managerCurrentPage}
         onPageChange={(page) => dispatch(setManagerCurrentPage(page))}

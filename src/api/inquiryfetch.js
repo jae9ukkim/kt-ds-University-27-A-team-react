@@ -1,12 +1,17 @@
 import request, { BASE_URL } from "./config";
 
-export const getFaqs = async () => {
-  return await request("/findAllFaq");
+export const getFaqs = async ({ pageNo = 1, envVarId = "" } = {}) => {
+  const params = new URLSearchParams();
+  params.append("pageNo", pageNo - 1);
+  if (envVarId) params.append("envVarId", envVarId);
+  return await request(`/findAllFaq?${params.toString()}`);
 };
-
-export const getMyInquiries = async () => {
-  const data = await request("/inquiryPage");
-  return data.result?.result ?? [];
+export const getMyInquiries = async (pageNo = 1) => {
+  const data = await request(`/inquiryPage?pageNo=${pageNo - 1}`);
+  return {
+    result: data.result?.result ?? [],
+    count: data.result?.count ?? 0,
+  };
 };
 
 export const deleteMyInquiry = async (selectedId) => {
@@ -16,9 +21,12 @@ export const deleteMyInquiry = async (selectedId) => {
   return data.result;
 };
 
-export const getAllInquiries = async () => {
-  const data = await request("/inquiryViewPage");
-  return data.result?.result ?? [];
+export const getAllInquiries = async (pageNo = 1) => {
+  const data = await request(`/inquiryViewPage?pageNo=${pageNo - 1}`);
+  return {
+    result: data.result?.result ?? [],
+    count: data.result?.count ?? 0,
+  };
 };
 
 export const getInquiryDetail = async (questionBoardId) => {
@@ -115,9 +123,21 @@ export const updateFaqApi = async ({ id, formData }) => {
   if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
   return await response.json();
 };
+export const getAllInquiriesForManager = async ({
+  pageNo = 1,
+  status = "",
+  envVarId = "",
+  title = "",
+  memberName = "",
+} = {}) => {
+  const params = new URLSearchParams();
+  params.append("pageNo", pageNo - 1); // 0-base
+  if (status) params.append("status", status);
+  if (envVarId) params.append("envVarId", envVarId);
+  if (title) params.append("title", title);
+  if (memberName) params.append("memberName", memberName);
 
-export const getAllInquiriesForManager = async () => {
-  return await request("/findAllInquiryViewPage");
+  return await request(`/findAllInquiryViewPage?${params.toString()}`);
 };
 
 export const getManagerInquiryDetail = async (questionBoardId) => {

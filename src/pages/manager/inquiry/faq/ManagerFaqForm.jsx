@@ -30,6 +30,12 @@ const ManagerFaqForm = () => {
       return;
     }
 
+    // ← 분야 선택 검증
+    if (!formData.envVarId) {
+      alert("분야를 선택해주세요.");
+      return;
+    }
+
     const body = new FormData();
     body.append("envVarId", formData.envVarId);
     body.append("title", formData.title);
@@ -48,10 +54,13 @@ const ManagerFaqForm = () => {
     <>
       <div>
         <Select
-          options={categoryOptions.map((cat) => ({
-            value: cat.envVarId,
-            name: cat.envVarName,
-          }))}
+          options={[
+            { value: "", name: "분야를 선택해주세요" },
+            ...categoryOptions.map((cat) => ({
+              value: cat.envVarId,
+              name: cat.envVarName,
+            })),
+          ]}
           value={formData.envVarId}
           onChange={(e) =>
             setFormData((prev) => ({ ...prev, envVarId: e.target.value }))

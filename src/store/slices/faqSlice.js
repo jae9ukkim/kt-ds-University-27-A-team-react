@@ -11,13 +11,13 @@ import {
   updateFaqApi,
 } from "../../api/inquiryfetch";
 
-// 1. FAQ 목록 + 카테고리 동시 조회
+// 1. FAQ 목록 조회 (pageNo + envVarId 필터)
 export const fetchFaqs = createAsyncThunk(
   "faq/fetchFaqs",
-  async (_, thunkAPI) => {
+  async ({ pageNo = 1, envVarId = "" } = {}, thunkAPI) => {
     try {
       const [faqData, catData] = await Promise.all([
-        getFaqs(),
+        getFaqs({ pageNo, envVarId }),
         getInquiryCategories(),
       ]);
       const categories = catData.result?.result ?? [];
@@ -33,7 +33,12 @@ export const fetchFaqs = createAsyncThunk(
           },
         };
       });
-      return { list, categories };
+      return {
+        list,
+        categories,
+        count: faqData.result?.count ?? 0,
+        pageNo,
+      };
     } catch {
       return thunkAPI.rejectWithValue("데이터를 불러오는 데 실패했습니다.");
     }
@@ -150,6 +155,7 @@ export const updateFaqThunk = createAsyncThunk(
 
 const initialState = {
   faqList: [],
+  faqTotalCount: 0, // ← 추가
   categoryOptions: [],
   currentFaq: null,
   selectedCategory: "",
@@ -176,25 +182,26 @@ const faqSlice = createSlice({
   },
   extraReducers: (builder) => {
     builder
-      // fetchFaqs
       .addCase(fetchFaqs.pending, (state) => {
         state.loading = true;
         state.error = null;
       })
       .addCase(fetchFaqs.fulfilled, (state, action) => {
         state.loading = false;
-        state.faqList = action.payload.list;
+        state.faqList = action.payload.list.map((item, index) => ({
+          ...item,
+          rnum: (action.payload.pageNo - 1) * 10 + index + 1,
+        }));
+        state.faqTotalCount = action.payload.count;
         state.categoryOptions = action.payload.categories;
       })
       .addCase(fetchFaqs.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload;
       })
-      // fetchCategories
       .addCase(fetchCategories.fulfilled, (state, action) => {
         state.categoryOptions = action.payload;
       })
-      // toggleFaqDisclosure
       .addCase(toggleFaqDisclosure.fulfilled, (state, action) => {
         const faqId = action.payload;
         state.faqList = state.faqList.map((faq) =>
@@ -206,17 +213,15 @@ const faqSlice = createSlice({
             : faq,
         );
       })
-      // deleteFaq
       .addCase(deleteFaq.fulfilled, (state, action) => {
         state.faqList = state.faqList.filter(
           (item) => item.faqId !== action.payload,
         );
+        state.faqTotalCount = Math.max(0, state.faqTotalCount - 1);
       })
-      // addCategory
       .addCase(addCategory.fulfilled, (state, action) => {
         state.categoryOptions = [...state.categoryOptions, action.payload];
       })
-      // deleteCategory
       .addCase(deleteCategory.fulfilled, (state, action) => {
         state.categoryOptions = state.categoryOptions.filter(
           (cat) => String(cat.envVarId) !== String(action.payload),
@@ -225,7 +230,6 @@ const faqSlice = createSlice({
           state.selectedCategory = "";
         }
       })
-      // fetchFaqDetail
       .addCase(fetchFaqDetail.pending, (state) => {
         state.loading = true;
         state.error = null;
