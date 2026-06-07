@@ -1,5 +1,5 @@
 import { useNavigate, useParams } from "react-router-dom";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import Table from "@common/table/Table";
 import Textarea from "@common/textarea/Textarea";
@@ -9,6 +9,7 @@ import {
   fetchReQuestions,
   submitAnswerThunk,
 } from "@slices/inquirySlice";
+import { downloadFile } from "@api/inquiryfetch";
 import styles from "./ManagerInquiryDetailPage.module.css";
 
 const ManagerInquiryDetailPage = () => {
@@ -22,9 +23,11 @@ const ManagerInquiryDetailPage = () => {
   const inquiries = managerInquiryDetail;
 
   const [answerContent, setAnswerContent] = useState("");
+  const isSubmittingRef = useRef(false);
+
+  const token = localStorage.getItem("accessToken");
 
   useEffect(() => {
-    const token = localStorage.getItem("accessToken");
     if (!token) {
       alert("로그인이 필요한 서비스입니다. 다시 로그인해주세요.");
       navigate("/login");
@@ -79,25 +82,31 @@ const ManagerInquiryDetailPage = () => {
     { header: "답변 횟수", key: "answerCount" },
   ];
 
-  const onAnswerHandler = async () => {
+  const onAnswerHandler = () => {
+    if (isSubmittingRef.current) return;
+
     if (!answerContent || answerContent.trim() === "") {
       alert("답변을 입력해주세요.");
       return;
     }
-    const result = await dispatch(
-      submitAnswerThunk({ questionBoardId, answerContent }),
+
+    isSubmittingRef.current = true;
+
+    alert("답변완료");
+    navigate("/manager/inquiry/listpage");
+
+    dispatch(submitAnswerThunk({ questionBoardId, answerContent })).finally(
+      () => {
+        isSubmittingRef.current = false;
+      },
     );
-    if (result.meta.requestStatus === "fulfilled") {
-      alert("답변완료");
-      setAnswerContent("");
-      navigate("/manager/inquiry/listpage");
-    } else {
-      alert(result.payload || "답변 등록 실패");
-    }
   };
 
   if (loading) return <div>로딩중 ...</div>;
   if (error) return <div>{error}</div>;
+
+  const files =
+    inquiries[0]?.memberInquiryBoardVO?.files ?? inquiries[0]?.files ?? [];
 
   return (
     <div className={styles.detailContainer}>
@@ -114,6 +123,33 @@ const ManagerInquiryDetailPage = () => {
         <div className={styles.label}>문의 내용</div>
         <div className={styles.value}>
           {inquiries[0]?.memberInquiryBoardVO?.content}
+        </div>
+
+        <div className={styles.label}>첨부파일</div>
+        <div className={styles.value}>
+          {files.length > 0 ? (
+            files.map((file) => (
+              <div key={file.fileNum} className={styles.fileItem}>
+                <span
+                  className={styles.fileLink}
+                  onClick={() =>
+                    downloadFile(
+                      file.filesGroupId,
+                      file.fileNum,
+                      file.displayName,
+                    ).catch(() => alert("파일 다운로드에 실패했습니다."))
+                  }
+                >
+                  {file.displayName}
+                </span>
+                <span className={styles.fileSize}>
+                  ({(file.fileLength / 1024).toFixed(1)} KB)
+                </span>
+              </div>
+            ))
+          ) : (
+            <span className={styles.noFile}>첨부파일 없음</span>
+          )}
         </div>
       </div>
 

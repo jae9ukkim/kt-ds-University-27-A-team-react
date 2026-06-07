@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import styles from "./MemberInquiry.module.css";
@@ -8,10 +8,8 @@ import {
   createReInquiryThunk,
   clearCurrentInquiry,
 } from "@slices/inquirySlice";
-
+import { downloadFile } from "@api/inquiryfetch";
 import Button from "@common/button/Button";
-
-import InputGroup from "@common/inputGroup/InputGroup";
 
 const UserInquiryContentPage = () => {
   const { questionBoardId } = useParams();
@@ -25,36 +23,44 @@ const UserInquiryContentPage = () => {
   const token = localStorage.getItem("accessToken");
   const payload = token ? JSON.parse(atob(token.split(".")[1])) : null;
   const myUuid = payload?.identify ?? null;
-  console.log("myUuid:", myUuid);
-  console.log("currentInquiry uuid:", currentInquiry?.uuid);
 
   const [showReInquiry, setShowReInquiry] = useState(false);
   const [reContent, setReContent] = useState("");
   const [reFiles, setReFiles] = useState([]);
+  const isSubmittingRef = useRef(false);
 
-  // 데이터 조회
   useEffect(() => {
     dispatch(fetchInquiryDetail(questionBoardId));
     dispatch(fetchReQuestions(questionBoardId));
-
     return () => {
       dispatch(clearCurrentInquiry());
     };
   }, [dispatch, questionBoardId]);
 
-  // 수정 페이지 이동 핸들러
   const gotoFixInquiryHandler = () => {
     navigate(`/user/inquiry/fix/${questionBoardId}`, {
       state: { inquiry: currentInquiry },
     });
   };
 
-  // 재문의 등록 제출 핸들러
-  const submitReInquiryHandler = async () => {
+  const handleReFileChange = (e) => {
+    const selected = Array.from(e.target.files);
+    setReFiles((prev) => [...prev, ...selected]);
+    e.target.value = "";
+  };
+
+  const handleReFileRemove = (indexToRemove) => {
+    setReFiles((prev) => prev.filter((_, i) => i !== indexToRemove));
+  };
+
+  const submitReInquiryHandler = () => {
+    if (isSubmittingRef.current) return;
     if (!reContent.trim()) {
       alert("내용을 입력해주세요.");
       return;
     }
+
+    isSubmittingRef.current = true;
 
     const formData = new FormData();
     formData.append("questionboardid", questionBoardId);
@@ -62,25 +68,22 @@ const UserInquiryContentPage = () => {
     formData.append("content", reContent);
     reFiles.forEach((file) => formData.append("attachFIle", file));
 
-    // Thunk 액션 디스패치 (인자로 ID 데이터 묶어서 전달)
-    const resultAction = await dispatch(
+    alert("재문의가 등록되었습니다.");
+    setShowReInquiry(false);
+    setReContent("");
+    setReFiles([]);
+
+    dispatch(
       createReInquiryThunk({
         questionBoardId,
         answerId: currentInquiry.answerId,
         formData,
       }),
-    );
-
-    // 성공적으로 데이터가 등록 및 갱신 완료되었을 때만 양식 폼 닫기
-    if (createReInquiryThunk.fulfilled.match(resultAction)) {
-      alert("재문의가 등록되었습니다.");
-      setShowReInquiry(false);
-      setReContent("");
-      setReFiles([]);
-    }
+    ).finally(() => {
+      isSubmittingRef.current = false;
+    });
   };
 
-  // 로딩 및 데이터 검증 예외 처리 UI
   if (loading) return <div>로딩 중...</div>;
   if (error) return <div>{error}</div>;
   if (!currentInquiry) return <div>문의 내용을 찾을 수 없습니다.</div>;
@@ -97,12 +100,18 @@ const UserInquiryContentPage = () => {
           {currentInquiry.files && currentInquiry.files.length > 0 ? (
             currentInquiry.files.map((file) => (
               <div key={file.fileNum} className={styles.key}>
-                <a
-                  href={`http://localhost:8080/api/files/download/${file.fileNum}`}
+                <span
                   className={styles.file}
+                  onClick={() =>
+                    downloadFile(
+                      file.filesGroupId,
+                      file.fileNum,
+                      file.displayName,
+                    ).catch(() => alert("파일 다운로드에 실패했습니다."))
+                  }
                 >
                   {file.displayName}
-                </a>
+                </span>
               </div>
             ))
           ) : (
@@ -142,11 +151,10 @@ const UserInquiryContentPage = () => {
         </div>
       )}
 
-      {/*버튼*/}
       {!showReInquiry && (
         <div className={styles.contentButton}>
           {currentInquiry.answerId &&
-          currentInquiry.uuid === myUuid && // 본인 글 확인
+          currentInquiry.uuid === myUuid &&
           (reQuestions.length === 0 ||
             reQuestions[reQuestions.length - 1]?.answerVO?.answerContent) ? (
             <Button text="재문의 하기" onClick={() => setShowReInquiry(true)} />
@@ -156,7 +164,6 @@ const UserInquiryContentPage = () => {
         </div>
       )}
 
-      {/* 재문의 폼  */}
       {showReInquiry && (
         <div className={styles.requetionForm}>
           <h3 className={styles.requetionH3}>재문의 작성</h3>
@@ -170,14 +177,46 @@ const UserInquiryContentPage = () => {
               placeholder="재문의 내용을 입력해주세요."
             />
           </div>
+
           <div className={styles.box4}>
             <div className={styles.label}>첨부파일</div>
-            <InputGroup
-              type="file"
-              multiple
-              onChange={(e) => setReFiles(Array.from(e.target.files))}
-            />
+            <div className={styles.writeFileBox}>
+              <div className={styles.writeFileTop}>
+                <label className={styles.writeFileLabel}>
+                  📎 파일 선택
+                  <input
+                    type="file"
+                    multiple
+                    onChange={handleReFileChange}
+                    className={styles.writeFileInput}
+                  />
+                </label>
+                <span className={styles.writeFileHint}>
+                  {reFiles.length === 0
+                    ? "선택된 파일 없음"
+                    : `${reFiles.length}개 파일 선택됨`}
+                </span>
+              </div>
+
+              {reFiles.length > 0 && (
+                <ul className={styles.writeFileList}>
+                  {reFiles.map((file, index) => (
+                    <li key={index} className={styles.writeFileItem}>
+                      <span className={styles.writeFileName}>{file.name}</span>
+                      <span className={styles.writeFileSize}>
+                        ({(file.size / 1024).toFixed(1)} KB)
+                      </span>
+                      <Button
+                        text="삭제"
+                        onClick={() => handleReFileRemove(index)}
+                      />
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
           </div>
+
           <div style={{ display: "flex", gap: "10px" }}>
             <Button text="등록하기" onClick={submitReInquiryHandler} />
             <Button

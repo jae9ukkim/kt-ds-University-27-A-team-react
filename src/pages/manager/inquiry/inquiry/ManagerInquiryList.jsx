@@ -23,7 +23,6 @@ const ManagerInquiryList = () => {
   );
   const { categoryOptions } = useSelector((state) => state.faq);
 
-  // 로컬 상태 (필터 UI만)
   const [selectedCategory, setSelectedCategory] = useState("");
   const [selectedStatus, setSelectedStatus] = useState("");
   const [titleKeyword, setTitleKeyword] = useState("");
@@ -35,20 +34,32 @@ const ManagerInquiryList = () => {
   }, [dispatch]);
 
   const filteredInquiries = useMemo(() => {
-    return managerInquiries.filter((row) => {
-      const matchCategory =
-        selectedCategory === "" ||
-        String(row.envVO?.envVarId) === selectedCategory;
-      const matchStatus =
-        selectedStatus === "" ||
-        row.memberInquiryBoardVO?.status === selectedStatus;
-      const matchTitle =
-        titleKeyword === "" ||
-        row.memberInquiryBoardVO?.title?.includes(titleKeyword);
-      const matchUser =
-        userKeyword === "" || row.memberVO?.name?.includes(userKeyword);
-      return matchCategory && matchStatus && matchTitle && matchUser;
-    });
+    return managerInquiries
+      .filter((row) => {
+        const matchCategory =
+          selectedCategory === "" ||
+          String(row.envVO?.envVarId) === selectedCategory;
+        const matchStatus =
+          selectedStatus === "" ||
+          row.memberInquiryBoardVO?.status === selectedStatus;
+        const matchTitle =
+          titleKeyword === "" ||
+          row.memberInquiryBoardVO?.title?.includes(titleKeyword);
+        const matchUser =
+          userKeyword === "" || row.memberVO?.name?.includes(userKeyword);
+        return matchCategory && matchStatus && matchTitle && matchUser;
+      })
+      .sort((a, b) => {
+        const aStatus = a.memberInquiryBoardVO?.status;
+        const bStatus = b.memberInquiryBoardVO?.status;
+
+        if (aStatus === "미응답" && bStatus !== "미응답") return -1;
+        if (aStatus !== "미응답" && bStatus === "미응답") return 1;
+
+        const aDate = new Date(a.memberInquiryBoardVO?.regDt ?? 0);
+        const bDate = new Date(b.memberInquiryBoardVO?.regDt ?? 0);
+        return aDate - bDate;
+      });
   }, [
     managerInquiries,
     selectedCategory,

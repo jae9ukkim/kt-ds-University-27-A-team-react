@@ -1,56 +1,32 @@
-import { BASE_URL } from "./config";
+import request, { BASE_URL } from "./config";
 
 export const getFaqs = async () => {
-  const response = await fetch(`${BASE_URL}/findAllFaq`);
-  if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
-  const data = await response.json();
-  return data;
+  return await request("/findAllFaq");
 };
 
 export const getMyInquiries = async () => {
-  const token = localStorage.getItem("accessToken");
-  const response = await fetch(`${BASE_URL}/inquiryPage`, {
-    headers: { Authorization: token },
-  });
-  if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
-  const data = await response.json();
+  const data = await request("/inquiryPage");
   return data.result?.result ?? [];
 };
 
 export const deleteMyInquiry = async (selectedId) => {
-  const response = await fetch(`${BASE_URL}/inquiryDeletePage/${selectedId}`, {
+  const data = await request(`/inquiryDeletePage/${selectedId}`, {
     method: "DELETE",
   });
-  if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
-  const data = await response.json();
   return data.result;
 };
 
 export const getAllInquiries = async () => {
-  const token = localStorage.getItem("accessToken");
-  const response = await fetch(`${BASE_URL}/inquiryViewPage`, {
-    headers: { Authorization: token },
-  });
-  if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
-  const data = await response.json();
+  const data = await request("/inquiryViewPage");
   return data.result?.result ?? [];
 };
 
 export const getInquiryDetail = async (questionBoardId) => {
-  const response = await fetch(
-    `${BASE_URL}/inquiryViewPage/${questionBoardId}`,
-  );
-  if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
-  return await response.json();
+  return await request(`/inquiryViewPage/${questionBoardId}`);
 };
 
 export const getReQuestions = async (questionBoardId) => {
-  const token = localStorage.getItem("accessToken");
-  const response = await fetch(`${BASE_URL}/requestion/${questionBoardId}`, {
-    headers: { Authorization: token },
-  });
-  if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
-  return await response.json();
+  return await request(`/requestion/${questionBoardId}`);
 };
 
 export const submitReInquiry = async ({ answerId, formData }) => {
@@ -58,23 +34,21 @@ export const submitReInquiry = async ({ answerId, formData }) => {
   const response = await fetch(`${BASE_URL}/requestion/${answerId}`, {
     method: "POST",
     body: formData,
-    headers: { Authorization: token },
+    headers: { Authorization: `Bearer ${token}` },
   });
   if (!response.ok) throw new Error("재문의 등록 실패");
   return true;
 };
 
 export const getInquiryCategories = async () => {
-  const response = await fetch(`${BASE_URL}/manager/prnt-env/200/chld-env`);
-  if (!response.ok) throw new Error("카테고리 조회 실패");
-  return await response.json();
+  return await request("/manager/prnt-env/200/chld-env");
 };
 
 export const createInquiry = async (formData) => {
   const token = localStorage.getItem("accessToken");
   const response = await fetch(`${BASE_URL}/inquiryWrite`, {
     method: "POST",
-    headers: { Authorization: token },
+    headers: { Authorization: `Bearer ${token}` },
     body: formData,
   });
   if (!response.ok) throw new Error("문의 등록 실패");
@@ -87,7 +61,7 @@ export const updateInquiryDetail = async ({ questionBoardId, formData }) => {
     `${BASE_URL}/inquiryfixPage/${questionBoardId}`,
     {
       method: "PUT",
-      headers: { Authorization: token },
+      headers: { Authorization: `Bearer ${token}` },
       body: formData,
     },
   );
@@ -96,28 +70,18 @@ export const updateInquiryDetail = async ({ questionBoardId, formData }) => {
 };
 
 export const toggleFaqDisclosureApi = async (faqId) => {
-  const token = localStorage.getItem("accessToken");
-  const response = await fetch(`${BASE_URL}/faqDisclosure/${faqId}`, {
-    method: "PUT",
-    headers: { Authorization: token },
-  });
-  if (!response.ok) throw new Error("공개여부 변경 실패");
-  return await response.json();
+  return await request(`/faqDisclosure/${faqId}`, { method: "PUT" });
 };
 
 export const deleteFaqApi = async (faqId) => {
-  const response = await fetch(`${BASE_URL}/faqDeletePage/${faqId}`, {
-    method: "DELETE",
-  });
-  if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
-  return await response.json();
+  return await request(`/faqDeletePage/${faqId}`, { method: "DELETE" });
 };
 
 export const createFaq = async (formData) => {
   const token = localStorage.getItem("accessToken");
   const response = await fetch(`${BASE_URL}/faqWrite`, {
     method: "POST",
-    headers: { Authorization: token },
+    headers: { Authorization: `Bearer ${token}` },
     body: formData,
   });
   if (!response.ok) throw new Error("FAQ 등록 실패");
@@ -125,40 +89,27 @@ export const createFaq = async (formData) => {
 };
 
 export const addCategoryApi = async (newCategory) => {
-  const token = localStorage.getItem("accessToken");
-  const response = await fetch(`${BASE_URL}/manager/prnt-env/200/chld-env`, {
+  return await request("/manager/prnt-env/200/chld-env", {
     method: "POST",
-    headers: { "Content-Type": "application/json", Authorization: token },
     body: JSON.stringify(newCategory),
   });
-  if (!response.ok) throw new Error("카테고리 추가 실패");
-  return await response.json();
 };
 
 export const deleteCategoryApi = async (envVarId) => {
-  const token = localStorage.getItem("accessToken");
-  const response = await fetch(
-    `${BASE_URL}/manager/prnt-env/200/chld-env/${envVarId}`,
-    {
-      method: "DELETE",
-      headers: { Authorization: token },
-    },
-  );
-  if (!response.ok) throw new Error("카테고리 삭제 실패");
-  return await response.json();
+  return await request(`/manager/prnt-env/200/chld-env/${envVarId}`, {
+    method: "DELETE",
+  });
 };
 
 export const getFaqDetail = async (id) => {
-  const response = await fetch(`${BASE_URL}/faqPage/${id}`);
-  if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
-  return await response.json();
+  return await request(`/faqPage/${id}`);
 };
 
 export const updateFaqApi = async ({ id, formData }) => {
   const token = localStorage.getItem("accessToken");
   const response = await fetch(`${BASE_URL}/faqFixPage/${id}`, {
     method: "PUT",
-    headers: { Authorization: token },
+    headers: { Authorization: `Bearer ${token}` },
     body: formData,
   });
   if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
@@ -166,21 +117,11 @@ export const updateFaqApi = async ({ id, formData }) => {
 };
 
 export const getAllInquiriesForManager = async () => {
-  const token = localStorage.getItem("accessToken");
-  const response = await fetch(`${BASE_URL}/findAllInquiryViewPage`, {
-    headers: { Authorization: token },
-  });
-  if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
-  return await response.json();
+  return await request("/findAllInquiryViewPage");
 };
 
 export const getManagerInquiryDetail = async (questionBoardId) => {
-  const token = localStorage.getItem("accessToken");
-  const response = await fetch(`${BASE_URL}/findInquiry/${questionBoardId}`, {
-    headers: { Authorization: token },
-  });
-  if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
-  return await response.json();
+  return await request(`/findInquiry/${questionBoardId}`);
 };
 
 export const submitAnswerApi = async ({ questionBoardId, answerContent }) => {
@@ -192,7 +133,7 @@ export const submitAnswerApi = async ({ questionBoardId, answerContent }) => {
     {
       method: "POST",
       headers: {
-        Authorization: token,
+        Authorization: `Bearer ${token}`,
         "Content-Type": "application/x-www-form-urlencoded",
       },
       body: formData.toString(),
@@ -200,4 +141,25 @@ export const submitAnswerApi = async ({ questionBoardId, answerContent }) => {
   );
   if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
   return await response.json();
+};
+
+export const downloadFile = async (filesGroupId, fileNum, displayName) => {
+  const token = localStorage.getItem("accessToken");
+  const response = await fetch(
+    `http://localhost:8080/file/${filesGroupId}/${fileNum}`,
+    {
+      headers: { Authorization: `Bearer ${token}` },
+    },
+  );
+  if (!response.ok) throw new Error("다운로드 실패");
+
+  const blob = await response.blob();
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = displayName;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
 };
