@@ -116,7 +116,7 @@ export const withdrawMember = async (withdrawalReason) => {
 
 // ==================== Account Recovery ====================
 
-export const findMemberId = async (company, name, email) => {
+export const findMemberId = async ({ company, name, email }) => {
   try {
     return await request("/member/find-id", {
       method: "POST",
@@ -128,7 +128,7 @@ export const findMemberId = async (company, name, email) => {
   }
 };
 
-export const findMemberPassword = async (id, company, name, email) => {
+export const findMemberPassword = async ({ id, company, name, email }) => {
   try {
     return await request("/member/find-password", {
       method: "POST",

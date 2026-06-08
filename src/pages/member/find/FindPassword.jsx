@@ -1,100 +1,76 @@
-import { useState } from "react";
-import InputGroup from "../../../components/common/inputGroup/InputGroup";
-import Button from "../../../components/common/button/Button";
-import Message from "../../../components/common/message/Message";
+import InputGroup from "@common/inputGroup/InputGroup";
+import Button from "@common/button/Button";
+import Message from "@common/message/Message";
+import { useFindPasswordForm } from "./useFindPasswordForm";
+import styles from "./FindPassword.module.css";
 
 const FindPassword = () => {
-  const [id, setId] = useState("");
-  const [company, setCompany] = useState("");
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [message, setMessage] = useState("");
-  const [searchResult, setSearchResult] = useState(null);
+  const {
+    id,
+    setId,
+    company,
+    setCompany,
+    name,
+    setName,
+    email,
+    setEmail,
+    info,
+    loading,
+    handleSubmit,
+  } = useFindPasswordForm();
 
-  const handleSearchSubmit = async () => {
-    const found = id.trim() && company.trim() && name.trim() && email.trim();
-
-    if (!found) {
-      setMessage("모든 필드를 입력해주세요.");
-      setSearchResult(false);
-      return;
-    }
-
-    const response = await fetch(
-      "http://localhost:8080/api/member/find-password",
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ id, company, name, email }),
-      },
-    );
-    const result = await response.json();
-    console.log("비밀번호 찾기 응답:", result);
-
-    if (result.error) {
-      setMessage(result.error);
-      setSearchResult(false);
-      return;
-    }
-
-    setMessage(
-      "입력하신 이메일로 비밀번호 변경 링크를 전송했습니다. 이메일을 확인해 주세요.",
-    );
-    setSearchResult(true);
-  };
   return (
-    <div
-      style={{
-        maxWidth: 480,
-        margin: "0 auto",
-        padding: 24,
-        fontFamily: "sans-serif",
-      }}
-    >
-      <div>
-        <h2>비밀번호 찾기</h2>
-        <div style={{ marginBottom: 12 }}>
+    <div className={styles.container}>
+      <h2 className={styles.title}>비밀번호 찾기</h2>
+
+      <form onSubmit={handleSubmit}>
+        <div className={styles.inputWrapper}>
           <InputGroup
             label="아이디"
             type="text"
             value={id}
             onChange={(e) => setId(e.target.value)}
+            placeholder="아이디를 입력하세요"
           />
         </div>
-        <div style={{ marginBottom: 12 }}>
+        <div className={styles.inputWrapper}>
           <InputGroup
             label="회사명"
             type="text"
             value={company}
             onChange={(e) => setCompany(e.target.value)}
+            placeholder="회사명을 입력하세요"
           />
         </div>
-        <div style={{ marginBottom: 12 }}>
+        <div className={styles.inputWrapper}>
           <InputGroup
             label="회원명"
             type="text"
             value={name}
             onChange={(e) => setName(e.target.value)}
+            placeholder="이름을 입력하세요"
           />
         </div>
-        <div style={{ marginBottom: 12 }}>
+        <div className={styles.inputWrapper}>
           <InputGroup
             label="이메일"
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
+            placeholder="이메일을 입력하세요"
           />
         </div>
-        <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-          <Button text="찾기" onClick={handleSearchSubmit} />
-        </div>
-      </div>
 
-      {message && (
-        <Message message={message} color={searchResult ? "green" : "red"} />
-      )}
+        <div className={styles.buttonContainer}>
+          <Button
+            text={loading ? "요청 중..." : "찾기"}
+            type="submit"
+            disabled={loading}
+          />
+        </div>
+      </form>
+
+      {info.msg && <Message message={info.msg} color={info.color} />}
     </div>
   );
 };

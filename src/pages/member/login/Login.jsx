@@ -1,84 +1,29 @@
-import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { loginSuccess } from "@slices/userSlice";
-import { useDispatch } from "react-redux";
 import InputGroup from "@common/inputGroup/InputGroup";
 import Message from "@common/message/Message";
 import Button from "@common/button/Button";
-import { loginMember } from "@api/memberFetch";
+import { useLoginForm } from "./useLoginForm";
+import styles from "./Login.module.css";
 
 const Login = () => {
-  const [id, setId] = useState("");
-  const [password, setPassword] = useState("");
-  const [error, setError] = useState("");
-  const [loading, setLoading] = useState(false);
-  const dispatch = useDispatch();
-  const [resError, setResError] = useState("");
-  const navigate = useNavigate();
-  const token = localStorage.getItem("accessToken");
-
-  useEffect(() => {
-    if (token) {
-      // 이미 로그인된 상태이므로 메인 페이지로 이동
-      navigate("/");
-    }
-  }, [navigate, token]);
-
-  const handleSubmit = async (event) => {
-    event.preventDefault();
-    setError("");
-
-    setLoading(true);
-    try {
-      // 실제 로그인 API 호출 로직을 여기에 추가
-      await new Promise((resolve) => setTimeout(resolve, 500));
-      console.log("로그인 시도:", { id, password });
-      // 로그인 후 이동이나 상태 갱신을 처리
-    } catch (e) {
-      setResError("");
-      setError("로그인 중 오류가 발생했습니다. 다시 시도해주세요.", e);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const handleLogin = async () => {
-    if (!id.trim() || !password.trim()) {
-      setResError("");
-      setError("이메일과 비밀번호를 모두 입력해주세요.");
-      return;
-    }
-    try {
-      const mockUser = await loginMember(id, password);
-
-      // console.log("로그인 성공:", mockUser);
-      console.log("로그인 API 응답:", mockUser);
-      if (mockUser.error) {
-        setError("");
-        console.log("백엔드에서 던져준 로그인 실패:", mockUser.error);
-        if (mockUser.error === "Internal Server Error") {
-          setResError("아이디 또는 비밀번호가 일치하지 않습니다.");
-          return;
-        }
-        setResError(mockUser.error);
-        return;
-      }
-      localStorage.setItem("accessToken", mockUser.accessToken);
-      dispatch(loginSuccess(mockUser));
-    } catch (error) {
-      console.error("로그인 에러:", error);
-      alert("로그인 중 오류가 발생했습니다.");
-    }
-    navigate("/");
-  };
+  const {
+    id,
+    setId,
+    password,
+    setPassword,
+    error,
+    loading,
+    handleSubmit,
+    navigateTo,
+  } = useLoginForm();
 
   return (
-    <div style={{ maxWidth: 420, margin: "0 auto", padding: 24 }}>
-      <h1 style={{ textAlign: "center", marginBottom: 24 }}>로그인</h1>
-      <div onSubmit={handleSubmit}>
+    <div className={styles.container}>
+      <h1 className={styles.title}>로그인</h1>
+
+      <form onSubmit={handleSubmit}>
         <InputGroup
           label="아이디"
-          type="id"
+          type="text"
           value={id}
           onChange={(e) => setId(e.target.value)}
           placeholder="아이디를 입력하세요"
@@ -90,33 +35,42 @@ const Login = () => {
           onChange={(e) => setPassword(e.target.value)}
           placeholder="비밀번호를 입력하세요"
         />
-        {resError && <Message message={resError} color="red" />}
 
         {error && <Message message={error} color="red" />}
-        <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+
+        <div className={styles.buttonContainer}>
           <Button
             text={loading ? "로그인 중..." : "로그인"}
-            onClick={handleLogin}
+            type="submit"
             disabled={loading}
           />
-          <Button text="회원가입" onClick={() => navigate("/signup")} />
+          <Button
+            text="회원가입"
+            type="button"
+            onClick={() => navigateTo("/signup")}
+          />
         </div>
-      </div>
-      <div
-        style={{
-          marginTop: 16,
-          display: "flex",
-          justifyContent: "space-around",
-        }}
-      >
-        <Button text="아이디 찾기" onClick={() => navigate("/find-id")} />
+      </form>
+
+      <div className={styles.linkContainer}>
+        <Button
+          text="아이디 찾기"
+          type="button"
+          onClick={() => navigateTo("/find-id")}
+        />
         <Button
           text="비밀번호 찾기"
-          onClick={() => navigate("/find-password")}
+          type="button"
+          onClick={() => navigateTo("/find-password")}
         />
       </div>
-      <div style={{ marginTop: 16, display: "flex", justifyContent: "center" }}>
-        <Button text="관리자 로그인" onClick={() => navigate("/admin/login")} />
+
+      <div className={styles.adminContainer}>
+        <Button
+          text="관리자 로그인"
+          type="button"
+          onClick={() => navigateTo("/admin/login")}
+        />
       </div>
     </div>
   );

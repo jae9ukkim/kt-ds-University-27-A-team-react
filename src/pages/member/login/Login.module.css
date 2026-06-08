@@ -1,0 +1,30 @@
+/* Login.module.css */
+.container {
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.title {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.buttonContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.linkContainer {
+  margin-top: 16px;
+  display: flex;
+  justify-content: space-around;
+}
+
+.adminContainer {
+  margin-top: 16px;
+  display: flex;
+  justify-content: center;
+}

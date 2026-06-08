@@ -1,0 +1,27 @@
+/* FindId.module.css */
+.container {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.title {
+  margin-bottom: 24px;
+}
+
+.inputWrapper {
+  margin-bottom: 12px;
+}
+
+.buttonContainer {
+  margin-top: 16px;
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+}
+
+.footerContainer {
+  margin-top: 16px;
+  display: flex;
+  justify-content: center;
+}
