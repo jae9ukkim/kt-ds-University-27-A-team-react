@@ -3,7 +3,7 @@ import {
   createSurvey,
   saveSurveyDraft,
   cancelSurvey,
-} from "@api/SurveysMemberfetch";
+} from "@api/surveysMemberfetch";
 import { createSurveyPayload } from "../utils/surveyPayload";
 import { clearSurveyStorage } from "../utils/surveyStorage";
 

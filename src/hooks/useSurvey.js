@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { fetchSurveyById, startSurvey } from "@api/SurveysMemberfetch";
+import { fetchSurveyById, startSurvey } from "@api/surveysMemberfetch";
 import { isSurveyExpired } from "../pages/member/survey/data/surveyColumns";
 
 export const useSurvey = (surveyId) => {
@@ -31,13 +31,15 @@ export const useSurvey = (surveyId) => {
       const data = await fetchSurveyById(surveyId);
       setSurvey(data);
 
-      // 이미 진행중이면 그대로 사용
+      const existingAnswers = data?.answers || [];
+      setAnswersFromServer(existingAnswers);
+      console.log("★ 저장된 서버 답변 바인딩 완료:", existingAnswers);
+
       if (data?.srvyRspId) {
         setSrvyRspId(data.srvyRspId);
         return;
       }
 
-      // 없으면 start
       const res = await startSurvey(surveyId);
       console.log("startSurvey response:", res);
 

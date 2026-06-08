@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { fetchSurveys } from "@api/SurveysMemberfetch";
+import { fetchSurveys } from "@api/surveysMemberfetch";
 import surveyColumns, { getDisplayStatus } from "../data/surveyColumns";
 import SurveyListTemplate from "./SurveyListTemplate";
 
