@@ -142,7 +142,7 @@ const TopVariablePanel = () => {
         />
       </div>
 
-      <div className={styles.block}>
+      <div>
         {editingTopVariable && (
           <KeyValueTable
             columns={detailColumns}

@@ -122,7 +122,10 @@ const SurveyRegistLayout = () => {
 
     if (typeof data === "object" && data !== null) {
       return Object.entries(data)
-        .filter(([key, value]) => key !== "srvyId" && key !== "answers")
+        .filter(
+          ([key, value]) =>
+            key !== "srvyId" && key !== "answers" && key !== "orgnSrvyId",
+        )
         .some(([key, value]) => hasEmptyState(value));
     }
 

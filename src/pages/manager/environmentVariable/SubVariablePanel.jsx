@@ -149,7 +149,7 @@ const SubVariablePanel = () => {
           }
         />
       </div>
-      <div className={styles.block}>
+      <div>
         {newVariable && selectTopId ? (
           // 신규 입력폼이 존재하면 → 신규 입력폼 표시
           <KeyValueTable
@@ -174,7 +174,7 @@ const SubVariablePanel = () => {
         )}
       </div>
 
-      <div className={styles.block}>
+      <div>
         <VariableAction
           onAdd={() => {
             clearError();

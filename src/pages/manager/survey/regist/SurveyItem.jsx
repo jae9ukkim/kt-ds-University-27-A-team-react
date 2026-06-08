@@ -70,7 +70,6 @@ const SurveyItem = ({ survey, surveyIndex, fieldIndex }) => {
             />
           </div>
           <div className={styles.itemOption}>
-            {/* TODO : Select Component와 styles 맞추기. */}
             <Select
               value={survey.qitemTypeName}
               onChange={(e) =>
@@ -87,6 +86,7 @@ const SurveyItem = ({ survey, surveyIndex, fieldIndex }) => {
                 { value: "척도형", name: "척도형" },
                 { value: "입력형", name: "입력형" },
                 { value: "선택형", name: "선택형" },
+                { value: "다중선택형", name: "다중선택형" },
               ]}
             />
 
@@ -192,6 +192,55 @@ const SurveyItem = ({ survey, surveyIndex, fieldIndex }) => {
                       )
                     }
                   />
+                  <Button
+                    text="X"
+                    variant="cancel"
+                    onClick={() =>
+                      dispatch(
+                        deleteSelectOption({
+                          fieldIndex,
+                          surveyIndex,
+                          optionIndex,
+                        }),
+                      )
+                    }
+                  />
+                </div>
+              </>
+            ))}
+            <Button
+              text="+ 선택 값 추가"
+              variant="outline"
+              onClick={() =>
+                dispatch(addSelectOption({ fieldIndex, surveyIndex }))
+              }
+            />
+          </div>
+        )}
+
+        {survey.qitemTypeName === "다중선택형" && (
+          <div className={styles.multipleSelectType}>
+            {survey.options.map((selectValue, optionIndex) => (
+              <>
+                {isSubmitted && !selectValue.srvyOption && (
+                  <Message message="선택값을 입력하세요" color="red" />
+                )}
+                <div key={optionIndex} className={styles.selectOption}>
+                  <InputGroup
+                    type="text"
+                    value={selectValue.srvyOption}
+                    onChange={(e) =>
+                      dispatch(
+                        updateSelectOption({
+                          fieldIndex,
+                          surveyIndex,
+                          optionIndex,
+                          value: e.target.value,
+                        }),
+                      )
+                    }
+                  />
+
                   <Button
                     text="X"
                     variant="cancel"

@@ -1,3 +1,5 @@
+import styles from "./VariablePanel.module.css";
+
 import { useRef } from "react";
 
 import Button from "@common/button/Button.jsx";
@@ -17,18 +19,24 @@ const VariableAction = ({ onAdd, onSave }) => {
   };
 
   return (
-    <div style={{ marginTop: "10px" }}>
-      <Button onClick={onAdd} text="추가" />
-      <Button onClick={() => dialogRef.current.showModal()} text="저장" />
-      <Modal
-        dialogRef={dialogRef}
-        title="저장 확인"
-        onConfirm={handleSaveConfirm}
-        onClose={() => console.log("취소됨")}
-      >
-        <p>환경 변수를 저장하시겠습니까?</p>
-      </Modal>
-    </div>
+    <>
+      <div className={styles.clickButton}>
+        <div className={styles.addButton}>
+          <Button onClick={onAdd} text="추가" />
+        </div>
+        <div className={styles.saveButton}>
+          <Button onClick={() => dialogRef.current.showModal()} text="저장" />
+        </div>
+        <Modal
+          dialogRef={dialogRef}
+          title="저장 확인"
+          onConfirm={handleSaveConfirm}
+          onClose={() => console.log("취소됨")}
+        >
+          <p>환경 변수를 저장하시겠습니까?</p>
+        </Modal>
+      </div>
+    </>
   );
 };
 export default VariableAction;

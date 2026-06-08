@@ -13,13 +13,14 @@
 }
 
 .itemContent {
-  flex-basis: 800px;
+  flex-basis: 1000px;
 }
 
 .itemOption {
   display: flex;
   gap: 3px;
-  flex-basis: 340px;
+  flex-basis: 400px;
+  margin: 3px;
 }
 
 .scaleType {
@@ -35,8 +36,14 @@
 .scaleOptions {
   margin-top: 8px;
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   gap: 4px;
+}
+
+.errorinput {
+  display: flex;
+  flex-direction: row;
+  align-items: baseline;
 }
 
 .selectType {
@@ -50,7 +57,7 @@
 }
 
 .selectOption div {
-  flex-basis: 800px;
+  flex-basis: 1000px;
 }
 
 .label {

@@ -48,7 +48,6 @@ const EnvironmentVariableLayout = () => {
 
   return (
     <>
-      <h1>환경 변수 관리</h1>
       {isLoading && <p>환경 변수 데이터를 불러오는 중입니다...</p>}
       <EnvErrorMessage error={error} onClose={() => setError(null)} />
       <div className={styles.variableAlignment}>
