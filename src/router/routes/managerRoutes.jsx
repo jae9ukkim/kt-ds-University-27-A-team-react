@@ -71,34 +71,63 @@ export const managerRoutes = [
         path: "manager",
         element: <ManagerLayout />,
         children: [
-          { path: "inquiry/listpage", element: <ManagerInquiryList /> },
+          {
+            path: "inquiry/listpage",
+            element: <ManagerInquiryList />,
+            handle: { title: "1:1 문의 관리" },
+          },
           {
             path: "inquiry/:questionBoardId",
             element: <ManagerInquiryDetailPage />,
+            handle: { title: "1:1 문의 상세" },
           },
-          { path: "faq/list", element: <ManagerFAQList /> },
-          { path: "faq/write", element: <ManagerFAQForm /> },
-          { path: "faq/modify/:id", element: <ManagerFAQModifyForm /> },
-          { path: "dashboard", element: <ManagerDashboard /> },
+          {
+            path: "faq/list",
+            element: <ManagerFAQList />,
+            handle: { title: "자주 묻는 질문 관리" },
+          },
+          {
+            path: "faq/write",
+            element: <ManagerFAQForm />,
+            handle: { title: "FAQ 등록" },
+          },
+          {
+            path: "faq/modify/:id",
+            element: <ManagerFAQModifyForm />,
+            handle: { title: "FAQ 수정" },
+          },
+          {
+            path: "dashboard",
+            element: <ManagerDashboard />,
+            handle: { title: "대시보드" },
+          },
           {
             path: "survey",
             children: [
-              { path: ":surveyType/list", element: <SurveyList /> },
+              {
+                path: ":surveyType/list",
+                element: <SurveyList />,
+                handle: { title: "설문 관리" },
+              },
               {
                 path: ":surveyType/surveyView/:surveyId",
                 element: <SurveyView />,
+                handle: { title: "설문 상세" },
               },
               {
                 path: ":surveyType/regist",
                 element: <SurveyRegistLayout />,
+                handle: { title: "새 설문 등록" },
               },
               {
                 path: ":surveyId/participants",
                 element: <SurveyParticipantsListLayout />,
+                handle: { title: "설문 참여자 목록" },
               },
               {
                 path: ":surveyType/update/:surveyId",
                 element: <SurveyUpdateLayout />,
+                handle: { title: "설문 수정" },
               },
               {
                 path: ":surveyType/response/:surveyId",
@@ -107,10 +136,15 @@ export const managerRoutes = [
               {
                 path: ":surveyType/reportPreview/:surveyId",
                 element: <SurveyReportPreview />,
+                handle: { title: "설문 보고서 미리보기" },
               },
             ],
           },
-          { path: "env", element: <EnvironmentVariableLayout /> },
+          {
+            path: "env",
+            element: <EnvironmentVariableLayout />,
+            handle: { title: "환경설정" },
+          },
         ],
       },
     ],

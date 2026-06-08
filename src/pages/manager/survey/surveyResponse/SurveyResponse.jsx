@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
-import surveyStyles from "../Survey.module.css";
 import { fetchSurveyAnswerStat } from "@api/surveyManagerFetch";
 import { useParams } from "react-router-dom";
 import MergeTable from "@common/mergeTable/MergeTable";
 import Table from "@common/table/Table";
+import styles from "./SurveyResponse.module.css";
 
 const SurveyResponse = () => {
   const { surveyType, surveyId } = useParams();
@@ -88,42 +88,40 @@ const SurveyResponse = () => {
   };
 
   return (
-    <div className="container">
-      <h1 className={surveyStyles.pageTitle}>[{answerData?.srvyTtl}] 답변</h1>
-      {answerData?.fields.map(({ srvyFld, questions }) => {
-        return (
-          <>
-            <div className={surveyStyles.sectionCategory}>
-              <div>설문 영역</div>
-              <div>{srvyFld}</div>
-            </div>
-            {questions?.map(
-              ({ srvyQitem, qitemTypeName, options, answers }) => {
-                return (
-                  <>
-                    {qitemTypeName !== "입력형" && (
-                      <div className={surveyStyles.tableSection}>
-                        <MergeTable
-                          headerRows={createMergeHeader(srvyQitem, options)}
-                          columns={createMergeColumns(options)}
-                          data={createMergeData(options)}
-                        />
-                      </div>
-                    )}
-                    {qitemTypeName === "입력형" && (
-                      <Table
-                        columns={inputColumns(srvyQitem)}
-                        data={changeInputTypeData(answers)}
-                      />
-                    )}
-                    <br></br>
-                  </>
-                );
-              },
-            )}
-          </>
-        );
-      })}
+    <div className={styles.responseWrapper}>
+      <div className={styles.reportHeader}>
+        <h1 className={styles.pageTitle}>{answerData?.srvyTtl}</h1>
+        <div className={styles.reportSubTitle}>설문 응답 결과 보고서</div>
+      </div>
+
+      {answerData?.fields?.map(({ srvyFld, questions }) => (
+        <section key={srvyFld}>
+          <div className={styles.sectionCategory}>{srvyFld}</div>
+
+          {questions?.map(
+            ({ srvyQitem, qitemTypeName, options, answers }, idx) => (
+              <div key={`${srvyQitem}-${idx}`} className={styles.questionCard}>
+                <div className={styles.questionTitle}>
+                  Q{idx + 1}. {srvyQitem}
+                </div>
+
+                {qitemTypeName !== "입력형" ? (
+                  <MergeTable
+                    headerRows={createMergeHeader(srvyQitem, options)}
+                    columns={createMergeColumns(options)}
+                    data={createMergeData(options)}
+                  />
+                ) : (
+                  <Table
+                    columns={inputColumns(srvyQitem)}
+                    data={changeInputTypeData(answers)}
+                  />
+                )}
+              </div>
+            ),
+          )}
+        </section>
+      ))}
     </div>
   );
 };

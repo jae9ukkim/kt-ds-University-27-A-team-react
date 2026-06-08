@@ -6,6 +6,7 @@ import InputGroup from "@common/inputGroup/InputGroup";
 import Message from "@common/message/Message";
 import Button from "@common/button/Button";
 import { verifyPassword } from "@api/memberFetch";
+import styles from "./CheckPassword.module.css";
 
 const CheckPassword = () => {
   const [password, setPassword] = useState("");
@@ -54,10 +55,15 @@ const CheckPassword = () => {
   };
 
   return (
-    <div className="check-password-container">
-      <h1>비밀번호 확인</h1>
-      <div>
-        <div className="password-input-group">
+    <div className={styles.wrapper}>
+      <div className={styles.card}>
+        <h1 className={styles.title}>비밀번호 확인</h1>
+
+        <div className={styles.attemptCount}>
+          비밀번호 확인 시도 : {failCount}/5
+        </div>
+
+        <div className={styles.inputWrapper}>
           <InputGroup
             label="비밀번호"
             type="password"
@@ -65,11 +71,18 @@ const CheckPassword = () => {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
           />
-          {errorMessage && <Message message={errorMessage} color="red" />}
+
+          {errorMessage && (
+            <div className={styles.errorMessage}>
+              <Message message={errorMessage} color="red" />
+            </div>
+          )}
         </div>
-        <Button text="확인" onClick={handleSubmit} />
+
+        <div className={styles.buttonWrapper}>
+          <Button text="확인" onClick={handleSubmit} />
+        </div>
       </div>
-      <div className="attempt-count">시도: {failCount}/5</div>
     </div>
   );
 };

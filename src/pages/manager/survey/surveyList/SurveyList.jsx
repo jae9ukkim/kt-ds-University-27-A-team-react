@@ -104,14 +104,14 @@ const SurveyList = () => {
   }, [loadSurveyList]);
 
   const headerColumns = [
-    { header: "번호", key: "rownum", width: "100px" },
-    { header: "설문명", key: "srvyTtl", width: "280px" },
+    { header: "번호", key: "rownum", width: "90px" },
+    { header: "설문명", key: "srvyTtl" },
     { header: "참여율(%)", key: "participationRate" },
     { header: "상태", key: "state", width: "90px" },
-    { header: "보고서", key: "reportPreview" },
-    { header: "답변보기", key: "answer" },
-    { header: "설문 복사", key: "srvyCopy" },
-    { header: "등록일", key: "regDt", width: "160px" },
+    { header: "보고서", key: "reportPreview", width: "90px" },
+    { header: "답변보기", key: "answer", width: "90px" },
+    { header: "설문 복사", key: "srvyCopy", width: "90px" },
+    { header: "등록일", key: "regDt", width: "200px" },
     { header: "등록자", key: "regUser", width: "70px" },
     { header: "수정일", key: "mdfDt", width: "160px" },
     { header: "수정자", key: "mdfUser", width: "70px" },
@@ -219,16 +219,36 @@ const SurveyList = () => {
 
   return (
     <div className={surveyStyles.wideWrapper}>
-      <div className={`flex ${surveyStyles.surveyButtons}`}>
-        <div>
+      <div className={surveyStyles.surveyButtons}>
+        <div className={surveyStyles.surveySearch}>
+          <div className={surveyStyles.searchSelect}>
+            <Select
+              options={surveyStateOptions}
+              variant="primary"
+              value={surveyState}
+              onChange={(e) => setSurveyState(e.target.value)}
+            />
+          </div>
+          <div className={surveyStyles.searchInput}>
+            <InputGroup
+              type="text"
+              placeholder="설문명 또는 등록자 입력"
+              value={searchText}
+              onChange={(e) => setSearchText(e.target.value)}
+            />
+          </div>
+          <div>
+            <Button text="검색" onClick={handleSearchSubmit} />
+          </div>
+        </div>
+        <div className={surveyStyles.surveyadd}>
           <Link
             to={`/manager/survey/${surveyType}/regist`}
             onClick={() => dispatch(resetSurveyState())}
           >
             <Button text={"새 설문 등록"}></Button>
           </Link>
-        </div>
-        <div>
+
           <Button
             text={"목록 엑셀 다운로드"}
             variant="success"
@@ -246,28 +266,6 @@ const SurveyList = () => {
           currentPage={queryPage}
           onPageChange={onPageChangeHandler}
         />
-      </div>
-
-      <div className={surveyStyles.surveySearch}>
-        <div>
-          <Select
-            options={surveyStateOptions}
-            variant="primary"
-            value={surveyState}
-            onChange={(e) => setSurveyState(e.target.value)}
-          />
-        </div>
-        <div>
-          <InputGroup
-            type="text"
-            placeholder="설문명 또는 등록자 입력"
-            value={searchText}
-            onChange={(e) => setSearchText(e.target.value)}
-          />
-        </div>
-        <div>
-          <Button text="검색" onClick={handleSearchSubmit} />
-        </div>
       </div>
 
       <Modal dialogRef={modalRef} title={modalTitle} onConfirm={confirmHandler}>

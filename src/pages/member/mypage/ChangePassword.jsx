@@ -5,6 +5,7 @@ import InputGroup from "@common/inputGroup/InputGroup";
 import Button from "@common/button/Button";
 import { changeMemberPassword } from "@api/memberFetch";
 import { useNavigate } from "react-router-dom";
+import styles from "./ChangePassword.module.css";
 
 const validatePassword = (password) => {
   const lengthCheck = password.length >= 8;
@@ -80,69 +81,74 @@ const ChangePassword = () => {
   };
 
   return (
-    <div style={{ padding: "24px", maxWidth: "720px", margin: "0 auto" }}>
-      <h1 style={{ marginBottom: "20px" }}>비밀번호 변경</h1>
+    <div className={styles.wrapper}>
+      <div className={styles.card}>
+        <h1 className={styles.title}>비밀번호 변경</h1>
 
-      <div style={{ marginBottom: "20px" }}>
-        <InputGroup
-          label="현재 비밀번호"
-          type="password"
-          value={currentPassword}
-          onChange={(e) => setCurrentPassword(e.target.value)}
-          placeholder="현재 비밀번호를 입력하세요"
-        />
-      </div>
+        <p className={styles.description}>
+          안전한 계정 관리를 위해 비밀번호를 변경해주세요.
+        </p>
 
-      <div style={{ marginBottom: "20px" }}>
-        <InputGroup
-          label="새 비밀번호"
-          type="password"
-          value={newPassword}
-          onChange={(e) => setNewPassword(e.target.value)}
-          placeholder="새 비밀번호를 입력하세요"
-        />
-        {newPassword.length > 0 && (
-          <div
-            style={{
-              color: passwordInfo.color,
-              fontSize: "13px",
-              marginTop: "4px",
-            }}
-          >
-            {passwordInfo.msg}
+        <div className={styles.inputWrapper}>
+          <InputGroup
+            label="현재 비밀번호"
+            type="password"
+            value={currentPassword}
+            onChange={(e) => setCurrentPassword(e.target.value)}
+          />
+
+          <div>
+            <InputGroup
+              label="새 비밀번호"
+              type="password"
+              value={newPassword}
+              onChange={(e) => setNewPassword(e.target.value)}
+            />
+
+            {newPassword.length > 0 && (
+              <div
+                className={`${styles.message} ${
+                  passwordInfo.isValid ? styles.success : styles.error
+                }`}
+              >
+                {passwordInfo.msg}
+              </div>
+            )}
           </div>
-        )}
-      </div>
 
-      <div style={{ marginBottom: "24px" }}>
-        <InputGroup
-          label="새 비밀번호 확인"
-          type="password"
-          value={confirmPassword}
-          onChange={(e) => setConfirmPassword(e.target.value)}
-          placeholder="새 비밀번호를 다시 입력하세요"
-        />
-        {confirmPassword.length > 0 && (
-          <div
-            style={{
-              color: isMatch ? "green" : "red",
-              fontSize: "13px",
-              marginTop: "4px",
-            }}
-          >
-            {isMatch
-              ? "✓ 새 비밀번호와 일치합니다."
-              : "✕ 새 비밀번호와 일치하지 않습니다."}
+          <div>
+            <InputGroup
+              label="새 비밀번호 확인"
+              type="password"
+              value={confirmPassword}
+              onChange={(e) => setConfirmPassword(e.target.value)}
+            />
+
+            {confirmPassword.length > 0 && (
+              <div
+                className={`${styles.message} ${
+                  isMatch ? styles.success : styles.error
+                }`}
+              >
+                {isMatch
+                  ? "✓ 새 비밀번호와 일치합니다."
+                  : "✕ 새 비밀번호와 일치하지 않습니다."}
+              </div>
+            )}
           </div>
-        )}
-      </div>
+        </div>
 
-      <Button
-        text="비밀번호 변경"
-        onClick={handlePasswordChange}
-        disabled={!canSubmit}
-        variant={canSubmit ? "primary" : "disabled"}
-      />
+        <div className={styles.buttonWrapper}>
+          <Button text="취소" variant="outline" onClick={() => navigate(-1)} />
+
+          <Button
+            text="비밀번호 변경"
+            onClick={handlePasswordChange}
+            disabled={!canSubmit}
+            variant={canSubmit ? "primary" : "disabled"}
+          />
+        </div>
+      </div>
     </div>
   );
 };

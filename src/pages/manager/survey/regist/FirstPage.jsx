@@ -1,8 +1,6 @@
 import styles from "./FirstPage.module.css";
-
 import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-
 import Button from "@common/button/Button.jsx";
 import Message from "@common/message/Message.jsx";
 import Textarea from "@common/textarea/Textarea.jsx";
@@ -66,13 +64,12 @@ const FirstPage = () => {
 
   return (
     <div className={styles.firstPage}>
-      <h2 className={styles.title}>새 설문 등록</h2>
-
       <div className={styles.inputGroup}>
         {validationError === "srvyTtl" && (
           <Message message="설문 제목은 필수 입력 값입니다." color="red" />
         )}
         <InputGroup
+          label="설문 제목"
           name={"srvyTtl"}
           placeholder="설문 제목을 입력하세요."
           value={surveyInfo.srvyTtl}
@@ -83,6 +80,7 @@ const FirstPage = () => {
           <Message message="설문 부제목은 필수 입력 값입니다." color="red" />
         )}
         <InputGroup
+          label="설문 부제목"
           name={"survySbttl"}
           placeholder="설문 부제목을 입력하세요."
           value={surveyInfo.srvySbttl}
@@ -93,6 +91,7 @@ const FirstPage = () => {
           <Message message="설문자는 필수 입력 값입니다." color="red" />
         )}
         <InputGroup
+          label="설문자"
           name={"srvyUser"}
           placeholder="설문자를 입력하세요. Ex) 주식회사 케이티디에스"
           value={surveyInfo.srvyUser}
@@ -103,6 +102,7 @@ const FirstPage = () => {
           <Message message="예상 완료 시간은 필수 입력 값입니다." color="red" />
         )}
         <InputGroup
+          label="예상 완료 시간(분)"
           type="number"
           name={"estmTime"}
           placeholder="예상 완료 시간을 입력하세요."
@@ -118,24 +118,20 @@ const FirstPage = () => {
         <Message message="설문 종료 일자는 필수 입력 값입니다." color="red" />
       )}
       <div className={styles.dateGroup}>
-        <div>
-          설문 시작 일자
-          <InputGroup
-            name="bgngDt"
-            type="date"
-            value={surveyInfo.bgngDt}
-            onChange={(e) => dispatch(setSurveyBeginningDate(e.target.value))}
-          />
-        </div>
-        <div>
-          설문 종료 일자
-          <InputGroup
-            name="endDt"
-            type="date"
-            value={surveyInfo.endDt}
-            onChange={(e) => dispatch(setSurveyEndDate(e.target.value))}
-          />
-        </div>
+        <InputGroup
+          label="설문 시작 일자"
+          name="bgngDt"
+          type="date"
+          value={surveyInfo.bgngDt}
+          onChange={(e) => dispatch(setSurveyBeginningDate(e.target.value))}
+        />
+        <InputGroup
+          label="설문 종료 일자"
+          name="endDt"
+          type="date"
+          value={surveyInfo.endDt}
+          onChange={(e) => dispatch(setSurveyEndDate(e.target.value))}
+        />
       </div>
 
       <div className={styles.inputGroup}>

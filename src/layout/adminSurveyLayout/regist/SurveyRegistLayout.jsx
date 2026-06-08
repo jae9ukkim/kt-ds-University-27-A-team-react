@@ -1,14 +1,10 @@
 import { useDispatch, useSelector } from "react-redux";
 import { useEffect, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-
 import FirstPage from "../../../pages/manager/survey/regist/FirstPage.jsx";
 import SecondPage from "../../../pages/manager/survey/regist/SecondPage.jsx";
-
 import Modal, { InfoModal } from "@common/Modal/Modal.jsx";
-
 import { fetchSurveyDetail, registSurvey } from "@api/surveyManagerFetch.js";
-
 import {
   resetSurveyState,
   setIsSubmitted,
