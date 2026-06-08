@@ -4,7 +4,7 @@
 
 .alignCenter {
   font-size: 28px;
-  font-weight: 700;
+  font-weight: var(--font-weight-bold);
   color: var(--color-gray-900);
 
   margin-bottom: 24px;

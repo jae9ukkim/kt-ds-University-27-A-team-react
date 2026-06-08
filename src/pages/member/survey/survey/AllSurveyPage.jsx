@@ -32,21 +32,21 @@ const AllSurveyPage = () => {
 
         const rawCombinedList = [...dmdList, ...stfcList, ...bfafList];
 
-        // 2. 최종 필터링된 전체 리스트를 기준으로 rowNo와 displayStatus 재정렬
-        const finalizedData = rawCombinedList.map((item, index) => ({
+        // 숫자 1부터 시작하도록 변경
+        const filtered = rawCombinedList.filter((item) => {
+          const displayStatus = getDisplayStatus(item);
+          return (
+            displayStatus === "NOT_STARTED" || displayStatus === "IN_PROGRESS"
+          );
+        });
+
+        const finalized = filtered.map((item, index) => ({
           ...item,
-          rowNo: index + 1, // 통합된 전체 목록 기준의 번호
+          rowNo: index + 1,
           displayStatus: getDisplayStatus(item),
         }));
-        console.log("최종 통합된 설문 목록:", finalizedData);
 
-        setCombinedData(
-          finalizedData.filter(
-            (item) =>
-              item.displayStatus === "NOT_STARTED" ||
-              item.displayStatus === "IN_PROGRESS",
-          ),
-        );
+        setCombinedData(finalized);
       })
       .catch(handleError);
   }, [navigate]);

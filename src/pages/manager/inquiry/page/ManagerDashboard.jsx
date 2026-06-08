@@ -104,13 +104,17 @@ const ManagerDashboard = () => {
 
       <div className={styles.tableSection}>
         <h3 className={styles.tableTitle}>최근 문의 목록</h3>
+
         <Table columns={columns} data={paginatedInquiries} />
-        <Pagination
-          totalItems={unansweredInquiries.length}
-          itemPerPage={ITEM_PER_PAGE}
-          currentPage={currentPage}
-          onPageChange={handlePageChange}
-        />
+
+        <div className={styles.pagination}>
+          <Pagination
+            totalItems={unansweredInquiries.length}
+            itemPerPage={ITEM_PER_PAGE}
+            currentPage={currentPage}
+            onPageChange={handlePageChange}
+          />
+        </div>
       </div>
     </div>
   );

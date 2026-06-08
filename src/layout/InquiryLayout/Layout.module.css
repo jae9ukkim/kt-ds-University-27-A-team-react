@@ -12,3 +12,9 @@
   flex: 1;
   min-width: 0;
 }
+
+.pageTitle {
+  font-size: 28px;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-gray-900);
+}
