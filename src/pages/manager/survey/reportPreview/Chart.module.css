@@ -19,3 +19,11 @@
 .chart canvas {
   max-height: 300px;
 }
+
+.positive {
+  color: var(--color-success);
+}
+
+.negative {
+  color: var(--color-danger);
+}

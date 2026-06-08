@@ -4,6 +4,7 @@ import { useParams } from "react-router-dom";
 import { fetchReport } from "@api/surveyManagerFetch";
 import ScaleChart from "./ScaleChart";
 import ChoiceChart from "./ChoiceChart";
+import TextAnswerSection from "./TextAnswerSection";
 
 const SurveyReportPreview = () => {
   const { surveyId } = useParams();
@@ -105,6 +106,11 @@ const SurveyReportPreview = () => {
             />
           ))}
         </div>
+      </div>
+
+      <div className={styles.section}>
+        <h2 className={styles.sectionTitle}>입력형 문항</h2>
+        <TextAnswerSection data={report.text} />
       </div>
     </div>
   );

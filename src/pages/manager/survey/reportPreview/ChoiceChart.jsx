@@ -9,6 +9,7 @@ import {
   Tooltip,
   Legend,
 } from "chart.js";
+import Table from "@common/table/Table";
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, Tooltip, Legend);
 
@@ -73,11 +74,94 @@ const ChoiceChart = ({ question, data }) => {
     },
   };
 
+  const tableColumns = [
+    {
+      header: "선택지",
+      key: "srvyOption",
+      align: "left",
+    },
+
+    ...levels.map((lvl) => ({
+      header: `${lvl}차`,
+      key: `lvl${lvl}`,
+      align: "center",
+      render: (item) =>
+        item[`lvl${lvl}`] != null ? `${item[`lvl${lvl}`]}%` : "-",
+    })),
+  ];
+
+  const tableData = options.map((option) => {
+    const row = {
+      srvyOption: option,
+    };
+
+    levels.forEach((lvl) => {
+      const found = data.find(
+        (item) => item.lvl === lvl && item.srvyOption === option,
+      );
+
+      row[`lvl${lvl}`] = found?.rate ?? null;
+    });
+
+    return row;
+  });
+
+  const latestLvl = Math.max(...data.map((item) => item.lvl));
+
+  const previousLvl = latestLvl - 1;
+
+  const latestData = data.filter((item) => item.lvl === latestLvl);
+
+  const previousData = data.filter((item) => item.lvl === previousLvl);
+
+  const topChoice = latestData.reduce(
+    (max, cur) => (cur.rate > max.rate ? cur : max),
+    latestData[0],
+  );
+
+  const prevChoice = previousData.find(
+    (item) => item.srvyOption === topChoice.srvyOption,
+  );
+
+  const diff = topChoice.rate - (prevChoice?.rate ?? 0);
+
   return (
     <div className={styles.chart}>
       <h4>{question}</h4>
 
       <Bar data={chartData} options={optionsConfig} />
+
+      <Table columns={tableColumns} data={tableData} rowKey="srvyOption" />
+      <div className="summary-cards">
+        <div className="summary-card">
+          <span>최다 응답</span>
+
+          <strong>{topChoice.srvyOption}</strong>
+        </div>
+
+        <div className="summary-card">
+          <span>현재 비율</span>
+
+          <strong>{topChoice.rate}%</strong>
+        </div>
+
+        <div className="summary-card">
+          <span>변화량</span>
+
+          <strong className={diff >= 0 ? styles.positive : styles.negative}>
+            {diff >= 0 ? "+" : ""}
+            {diff.toFixed(1)}%
+          </strong>
+        </div>
+
+        <div className="summary-card">
+          <span>추세</span>
+
+          <strong className={diff >= 0 ? styles.positive : styles.negative}>
+            {diff > 0 ? "증가 ▲" : diff < 0 ? "감소 ▼" : "유지"}
+          </strong>
+        </div>
+      </div>
     </div>
   );
 };
