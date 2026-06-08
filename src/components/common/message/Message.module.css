@@ -1,3 +1,6 @@
 .message {
-  margin-top: 16px;
+  padding: 14px 0;
+  border-radius: 6px;
+  font-size: 14px;
+  line-height: 1.4;
 }

@@ -44,7 +44,7 @@ const Modal = ({
           variant="primary"
           disabled={isDisabled}
         />
-        <Button text="취소" onClick={handleClose} variant="primary" />
+        <Button text="취소" onClick={handleClose} variant="cancel" />
       </div>
     </dialog>
   );

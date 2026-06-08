@@ -74,29 +74,17 @@ export const ExcelDownloadModal = ({
 
       {/* 바디 영역: 기존의 children 대신 사유 입력 UI 배치 */}
       <div className={styles.modal_body}>
-        <p
-          style={{
-            fontSize: "14px",
-            color: "#666",
-            marginBottom: "16px",
-            lineHeight: "1.5",
-          }}
-        >
+        <p className={styles.form_desc}>
           다운로드 목적을 정확히 선택해 주세요.
         </p>
 
         {/* 사유 선택 Select (스타일은 필요시 추가/조정) */}
         <div style={{ marginBottom: "12px" }}>
           <select
+            className={styles.select}
             value={reasonType}
             onChange={(e) => setReasonType(e.target.value)}
             disabled={isDownloading}
-            style={{
-              width: "100%",
-              padding: "8px",
-              borderRadius: "4px",
-              border: "1px solid #ccc",
-            }}
           >
             <option value="">-- 사유를 선택하세요 --</option>
             <option value="정기 업무 보고">정기 업무 보고</option>
@@ -110,18 +98,12 @@ export const ExcelDownloadModal = ({
         {reasonType === "DIRECT" && (
           <div style={{ marginTop: "8px" }}>
             <textarea
+              className={styles.textarea}
               value={customReason}
               onChange={(e) => setCustomReason(e.target.value)}
               disabled={isDownloading}
               placeholder="상세 사유를 5자 이상 입력해 주세요."
               rows={3}
-              style={{
-                width: "100%",
-                padding: "8px",
-                borderRadius: "4px",
-                border: "1px solid #ccc",
-                boxSizing: "border-box",
-              }}
             />
           </div>
         )}
@@ -137,7 +119,7 @@ export const ExcelDownloadModal = ({
         <Button
           text="취소"
           onClick={handleClose}
-          variant="primary"
+          variant="cancel"
           disabled={isDownloading}
         />
       </div>

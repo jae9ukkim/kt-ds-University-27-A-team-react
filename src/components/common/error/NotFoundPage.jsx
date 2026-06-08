@@ -1,20 +1,34 @@
+import { Link } from "react-router-dom";
+import styles from "./NotFoundPage.module.css";
+
 const NotFoundPage = () => {
   return (
-    <div className="container">
-      <div style={{ borderStyle: "solid", borderColor: "#AAA", maxWidth: 640, margin: "0 auto", padding: 24 }}>
+    <div className={styles.container}>
+      <div className={styles.box}>
+        <div className={styles.code}>404</div>
 
-        <h1 style={{ color: "#555" }}> 요청하신 페이지를 바르게 표시할 수 없습니다. </h1>
-        <div> 서비스 이용에 불편을 드려 죄송합니다. 다음과 같은 경우 이 페이지가 표시됩니다</div>
+        <h1 className={styles.title}>요청하신 페이지를 찾을 수 없습니다</h1>
 
-        <div style={{ borderBottom: "solid", borderWidth: 1, }}> </div>
-        <div>
-          <p>1. 그냥</p>
-          <p>2. 없는 페이지</p>
-          <p>3. 잘못된 요청</p>
+        <p className={styles.desc}>
+          입력하신 주소가 잘못되었거나, 페이지가 삭제되었을 수 있습니다.
+        </p>
+
+        <div className={styles.divider} />
+
+        <div className={styles.list}>
+          <p>• URL 주소를 다시 확인해 주세요</p>
+          <p>• 페이지가 이동되었을 수 있습니다</p>
+          <p>• 권한이 필요한 페이지일 수 있습니다</p>
         </div>
 
+        <div className={styles.actions}>
+          <Link to="/" className={styles.button}>
+            메인 페이지로 이동
+          </Link>
+        </div>
       </div>
     </div>
   );
 };
+
 export default NotFoundPage;
