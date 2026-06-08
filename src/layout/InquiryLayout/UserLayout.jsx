@@ -15,6 +15,10 @@ const UserLayout = () => {
 
   const menuList = [
     {
+      title: "자주 받는 질문",
+      path: "inquiry/mainpage",
+    },
+    {
       title: "Q&A 전체보기",
       path: "/user/allinquiry/List",
     },
@@ -25,10 +29,6 @@ const UserLayout = () => {
     {
       title: "1:1 문의",
       path: "inquiry/write",
-    },
-    {
-      title: "자주 받는 질문",
-      path: "inquiry/mainpage",
     },
   ];
   return (

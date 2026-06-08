@@ -189,8 +189,8 @@ const ManagerFaqList = () => {
 
   return (
     <div className={styles.listContainer}>
-      <div className={styles.mainContent}>
-        <div className={styles.filterSection}>
+      <div className={styles.filterSection}>
+        <div className={styles.categorySelect}>
           <Select
             options={[
               { value: "", name: "전체" },
@@ -203,13 +203,6 @@ const ManagerFaqList = () => {
             onChange={onCategoryChangeHandler}
           />
         </div>
-        <Table columns={columns} data={faqList} />
-        <Pagination
-          totalItems={faqTotalCount}
-          itemPerPage={ITEM_PER_PAGE}
-          currentPage={currentPage}
-          onPageChange={(page) => dispatch(setCurrentPage(page))}
-        />
         <div className={styles.actionButtonGroup}>
           <Button
             text="등록하기"
@@ -227,6 +220,15 @@ const ManagerFaqList = () => {
             onClick={onDeleteCategoryClickHandler}
           />
         </div>
+      </div>
+      <div className={styles.mainContent}>
+        <Table columns={columns} data={faqList} />
+        <Pagination
+          totalItems={faqTotalCount}
+          itemPerPage={ITEM_PER_PAGE}
+          currentPage={currentPage}
+          onPageChange={(page) => dispatch(setCurrentPage(page))}
+        />
       </div>
 
       <Modal

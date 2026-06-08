@@ -1,5 +1,4 @@
 .listContainer {
-  display: flex;
   gap: 24px;
   align-items: flex-start;
 }
@@ -10,8 +9,14 @@
 
 .filterSection {
   margin-bottom: 12px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
 }
 
+.categorySelect {
+  width: 20%;
+}
 .actionButtonGroup {
   display: flex;
   gap: 8px;
