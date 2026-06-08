@@ -115,3 +115,14 @@ export const fetchReport = async (surveyId) => {
     method: "GET",
   });
 };
+
+
+/**
+ * 내 설문 가져오기 
+ * GET surveys/admin/mySurveys
+ */
+export const fetchMySurveysManager = async () => {
+  return await request(`/surveys/admin/mySurveys`, {
+    method: "GET",
+  });
+}

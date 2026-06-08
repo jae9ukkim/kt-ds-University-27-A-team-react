@@ -67,3 +67,11 @@ export const cancelSurvey = async (surveyId) => {
 export const fetchMySurveys = async () => {
   return await request(`/surveys/mypage`);
 };
+
+
+/**
+ * 
+ */
+export const fetchMyOwnSurveys = async () => {
+  return await request(``);
+}

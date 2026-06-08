@@ -99,10 +99,8 @@ export const fetchManagerList = async (
 ) => {
   try {
     return await request(
-      `/managers?pageNo=${pageNo}&listSize=${
-        listSize ?? 10
-      }&searchType=${searchType ?? ""}&searchKeyword=${
-        searchKeyword ?? ""
+      `/managers?pageNo=${pageNo}&listSize=${listSize ?? 10
+      }&searchType=${searchType ?? ""}&searchKeyword=${searchKeyword ?? ""
       }&state=${state ?? ""}`,
       {
         method: "GET",
@@ -581,4 +579,26 @@ export const fetchExcelDownHistoryList = async (search = {}) => {
       error: err.message || DEFAULT_ERROR_MESSAGE,
     };
   }
+};
+
+/**
+ * 슈퍼 관리자 메인페이지용 패치
+ * 1. 매니저 정보 가져오가  /superManager/getManager
+ * 2. 멤버 정보 가져오기    /superManager/getMember
+ * 3. 설문 정보 가져오기 등 /superManager/getSurvey
+ */
+export const fetchManagerInfo = async () => {
+  return await request(`/superManager/getManager`, {
+    method: "GET",
+  });
+};
+export const fetchMemberInfo = async () => {
+  return await request(`/superManager/getMember`, {
+    method: "GET",
+  });
+};
+export const fetchSurvyInfo = async () => {
+  return await request(`/superManager/getSurvey`, {
+    method: "GET",
+  });
 };

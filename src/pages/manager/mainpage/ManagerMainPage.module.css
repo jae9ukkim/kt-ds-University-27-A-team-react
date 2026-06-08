@@ -1,0 +1,157 @@
+.pointer {
+  cursor: pointer;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+}
+ .dashboard {
+  display: flex;
+  flex-direction: column; 
+
+  margin: 2rem 0;
+
+  gap: var(--spacing-lg);
+}
+.userCounterSection {
+  display: flex;
+  /* 이게뭐람 */
+  gap: var(--spacing-lg); 
+  width: 100%;
+}
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 1px solid var(--color-gray-300);
+  background: var(--color-gray-50);
+  border-radius: 8px;
+  padding: 24px;
+  overflow: hidden;
+  flex: 1;
+  min-width: 0;
+}
+
+
+.statCard {
+  text-align: center; 
+  padding: 0.625rem;
+}
+
+.statCard:not(:last-child) {
+  border-right: 2px solid var(--color-gray-200); 
+}
+
+.statLabel {
+  display: block;
+  font-size: 14px;
+  text-align: center;
+  color: var(--color-gray-500);
+}
+
+.state {
+  display: block;
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1;
+
+  color: var(--color-gray-900);
+}
+
+.unanswered {
+  color: var(--color-danger);
+}
+
+.tableSection {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.tableTitle {
+  margin-bottom: 16px;
+
+  font-size: 20px;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-gray-900);
+}
+
+.pagination {
+  margin-top: auto;
+  display: flex;
+  justify-content: center;
+}
+.startLoginHistory{ 
+  margin: 1rem auto; 
+  grid-column: 1/-1; 
+  width: 100%; 
+  overflow-x:hidden;
+} 
+
+
+.startsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 1px solid var(--color-gray-300);
+  background: var(--color-gray-50);
+  border-radius: 8px;
+  padding: 24px;
+  overflow: hidden;
+  flex: 1;
+  min-width: 0;
+  align-content: start;
+}
+
+.startsCard{ 
+  text-align: center; 
+  padding: 0.625rem; 
+  grid-column: 1/-1; 
+  height: ;
+}
+
+.surveyTitle {
+  display: block;
+  max-width:100%;
+  white-space: normal;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+
+/* 액션 링크 */
+.actionLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 72px;
+  height: 32px;
+
+  padding: 0 12px;
+
+  border-radius: 8px;
+
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+
+  font-size: 13px;
+  font-weight: 600;
+
+  text-decoration: none;
+
+  transition: var(--transition-fast);
+}
+
+.actionLink:hover {
+  background: var(--color-primary);
+  color: var(--color-white);
+}
+
+.actionLink:active {
+  opacity: 0.8;
+}
