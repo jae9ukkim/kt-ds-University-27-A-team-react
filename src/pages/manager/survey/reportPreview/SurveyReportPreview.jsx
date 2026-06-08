@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-// import styles from "./Report.module.css";
+import styles from "./Report.module.css";
 import { useParams } from "react-router-dom";
 import { fetchReport } from "@api/surveyManagerFetch";
 import ScaleChart from "./ScaleChart";
@@ -76,28 +76,36 @@ const SurveyReportPreview = () => {
   }
 
   return (
-    <div>
-      <h1>{report.summary?.srvyTtl}</h1>
+    <div className={styles.wrapper}>
+      <h1 className={styles.title}>{report.summary?.srvyTtl}</h1>
 
-      <h2>척도형 문항</h2>
+      <div className={styles.section}>
+        <h2 className={styles.sectionTitle}>척도형 문항</h2>
 
-      {scaleGroups.map((item) => (
-        <ScaleChart
-          key={`${item.displayOrder}_${item.question}`}
-          question={item.question}
-          trend={item.trend}
-        />
-      ))}
+        <div className={styles.chartList}>
+          {scaleGroups.map((item) => (
+            <ScaleChart
+              key={`${item.displayOrder}_${item.question}`}
+              question={item.question}
+              trend={item.trend}
+            />
+          ))}
+        </div>
+      </div>
 
-      <h2>선택형 문항</h2>
+      <div className={styles.section}>
+        <h2 className={styles.sectionTitle}>선택형 문항</h2>
 
-      {choiceGroups.map((item) => (
-        <ChoiceChart
-          key={`${item.displayOrder}_${item.question}`}
-          question={item.question}
-          data={item.trend}
-        />
-      ))}
+        <div className={styles.chartList}>
+          {choiceGroups.map((item) => (
+            <ChoiceChart
+              key={`${item.displayOrder}_${item.question}`}
+              data={item.trend}
+              question={item.question}
+            />
+          ))}
+        </div>
+      </div>
     </div>
   );
 };

@@ -47,7 +47,6 @@ const ScaleChart = ({ question, trend }) => {
   return (
     <div className={styles.chart}>
       <h4>{question}</h4>
-
       <Line data={data} />
     </div>
   );

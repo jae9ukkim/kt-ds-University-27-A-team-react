@@ -136,7 +136,6 @@ export const managerRoutes = [
               {
                 path: ":surveyType/reportPreview/:surveyId",
                 element: <SurveyReportPreview />,
-                handle: { title: "설문 보고서 미리보기" },
               },
             ],
           },
