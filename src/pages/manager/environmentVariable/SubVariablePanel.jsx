@@ -39,10 +39,11 @@ const SubVariablePanel = () => {
 
   // 리스트 컬럼 (하위 변수 전용)
   const listColumns = [
-    { header: "하위 변수 ID", key: "ENVIRONMENT_VARIABLE_ID" },
+    { header: "하위 변수 ID", key: "ENVIRONMENT_VARIABLE_ID", width: "100px" },
     {
       header: "하위 변수 이름",
       key: "ENVIRONMENT_VARIABLE_NAME",
+      width: "500px",
     },
   ];
 
@@ -144,12 +145,14 @@ const SubVariablePanel = () => {
               : []
           }
           rowKey="ENVIRONMENT_VARIABLE_ID"
+          scrollable
+          maxHeight={250}
           onRowClick={(item) =>
             dispatch(selectSubVariable(item.ENVIRONMENT_VARIABLE_ID))
           }
         />
       </div>
-      <div>
+      <div className={styles.detailArea}>
         {newVariable && selectTopId ? (
           // 신규 입력폼이 존재하면 → 신규 입력폼 표시
           <KeyValueTable

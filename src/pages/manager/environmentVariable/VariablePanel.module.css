@@ -1,40 +1,21 @@
 .block {
-  flex: 1; /* 같은 비율로 높이 차지 */
-  flex-direction: column;
+  flex: 1;
+  min-width: 0;
   margin-bottom: 1rem;
-  min-height: 18.75rem;
-  max-height: 18.75rem; /* 상세 테이블 최소 높이 */
 }
 
 .block table {
-  border-collapse: collapse;
   width: 100%;
-}
-
-.block thead {
-  background: #fff; /* 헤더 배경 */
-}
-
-.block tbody {
-  display: block; /* tbody를 블록화 */
-  max-height: 250px; /* 원하는 높이 */
-  overflow-y: auto; /* 세로 스크롤 */
-}
-
-.block thead,
-.block tbody tr {
-  display: table; /* 테이블 레이아웃 유지 */
-  width: 100%;
-  table-layout: fixed; /* 셀 너비 균등 분배 */
 }
 
 .clickButton {
   display: flex;
-  margin-top: 10px;
-  /* justify-content: space-between; */
   align-items: center;
+  gap: 0.5rem;
+
+  margin-top: 1rem;
 }
 
 .addButton {
-  margin-right: 10px;
+  margin-right: 0;
 }

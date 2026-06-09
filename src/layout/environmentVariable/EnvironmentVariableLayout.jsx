@@ -51,10 +51,10 @@ const EnvironmentVariableLayout = () => {
       {isLoading && <p>환경 변수 데이터를 불러오는 중입니다...</p>}
       <EnvErrorMessage error={error} onClose={() => setError(null)} />
       <div className={styles.variableAlignment}>
-        <div>
+        <div className={styles.panel}>
           <TopVariablePanel />
         </div>
-        <div>
+        <div className={styles.panel}>
           <SubVariablePanel />
         </div>
       </div>

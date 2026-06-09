@@ -46,10 +46,11 @@ const TopVariablePanel = () => {
   const { error, setError, clearError } = useEnvPanelError();
 
   const listColumns = [
-    { header: "환경 변수 ID", key: "ENVIRONMENT_VARIABLE_ID" },
+    { header: "환경 변수 ID", key: "ENVIRONMENT_VARIABLE_ID", width: "100px" },
     {
       header: "환경 변수 이름",
       key: "ENVIRONMENT_VARIABLE_NAME",
+      width: "500px",
     },
   ];
 
@@ -142,12 +143,14 @@ const TopVariablePanel = () => {
         />
       </div>
 
-      <div>
+      <div className={styles.detailArea}>
         {editingTopVariable && (
           <KeyValueTable
             columns={detailColumns}
             data={[editingTopVariable]}
             rowKey="ENVIRONMENT_VARIABLE_ID"
+            scrollable
+            maxHeight={250}
           />
         )}
         {/* 신규 입력폼 */}

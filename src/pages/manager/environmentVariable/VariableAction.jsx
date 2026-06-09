@@ -22,10 +22,14 @@ const VariableAction = ({ onAdd, onSave }) => {
     <>
       <div className={styles.clickButton}>
         <div className={styles.addButton}>
-          <Button onClick={onAdd} text="추가" />
+          <Button onClick={onAdd} text="추가" variant="success" />
         </div>
         <div className={styles.saveButton}>
-          <Button onClick={() => dialogRef.current.showModal()} text="저장" />
+          <Button
+            onClick={() => dialogRef.current.showModal()}
+            text="저장"
+            variant="primary"
+          />
         </div>
         <Modal
           dialogRef={dialogRef}

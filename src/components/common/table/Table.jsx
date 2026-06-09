@@ -3,14 +3,21 @@ import styles from "./Table.module.css";
 // 공통 테이블 컴포넌트
 // 사용 방법 - SurveyPage 참고 바람
 const Table = ({
-  columns = [], // columns: 테이블 구조(헤더, 키, 렌더 방식 정의)
-  data = [], // data: 실제 테이블에 표시할 데이터 목록
-  rowKey = "id", // 각 row의 고유 key로 사용할 필드명
-  emptyText = "데이터가 없습니다.", // 글씨 수정 하고 싶을 시 인포트해서 수정
+  columns = [],
+  data = [],
+  rowKey = "id",
+  emptyText = "데이터가 없습니다.",
   onRowClick,
+  scrollable = false,
+  maxHeight = 250,
 }) => {
   return (
-    <div className={styles.tableWrapper}>
+    <div
+      className={`${styles.tableWrapper} ${
+        scrollable ? styles.scrollable : ""
+      }`}
+      style={scrollable ? { maxHeight: `${maxHeight}px` } : undefined}
+    >
       <table className={styles.table}>
         {/* 테이블 헤더 영역 */}
         <thead>
