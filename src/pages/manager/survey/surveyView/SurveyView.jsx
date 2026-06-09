@@ -260,16 +260,16 @@ const SurveyView = () => {
             {/* RADIO / SCALE */}
             {(question.qitemTypeName === QUESTION_TYPE.RADIO ||
               question.qitemTypeName === QUESTION_TYPE.SCALE) && (
-              <InputGroup
-                type="radio"
-                disabled={isViewMode}
-                name={`question-${question.srvyQitemId}`}
-                options={question.options.map((opt) => ({
-                  label: opt.label,
-                  value: opt.srvyOptionId,
-                }))}
-              />
-            )}
+                <InputGroup
+                  type="radio"
+                  disabled={isViewMode}
+                  name={`question-${question.srvyQitemId}`}
+                  options={question.options.map((opt) => ({
+                    label: opt.label,
+                    value: opt.srvyOptionId,
+                  }))}
+                />
+              )}
 
             {/* CHECKBOX */}
             {question.qitemTypeName === QUESTION_TYPE.CHECKBOX && (

@@ -5,7 +5,7 @@ import styles from "./ManagerMainPage.module.css";
 import ManagerShowTable from "./ManagerShowTable";
 
 const SuperManagerMainPage = () => {
-
+    const typeMap = { DMD: "demand", STFC: "satisfaction", "BFAF": "pre-post" };
     const navigator = useNavigate();
     const colums = [
         {
@@ -37,7 +37,7 @@ const SuperManagerMainPage = () => {
             header: "제목",
             key: "srvyTtl",
             render: (item) => (
-                <Link to={`/manager/survey/${item.srvyType}/surveyView/${item.srvyId}`}
+                <Link to={`/manager/surveydetail/${typeMap[item.srvyType]}/surveyView/${item.srvyId}`}
                     className={styles.actionLink}>
                     {item.srvyTtl}
                 </Link>

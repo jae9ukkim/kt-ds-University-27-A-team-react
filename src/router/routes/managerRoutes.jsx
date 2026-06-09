@@ -24,6 +24,7 @@ import SurveyResponse from "../../pages/manager/survey/surveyResponse/SurveyResp
 import SurveyReportPreview from "../../pages/manager/survey/reportPreview/SurveyReportPreview.jsx";
 import EnvironmentVariableLayout from "../../layout/environmentVariable/EnvironmentVariableLayout.jsx";
 import ExcelHistory from "../../pages/manager/history/ExcelHistory.jsx";
+import SurveyDetailOnlyPage from "../..//pages/manager/mainpage/SurveyDetailOnlyPage.jsx";
 
 export const managerRoutes = [
   {
@@ -145,6 +146,10 @@ export const managerRoutes = [
             handle: { title: "환경설정" },
           },
         ],
+      },
+      {
+        path: "manager/surveydetail/:surveyType/surveyView/:surveyId",
+        element: <SurveyDetailOnlyPage />,
       },
     ],
   },

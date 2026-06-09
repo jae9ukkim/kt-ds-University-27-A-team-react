@@ -126,3 +126,13 @@ export const fetchMySurveysManager = async () => {
     method: "GET",
   });
 }
+
+/**
+ * 설문 정보만 가져오?기
+ */
+export const fetchSurveyOnlyDetail = async (surveyType, surveyId) => {
+  const sType = typeMap[surveyType] || "";
+  return await request(`/surveys/detailsOnly/${surveyId}?surveyType=${sType}`, {
+    method: "GET",
+  });
+};
