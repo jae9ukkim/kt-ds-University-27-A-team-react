@@ -1,13 +1,30 @@
 import { Link } from "react-router-dom";
 import { getStatusClass } from "../../../utils/managerListState.js";
 
+const isInactiveManager = (item) => item.state === "N";
+
+const inactiveTextStyle = {
+  color: "#8b0000",
+  textDecorationLine: "line-through",
+  textDecorationColor: "#7c7c7c",
+  textDecorationThickness: "2px",
+  fontWeight: 300,
+};
+
+const renderInactiveText = (item, value) => {
+  if (!isInactiveManager(item)) {
+    return value;
+  }
+
+  return <span style={inactiveTextStyle}>{value}</span>;
+};
+
 export const getManagerTableHeaders = ({
   isAllSelected,
   setIsAllSelected,
   selectedId,
   setSelectedId,
   currentData,
-  managers,
 }) => [
   {
     header: (
@@ -16,9 +33,8 @@ export const getManagerTableHeaders = ({
         checked={isAllSelected}
         onChange={(e) => {
           if (e.target.checked) {
-            // 전체 선택은 상태 검사 없이 그냥 가능하게 둠
             setIsAllSelected(true);
-            setSelectedId(currentData.map((m) => m.id));
+            setSelectedId(currentData.map((m) => m.uuid));
           } else {
             setIsAllSelected(false);
             setSelectedId([]);
@@ -30,30 +46,14 @@ export const getManagerTableHeaders = ({
     render: (item) => (
       <input
         type="checkbox"
-        checked={selectedId.includes(item.id)}
+        checked={selectedId.includes(item.uuid)}
         onChange={(e) => {
           if (e.target.checked) {
-            // 개별 선택 시 상태 비교
-            if (selectedId.length > 0) {
-              const firstSelected = managers.find(
-                (m) => m.id === selectedId[0],
-              );
-
-              if (firstSelected && firstSelected.state !== item.state) {
-                alert("상태가 같은 계정만 선택할 수 있습니다.");
-                return; // 선택 취소
-              }
-            }
-
-            const newSelected = [...selectedId, item.id];
-            setSelectedId(newSelected);
-
-            if (newSelected.length === currentData.length) {
-              setIsAllSelected(true);
-            }
+            setSelectedId((prev) =>
+              prev.includes(item.uuid) ? prev : [...prev, item.uuid],
+            );
           } else {
-            const newSelected = selectedId.filter((id) => id !== item.id);
-            setSelectedId(newSelected);
+            setSelectedId((prev) => prev.filter((uuid) => uuid !== item.uuid));
             setIsAllSelected(false);
           }
         }}
@@ -63,14 +63,17 @@ export const getManagerTableHeaders = ({
   {
     header: "번호",
     key: "count",
+    render: (item) => renderInactiveText(item, item.count),
   },
   {
     header: "아이디",
     key: "id",
+    render: (item) => renderInactiveText(item, item.id),
   },
   {
     header: "이메일",
-    key: "managerEmail",
+    key: "email",
+    render: (item) => renderInactiveText(item, item.email),
   },
   {
     header: "이름",
@@ -80,47 +83,34 @@ export const getManagerTableHeaders = ({
       <Link
         to={`/managerDetail/${item.uuid}`}
         className={tableStyles.titleLink}
+        style={isInactiveManager(item) ? inactiveTextStyle : undefined}
       >
         {item.name}
       </Link>
     ),
   },
   {
-    header: "등록일",
-    key: "crtDt",
+    header: "권한",
+    key: "role",
+    render: (item) => renderInactiveText(item, item.role),
   },
   {
-    header: "잠김상태",
-    key: "blockYn",
-  },
-  {
-    header: "비밀번호 실패횟수",
-    key: "lgnFailCnt",
-  },
-  {
-    header: "활성화상태",
+    header: "활성화 상태",
     key: "state",
-    render: (item, tableStyles) => (
-      <span
-        className={`${tableStyles.status} ${
-          tableStyles[getStatusClass(item.state)]
-        }`}
-      >
-        {item.state}
-      </span>
-    ),
-  },
-  {
-    header: "활성화 코멘트",
-    key: "stateComment",
-    render: (item, tableStyles) => (
-      <span
-        className={`${tableStyles.status} ${
-          tableStyles[getStatusClass(item.stateComment)]
-        }`}
-      >
-        {item.stateComment}
-      </span>
-    ),
+    render: (item, tableStyles) => {
+      if (isInactiveManager(item)) {
+        return renderInactiveText(item, item.state);
+      }
+
+      return (
+        <span
+          className={`${tableStyles.status} ${
+            tableStyles[getStatusClass(item.state)]
+          }`}
+        >
+          {item.state}
+        </span>
+      );
+    },
   },
 ];

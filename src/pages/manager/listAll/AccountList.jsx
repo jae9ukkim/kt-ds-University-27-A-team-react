@@ -49,7 +49,15 @@ const AccountList = () => {
 
   const dialogRef = useRef();
   const passwordResetModalRef = useRef();
+  const getManagerDisplayNameByUuid = (uuid) => {
+    const manager = managers.find((m) => m.uuid === uuid);
 
+    if (!manager) {
+      return uuid;
+    }
+
+    return `${manager.name} (${manager.id})`;
+  };
   const submitPasswordReset = async () => {
     if (!passwordResetComment.trim()) {
       alert("변경 사유를 입력해주세요.");
@@ -372,9 +380,9 @@ const AccountList = () => {
       >
         선택한 계정을 비활성화하시겠습니까?
         <div className={styles.modalDivWrapper}>
-          {selectedId.map((id) => (
-            <div key={id} className={styles.modalSelectedData}>
-              {id}
+          {selectedId.map((uuid) => (
+            <div key={uuid} className={styles.modalSelectedData}>
+              {getManagerDisplayNameByUuid(uuid)}
             </div>
           ))}
         </div>
@@ -395,9 +403,9 @@ const AccountList = () => {
       >
         선택한 계정의 비밀번호를 초기화하시겠습니까?
         <div className={styles.modalDivWrapper}>
-          {selectedId.map((id) => (
-            <div key={id} className={styles.modalSelectedData}>
-              {id}
+          {selectedId.map((uuid) => (
+            <div key={uuid} className={styles.modalSelectedData}>
+              {getManagerDisplayNameByUuid(uuid)}
             </div>
           ))}
         </div>
