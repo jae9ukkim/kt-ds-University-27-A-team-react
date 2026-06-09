@@ -153,8 +153,10 @@ const SurveyView = () => {
         <div className={`flex ${surveyStyles.surveyView}`}>
           <div>참여율</div>
           <div>
-            {participationRate ? participationRate : "-"} ({participantCnt}/
-            {totalCnt})
+            {participationRate && participationRate !== "0"
+              ? `${participationRate}%`
+              : "-"}{" "}
+            ({participantCnt}/{totalCnt})
           </div>
         </div>
         <div className={`flex ${surveyStyles.surveyView}`}>

@@ -1,6 +1,7 @@
 import styles from "./ParticipantsList.module.css";
 
 import { useState } from "react";
+import { useLocation } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 
 import {
@@ -19,7 +20,6 @@ import {
   runSearch,
   setPageSize,
 } from "@slices/participantsSlice.js";
-import { useLocation } from "react-router-dom";
 
 /**
  * Header 안에 들어갈 내용
