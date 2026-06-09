@@ -43,6 +43,7 @@ export const getManagerTableHeaders = ({
       />
     ),
     key: "checkboxAll",
+    width: "5rem",
     render: (item) => (
       <input
         type="checkbox"
@@ -63,17 +64,13 @@ export const getManagerTableHeaders = ({
   {
     header: "번호",
     key: "count",
+    width: "5rem",
     render: (item) => renderInactiveText(item, item.count),
   },
   {
     header: "아이디",
     key: "id",
     render: (item) => renderInactiveText(item, item.id),
-  },
-  {
-    header: "이메일",
-    key: "email",
-    render: (item) => renderInactiveText(item, item.email),
   },
   {
     header: "이름",

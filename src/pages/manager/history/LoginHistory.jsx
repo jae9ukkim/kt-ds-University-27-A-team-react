@@ -86,6 +86,7 @@ const LoginHistory = () => {
     const numberedData = resultList.map((item, index) => ({
       ...item,
       id: index + 1,
+      company: item.company === "-" ? "시스템관리자" : item.company,
     }));
 
     setTableData(numberedData);

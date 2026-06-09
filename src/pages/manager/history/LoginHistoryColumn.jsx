@@ -16,6 +16,11 @@ export const loginHistoryTableHeaders = [
   {
     header: "회사명",
     key: "company",
+    render: (item) => {
+      const company = item.company?.trim();
+
+      return company === "-" ? "관리자" : item.company;
+    },
   },
   {
     header: "상태",
