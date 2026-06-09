@@ -95,3 +95,7 @@ paginationOption(10명 씩 보기 ...)의 grid를 위한 div style
   max-height: 502px;
   overflow-y: auto;
 }
+
+.inactiveRow {
+  color: red;
+}

@@ -78,6 +78,11 @@ const ParticipantsListMain = () => {
           />
         </>
       ),
+      render: (item) => (
+        <span className={!item.participation ? styles.inactiveRow : ""}>
+          {item.company}
+        </span>
+      ),
     },
     {
       key: "member",
@@ -91,7 +96,11 @@ const ParticipantsListMain = () => {
           />
         </>
       ),
-      render: (item) => maskName(item.member),
+      render: (item) => (
+        <span className={!item.participation ? styles.inactiveRow : ""}>
+          {maskName(item.member)}
+        </span>
+      ),
     },
     {
       key: "participation",
@@ -109,7 +118,11 @@ const ParticipantsListMain = () => {
           />
         </>
       ),
-      render: (item) => (item.participation ? "참여" : "미참여"),
+      render: (item) => (
+        <span className={!item.participation ? styles.inactiveRow : ""}>
+          {item.participation ? "참여" : "미참여"}
+        </span>
+      ),
     },
     {
       key: "rspDate",
@@ -123,7 +136,11 @@ const ParticipantsListMain = () => {
           />
         </>
       ),
-      render: (item) => (item.rspDate ? item.rspDate : "-"),
+      render: (item) => (
+        <span className={!item.participation ? styles.inactiveRow : ""}>
+          {item.rspDate ? item.rspDate : "-"}
+        </span>
+      ),
     },
   ];
 

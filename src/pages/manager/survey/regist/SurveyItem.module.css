@@ -40,12 +40,6 @@
   gap: 4px;
 }
 
-.errorinput {
-  display: flex;
-  flex-direction: row;
-  align-items: baseline;
-}
-
 .selectType {
   margin-top: 8px;
 }
