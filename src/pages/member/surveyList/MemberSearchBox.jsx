@@ -12,9 +12,10 @@ const MembersurveyStatusOptions = [
 // 검색
 const MemberSearchBox = ({
   status,
-  keyword,
+  searchKeyword,
   onStatusChange,
-  onKeywordChange,
+  onSearchKeywordChange,
+  onSearch,
 }) => {
   return (
     <div className={styles.searchBox}>
@@ -32,12 +33,19 @@ const MemberSearchBox = ({
           type="text"
           placeholder="설문명을 입력하세요."
           className="input"
-          value={keyword}
-          onChange={(e) => onKeywordChange(e.target.value)}
+          value={searchKeyword}
+          onChange={(e) => onSearchKeywordChange(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter") {
+              onSearch();
+            }
+          }}
         />
       </div>
 
-      <button className="btn btn-primary">검색</button>
+      <button className="btn btn-primary" onClick={onSearch}>
+        검색
+      </button>
     </div>
   );
 };
