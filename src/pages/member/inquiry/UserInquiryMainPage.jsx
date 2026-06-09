@@ -35,10 +35,9 @@ const UserInquiryMainPage = () => {
   }, [dispatch]);
 
   const filteredList = useMemo(() => {
-    if (selectedCategory === "") return faqList;
-    return faqList.filter(
-      (item) => item.envVO?.envVarName === selectedCategory,
-    );
+    let list = faqList.filter((item) => item.disclosure === "공개");
+    if (selectedCategory === "") return list;
+    return list.filter((item) => item.envVO?.envVarName === selectedCategory);
   }, [faqList, selectedCategory]);
 
   const paginatedList = useMemo(() => {
@@ -52,7 +51,6 @@ const UserInquiryMainPage = () => {
   };
 
   const columns = [
-    { header: "번호", key: "id", render: (row) => row.rnum },
     {
       header: "문의 유형",
       key: "category",

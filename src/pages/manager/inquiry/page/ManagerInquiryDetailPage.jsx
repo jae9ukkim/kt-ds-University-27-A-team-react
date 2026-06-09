@@ -26,7 +26,12 @@ const ManagerInquiryDetailPage = () => {
   const isSubmittingRef = useRef(false);
 
   const token = localStorage.getItem("accessToken");
-
+  console.log("inquiries[0]:", inquiries[0]);
+  console.log(
+    "files:",
+    inquiries[0]?.memberInquiryBoardVO?.files,
+    inquiries[0]?.files,
+  );
   useEffect(() => {
     if (!token) {
       alert("로그인이 필요한 서비스입니다. 다시 로그인해주세요.");
