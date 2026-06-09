@@ -21,9 +21,9 @@
 }
 
 .positive {
-  color: var(--color-success);
+  color: var(--color-danger);
 }
 
 .negative {
-  color: var(--color-danger);
+  color: var(--color-primary);
 }

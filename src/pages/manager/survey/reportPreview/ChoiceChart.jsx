@@ -18,7 +18,7 @@ const getColor = (index, total) => {
 
   const saturation = 70;
 
-  const lightness = 35 + (index * 40) / total;
+  const lightness = 60 - (index * 40) / total;
 
   return `hsl(
     ${hue},
@@ -56,6 +56,10 @@ const ChoiceChart = ({ question, data }) => {
     datasets,
   };
 
+  const maxRate = Math.max(...data.map((item) => item.rate));
+
+  const yMax = Math.ceil((maxRate + 10) / 10) * 10;
+
   const optionsConfig = {
     responsive: true,
 
@@ -75,7 +79,7 @@ const ChoiceChart = ({ question, data }) => {
       y: {
         beginAtZero: true,
 
-        max: 100,
+        max: yMax,
 
         ticks: {
           callback: (value) => `${value}%`,
