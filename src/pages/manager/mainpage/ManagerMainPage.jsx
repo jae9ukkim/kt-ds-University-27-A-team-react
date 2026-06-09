@@ -1,6 +1,6 @@
 import { fetchMySurveysManager } from "@api/surveyManagerFetch";
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import styles from "./ManagerMainPage.module.css";
 import Table from "@common/table/Table";
 
@@ -39,10 +39,10 @@ const ManagerMainPage = () => {
         { header: "번호", key: "rownum" },
         {
             header: "설문 제목", key: "srvyTtl", render: (item) => (
-                <div className={styles.pointer}
-                    onClick={() => naviHandler(item.srvyId, item.srvyType)}>
+                <Link to={`/manager/survey/${typeMap[item.srvyType]}/surveyView/${item.srvyId}`}
+                    className={styles.actionLink}>
                     {item.srvyTtl}
-                </div>
+                </Link>
             )
         },
         { header: "상태", key: "state" },
