@@ -4,6 +4,7 @@ import NotFoundPage from "@common/error/NotFoundPage";
 import Message from "@common/message/Message";
 import Button from "@common/button/Button";
 import InputGroup from "@common/inputGroup/InputGroup";
+import { fetchChangePwdHandler, fetchTicketValidationCheck } from "@api/managerFetch";
 
 const OTUChangePassword = () => {
     // Local Storage에   accessToken 값만 있으면 인증이 되었다 보니까
@@ -21,11 +22,9 @@ const OTUChangePassword = () => {
     useEffect(() => {
         const tickValidationCheck = async () => {
             console.log("tickValidationCheck");
-            const fetchResult = await fetch(`http://localhost:8080/api/manager/ticketvalidation/${token}`);
+            const fetchResult = await fetchTicketValidationCheck();
+            const fetchValue = await fetchResult;
 
-            console.log(fetchResult);
-            const fetchValue = await fetchResult.json();
-            console.log(fetchValue);
             if (fetchValue.result === "Variable") {
                 setPageLoad(true);
             }
@@ -33,16 +32,10 @@ const OTUChangePassword = () => {
         tickValidationCheck();
 
     }, [])
+
     const changePwdHandler = async () => {
-        const response = await fetch("http://localhost:8080/api/manager/changepwd", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-            },
-            body: JSON.stringify({ token, pwd: chgpwd }),
-        });
-        const result = response.json();
-        console.log(result);
+        const response = await fetchChangePwdHandler(token, chgpwd)
+        const result = response;
         if (result.error) {
             console.log("비번 변경 에러");
             return;

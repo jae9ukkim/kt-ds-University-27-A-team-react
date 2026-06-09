@@ -602,3 +602,35 @@ export const fetchSurvyInfo = async () => {
     method: "GET",
   });
 };
+export const fetchInitIpCheck = async () => {
+  return await request(`/manager/checkIp`, {
+    method: "GET",
+  });
+}
+
+
+export const fetchManagerAuthorization = async (adminId, adminPassword) => {
+  return await request(`/manager/authorization`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ id: adminId, pwd: adminPassword }),
+  });
+}
+
+export const fetchTicketValidationCheck = async (token) => {
+  return await request(`/manager/ticketvalidation/${token}`, {
+    method: "GET",
+  });
+}
+
+export const fetchChangePwdHandler = async (token, chgpwd) => {
+  return await request(`/manager/changepwd`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ token, pwd: chgpwd }),
+  });
+}

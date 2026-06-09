@@ -7,6 +7,7 @@ import InputGroup from "@common/inputGroup/InputGroup";
 import Message from "@common/message/Message";
 import Button from "@common/button/Button";
 import NotFoundPage from "@common/error/NotFoundPage";
+import { fetchInitIpCheck, fetchManagerAuthorization } from "@api/managerFetch";
 
 
 /**
@@ -38,11 +39,10 @@ const AdminLoginPage = () => {
     // 1. IP 가져와서 확인하기 
     useEffect(() => {
         const initIpCheck = async () => {
-            const ipData = await fetch('http://localhost:8080/api/manager/checkIp');
-            const ipCheckResult = await ipData.json();
+            const ipData = await fetchInitIpCheck();
+            const ipCheckResult = await ipData;
 
             if (ipCheckResult.result === "true") {
-                console.log(ipCheckResult);
                 setPageLoad(true);
             }
         }
@@ -58,14 +58,8 @@ const AdminLoginPage = () => {
             return;
         }
 
-        const response = await fetch("http://localhost:8080/api/manager/authorization", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-            },
-            body: JSON.stringify({ id: adminId, pwd: adminPassword }),
-        });
-        const userResult = await response.json();
+        const response = await fetchManagerAuthorization(adminId, adminPassword);
+        const userResult = response;
         if (userResult.error) {
             setResError(userResult.error);
 
