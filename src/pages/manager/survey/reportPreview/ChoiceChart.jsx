@@ -28,40 +28,46 @@ const getColor = (index, total) => {
 };
 
 const ChoiceChart = ({ question, data }) => {
-  const levels = [...new Set(data.map((item) => item.lvl))].sort();
+  const levels = [...new Set(data.map((item) => item.lvl))].sort(
+    (a, b) => a - b,
+  );
 
   const options = [...new Set(data.map((item) => item.srvyOption))];
 
-  const datasets = options.map((option, index) => ({
-    label: option,
-    backgroundColor: getColor(index, options.length),
+  const datasets = levels.map((lvl, index) => ({
+    label: `${lvl}차`,
 
-    borderColor: getColor(index, options.length),
-
-    borderWidth: 1,
-
-    data: levels.map((lvl) => {
+    data: options.map((option) => {
       const found = data.find(
         (item) => item.lvl === lvl && item.srvyOption === option,
       );
 
       return found ? found.rate : 0;
     }),
+
+    backgroundColor: getColor(index, options.length),
+
+    borderRadius: 4,
   }));
 
   const chartData = {
-    labels: levels.map((lvl) => `${lvl}차`),
+    labels: options,
 
     datasets,
   };
 
   const optionsConfig = {
     responsive: true,
-    maintainAspectRatio: false,
 
     plugins: {
       legend: {
-        position: "right",
+        position: "top",
+      },
+
+      tooltip: {
+        callbacks: {
+          label: (context) => `${context.dataset.label}: ${context.raw}%`,
+        },
       },
     },
 
@@ -70,6 +76,10 @@ const ChoiceChart = ({ question, data }) => {
         beginAtZero: true,
 
         max: 100,
+
+        ticks: {
+          callback: (value) => `${value}%`,
+        },
       },
     },
   };
