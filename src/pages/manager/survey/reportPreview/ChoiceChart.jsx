@@ -18,7 +18,7 @@ const getColor = (index, total) => {
 
   const saturation = 70;
 
-  const lightness = 35 + (index * 40) / total;
+  const lightness = 60 - (index * 40) / total;
 
   return `hsl(
     ${hue},
@@ -56,6 +56,10 @@ const ChoiceChart = ({ question, data }) => {
     datasets,
   };
 
+  const maxRate = Math.max(...data.map((item) => item.rate));
+
+  const yMax = Math.ceil((maxRate + 10) / 10) * 10;
+
   const optionsConfig = {
     responsive: true,
 
@@ -75,7 +79,7 @@ const ChoiceChart = ({ question, data }) => {
       y: {
         beginAtZero: true,
 
-        max: 100,
+        max: yMax,
 
         ticks: {
           callback: (value) => `${value}%`,
@@ -91,13 +95,17 @@ const ChoiceChart = ({ question, data }) => {
       align: "left",
     },
 
-    ...levels.map((lvl) => ({
-      header: `${lvl}차`,
-      key: `lvl${lvl}`,
-      align: "center",
-      render: (item) =>
-        item[`lvl${lvl}`] != null ? `${item[`lvl${lvl}`]}%` : "-",
-    })),
+    ...levels.map((lvl) => {
+      const total = data.find((item) => item.lvl === lvl)?.totalCnt ?? 0;
+
+      return {
+        header: `${lvl}차 (${total}회)`,
+
+        key: `lvl${lvl}`,
+
+        align: "center",
+      };
+    }),
   ];
 
   const tableData = options.map((option) => {
@@ -110,7 +118,7 @@ const ChoiceChart = ({ question, data }) => {
         (item) => item.lvl === lvl && item.srvyOption === option,
       );
 
-      row[`lvl${lvl}`] = found?.rate ?? null;
+      row[`lvl${lvl}`] = found ? `${found.rate}% (${found.cnt}회)` : "-";
     });
 
     return row;
